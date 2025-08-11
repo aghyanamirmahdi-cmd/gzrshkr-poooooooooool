@@ -18,8 +18,8 @@ from telegram.ext import (
 )
 
 # ---------- تنظیمات لاگ ----------
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
-logger = logging.getLogger(__name__)
+#logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+#logger = logging.getLogger(__name__)
 
 # ---------- توکن (همون توکنی که قبلاً گذاشتی — من دست نزدم) ----------
 # اگر توکنت رو در فایل اصلی داشتی، نگهش دار. مثال پایین اگر None باشه، خطا میده.
