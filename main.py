@@ -10,7 +10,7 @@ import telebot  # اطمینان از اینکه telebot وارد شده
 
 app = Flask(__name__)
 BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
-bot = TeleBot(BOT_TOKEN)
+bot = telebot.TeleBot(BOT_TOKEN)
 @app.route('/webhook', methods=['POST'])
 def webhook():
     json_string = request.get_data().decode('utf-8')
