@@ -9,7 +9,8 @@ from flask import Flask, request
 import telebot  # اطمینان از اینکه telebot وارد شده
 
 app = Flask(__name__)
-
+BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
+bot = TeleBot(BOT_TOKEN)
 @app.route('/webhook', methods=['POST'])
 def webhook():
     json_string = request.get_data().decode('utf-8')
@@ -20,14 +21,12 @@ def webhook():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))  # پورت پیش‌فرض 10000
     app.run(host="0.0.0.0", port=port)
-# Replace with your actual Telegram Bot Token
-BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
 
 # File paths
 QUESTIONS_FILE = 'questions.json'
 USERS_FILE = 'users.json'
 
-bot = TeleBot(BOT_TOKEN)
+
 
 # Load questions from JSON
 def load_questions():
