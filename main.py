@@ -11,16 +11,7 @@ import telebot  # اطمینان از اینکه telebot وارد شده
 app = Flask(__name__)
 BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
 bot = TeleBot(BOT_TOKEN)
-@app.route("/")
-def home():
-    return "OK", 200
 
-def polling():
-    bot.infinity_polling()
-
-
-    # اجرای polling در یک thread جدا
-    threading.Thread(target=polling).start()
 
     port = int(os.environ.get('PORT', 10000))
     app.run(host="0.0.0.0", port=port)
@@ -415,3 +406,13 @@ def show_leaderboard(message):
     bot.send_message(message.chat.id, text)
 if __name__ == '__main__':
     pass
+@app.route("/")
+def home():
+    return "OK", 200
+
+def polling():
+    bot.infinity_polling()
+
+
+    # اجرای polling در یک thread جدا
+    threading.Thread(target=polling).start()
