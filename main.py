@@ -4,18 +4,22 @@ import threading
 import random
 from telebot import TeleBot, types
 import os
-from flask import Flask
+import os
+from flask import Flask, request
+import telebot  # اطمینان از اینکه telebot وارد شده
 
 app = Flask(__name__)
 
-@app.route("/")
-def home():
-    return "OK", 200
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    json_string = request.get_data().decode('utf-8')
+    update = telebot.types.Update.de_json(json_string)
+    bot.process_new_updates([update])
+    return '', 200
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))  # پورت پیش‌فرض 10000
     app.run(host="0.0.0.0", port=port)
-
 # Replace with your actual Telegram Bot Token
 BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
 
@@ -410,6 +414,4 @@ def show_leaderboard(message):
         text += f'{i}. {get_user_display(uid)}: {score}\n'
     bot.send_message(message.chat.id, text)
 
-# Polling
-if __name__ == '__main__':
-    bot.infinity_polling()
+ 
