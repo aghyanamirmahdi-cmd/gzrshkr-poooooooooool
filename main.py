@@ -414,5 +414,4 @@ def show_leaderboard(message):
         text += f'{i}. {get_user_display(uid)}: {score}\n'
     bot.send_message(message.chat.id, text)
 if __name__ == '__main__':
-    
- 
+    pass
