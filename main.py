@@ -8,19 +8,10 @@ import os
 from flask import Flask, request
 import telebot  # اطمینان از اینکه telebot وارد شده
 
-app = Flask(__name__)
-BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
-bot = telebot.TeleBot(BOT_TOKEN)
-@app.route('/webhook', methods=['POST'])
-def webhook():
-    json_string = request.get_data().decode('utf-8')
-    update = telebot.types.Update.de_json(json_string)
-    bot.process_new_updates([update])
-    return '', 200
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))  # پورت پیش‌فرض 10000
-    app.run(host="0.0.0.0", port=port)
+BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
+bot = TeleBot(BOT_TOKEN)
+
 
 # File paths
 QUESTIONS_FILE = 'questions.json'
@@ -34,8 +25,7 @@ def load_questions():
         with open(QUESTIONS_FILE, 'r', encoding='utf-8') as f:
             return json.load(f)
     except FileNotFoundError:
-        return {"lessons": {}}
-
+        return {"lessons": {}
 # Load users data (profiles, scores, etc.)
 def load_users():
     try:
@@ -412,5 +402,6 @@ def show_leaderboard(message):
     for i, (uid, score) in enumerate(top, 1):
         text += f'{i}. {get_user_display(uid)}: {score}\n'
     bot.send_message(message.chat.id, text)
-
+if __name__ == '__main__':
+    bot.infinity_polling()
  
