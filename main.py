@@ -13,7 +13,7 @@ def home():
     return "OK", 200
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8080))  # پورت پیش‌فرض 10000
+    port = int(os.environ.get("PORT", 10000))  # پورت پیش‌فرض 10000
     app.run(host="0.0.0.0", port=port)
 
 # Replace with your actual Telegram Bot Token
