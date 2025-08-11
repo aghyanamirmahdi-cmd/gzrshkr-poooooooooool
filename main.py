@@ -3,6 +3,18 @@ import time
 import threading
 import random
 from telebot import TeleBot, types
+import os
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "OK", 200
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))  # پورت پیش‌فرض 10000
+    app.run(host="0.0.0.0", port=port)
 
 # Replace with your actual Telegram Bot Token
 BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
