@@ -13,13 +13,15 @@ BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
 bot = TeleBot(BOT_TOKEN)
 @app.route("/")
 def home():
-    return "ok",  200
+    return "OK", 200
 
 def polling():
     bot.infinity_polling()
 
 
-threading.Thread(target=polling).start()
+    # اجرای polling در یک thread جدا
+    threading.Thread(target=polling).start()
+
     port = int(os.environ.get('PORT', 10000))
     app.run(host="0.0.0.0", port=port)
 # File paths
