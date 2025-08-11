@@ -8,11 +8,20 @@ import os
 from flask import Flask, request
 import telebot  # اطمینان از اینکه telebot وارد شده
 
-
+app = Flask(__name__)
 BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
 bot = TeleBot(BOT_TOKEN)
+@app.route("/")
+def home():
+    return "ok",  200
+
+def polling():
+    bot.infinity_polling()
 
 
+threading.Thread(target=polling).start()
+    port = int(os.environ.get('PORT', 10000))
+    app.run(host="0.0.0.0", port=port)
 # File paths
 QUESTIONS_FILE = 'questions.json'
 USERS_FILE = 'users.json'
@@ -403,5 +412,5 @@ def show_leaderboard(message):
         text += f'{i}. {get_user_display(uid)}: {score}\n'
     bot.send_message(message.chat.id, text)
 if __name__ == '__main__':
-    bot.infinity_polling()
+    
  
