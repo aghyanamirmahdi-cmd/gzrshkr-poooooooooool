@@ -105,7 +105,7 @@ def handle_mode(call):
     user_id = call.from_user.id
     mode = call.data.split('_')[1]
     user_states[user_id] = {'state': 'select_lesson', 'mode': mode}
-    if mode == 'group' and call.message.chat.type != 'group':
+    if mode == 'group' and call.message.chat.type not in ['group', 'supergroup']:
         bot.answer_callback_query(call.id, 'برای حالت گروهی، این دستور را در گروه اجرا کنید.')
         return
     select_lesson(call.message)
@@ -138,9 +138,9 @@ def handle_lesson(call):
 # Select difficulty
 def select_difficulty(message):
     markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton('آسان', callback_data='diff_easy'))
-    markup.add(types.InlineKeyboardButton('متوسط', callback_data='diff_medium'))
-    markup.add(types.InlineKeyboardButton('سخت', callback_data='diff_hard'))
+    markup.add(types.InlineKeyboardButton("رسولیان", callback_data='diff_easy'))
+    markup.add(types.InlineKeyboardButton("سلیمی", callback_data='diff_medium'))
+    markup.add(types.InlineKeyboardButton('نوروزیان', callback_data='diff_hard'))
     bot.send_message(message.chat.id, 'درجه سختی را انتخاب کنید:', reply_markup=markup)
 
 
@@ -149,7 +149,7 @@ def handle_difficulty(call):
     user_id = call.from_user.id
     difficulty = call.data.split('_')[1]
     if user_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید.')
+        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید /start ')
         return
     user_states[user_id]['difficulty'] = difficulty
     user_states[user_id]['state'] = 'select_num'
@@ -171,10 +171,28 @@ def handle_num(call):
     if user_id not in user_states:
         bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید.')
         return
+
     user_states[user_id]['num_questions'] = num
+
+    # مرحله بعد: انتخاب تایمر با دکمه
+    markup = types.InlineKeyboardMarkup()
+    for sec in [10, 20, 30, 45, 60]:
+        markup.add(types.InlineKeyboardButton(f"{sec} ثانیه", callback_data=f'question_timer_{sec}'))
+    bot.edit_message_text("⏳ مدت زمان هر سوال را انتخاب کنید:", call.message.chat.id, call.message.message_id, reply_markup=markup)
+
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith('question_timer_'))
+def handle_timer(call):
+    user_id = call.from_user.id
+    seconds = int(call.data.split('_')[-1])
+    if user_id not in user_states:
+        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید.')
+        return
+
+    user_states[user_id]['question_timer'] = seconds
+
+    # حالا آزمون را شروع کن
     start_quiz(call.message, user_id)
-
-
 # Start the quiz
 def start_quiz(message, user_id):
     if user_id not in user_states:
@@ -333,8 +351,8 @@ def ask_question(chat_id, user_id):
     # Cancel previous timer if exists
     if 'timer' in state and state['timer'] is not None:
         state['timer'].cancel()
-
-    state['timer'] = threading.Timer(30, timeout)
+    seconds = state.get("question_timer", 30)
+    state['timer'] = threading.Timer(seconds, timeout)
     state['timer'].start()
 
 
@@ -346,8 +364,8 @@ def handle_answer(call):
     state = user_states[user_id]
 
     # Cancel timer
-    if 'timer' in state and state['timer'] is not None:
-        state['timer'].cancel()
+    if 'question_timer' in state and state['question_timer'] is not None:
+        state['question_timer'].cancel()
 
     ans = call.data.split('_', 1)[1]
     state['user_answers'].append(ans)  # Store user's answer
@@ -438,7 +456,7 @@ def polling():
 if __name__ == '__main__':
     threading.Thread(target=polling).start()
     port = int(os.environ.get('PORT', 10000))
-    app.run(host="0.0.0.0", port=port)        
+    app.run(host="0.0.0.0", port=port)
     #return {}
 
 # Save users data
@@ -532,9 +550,9 @@ def handle_lesson(call):
 # Select difficulty
 def select_difficulty(message):
     markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton('آسان', callback_data='diff_easy'))
-    markup.add(types.InlineKeyboardButton('متوسط', callback_data='diff_medium'))
-    markup.add(types.InlineKeyboardButton('سخت', callback_data='diff_hard'))
+    markup.add(types.InlineKeyboardButton("رسولیان", callback_data='diff_easy'))
+    markup.add(types.InlineKeyboardButton("سلیمی", callback_data='diff_medium'))
+    markup.add(types.InlineKeyboardButton("نوروزیان", callback_data='diff_hard'))
     bot.send_message(message.chat.id, 'درجه سختی را انتخاب کنید:', reply_markup=markup)
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith('diff_'))
@@ -557,9 +575,25 @@ def handle_num(call):
     user_id = call.from_user.id
     num = int(call.data.split('_')[1])
     user_states[user_id]['num_questions'] = num
+    markup = types.InlineKeyboardMarkup()
+    for sec in [10, 20, 30, 45, 60]:
+        markup.add(types.InlineKeyboardButton(f"{sec} ثانیه", callback_data=f'group_timer_{sec}'))
+    bot.edit_message_text("⏳ مدت زمان هر سوال را انتخاب کنید:", call.message_chat_id, call.message.message_id, reply_markup=markup)
+
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith('group_timer_'))
+def handle_group_timer(call):
+    user_id = call.from_user.id
+    seconds = int(call.data.split('_')[-1])
+    if user_id not in user_states:
+        bot.answer_callback_query(call.id, 'خطا: وضعیت گروه یافت نشد. دوباره شروع کنید.')
+        return
+    user_states[user_id]['question_timer'] = seconds
+
+    # حالا آزمون گروهی شروع میشه
     start_quiz(call.message, user_id)
 
-# Start the quiz
+
 # Start the quiz
 def start_quiz(message, user_id):
     if user_id not in user_states:
@@ -664,15 +698,15 @@ def set_opponent(message):
         del user_states[user_id]
         del user_states[int(opponent_id)]
         return
-   
-   
-      
+
+
+
 # Accept duo via callback
 @bot.callback_query_handler(func=lambda call: call.data.startswith('accept_duo_'))
 def accept_duo(call):
     user_id = call.from_user.id
     inviter_id = int(call.data.split('_')[2])
-    
+
     if user_id not in user_states or user_states[user_id]['state'] != 'waiting_accept':
         bot.answer_callback_query(call.id, 'خطا: دعوت معتبر نیست یا قبلاً پاسخ داده شده.')
         return
@@ -727,8 +761,8 @@ def ask_question(chat_id, user_id):
                 ask_question(chat_id, user_id)
         else:
             bot.send_message(chat_id, 'آزمون به پایان رسیده یا وضعیت نامعتبر است.')
-
-    state['timer'] = threading.Timer(30, timeout)
+    seconds = state.get("question_timer",30)
+    state['timer'] = threading.Timer(seconds, timeout)
     state['timer'].start()
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith('ans_'))
