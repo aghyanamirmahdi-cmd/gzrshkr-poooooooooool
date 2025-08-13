@@ -364,8 +364,8 @@ def handle_answer(call):
     state = user_states[user_id]
 
     # Cancel timer
-    if 'question_timer' in state and state['question_timer'] is not None:
-        state['question_timer'].cancel()
+    if 'timer' in state and isinstance(state['timer'], threading.Timer): 
+        state['timer'].cancel()
 
     ans = call.data.split('_', 1)[1]
     state['user_answers'].append(ans)  # Store user's answer
