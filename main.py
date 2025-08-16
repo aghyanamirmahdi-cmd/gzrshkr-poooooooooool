@@ -8,7 +8,7 @@ from flask import Flask, request
 import telebot  # اطمینان از اینکه telebot وارد شده
 
 app = Flask(__name__)
-BOT_TOKEN = '8244958889:AAEzNw1VqMLdkttdjhne9RJhaVZtXlpt4tA'
+BOT_TOKEN = ''
 bot = TeleBot(BOT_TOKEN)
 
 # File paths
