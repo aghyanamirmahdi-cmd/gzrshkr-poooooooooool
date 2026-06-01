@@ -1,857 +1,1288 @@
-import json
-import time
-import threading
-import random
-from telebot import TeleBot, types
+# -*- coding: utf-8 -*-
+"""
+Telegram Daily Study Report Bot
+- Python 3.10+
+- pyTelegramBotAPI
+- SQLite3
+- Optional: openpyxl for Excel export
+
+Install:
+    pip install pyTelegramBotAPI openpyxl
+
+Environment:
+    BOT_TOKEN=123:ABC...
+    ADMIN_IDS=12345678,98765432
+    BOT_USERNAME=YourBotUsername   # optional, used in welcome text only
+
+Run:
+    python bot.py
+"""
+
 import os
-from flask import Flask, request
-import telebot  # اطمینان از اینکه telebot وارد شده
+import json
+import math
+import sqlite3
+import threading
+import time as time_module
+from datetime import datetime, date, timedelta, time
+from collections import defaultdict
+from zoneinfo import ZoneInfo
+from flask import Flask
+import threading
+import os
 
 app = Flask(__name__)
-BOT_TOKEN = ''
-bot = TeleBot(BOT_TOKEN)
+import telebot
+from telebot import types
 
-# File paths
-QUESTIONS_FILE = 'questions.json'
-USERS_FILE = 'users.json'
+try:
+    from openpyxl import Workbook
+except Exception:
+    Workbook = None
 
+# =========================
+# Config
+# =========================
 
-# Load questions from JSON
-def load_questions():
-    try:
-        with open(QUESTIONS_FILE, 'r', encoding='utf-8') as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {"lessons": {}}
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN is not set")
 
+BOT_USERNAME = os.getenv("BOT_USERNAME", "").strip()
+ADMIN_IDS = {
+    int(x.strip())
+    for x in os.getenv("ADMIN_IDS", "").split(",")
+    if x.strip().isdigit()
+}
 
-# Load users data (profiles, scores, etc.)
-def load_users():
-    try:
-        with open(USERS_FILE, 'r', encoding='utf-8') as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
+TZ = ZoneInfo("Asia/Baku")
+DB_PATH = os.getenv("DB_PATH", "study_reports.db")
 
+bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
 
-# Save users data
-def save_users(users):
-    with open(USERS_FILE, 'w', encoding='utf-8') as f:
-        json.dump(users, f, ensure_ascii=False, indent=4)
+# =========================
+# Database
+# =========================
 
-
-questions_data = load_questions()
-users_data = load_users()
-
-# Game states
-user_states = {}  # {user_id: {...}}
-
-# Leaderboard (global scores)
-leaderboard = {}  # {user_id: total_score}
+db_lock = threading.Lock()
 
 
-# Helper to update leaderboard
-def update_leaderboard(user_id, score):
-    if user_id not in leaderboard:
-        leaderboard[user_id] = 0
-    leaderboard[user_id] += score
-    # Sort leaderboard
-    global_leaderboard = sorted(leaderboard.items(), key=lambda x: x[1], reverse=True)
+def db_connect():
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    return conn
 
 
-# Get username or ID for display
-def get_user_display(user_id):
-    return users_data.get(str(user_id), {}).get('username', f'User {user_id}')
+conn = db_connect()
 
 
-# Start command
-@bot.message_handler(commands=['start'])
-def start(message):
-    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    markup.add('شروع مسابقه', 'پروفایل', 'لیدربورد')
-    bot.send_message(message.chat.id, 'سلام! به ربات آزمون خوش آمدید. گزینه مورد نظر را انتخاب کنید.', reply_markup=markup)
-
-
-# Handle text messages
-@bot.message_handler(func=lambda message: True)
-def handle_text(message):
-    user_id = message.from_user.id
-    chat_id = message.chat.id
-    text = message.text
-
-    if text == 'شروع مسابقه':
-        select_mode(message)
-    elif text == 'پروفایل':
-        show_profile(message)
-    elif text == 'لیدربورد':
-        show_leaderboard(message)
-    else:
-        # Handle answers if in quiz
-        if user_id in user_states and user_states[user_id].get('state') == 'quiz':
-            check_answer(message)
-
-
-# Select game mode
-def select_mode(message):
-    markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton('تکی (Solo)', callback_data='mode_solo'))
-    markup.add(types.InlineKeyboardButton('با دوست (Duo in PV)', callback_data='mode_duo'))
-    markup.add(types.InlineKeyboardButton('گروهی (Group)', callback_data='mode_group'))
-    bot.send_message(message.chat.id, 'حالت بازی را انتخاب کنید:', reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('mode_'))
-def handle_mode(call):
-    user_id = call.from_user.id
-    mode = call.data.split('_')[1]
-    user_states[user_id] = {'state': 'select_lesson', 'mode': mode}
-    if mode == 'group' and call.message.chat.type not in ['group', 'supergroup']:
-        bot.answer_callback_query(call.id, 'برای حالت گروهی، این دستور را در گروه اجرا کنید.')
-        return
-    select_lesson(call.message)
-
-
-# Select lesson
-def select_lesson(message):
-    lessons = list(questions_data['lessons'].keys())
-    if not lessons:
-        bot.send_message(message.chat.id, 'هیچ درسی موجود نیست.')
-        return
-    markup = types.InlineKeyboardMarkup()
-    for lesson in lessons:
-        markup.add(types.InlineKeyboardButton(lesson, callback_data=f'lesson_{lesson}'))
-    bot.send_message(message.chat.id, 'درس را انتخاب کنید:', reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('lesson_'))
-def handle_lesson(call):
-    user_id = call.from_user.id
-    lesson = call.data.split('_')[1]
-    if user_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-    user_states[user_id]['lesson'] = lesson
-    user_states[user_id]['state'] = 'select_difficulty'
-    select_difficulty(call.message)
-
-
-# Select difficulty
-def select_difficulty(message):
-    markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton("رسولیان", callback_data='diff_easy'))
-    markup.add(types.InlineKeyboardButton("سلیمی", callback_data='diff_medium'))
-    markup.add(types.InlineKeyboardButton('نوروزیان', callback_data='diff_hard'))
-    bot.send_message(message.chat.id, 'درجه سختی را انتخاب کنید:', reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('diff_'))
-def handle_difficulty(call):
-    user_id = call.from_user.id
-    difficulty = call.data.split('_')[1]
-    if user_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید /start ')
-        return
-    user_states[user_id]['difficulty'] = difficulty
-    user_states[user_id]['state'] = 'select_num'
-    select_num_questions(call.message)
-
-
-# Select number of questions
-def select_num_questions(message):
-    markup = types.InlineKeyboardMarkup()
-    for num in [5, 10, 15, 20]:
-        markup.add(types.InlineKeyboardButton(str(num), callback_data=f'num_{num}'))
-    bot.send_message(message.chat.id, 'تعداد سوالات را انتخاب کنید:', reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('num_'))
-def handle_num(call):
-    user_id = call.from_user.id
-    num = int(call.data.split('_')[1])
-    if user_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    user_states[user_id]['num_questions'] = num
-
-    # مرحله بعد: انتخاب تایمر با دکمه
-    markup = types.InlineKeyboardMarkup()
-    for sec in [10, 20, 30, 45, 60]:
-        markup.add(types.InlineKeyboardButton(f"{sec} ثانیه", callback_data=f'question_timer_{sec}'))
-    bot.edit_message_text("⏳ مدت زمان هر سوال را انتخاب کنید:", call.message.chat.id, call.message.message_id, reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('question_timer_'))
-def handle_timer(call):
-    user_id = call.from_user.id
-    seconds = int(call.data.split('_')[-1])
-    if user_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: وضعیت کاربر یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    user_states[user_id]['question_timer'] = seconds
-
-    # حالا آزمون را شروع کن
-    start_quiz(call.message, user_id)
-# Start the quiz
-def start_quiz(message, user_id):
-    if user_id not in user_states:
-        bot.send_message(message.chat.id, 'خطا: وضعیت آزمون یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    state = user_states[user_id]
-    lesson = state['lesson']
-    difficulty = state['difficulty']
-    num = state['num_questions']
-    mode = state['mode']
-
-    available_questions = questions_data['lessons'].get(lesson, {}).get(difficulty, [])
-    if len(available_questions) < num:
-        bot.send_message(message.chat.id, 'سوالات کافی موجود نیست.')
-        del user_states[user_id]
-        return
-
-    state['questions'] = random.sample(available_questions, num)
-    state['current_question'] = 0
-    state['score'] = 0
-    state['user_answers'] = []
-    state['state'] = 'quiz'
-
-    if mode == 'duo':
-        bot.send_message(message.chat.id, 'آیدی دوست خود را وارد کنید (مثل @username):')
-        state['state'] = 'waiting_opponent'
-        return
-    elif mode == 'group':
-        state['group_id'] = message.chat.id
-
-    ask_question(message.chat.id, user_id)
-
-
-# Waiting for opponent in duo
-@bot.message_handler(func=lambda m: m.from_user.id in user_states and user_states[m.from_user.id].get('state') == 'waiting_opponent')
-def set_opponent(message):
-    user_id = message.from_user.id
-    chat_id = message.chat.id
-
-    if user_id not in user_states:
-        bot.send_message(chat_id, 'خطا: وضعیت آزمون یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    opponent_username = message.text.strip().strip('@').lower()  # Normalize input
-
-    # Find opponent ID
-    opponent_id = None
-    for uid, data in users_data.items():
-        stored_username = data.get('username', '').strip().strip('@').lower()
-        if stored_username == opponent_username:
-            opponent_id = uid
-            break
-
-    if not opponent_id:
-        bot.send_message(chat_id, f'کاربر @{opponent_username} یافت نشد. لطفاً آیدی معتبر وارد کنید.')
-        return
-    if opponent_id == str(user_id):
-        bot.send_message(chat_id, 'نمی‌توانید خودتان را دعوت کنید!')
-        return
-    if int(opponent_id) in user_states:
-        bot.send_message(chat_id, 'این کاربر در حال حاضر در آزمون دیگری است.')
-        return
-
-    user_states[user_id]['opponent'] = int(opponent_id)
-    user_states[user_id]['state'] = 'waiting_accept'
-
-    # Initialize opponent state
-    user_states[int(opponent_id)] = {
-        'state': 'waiting_accept',
-        'mode': 'duo',
-        'opponent': user_id,
-        'lesson': user_states[user_id]['lesson'],
-        'difficulty': user_states[user_id]['difficulty'],
-        'num_questions': user_states[user_id]['num_questions']
-    }
-
-    try:
-        bot.send_message(
-            int(opponent_id),
-            f'دوست شما {get_user_display(user_id)} شما را به دوئل دعوت کرده است. برای پذیرش، روی دکمه زیر کلیک کنید:',
-            reply_markup=types.InlineKeyboardMarkup().add(
-                types.InlineKeyboardButton('پذیرش دعوت', callback_data=f'accept_duo_{user_id}')
-            )
+def init_db():
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            user_id INTEGER PRIMARY KEY,
+            username TEXT,
+            first_name TEXT,
+            last_name TEXT,
+            role TEXT DEFAULT 'student',
+            group_name TEXT DEFAULT '',
+            created_at TEXT,
+            last_seen TEXT,
+            reminder_time TEXT DEFAULT '21:00',
+            reminders_enabled INTEGER DEFAULT 1,
+            monthly_goal_hours REAL DEFAULT 0,
+            monthly_goal_tests INTEGER DEFAULT 0,
+            monthly_goal_pages INTEGER DEFAULT 0,
+            monthly_goal_reports INTEGER DEFAULT 0,
+            last_reminder_date TEXT DEFAULT ''
         )
-        bot.send_message(chat_id, f'دعوت برای @{opponent_username} ارسال شد. منتظر پذیرش باشید.')
-    except Exception as e:
-        bot.send_message(chat_id, f'خطا در ارسال دعوت به @{opponent_username}. ممکن است ربات توسط کاربر بلاک شده باشد یا آیدی نامعتبر باشد.')
-        del user_states[user_id]
-        del user_states[int(opponent_id)]
-        return
+        """)
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            report_date TEXT NOT NULL,
+            study_hours REAL DEFAULT 0,
+            tests_count INTEGER DEFAULT 0,
+            pages_count INTEGER DEFAULT 0,
+            subjects TEXT DEFAULT '',
+            notes TEXT DEFAULT '',
+            created_at TEXT,
+            FOREIGN KEY(user_id) REFERENCES users(user_id)
+        )
+        """)
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS test_records (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            subject TEXT DEFAULT '',
+            count INTEGER DEFAULT 0,
+            created_at TEXT,
+            FOREIGN KEY(user_id) REFERENCES users(user_id)
+        )
+        """)
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS user_state (
+            user_id INTEGER PRIMARY KEY,
+            state TEXT DEFAULT '',
+            data_json TEXT DEFAULT '',
+            updated_at TEXT
+        )
+        """)
+        conn.commit()
 
 
-# Accept duo via callback
-@bot.callback_query_handler(func=lambda call: call.data.startswith('accept_duo_'))
-def accept_duo(call):
-    user_id = call.from_user.id
-    inviter_id = int(call.data.split('_')[2])
+init_db()
 
-    if user_id not in user_states or user_states[user_id].get('state') != 'waiting_accept':
-        bot.answer_callback_query(call.id, 'خطا: دعوت معتبر نیست یا قبلاً پاسخ داده شده.')
-        return
-    if inviter_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: دعوت‌کننده دیگر در دسترس نیست.')
-        del user_states[user_id]
-        return
+# =========================
+# Helpers
+# =========================
 
-    # Initialize quiz for both
-    for uid in [inviter_id, user_id]:
-        state = user_states[uid]
-        available_questions = questions_data['lessons'].get(state['lesson'], {}).get(state['difficulty'], [])
-        state['questions'] = random.sample(available_questions, state['num_questions'])
-        state['current_question'] = 0
-        state['score'] = 0
-        state['user_answers'] = []
-        state['state'] = 'quiz'
-
-    bot.send_message(inviter_id, 'دوست شما دعوت را پذیرفت. آزمون شروع می‌شود!')
-    bot.send_message(user_id, 'شما دعوت را پذیرفتید. آزمون شروع می‌شود!')
-    bot.answer_callback_query(call.id, 'دعوت پذیرفته شد!')
-
-    ask_question(inviter_id, inviter_id)
-    ask_question(user_id, user_id)
+def now():
+    return datetime.now(TZ)
 
 
-# Ask question with timer
-def ask_question(chat_id, user_id):
-    if user_id not in user_states:
-        bot.send_message(chat_id, 'خطا: وضعیت آزمون یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    state = user_states[user_id]
-    if 'current_question' not in state or state['current_question'] >= state['num_questions']:
-        end_quiz(chat_id, user_id)
-        return
-
-    q = state['questions'][state['current_question']]
-    markup = types.InlineKeyboardMarkup()
-    for opt in q['options']:
-        markup.add(types.InlineKeyboardButton(opt, callback_data=f'ans_{opt}'))
-
-    bot.send_message(chat_id, f"سوال {state['current_question'] + 1}: {q['question']}", reply_markup=markup)
-
-    # Timer: 30 seconds per question
-    def timeout():
-        if user_id in user_states and 'current_question' in user_states[user_id]:
-            state = user_states[user_id]
-            if state['current_question'] < state['num_questions']:
-                bot.send_message(chat_id, 'زمان تمام شد! جواب درست: ' + q['answer'])
-                state['user_answers'].append('زمان تمام شد')
-                state['current_question'] += 1
-                ask_question(chat_id, user_id)
-        else:
-            bot.send_message(chat_id, 'آزمون به پایان رسیده یا وضعیت نامعتبر است.')
-
-    # Cancel previous timer if exists
-    if 'timer' in state and state['timer'] is not None:
-        state['timer'].cancel()
-    seconds = state.get("question_timer", 30)
-    state['timer'] = threading.Timer(seconds, timeout)
-    state['timer'].start()
+def today_str():
+    return now().date().isoformat()
 
 
-@bot.callback_query_handler(func=lambda call: call.data.startswith('ans_'))
-def handle_answer(call):
-    user_id = call.from_user.id
-    if user_id not in user_states or user_states[user_id].get('state') != 'quiz':
-        return
-    state = user_states[user_id]
+def dt_str(dt=None):
+    return (dt or now()).strftime("%Y-%m-%d %H:%M:%S")
 
-    # Cancel timer
-    if 'timer' in state and isinstance(state['timer'], threading.Timer): 
-        state['timer'].cancel()
 
-    ans = call.data.split('_', 1)[1]
-    state['user_answers'].append(ans)  # Store user's answer
+def safe_int(v, default=0):
+    try:
+        return int(float(str(v).strip().replace(",", ".")))
+    except Exception:
+        return default
 
-    q = state['questions'][state['current_question']]
-    if ans == q['answer']:
-        state['score'] += 1
-        bot.answer_callback_query(call.id, 'درست!')
+
+def safe_float(v, default=0.0):
+    try:
+        return float(str(v).strip().replace(",", "."))
+    except Exception:
+        return default
+
+
+def normalize_text(text: str) -> str:
+    return (text or "").strip()
+
+
+def is_admin(user_id: int) -> bool:
+    return user_id in ADMIN_IDS
+
+
+def upsert_user(message_or_user):
+    if hasattr(message_or_user, "from_user"):
+        u = message_or_user.from_user
     else:
-        bot.answer_callback_query(call.id, f'غلط! جواب درست: {q["answer"]}')
-
-    state['current_question'] += 1
-    ask_question(call.message.chat.id, user_id)
-
-
-# End quiz
-def end_quiz(chat_id, user_id):
-    state = user_states[user_id]
-    score = state['score']
-    bot.send_message(chat_id, f'آزمون تمام شد! امتیاز شما: {score}/{state["num_questions"]}')
-
-    # Send answer sheet
-    answer_sheet = 'پاسخنامه:\n\n'
-    for i, q in enumerate(state['questions']):
-        user_ans = state['user_answers'][i] if i < len(state['user_answers']) else 'پاسخ نداده'
-        correct_ans = q['answer']
-        explanation = q.get('explanation', 'توضیحی موجود نیست')  # فرض توضیح در JSON
-        answer_sheet += f'سوال {i + 1}: {q["question"]}\n'
-        answer_sheet += f'جواب شما: {user_ans}\n'
-        answer_sheet += f'جواب درست: {correct_ans}\n'
-        answer_sheet += f'توضیح: {explanation}\n\n'
-
-    bot.send_message(chat_id, answer_sheet)
-
-    update_leaderboard(user_id, score)
-
-    # Save profile
-    str_id = str(user_id)
-    if str_id not in users_data:
-        username = bot.get_chat_member(chat_id, user_id).user.username or 'unknown'
-        users_data[str_id] = {'username': '@' + username, 'scores': []}
-    users_data[str_id]['scores'].append(score)
-    save_users(users_data)
-
-    # For duo/group: compare scores - simplified
-    if state.get('mode') == 'duo' and state.get('opponent'):
-        opp_score = user_states.get(state['opponent'], {}).get('score', 0)
-        bot.send_message(chat_id, f'امتیاز حریف: {opp_score}')
-    elif state.get('mode') == 'group':
-        # Group: announce in group
-        bot.send_message(state['group_id'], f'{get_user_display(user_id)} امتیاز {score} گرفت!')
-
-    del user_states[user_id]
+        u = message_or_user
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO users (user_id, username, first_name, last_name, created_at, last_seen)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                username=excluded.username,
+                first_name=excluded.first_name,
+                last_name=excluded.last_name,
+                last_seen=excluded.last_seen
+        """, (
+            u.id,
+            getattr(u, "username", "") or "",
+            getattr(u, "first_name", "") or "",
+            getattr(u, "last_name", "") or "",
+            dt_str(),
+            dt_str(),
+        ))
+        conn.commit()
 
 
-# Show profile
-def show_profile(message):
+def touch_user(user_id: int):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("UPDATE users SET last_seen=? WHERE user_id=?", (dt_str(), user_id))
+        conn.commit()
+
+
+def get_user(user_id: int):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM users WHERE user_id=?", (user_id,))
+        return cur.fetchone()
+
+
+def get_state(user_id: int):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT state, data_json FROM user_state WHERE user_id=?", (user_id,))
+        row = cur.fetchone()
+    if not row:
+        return None
+    data = {}
+    try:
+        data = json.loads(row["data_json"]) if row["data_json"] else {}
+        if not isinstance(data, dict):
+            data = {}
+    except Exception:
+        data = {}
+    return {"state": row["state"], "data": data}
+
+
+def set_state(user_id: int, state: str = "", data_json: str = ""):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO user_state (user_id, state, data_json, updated_at)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                state=excluded.state,
+                data_json=excluded.data_json,
+                updated_at=excluded.updated_at
+        """, (user_id, state, data_json, dt_str()))
+        conn.commit()
+
+
+def clear_state(user_id: int):
+    set_state(user_id, "", "{}")
+
+
+def parse_days_range(period: str):
+    end = now().date()
+    if period == "today":
+        start = end
+    elif period == "week":
+        start = end - timedelta(days=6)
+    elif period == "month":
+        start = end.replace(day=1)
+    else:
+        start = end
+    return start.isoformat(), end.isoformat()
+
+
+def add_report(user_id: int, report_date: str, study_hours: float, tests_count: int,
+               pages_count: int, subjects: str, notes: str):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO reports (user_id, report_date, study_hours, tests_count, pages_count, subjects, notes, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (user_id, report_date, study_hours, tests_count, pages_count, subjects, notes, dt_str()))
+        conn.commit()
+
+
+def add_test_record(user_id: int, subject: str, count: int):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO test_records (user_id, subject, count, created_at)
+            VALUES (?, ?, ?, ?)
+        """, (user_id, subject, count, dt_str()))
+        conn.commit()
+
+
+def monthly_aggregate(user_id: int, year_month: str = None):
+    if year_month is None:
+        year_month = now().strftime("%Y-%m")
+    like = f"{year_month}%"
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT
+                COALESCE(SUM(study_hours),0) AS study_hours,
+                COALESCE(SUM(tests_count),0) AS tests_count,
+                COALESCE(SUM(pages_count),0) AS pages_count,
+                COUNT(*) AS reports_count
+            FROM reports
+            WHERE user_id=? AND report_date LIKE ?
+        """, (user_id, like))
+        return cur.fetchone()
+
+
+def period_aggregate(user_id: int, start_date: str, end_date: str):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT
+                COALESCE(SUM(study_hours),0) AS study_hours,
+                COALESCE(SUM(tests_count),0) AS tests_count,
+                COALESCE(SUM(pages_count),0) AS pages_count,
+                COUNT(*) AS reports_count
+            FROM reports
+            WHERE user_id=? AND report_date BETWEEN ? AND ?
+        """, (user_id, start_date, end_date))
+        return cur.fetchone()
+
+
+def all_report_days(user_id: int):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT DISTINCT report_date
+            FROM reports
+            WHERE user_id=?
+            ORDER BY report_date ASC
+        """, (user_id,))
+        return [row["report_date"] for row in cur.fetchall()]
+
+
+def calc_streak(user_id: int) -> int:
+    days = set(all_report_days(user_id))
+    if not days:
+        return 0
+
+    streak = 0
+    d = now().date()
+    # Count consecutive days backward from today if exists; otherwise from latest report day
+    if d.isoformat() not in days:
+        d = date.fromisoformat(max(days))
+    while d.isoformat() in days:
+        streak += 1
+        d -= timedelta(days=1)
+    return streak
+
+
+def best_streak(user_id: int) -> int:
+    days = sorted(set(all_report_days(user_id)))
+    if not days:
+        return 0
+    best = cur = 1
+    prev = date.fromisoformat(days[0])
+    for ds in days[1:]:
+        d = date.fromisoformat(ds)
+        if (d - prev).days == 1:
+            cur += 1
+        else:
+            best = max(best, cur)
+            cur = 1
+        prev = d
+    return max(best, cur)
+
+
+def leaderboard_by_sum(column: str, limit: int = 10, period: str = "month"):
+    start_date, end_date = parse_days_range(period)
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute(f"""
+            SELECT u.user_id, u.first_name, u.username, u.group_name,
+                   COALESCE(SUM(r.{column}), 0) AS total
+            FROM users u
+            LEFT JOIN reports r
+                ON u.user_id = r.user_id
+               AND r.report_date BETWEEN ? AND ?
+            GROUP BY u.user_id
+            HAVING total > 0
+            ORDER BY total DESC, u.user_id ASC
+            LIMIT ?
+        """, (start_date, end_date, limit))
+        return cur.fetchall()
+
+
+def leaderboard_streak(limit: int = 10):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT user_id, first_name, username, group_name FROM users")
+        users = cur.fetchall()
+    rows = []
+    for u in users:
+        st = calc_streak(u["user_id"])
+        if st > 0:
+            rows.append((u, st))
+    rows.sort(key=lambda x: (-x[1], x[0]["user_id"]))
+    return rows[:limit]
+
+
+def user_last_reports(user_id: int, limit: int = 10):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT report_date, study_hours, tests_count, pages_count, subjects, notes, created_at
+            FROM reports
+            WHERE user_id=?
+            ORDER BY report_date DESC, id DESC
+            LIMIT ?
+        """, (user_id, limit))
+        return cur.fetchall()
+
+
+def user_last_tests(user_id: int, limit: int = 10):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT subject, count, created_at
+            FROM test_records
+            WHERE user_id=?
+            ORDER BY id DESC
+            LIMIT ?
+        """, (user_id, limit))
+        return cur.fetchall()
+
+
+def fmt_num(x):
+    try:
+        if float(x).is_integer():
+            return str(int(float(x)))
+    except Exception:
+        pass
+    return str(x)
+
+
+def progress_bar(percent: float, length: int = 10) -> str:
+    percent = max(0.0, min(100.0, percent))
+    filled = int(round(length * percent / 100))
+    return "█" * filled + "░" * (length - filled)
+
+
+def user_display_name(row):
+    name = (row["first_name"] or "").strip()
+    if row["username"]:
+        return f"{name} (@{row['username']})" if name else f"@{row['username']}"
+    return name or str(row["user_id"])
+
+
+# =========================
+# Keyboards
+# =========================
+
+def main_menu_kb(user_id: int):
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    kb.row("📚 ثبت گزارش امروز", "📊 آمار من")
+    kb.row("🏆 رتبه‌بندی", "🎯 اهداف ماهانه")
+    kb.row("🔥 استریک", "📝 ثبت رکورد تست")
+    kb.row("📅 گزارش‌های قبلی", "⚙️ تنظیمات")
+    kb.row("❓ راهنما")
+    if is_admin(user_id):
+        kb.row("🛠 پنل ادمین")
+    return kb
+
+
+def settings_kb():
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    kb.row("⏰ تنظیم ساعت یادآوری", "🔔 روشن/خاموش یادآوری")
+    kb.row("👥 تنظیم گروه", "🎯 تنظیم هدف ماهانه")
+    kb.row("↩️ بازگشت")
+    return kb
+
+
+def admin_kb():
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    kb.row("📣 ارسال پیام همگانی", "📤 خروجی اکسل")
+    kb.row("👥 لیست کاربران", "📊 آمار کل")
+    kb.row("↩️ بازگشت")
+    return kb
+
+
+def leaderboard_inline():
+    ikb = types.InlineKeyboardMarkup()
+    ikb.add(
+        types.InlineKeyboardButton("ساعت مطالعه", callback_data="lb:hours"),
+        types.InlineKeyboardButton("تست", callback_data="lb:tests"),
+    )
+    ikb.add(
+        types.InlineKeyboardButton("استریک", callback_data="lb:streak"),
+        types.InlineKeyboardButton("صفحات", callback_data="lb:pages"),
+    )
+    return ikb
+
+
+# =========================
+# Message helpers
+# =========================
+
+def send_main_menu(chat_id: int, user_id: int, text: str = "منوی اصلی:"):
+    bot.send_message(chat_id, text, reply_markup=main_menu_kb(user_id))
+
+
+def send_settings_menu(chat_id: int, user_id: int, text: str = "تنظیمات:"):
+    bot.send_message(chat_id, text, reply_markup=settings_kb())
+
+
+def send_admin_menu(chat_id: int, text: str = "پنل ادمین:"):
+    bot.send_message(chat_id, text, reply_markup=admin_kb())
+
+
+def require_student_record(message):
+    upsert_user(message)
+    touch_user(message.from_user.id)
+
+
+# =========================
+# Flows
+# =========================
+
+def start_report_flow(message):
+    set_state(message.from_user.id, "report_hours", "{}")
+    bot.send_message(message.chat.id, "تعداد ساعت مطالعه امروز را بفرست. مثلا: 4.5\n\nبرای لغو: /cancel")
+
+
+def start_test_flow(message):
+    set_state(message.from_user.id, "test_subject", "{}")
+    bot.send_message(message.chat.id, "درس/موضوع تست را بفرست. مثلا: زیست\n\nبرای لغو: /cancel")
+
+
+def start_goal_flow(message):
+    set_state(message.from_user.id, "goal_hours", "{}")
+    bot.send_message(message.chat.id, "هدف ماهانهٔ ساعت مطالعه را بفرست. مثلا: 120\n\nبرای لغو: /cancel")
+
+
+def start_reminder_time_flow(message):
+    set_state(message.from_user.id, "reminder_time", "{}")
+    bot.send_message(message.chat.id, "ساعت یادآوری را به فرم 24 ساعته بفرست. مثلا: 21:30\n\nبرای لغو: /cancel")
+
+
+def start_group_flow(message):
+    set_state(message.from_user.id, "group_name", "{}")
+    bot.send_message(message.chat.id, "نام گروه/کلاس را بفرست. مثلا: پزشکی 1404\n\nبرای لغو: /cancel")
+
+
+def start_broadcast_flow(message):
+    set_state(message.from_user.id, "broadcast", "{}")
+    bot.send_message(message.chat.id, "متن پیام همگانی را بفرست. برای لغو: /cancel")
+
+
+def cancel_flow(user_id: int, chat_id: int):
+    clear_state(user_id)
+    bot.send_message(chat_id, "فرایند لغو شد.", reply_markup=main_menu_kb(user_id))
+
+
+def handle_state_message(message):
     user_id = message.from_user.id
-    str_id = str(user_id)
-    if str_id not in users_data:
-        bot.send_message(message.chat.id, 'پروفایلی موجود نیست. اول بازی کنید.')
+    st = get_state(user_id)
+    if not st or not st["state"]:
+        return False
+
+    state = st["state"]
+    text = normalize_text(message.text or "")
+    if text == "/cancel":
+        cancel_flow(user_id, message.chat.id)
+        return True
+
+    # ---------- report flow ----------
+    if state == "report_hours":
+        hours = safe_float(text, None)
+        if hours is None or hours < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 3.5")
+            return True
+        data = {"study_hours": hours}
+        set_state(user_id, "report_tests", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "تعداد تست امروز را بفرست. اگر نداری 0 بفرست.")
+        return True
+
+    if state == "report_tests":
+        tests = safe_int(text, None)
+        if tests is None or tests < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 120")
+            return True
+        # Retrieve previous data by eval-safe simple approach not used; parse from string manually
+        data = st["data"] or {}
+        data["tests_count"] = tests
+        set_state(user_id, "report_pages", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "تعداد صفحات مطالعه را بفرست. اگر نداری 0 بفرست.")
+        return True
+
+    if state == "report_pages":
+        pages = safe_int(text, None)
+        if pages is None or pages < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 35")
+            return True
+        data = st["data"] or {}
+        data["pages_count"] = pages
+        set_state(user_id, "report_subjects", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "درس‌هایی که امروز کار کردی را بنویس. مثلا: زیست، فیزیولوژی\n\nاگر نداری فقط یک خط تیره بفرست.")
+        return True
+
+    if state == "report_subjects":
+        data = st["data"] or {}
+        data["subjects"] = text if text != "-" else ""
+        set_state(user_id, "report_notes", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "توضیح اضافه اگر داری بفرست. اگر نداری یک خط تیره بفرست.")
+        return True
+
+    if state == "report_notes":
+        data = st["data"] or {}
+
+        data["notes"] = text if text != "-" else ""
+        add_report(
+            user_id=user_id,
+            report_date=today_str(),
+            study_hours=float(data.get("study_hours", 0)),
+            tests_count=int(data.get("tests_count", 0)),
+            pages_count=int(data.get("pages_count", 0)),
+            subjects=data.get("subjects", ""),
+            notes=data.get("notes", "")
+        )
+        clear_state(user_id)
+
+        # success message
+        current_streak = calc_streak(user_id)
+        monthly = monthly_aggregate(user_id)
+        goal = get_user(user_id)
+
+        msg = (
+            "✅ گزارش امروز ثبت شد.\n\n"
+            f"📚 مطالعه: <b>{fmt_num(data.get('study_hours', 0))}</b> ساعت\n"
+            f"📝 تست: <b>{fmt_num(data.get('tests_count', 0))}</b>\n"
+            f"📖 صفحات: <b>{fmt_num(data.get('pages_count', 0))}</b>\n"
+            f"📌 درس‌ها: <b>{data.get('subjects', '—') or '—'}</b>\n"
+            f"💬 توضیح: <b>{data.get('notes', '—') or '—'}</b>\n\n"
+            f"🔥 استریک فعلی: <b>{current_streak}</b> روز\n"
+            f"📅 این ماه: <b>{fmt_num(monthly['study_hours'])}</b> ساعت / <b>{monthly['tests_count']}</b> تست"
+        )
+        bot.send_message(message.chat.id, msg, reply_markup=main_menu_kb(user_id))
+        return True
+
+    # ---------- test flow ----------
+    if state == "test_subject":
+        data = {"subject": text}
+        set_state(user_id, "test_count", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "تعداد تست را بفرست. مثلا: 250")
+        return True
+
+    if state == "test_count":
+        count = safe_int(text, None)
+        if count is None or count <= 0:
+            bot.reply_to(message, "عدد معتبر و بزرگ‌تر از صفر بفرست.")
+            return True
+        data = st["data"] or {}
+        subject = data.get("subject", "")
+        add_test_record(user_id, subject, count)
+        # Also log as report-like record to help rankings
+        add_report(user_id, today_str(), 0, count, 0, subject, "ثبت رکورد تست")
+        clear_state(user_id)
+        bot.send_message(
+            message.chat.id,
+            f"✅ رکورد تست ثبت شد.\n\n📘 درس: <b>{subject}</b>\n📝 تعداد: <b>{count}</b>",
+            reply_markup=main_menu_kb(user_id)
+        )
+        return True
+
+    # ---------- goals flow ----------
+    if state == "goal_hours":
+        hours = safe_float(text, None)
+        if hours is None or hours < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 120")
+            return True
+        data = {"monthly_goal_hours": hours}
+        set_state(user_id, "goal_tests", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "هدف ماهانهٔ تست را بفرست. مثلا: 3000")
+        return True
+
+    if state == "goal_tests":
+        tests = safe_int(text, None)
+        if tests is None or tests < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 3000")
+            return True
+        data = st["data"] or {}
+        data["monthly_goal_tests"] = tests
+        set_state(user_id, "goal_pages", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "هدف ماهانهٔ صفحات را بفرست. اگر لازم نداری 0 بفرست.")
+        return True
+
+    if state == "goal_pages":
+        pages = safe_int(text, None)
+        if pages is None or pages < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 500")
+            return True
+        data = st["data"] or {}
+        data["monthly_goal_pages"] = pages
+        set_state(user_id, "goal_reports", json.dumps(data, ensure_ascii=False))
+        bot.reply_to(message, "هدف ماهانهٔ تعداد گزارش را بفرست. مثلا: 25")
+        return True
+
+    if state == "goal_reports":
+        reports = safe_int(text, None)
+        if reports is None or reports < 0:
+            bot.reply_to(message, "عدد معتبر بفرست. مثلا: 25")
+            return True
+        data = st["data"] or {}
+        data["monthly_goal_reports"] = reports
+
+        with db_lock:
+            cur = conn.cursor()
+            cur.execute("""
+                UPDATE users
+                SET monthly_goal_hours=?,
+                    monthly_goal_tests=?,
+                    monthly_goal_pages=?,
+                    monthly_goal_reports=?
+                WHERE user_id=?
+            """, (
+                float(data.get("monthly_goal_hours", 0)),
+                int(data.get("monthly_goal_tests", 0)),
+                int(data.get("monthly_goal_pages", 0)),
+                int(data.get("monthly_goal_reports", 0)),
+                user_id
+            ))
+            conn.commit()
+
+        clear_state(user_id)
+        bot.send_message(message.chat.id, "✅ اهداف ماهانه ثبت شد.", reply_markup=main_menu_kb(user_id))
+        return True
+
+    # ---------- reminder time ----------
+    if state == "reminder_time":
+        if not is_valid_time(text):
+            bot.reply_to(message, "فرمت درست نیست. نمونه درست: 21:30")
+            return True
+        with db_lock:
+            cur = conn.cursor()
+            cur.execute("UPDATE users SET reminder_time=?, reminders_enabled=1 WHERE user_id=?", (text, user_id))
+            conn.commit()
+        clear_state(user_id)
+        bot.send_message(message.chat.id, f"✅ ساعت یادآوری روی <b>{text}</b> تنظیم شد.", reply_markup=main_menu_kb(user_id))
+        return True
+
+    # ---------- group ----------
+    if state == "group_name":
+        with db_lock:
+            cur = conn.cursor()
+            cur.execute("UPDATE users SET group_name=? WHERE user_id=?", (text, user_id))
+            conn.commit()
+        clear_state(user_id)
+        bot.send_message(message.chat.id, f"✅ گروه/کلاس شما روی <b>{text}</b> ثبت شد.", reply_markup=main_menu_kb(user_id))
+        return True
+
+    # ---------- broadcast ----------
+    if state == "broadcast" and is_admin(user_id):
+        clear_state(user_id)
+        sent, failed = broadcast_to_all(text)
+        bot.send_message(message.chat.id, f"✅ ارسال شد.\n\n👥 موفق: {sent}\n❌ ناموفق: {failed}", reply_markup=main_menu_kb(user_id))
+        return True
+
+    # ---------- fallback ----------
+    return False
+
+
+def is_valid_time(s: str) -> bool:
+    try:
+        datetime.strptime(s, "%H:%M")
+        return True
+    except Exception:
+        return False
+
+
+# =========================
+# Commands
+# =========================
+
+@bot.message_handler(commands=["start"])
+def cmd_start(message):
+    require_student_record(message)
+    u = get_user(message.from_user.id)
+    greeting = (
+        f"سلام {message.from_user.first_name or ''} 👋\n\n"
+        "این ربات برای ثبت گزارشکار روزانه، آمار، رتبه‌بندی و پیگیری مطالعه ساخته شده.\n"
+        "از منوی زیر وارد شو."
+    )
+    if u and u["group_name"]:
+        greeting += f"\n\n👥 گروه شما: <b>{u['group_name']}</b>"
+    send_main_menu(message.chat.id, message.from_user.id, greeting)
+
+
+@bot.message_handler(commands=["help"])
+def cmd_help(message):
+    require_student_record(message)
+    text = (
+        "راهنما:\n\n"
+        "📚 ثبت گزارش امروز: گزارش مطالعه، تست، صفحات و توضیح.\n"
+        "📊 آمار من: جمع امروز/هفته/ماه و اهداف.\n"
+        "🏆 رتبه‌بندی: ساعت، تست، استریک، صفحات.\n"
+        "🎯 اهداف ماهانه: تعیین هدف مطالعه و تست.\n"
+        "🔥 استریک: تعداد روزهای متوالی ثبت گزارش.\n"
+        "📝 ثبت رکورد تست: ثبت رکورد تست آموزشی.\n"
+        "⚙️ تنظیمات: یادآوری، گروه، هدف.\n\n"
+        "برای لغو هر فرایند: /cancel"
+    )
+    bot.send_message(message.chat.id, text, reply_markup=main_menu_kb(message.from_user.id))
+
+
+@bot.message_handler(commands=["cancel"])
+def cmd_cancel(message):
+    clear_state(message.from_user.id)
+    bot.send_message(message.chat.id, "لغو شد.", reply_markup=main_menu_kb(message.from_user.id))
+
+
+@bot.message_handler(commands=["admin"])
+def cmd_admin(message):
+    require_student_record(message)
+    if not is_admin(message.from_user.id):
+        bot.send_message(message.chat.id, "دسترسی ادمین نداری.", reply_markup=main_menu_kb(message.from_user.id))
         return
-    data = users_data[str_id]
-    scores = data.get('scores', [])
-    avg = sum(scores) / len(scores) if scores else 0
-    bot.send_message(message.chat.id,
-                     f'پروفایل:\nنام: {data["username"]}\nامتیاز کل: {leaderboard.get(user_id, 0)}\nمیانگین: {avg:.2f}\nتعداد بازی‌ها: {len(scores)}')
+    send_admin_menu(message.chat.id)
 
 
-# Show leaderboard
-def show_leaderboard(message):
-    top = sorted(leaderboard.items(), key=lambda x: x[1], reverse=True)[:10]
-    text = 'لیدربورد:\n'
-    for i, (uid, score) in enumerate(top, 1):
-        text += f'{i}. {get_user_display(uid)}: {score}\n'
+@bot.message_handler(content_types=["text"])
+def on_text(message):
+    require_student_record(message)
+
+    # 1) state-based flow first
+    handled = handle_state_message(message)
+    if handled:
+        return
+
+    text = normalize_text(message.text)
+
+    # 2) main menu actions
+    if text == "📚 ثبت گزارش امروز":
+        start_report_flow(message)
+        return
+
+    if text == "📊 آمار من":
+        show_my_stats(message)
+        return
+
+    if text == "🏆 رتبه‌بندی":
+        bot.send_message(message.chat.id, "رتبه‌بندی را انتخاب کن:", reply_markup=leaderboard_inline())
+        return
+
+    if text == "🎯 اهداف ماهانه":
+        show_goals(message)
+        return
+
+    if text == "🔥 استریک":
+        show_streak(message)
+        return
+
+    if text == "📝 ثبت رکورد تست":
+        start_test_flow(message)
+        return
+
+    if text == "📅 گزارش‌های قبلی":
+        show_last_reports(message)
+        return
+
+    if text == "⚙️ تنظیمات":
+        send_settings_menu(message.chat.id, message.from_user.id)
+        return
+
+    if text == "❓ راهنما":
+        cmd_help(message)
+        return
+
+    if text == "↩️ بازگشت":
+        send_main_menu(message.chat.id, message.from_user.id, "بازگشت به منوی اصلی:")
+        return
+
+    if text == "⏰ تنظیم ساعت یادآوری":
+        start_reminder_time_flow(message)
+        return
+
+    if text == "🔔 روشن/خاموش یادآوری":
+        toggle_reminders(message)
+        return
+
+    if text == "👥 تنظیم گروه":
+        start_group_flow(message)
+        return
+
+    if text == "🎯 تنظیم هدف ماهانه":
+        start_goal_flow(message)
+        return
+
+    if text == "🛠 پنل ادمین":
+        if is_admin(message.from_user.id):
+            send_admin_menu(message.chat.id)
+        else:
+            bot.send_message(message.chat.id, "دسترسی ادمین نداری.")
+        return
+
+    if text == "📣 ارسال پیام همگانی":
+        if is_admin(message.from_user.id):
+            start_broadcast_flow(message)
+        return
+
+    if text == "📤 خروجی اکسل":
+        if is_admin(message.from_user.id):
+            export_excel(message)
+        return
+
+    if text == "👥 لیست کاربران":
+        if is_admin(message.from_user.id):
+            show_users_list(message)
+        return
+
+    if text == "📊 آمار کل":
+        if is_admin(message.from_user.id):
+            show_global_stats(message)
+        return
+
+    bot.send_message(message.chat.id, "دستور را از منو انتخاب کن یا /help را بزن.", reply_markup=main_menu_kb(message.from_user.id))
+
+
+@bot.message_handler(content_types=["photo", "document", "audio", "video", "voice", "sticker"])
+def non_text(message):
+    # gently ignore
+    bot.reply_to(message, "لطفاً از متن استفاده کن.")
+
+
+@bot.message_handler(commands=["stats"])
+def cmd_stats(message):
+    show_my_stats(message)
+
+
+@bot.message_handler(commands=["streak"])
+def cmd_streak(message):
+    show_streak(message)
+
+
+@bot.message_handler(commands=["goals"])
+def cmd_goals(message):
+    show_goals(message)
+
+
+@bot.message_handler(commands=["reports"])
+def cmd_reports(message):
+    show_last_reports(message)
+
+
+@bot.message_handler(commands=["leaderboard"])
+def cmd_leaderboard(message):
+    bot.send_message(message.chat.id, "رتبه‌بندی را انتخاب کن:", reply_markup=leaderboard_inline())
+
+
+# =========================
+# Views
+# =========================
+
+def show_my_stats(message):
+    uid = message.from_user.id
+    u = get_user(uid)
+    today_ag = period_aggregate(uid, *parse_days_range("today"))
+    week_ag = period_aggregate(uid, *parse_days_range("week"))
+    month_ag = monthly_aggregate(uid)
+
+    gh = float(u["monthly_goal_hours"] or 0)
+    gt = int(u["monthly_goal_tests"] or 0)
+    gp = int(u["monthly_goal_pages"] or 0)
+    gr = int(u["monthly_goal_reports"] or 0)
+
+    month_hours = float(month_ag["study_hours"] or 0)
+    month_tests = int(month_ag["tests_count"] or 0)
+    month_pages = int(month_ag["pages_count"] or 0)
+    month_reports = int(month_ag["reports_count"] or 0)
+
+    goal_lines = []
+    if gh > 0:
+        goal_lines.append(f"ساعت: {month_hours:.1f}/{gh:.1f} ({min(100, month_hours/gh*100):.0f}%) {progress_bar(month_hours/gh*100)}")
+    if gt > 0:
+        goal_lines.append(f"تست: {month_tests}/{gt} ({min(100, month_tests/gt*100):.0f}%) {progress_bar(month_tests/gt*100)}")
+    if gp > 0:
+        goal_lines.append(f"صفحات: {month_pages}/{gp} ({min(100, month_pages/gp*100):.0f}%) {progress_bar(month_pages/gp*100)}")
+    if gr > 0:
+        goal_lines.append(f"گزارش: {month_reports}/{gr} ({min(100, month_reports/gr*100):.0f}%) {progress_bar(month_reports/gr*100)}")
+
+    text = (
+        "📊 آمار شما\n\n"
+        f"امروز:\n"
+        f"📚 {fmt_num(today_ag['study_hours'])} ساعت | 📝 {today_ag['tests_count']} تست | 📖 {today_ag['pages_count']} صفحه | 🧾 {today_ag['reports_count']} گزارش\n\n"
+        f"این هفته:\n"
+        f"📚 {fmt_num(week_ag['study_hours'])} ساعت | 📝 {week_ag['tests_count']} تست | 📖 {week_ag['pages_count']} صفحه | 🧾 {week_ag['reports_count']} گزارش\n\n"
+        f"این ماه:\n"
+        f"📚 {fmt_num(month_hours)} ساعت | 📝 {month_tests} تست | 📖 {month_pages} صفحه | 🧾 {month_reports} گزارش\n\n"
+        f"🔥 استریک فعلی: {calc_streak(uid)} روز\n"
+        f"🏅 رکورد استریک: {best_streak(uid)} روز\n"
+    )
+    if goal_lines:
+        text += "\n🎯 پیشرفت اهداف ماهانه:\n" + "\n".join(goal_lines)
+
+    bot.send_message(message.chat.id, text, reply_markup=main_menu_kb(uid))
+
+
+def show_goals(message):
+    u = get_user(message.from_user.id)
+    text = (
+        "🎯 اهداف ماهانه شما\n\n"
+        f"📚 ساعت: <b>{fmt_num(u['monthly_goal_hours'] or 0)}</b>\n"
+        f"📝 تست: <b>{u['monthly_goal_tests'] or 0}</b>\n"
+        f"📖 صفحات: <b>{u['monthly_goal_pages'] or 0}</b>\n"
+        f"🧾 گزارش: <b>{u['monthly_goal_reports'] or 0}</b>\n\n"
+        "برای تغییر از تنظیمات استفاده کن."
+    )
+    bot.send_message(message.chat.id, text, reply_markup=main_menu_kb(message.from_user.id))
+
+
+def show_streak(message):
+    uid = message.from_user.id
+    cur_streak = calc_streak(uid)
+    best = best_streak(uid)
+    text = (
+        "🔥 استریک\n\n"
+        f"استریک فعلی: <b>{cur_streak}</b> روز\n"
+        f"بهترین رکورد: <b>{best}</b> روز\n\n"
+        "هر روز گزارش ثبت کنی، استریکت ادامه پیدا می‌کند."
+    )
+    bot.send_message(message.chat.id, text, reply_markup=main_menu_kb(uid))
+
+
+def show_last_reports(message):
+    rows = user_last_reports(message.from_user.id, 10)
+    if not rows:
+        bot.send_message(message.chat.id, "هنوز گزارشی ثبت نشده.", reply_markup=main_menu_kb(message.from_user.id))
+        return
+    parts = ["📅 10 گزارش آخر شما:\n"]
+    for i, r in enumerate(rows, 1):
+        parts.append(
+            f"{i}) {r['report_date']} | 📚 {fmt_num(r['study_hours'])}h | 📝 {r['tests_count']} | 📖 {r['pages_count']} | "
+            f"درس: {r['subjects'] or '—'}"
+            + (f"\n   💬 {r['notes']}" if r["notes"] else "")
+        )
+    bot.send_message(message.chat.id, "\n\n".join(parts), reply_markup=main_menu_kb(message.from_user.id))
+
+
+def toggle_reminders(message):
+    uid = message.from_user.id
+    u = get_user(uid)
+    enabled = int(u["reminders_enabled"] or 0)
+    new_val = 0 if enabled else 1
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("UPDATE users SET reminders_enabled=? WHERE user_id=?", (new_val, uid))
+        conn.commit()
+    status = "روشن" if new_val else "خاموش"
+    bot.send_message(message.chat.id, f"✅ یادآوری‌ها {status} شد.", reply_markup=main_menu_kb(uid))
+
+
+def leaderboard_text(kind: str):
+    if kind == "hours":
+        rows = leaderboard_by_sum("study_hours", 10, "month")
+        title = "🏆 رتبه‌بندی ماهانه بر اساس ساعت مطالعه"
+        formatter = lambda r: f"📚 {fmt_num(r['total'])} ساعت"
+    elif kind == "tests":
+        rows = leaderboard_by_sum("tests_count", 10, "month")
+        title = "🏆 رتبه‌بندی ماهانه بر اساس تست"
+        formatter = lambda r: f"📝 {int(r['total'])} تست"
+    elif kind == "pages":
+        rows = leaderboard_by_sum("pages_count", 10, "month")
+        title = "🏆 رتبه‌بندی ماهانه بر اساس صفحات"
+        formatter = lambda r: f"📖 {int(r['total'])} صفحه"
+    else:
+        rows = leaderboard_streak(10)
+        title = "🔥 رتبه‌بندی بر اساس استریک"
+        formatter = lambda item: f"🔥 {item[1]} روز"
+
+    text_lines = [title, ""]
+    if not rows:
+        text_lines.append("فعلاً داده‌ای وجود ندارد.")
+        return "\n".join(text_lines)
+
+    for idx, row in enumerate(rows, 1):
+        if kind == "streak":
+            user_row, total = row
+            text_lines.append(f"{idx}) {user_display_name(user_row)} — {formatter((user_row, total))}")
+        else:
+            text_lines.append(f"{idx}) {user_display_name(row)} — {formatter(row)}")
+    return "\n".join(text_lines)
+
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith("lb:"))
+def cb_leaderboard(call):
+    kind = call.data.split(":")[1]
+    txt = leaderboard_text(kind)
+    bot.answer_callback_query(call.id)
+    bot.send_message(call.message.chat.id, txt, reply_markup=main_menu_kb(call.from_user.id))
+
+
+# =========================
+# Admin tools
+# =========================
+
+def show_users_list(message):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT user_id, first_name, username, group_name, created_at, last_seen, reminders_enabled
+            FROM users
+            ORDER BY created_at DESC
+            LIMIT 50
+        """)
+        rows = cur.fetchall()
+    if not rows:
+        bot.send_message(message.chat.id, "هیچ کاربری ثبت نشده.")
+        return
+    lines = ["👥 کاربران اخیر:\n"]
+    for r in rows:
+        lines.append(
+            f"• {user_display_name(r)} | گروه: {r['group_name'] or '—'} | یادآوری: {'روشن' if r['reminders_enabled'] else 'خاموش'}"
+        )
+    bot.send_message(message.chat.id, "\n".join(lines))
+
+
+def show_global_stats(message):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) AS c FROM users")
+        users_count = cur.fetchone()["c"]
+        cur.execute("SELECT COUNT(*) AS c FROM reports")
+        reports_count = cur.fetchone()["c"]
+        cur.execute("SELECT COUNT(*) AS c FROM test_records")
+        test_count = cur.fetchone()["c"]
+        cur.execute("SELECT COALESCE(SUM(study_hours),0) AS s, COALESCE(SUM(tests_count),0) AS t, COALESCE(SUM(pages_count),0) AS p FROM reports")
+        totals = cur.fetchone()
+
+    text = (
+        "📊 آمار کل ربات\n\n"
+        f"👥 کاربران: {users_count}\n"
+        f"🧾 گزارش‌ها: {reports_count}\n"
+        f"📝 رکوردهای تست: {test_count}\n\n"
+        f"📚 مجموع ساعت: {fmt_num(totals['s'])}\n"
+        f"📝 مجموع تست: {totals['t']}\n"
+        f"📖 مجموع صفحات: {totals['p']}"
+    )
     bot.send_message(message.chat.id, text)
+
+
+def export_excel(message):
+    if Workbook is None:
+        bot.send_message(message.chat.id, "openpyxl نصب نیست. برای خروجی اکسل: pip install openpyxl")
+        return
+
+    file_name = f"study_bot_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+    wb = Workbook()
+
+    # users sheet
+    ws = wb.active
+    ws.title = "users"
+    ws.append(["user_id", "username", "first_name", "last_name", "role", "group_name", "created_at", "last_seen",
+               "reminder_time", "reminders_enabled", "monthly_goal_hours", "monthly_goal_tests",
+               "monthly_goal_pages", "monthly_goal_reports"])
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM users ORDER BY created_at DESC")
+        for r in cur.fetchall():
+            ws.append([
+                r["user_id"], r["username"], r["first_name"], r["last_name"], r["role"], r["group_name"],
+                r["created_at"], r["last_seen"], r["reminder_time"], r["reminders_enabled"],
+                r["monthly_goal_hours"], r["monthly_goal_tests"], r["monthly_goal_pages"], r["monthly_goal_reports"]
+            ])
+
+    # reports
+    ws2 = wb.create_sheet("reports")
+    ws2.append(["id", "user_id", "report_date", "study_hours", "tests_count", "pages_count", "subjects", "notes", "created_at"])
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM reports ORDER BY id DESC")
+        for r in cur.fetchall():
+            ws2.append([r[k] for k in ["id", "user_id", "report_date", "study_hours", "tests_count", "pages_count", "subjects", "notes", "created_at"]])
+
+    # tests
+    ws3 = wb.create_sheet("test_records")
+    ws3.append(["id", "user_id", "subject", "count", "created_at"])
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM test_records ORDER BY id DESC")
+        for r in cur.fetchall():
+            ws3.append([r[k] for k in ["id", "user_id", "subject", "count", "created_at"]])
+
+    wb.save(file_name)
+    with open(file_name, "rb") as f:
+        bot.send_document(message.chat.id, f, caption="📤 خروجی اکسل")
+    try:
+        os.remove(file_name)
+    except Exception:
+        pass
+
+
+def broadcast_to_all(text: str):
+    with db_lock:
+        cur = conn.cursor()
+        cur.execute("SELECT user_id FROM users")
+        user_ids = [r["user_id"] for r in cur.fetchall()]
+
+    sent = failed = 0
+    for uid in user_ids:
+        try:
+            bot.send_message(uid, text)
+            sent += 1
+        except Exception:
+            failed += 1
+        time_module.sleep(0.03)
+    return sent, failed
+
+
+# =========================
+# Reminder worker
+# =========================
+
+def reminder_worker():
+    while True:
+        try:
+            current = now()
+            today = current.date().isoformat()
+            hhmm = current.strftime("%H:%M")
+
+            with db_lock:
+                cur = conn.cursor()
+                cur.execute("""
+                    SELECT user_id, reminder_time, reminders_enabled, last_reminder_date, first_name, username
+                    FROM users
+                    WHERE reminders_enabled=1
+                """)
+                users = cur.fetchall()
+
+            for u in users:
+                if not u["reminder_time"]:
+                    continue
+                if u["last_reminder_date"] == today:
+                    continue
+                if hhmm >= u["reminder_time"]:
+                    try:
+                        bot.send_message(
+                            u["user_id"],
+                            "⏰ یادآوری ثبت گزارش:\n\nامروز گزارشت را ثبت کن تا استریکت حفظ شود.",
+                            reply_markup=main_menu_kb(u["user_id"])
+                        )
+                        with db_lock:
+                            cur = conn.cursor()
+                            cur.execute("UPDATE users SET last_reminder_date=? WHERE user_id=?", (today, u["user_id"]))
+                            conn.commit()
+                    except Exception:
+                        pass
+            time_module.sleep(60)
+        except Exception:
+            time_module.sleep(60)
+
+
+# =========================
+# Start
+# =========================
+
+def main():
+    threading.Thread(target=reminder_worker, daemon=True).start()
+    print("Bot is running...")
+    bot.infinity_polling(timeout=60, long_polling_timeout=60)
 
 
 @app.route("/")
 def home():
-    return "OK", 200
+    return "Study Report Bot Running", 200
 
 
 def polling():
-    bot.infinity_polling()
+    bot.infinity_polling(
+        timeout=60,
+        long_polling_timeout=60,
+        skip_pending=True
+    )
 
 
-if __name__ == '__main__':
-    threading.Thread(target=polling).start()
-    port = int(os.environ.get('PORT', 10000))
-    app.run(host="0.0.0.0", port=port)
-    #return {}
+if __name__ == "__main__":
 
-# Save users data
-def save_users(users):
-    with open(USERS_FILE, 'w', encoding='utf-8') as f:
-        json.dump(users, f, ensure_ascii=False, indent=4)
+    # Reminder Thread
+    threading.Thread(
+        target=reminder_worker,
+        daemon=True
+    ).start()
 
-questions_data = load_questions()
-users_data = load_users()
+    # Telegram Polling Thread
+    threading.Thread(
+        target=polling,
+        daemon=True
+    ).start()
 
-# Game states
-user_states = {}  # {user_id: {'state': 'mode', 'lesson': '', 'difficulty': '', 'num_questions': 0, 'current_question': 0, 'score': 0, 'questions': [], 'user_answers': [], 'timer': None, 'opponent': None, 'group_id': None}}
+    port = int(os.environ.get("PORT", 10000))
 
-# Leaderboard (global scores)
-leaderboard = {}  # {user_id: total_score}
-
-# Helper to update leaderboard
-def update_leaderboard(user_id, score):
-    if user_id not in leaderboard:
-        leaderboard[user_id] = 0
-    leaderboard[user_id] += score
-    # Sort leaderboard
-    global_leaderboard = sorted(leaderboard.items(), key=lambda x: x[1], reverse=True)
-
-# Get username or ID for display
-def get_user_display(user_id):
-    return users_data.get(str(user_id), {}).get('username', f'User {user_id}')
-
-# Start command
-@bot.message_handler(commands=['start'])
-def start(message):
-    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    markup.add('شروع مسابقه', 'پروفایل', 'لیدربورد')
-    bot.send_message(message.chat.id, 'سلام! به ربات آزمون خوش آمدید. گزینه مورد نظر را انتخاب کنید.', reply_markup=markup)
-
-# Handle text messages
-@bot.message_handler(func=lambda message: True)
-def handle_text(message):
-    user_id = message.from_user.id
-    chat_id = message.chat.id
-    text = message.text
-
-    if text == 'شروع مسابقه':
-        select_mode(message)
-    elif text == 'پروفایل':
-        show_profile(message)
-    elif text == 'لیدربورد':
-        show_leaderboard(message)
-    else:
-        # Handle answers if in quiz
-        if user_id in user_states and user_states[user_id]['state'] == 'quiz':
-            check_answer(message)
-
-# Select game mode
-def select_mode(message):
-    markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton('تکی (Solo)', callback_data='mode_solo'))
-    markup.add(types.InlineKeyboardButton('با دوست (Duo in PV)', callback_data='mode_duo'))
-    markup.add(types.InlineKeyboardButton('گروهی (Group)', callback_data='mode_group'))
-    bot.send_message(message.chat.id, 'حالت بازی را انتخاب کنید:', reply_markup=markup)
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('mode_'))
-def handle_mode(call):
-    user_id = call.from_user.id
-    mode = call.data.split('_')[1]
-    user_states[user_id] = {'state': 'select_lesson', 'mode': mode}
-    if mode == 'group' and call.message.chat.type != 'group':
-        bot.answer_callback_query(call.id, 'برای حالت گروهی، این دستور را در گروه اجرا کنید.')
-        return
-    select_lesson(call.message)
-
-# Select lesson
-def select_lesson(message):
-    lessons = list(questions_data['lessons'].keys())
-    if not lessons:
-        bot.send_message(message.chat.id, 'هیچ درسی موجود نیست.')
-        return
-    markup = types.InlineKeyboardMarkup()
-    for lesson in lessons:
-        markup.add(types.InlineKeyboardButton(lesson, callback_data=f'lesson_{lesson}'))
-    bot.send_message(message.chat.id, 'درس را انتخاب کنید:', reply_markup=markup)
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('lesson_'))
-def handle_lesson(call):
-    user_id = call.from_user.id
-    lesson = call.data.split('_')[1]
-    user_states[user_id]['lesson'] = lesson
-    user_states[user_id]['state'] = 'select_difficulty'
-    select_difficulty(call.message)
-
-# Select difficulty
-def select_difficulty(message):
-    markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton("رسولیان", callback_data='diff_easy'))
-    markup.add(types.InlineKeyboardButton("سلیمی", callback_data='diff_medium'))
-    markup.add(types.InlineKeyboardButton("نوروزیان", callback_data='diff_hard'))
-    bot.send_message(message.chat.id, 'درجه سختی را انتخاب کنید:', reply_markup=markup)
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('diff_'))
-def handle_difficulty(call):
-    user_id = call.from_user.id
-    difficulty = call.data.split('_')[1]
-    user_states[user_id]['difficulty'] = difficulty
-    user_states[user_id]['state'] = 'select_num'
-    select_num_questions(call.message)
-
-# Select number of questions
-def select_num_questions(message):
-    markup = types.InlineKeyboardMarkup()
-    for num in [5, 10, 15, 20]:
-        markup.add(types.InlineKeyboardButton(str(num), callback_data=f'num_{num}'))
-    bot.send_message(message.chat.id, 'تعداد سوالات را انتخاب کنید:', reply_markup=markup)
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('num_'))
-def handle_num(call):
-    user_id = call.from_user.id
-    num = int(call.data.split('_')[1])
-    user_states[user_id]['num_questions'] = num
-    markup = types.InlineKeyboardMarkup()
-    for sec in [10, 20, 30, 45, 60]:
-        markup.add(types.InlineKeyboardButton(f"{sec} ثانیه", callback_data=f'group_timer_{sec}'))
-    bot.edit_message_text("⏳ مدت زمان هر سوال را انتخاب کنید:", call.message_chat_id, call.message.message_id, reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('group_timer_'))
-def handle_group_timer(call):
-    user_id = call.from_user.id
-    seconds = int(call.data.split('_')[-1])
-    if user_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: وضعیت گروه یافت نشد. دوباره شروع کنید.')
-        return
-    user_states[user_id]['question_timer'] = seconds
-
-    # حالا آزمون گروهی شروع میشه
-    start_quiz(call.message, user_id)
-
-
-# Start the quiz
-def start_quiz(message, user_id):
-    if user_id not in user_states:
-        bot.send_message(message.chat.id, 'خطا: وضعیت آزمون یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    state = user_states[user_id]
-    lesson = state['lesson']
-    difficulty = state['difficulty']
-    num = state['num_questions']
-    mode = state['mode']
-
-    available_questions = questions_data['lessons'].get(lesson, {}).get(difficulty, [])
-    if len(available_questions) < num:
-        bot.send_message(message.chat.id, 'سوالات کافی موجود نیست.')
-        del user_states[user_id]
-        return
-
-    state['questions'] = random.sample(available_questions, num)
-    state['current_question'] = 0
-    state['score'] = 0
-    state['user_answers'] = []
-    state['state'] = 'quiz'
-
-    if mode == 'duo':
-        bot.send_message(message.chat.id, 'آیدی دوست خود را وارد کنید (مثل @username):')
-        state['state'] = 'waiting_opponent'
-        return
-    elif mode == 'group':
-        state['group_id'] = message.chat.id
-
-    ask_question(message.chat.id, user_id)
-
-# Waiting for opponent in duo
-# Waiting for opponent in duo
-@bot.message_handler(func=lambda m: m.from_user.id in user_states and user_states[m.from_user.id]['state'] == 'waiting_opponent')
-def set_opponent(message):
-    user_id = message.from_user.id
-    chat_id = message.chat.id
-    print(f"[DEBUG] set_opponent called for user_id: {user_id}, chat_id: {chat_id}, message: {message.text}")
-
-    if user_id not in user_states:
-        bot.send_message(chat_id, 'خطا: وضعیت آزمون یافت نشد. لطفاً دوباره شروع کنید.')
-        print(f"[DEBUG] user_id {user_id} not in user_states")
-        return
-
-    opponent_username = message.text.strip().strip('@').lower()  # Normalize input
-    print(f"[DEBUG] Normalized opponent username: {opponent_username}")
-
-    # Debug: Print users_data to check available usernames
-    print(f"[DEBUG] users_data: {users_data}")
-
-    # Find opponent ID
-    opponent_id = None
-    for uid, data in users_data.items():
-        stored_username = data.get('username', '').strip().strip('@').lower()
-        if stored_username == opponent_username:
-            opponent_id = uid
-            break
-
-    if not opponent_id:
-        bot.send_message(chat_id, f'کاربر @{opponent_username} یافت نشد. لطفاً آیدی معتبر وارد کنید.')
-        print(f"[DEBUG] Opponent username {opponent_username} not found in users_data")
-        return
-    if opponent_id == str(user_id):
-        bot.send_message(chat_id, 'نمی‌توانید خودتان را دعوت کنید!')
-        print(f"[DEBUG] User tried to invite themselves: {user_id}")
-        return
-    if int(opponent_id) in user_states:
-        bot.send_message(chat_id, 'این کاربر در حال حاضر در آزمون دیگری است.')
-        print(f"[DEBUG] Opponent {opponent_id} is already in user_states")
-        return
-
-    user_states[user_id]['opponent'] = int(opponent_id)
-    user_states[user_id]['state'] = 'waiting_accept'
-    print(f"[DEBUG] Opponent {opponent_id} set for user {user_id}, state changed to waiting_accept")
-
-    # Initialize opponent state
-    user_states[int(opponent_id)] = {
-        'state': 'waiting_accept',
-        'mode': 'duo',
-        'opponent': user_id,
-        'lesson': user_states[user_id]['lesson'],
-        'difficulty': user_states[user_id]['difficulty'],
-        'num_questions': user_states[user_id]['num_questions']
-    }
-    print(f"[DEBUG] Opponent state initialized: {user_states[int(opponent_id)]}")
-
-    try:
-        bot.send_message(
-            opponent_id,
-            f'دوست شما {get_user_display(user_id)} شما را به دوئل دعوت کرده است. برای پذیرش، روی دکمه زیر کلیک کنید:',
-            reply_markup=types.InlineKeyboardMarkup().add(
-                types.InlineKeyboardButton('پذیرش دعوت', callback_data=f'accept_duo_{user_id}')
-            )
+    app.run(
+        host="0.0.0.0",
+        port=port
         )
-        bot.send_message(chat_id, f'دعوت برای @{opponent_username} ارسال شد. منتظر پذیرش باشید.')
-        print(f"[DEBUG] Invitation sent to opponent_id: {opponent_id}")
-    except Exception as e:
-        bot.send_message(chat_id, f'خطا در ارسال دعوت به @{opponent_username}. ممکن است ربات توسط کاربر بلاک شده باشد یا آیدی نامعتبر باشد.')
-        print(f"[DEBUG] Error sending invitation to {opponent_id}: {str(e)}")
-        del user_states[user_id]
-        del user_states[int(opponent_id)]
-        return
-
-
-
-# Accept duo via callback
-@bot.callback_query_handler(func=lambda call: call.data.startswith('accept_duo_'))
-def accept_duo(call):
-    user_id = call.from_user.id
-    inviter_id = int(call.data.split('_')[2])
-
-    if user_id not in user_states or user_states[user_id]['state'] != 'waiting_accept':
-        bot.answer_callback_query(call.id, 'خطا: دعوت معتبر نیست یا قبلاً پاسخ داده شده.')
-        return
-    if inviter_id not in user_states:
-        bot.answer_callback_query(call.id, 'خطا: دعوت‌کننده دیگر در دسترس نیست.')
-        del user_states[user_id]
-        return
-
-    # Initialize quiz for both
-    for uid in [inviter_id, user_id]:
-        state = user_states[uid]
-        available_questions = questions_data['lessons'].get(state['lesson'], {}).get(state['difficulty'], [])
-        state['questions'] = random.sample(available_questions, state['num_questions'])
-        state['current_question'] = 0
-        state['score'] = 0
-        state['user_answers'] = []
-        state['state'] = 'quiz'
-
-    bot.send_message(inviter_id, 'دوست شما دعوت را پذیرفت. آزمون شروع می‌شود!')
-    bot.send_message(user_id, 'شما دعوت را پذیرفتید. آزمون شروع می‌شود!')
-    bot.answer_callback_query(call.id, 'دعوت پذیرفته شد!')
-
-    ask_question(inviter_id, inviter_id)
-    ask_question(user_id, user_id)
-
-# Ask question with timer
-def ask_question(chat_id, user_id):
-    if user_id not in user_states:
-        bot.send_message(chat_id, 'خطا: وضعیت آزمون یافت نشد. لطفاً دوباره شروع کنید.')
-        return
-
-    state = user_states[user_id]
-    if 'current_question' not in state or state['current_question'] >= state['num_questions']:
-        end_quiz(chat_id, user_id)
-        return
-
-    q = state['questions'][state['current_question']]
-    markup = types.InlineKeyboardMarkup()
-    for opt in q['options']:
-        markup.add(types.InlineKeyboardButton(opt, callback_data=f'ans_{opt}'))
-
-    msg = bot.send_message(chat_id, f"سوال {state['current_question']+1}: {q['question']}", reply_markup=markup)
-
-    # Timer: 30 seconds per question
-    def timeout():
-        if user_id in user_states and 'current_question' in user_states[user_id]:
-            state = user_states[user_id]
-            if state['current_question'] < state['num_questions']:
-                bot.send_message(chat_id, 'زمان تمام شد! جواب درست: ' + q['answer'])
-                state['user_answers'].append('زمان تمام شد')
-                state['current_question'] += 1
-                ask_question(chat_id, user_id)
-        else:
-            bot.send_message(chat_id, 'آزمون به پایان رسیده یا وضعیت نامعتبر است.')
-    seconds = state.get("question_timer",30)
-    state['timer'] = threading.Timer(seconds, timeout)
-    state['timer'].start()
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith('ans_'))
-def handle_answer(call):
-    user_id = call.from_user.id
-    if user_id not in user_states or user_states[user_id]['state'] != 'quiz':
-        return
-    state = user_states[user_id]
-    state['timer'].cancel()  # Cancel timer
-
-    ans = call.data.split('_')[1]
-    state['user_answers'].append(ans)  # New: store user's answer
-
-    q = state['questions'][state['current_question']]
-    if ans == q['answer']:
-        state['score'] += 1
-        bot.answer_callback_query(call.id, 'درست!')
-    else:
-        bot.answer_callback_query(call.id, f'غلط! جواب درست: {q["answer"]}')
-
-    state['current_question'] += 1
-    ask_question(call.message.chat.id, user_id)
-
-# End quiz
-def end_quiz(chat_id, user_id):
-    state = user_states[user_id]
-    score = state['score']
-    bot.send_message(chat_id, f'آزمون تمام شد! امتیاز شما: {score}/{state["num_questions"]}')
-
-    # New: Send answer sheet
-    answer_sheet = 'پاسخنامه:\n\n'
-    for i, q in enumerate(state['questions']):
-        user_ans = state['user_answers'][i] if i < len(state['user_answers']) else 'پاسخ نداده'
-        correct_ans = q['answer']
-        explanation = q.get('explanation', 'توضیحی موجود نیست')  # Assume explanation in JSON
-        answer_sheet += f'سوال {i+1}: {q["question"]}\n'
-        answer_sheet += f'جواب شما: {user_ans}\n'
-        answer_sheet += f'جواب درست: {correct_ans}\n'
-        answer_sheet += f'توضیح: {explanation}\n\n'
-
-    bot.send_message(chat_id, answer_sheet)
-
-    update_leaderboard(user_id, score)
-
-    # Save profile
-    str_id = str(user_id)
-    if str_id not in users_data:
-        users_data[str_id] = {'username': '@' + (bot.get_chat_member(chat_id, user_id).user.username or 'unknown'), 'scores': []}
-    users_data[str_id]['scores'].append(score)
-    save_users(users_data)
-
-    # For duo/group: compare scores - simplified
-    if state['mode'] == 'duo' and state['opponent']:
-        opp_score = user_states.get(state['opponent'], {}).get('score', 0)
-        bot.send_message(chat_id, f'امتیاز حریف: {opp_score}')
-    elif state['mode'] == 'group':
-        # Group: announce in group
-        bot.send_message(state['group_id'], f'{get_user_display(user_id)} امتیاز {score} گرفت!')
-
-    del user_states[user_id]
-
-# Show profile
-def show_profile(message):
-    user_id = message.from_user.id
-    str_id = str(user_id)
-    if str_id not in users_data:
-        bot.send_message(message.chat.id, 'پروفایلی موجود نیست. اول بازی کنید.')
-        return
-    data = users_data[str_id]
-    scores = data['scores']
-    avg = sum(scores) / len(scores) if scores else 0
-    bot.send_message(message.chat.id, f'پروفایل:\nنام: {data["username"]}\nامتیاز کل: {leaderboard.get(user_id, 0)}\nمیانگین: {avg:.2f}\nتعداد بازی‌ها: {len(scores)}')
-
-# Show leaderboard
-def show_leaderboard(message):
-    top = sorted(leaderboard.items(), key=lambda x: x[1], reverse=True)[:10]
-    text = 'لیدربورد:\n'
-    for i, (uid, score) in enumerate(top, 1):
-        text += f'{i}. {get_user_display(uid)}: {score}\n'
-    bot.send_message(message.chat.id, text)
-if __name__ == '__main__':
-    pass
-@app.route("/")
-def home():
-    return "OK", 200
-
-def polling():
-    bot.infinity_polling()
-
-
-    # اجرای polling در یک thread جدا
-    threading.Thread(target=polling).start()
