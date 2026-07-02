@@ -1,3 +1,6 @@
 pyTelegramBotAPI
-flask
+Flask
 openpyxl
+python-dotenv
+tzdata
+requests
