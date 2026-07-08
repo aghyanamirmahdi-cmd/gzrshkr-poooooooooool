@@ -3,11 +3,9 @@
 import os
 import threading
 
-# =========================
-# وارد کردن از ماژول‌های دیگر
-# =========================
 from bot_core import (
-    bot, app,
+    bot,
+    app,
     init_db,
     reminder_worker,
     register_core_handlers,
