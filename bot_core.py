@@ -157,7 +157,7 @@ def init_db():
     )
     """)
 
-    from quiz_module import init_quiz_tables
+    
     init_quiz_tables(db_exec)
 
     ensure_column("users", "banned_until TEXT DEFAULT ''", "banned_until")
