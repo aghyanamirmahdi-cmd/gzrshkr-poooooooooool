@@ -62,6 +62,12 @@ def home():
     return "ربات مطالعه فعال است ✅", 200
 
 # =========================
+# شروع دریافت پیام‌های تلگرام
+# =========================
+def start_polling():
+    bot.infinity_polling(timeout=60, long_polling_timeout=60, skip_pending=True)
+
+# =========================
 # اجرای ربات و سرور Flask
 # =========================
 if __name__ == "__main__":
@@ -70,6 +76,9 @@ if __name__ == "__main__":
 
     # شروع ترد پس‌زمینه (یادآوری، بک‌آپ، محرومیت خودکار و ...)
     threading.Thread(target=reminder_worker, daemon=True).start()
+
+    # شروع پالینگ ربات در ترد جداگانه
+    threading.Thread(target=start_polling, daemon=True).start()
 
     # اجرای سرور Flask (برای نگهداری ربات در پلتفرم‌هایی مثل Render)
     port = int(os.environ.get("PORT", 10000))
