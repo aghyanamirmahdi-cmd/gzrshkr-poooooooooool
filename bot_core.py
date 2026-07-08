@@ -2831,3 +2831,101 @@ def register_core_handlers(bot_instance, quiz_mgr):
     @bot_instance.callback_query_handler(func=lambda call: call.data == "noop")
     def cb_noop(call):
         bot_instance.answer_callback_query(call.id)
+# =========================
+# توابع دیتابیس کوییز (داخل bot_core.py)
+# =========================
+
+def init_quiz_tables(db_exec):
+    """ایجاد جداول مورد نیاز سیستم کوییز"""
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS quizzes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        subject TEXT DEFAULT 'عمومی',
+        question TEXT NOT NULL,
+        options TEXT NOT NULL,
+        correct_index INTEGER NOT NULL,
+        explanation TEXT DEFAULT '',
+        added_by INTEGER DEFAULT NULL,
+        added_at TEXT DEFAULT ''
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS subjects (
+        name TEXT PRIMARY KEY,
+        created_at TEXT DEFAULT ''
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS quiz_admins (
+        chat_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        added_by INTEGER DEFAULT NULL,
+        added_at TEXT DEFAULT '',
+        PRIMARY KEY (chat_id, user_id)
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS quiz_sessions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        chat_id INTEGER NOT NULL,
+        created_by INTEGER,
+        total_rounds INTEGER NOT NULL,
+        current_round INTEGER DEFAULT 0,
+        status TEXT DEFAULT 'active',
+        subject TEXT DEFAULT NULL,
+        created_at TEXT DEFAULT ''
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS quiz_session_users (
+        session_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        first_name TEXT DEFAULT '',
+        username TEXT DEFAULT '',
+        PRIMARY KEY (session_id, user_id)
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS quiz_round_assignments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id INTEGER NOT NULL,
+        round_num INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        question_id INTEGER NOT NULL,
+        chat_id INTEGER,
+        message_id INTEGER,
+        answered INTEGER DEFAULT 0,
+        chosen_index INTEGER,
+        correct INTEGER,
+        answered_at TEXT DEFAULT ''
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS user_quiz_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        session_id INTEGER,
+        chat_id INTEGER,
+        correct_count INTEGER DEFAULT 0,
+        wrong_count INTEGER DEFAULT 0,
+        total INTEGER DEFAULT 0,
+        created_at TEXT DEFAULT ''
+    )
+    """)
+
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS group_members (
+        chat_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        first_name TEXT DEFAULT '',
+        username TEXT DEFAULT '',
+        last_seen TEXT DEFAULT '',
+        PRIMARY KEY (chat_id, user_id)
+    )
+    """)
