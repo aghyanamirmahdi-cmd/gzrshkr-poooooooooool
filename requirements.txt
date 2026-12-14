@@ -1,0 +1,12 @@
+pyTelegramBotAPI>=4.22
+Flask
+openpyxl
+python-dotenv
+tzdata
+requests
+
+jdatetime
+reportlab
+matplotlib>=3.8
+arabic-reshaper
+python-bidi

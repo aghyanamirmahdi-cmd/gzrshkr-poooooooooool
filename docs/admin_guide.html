@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راهنمای مدیر ربات مطالعه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: manual-style page. Sticky contents rail on the right (RTL), long-form sections on the left, numbered only where order is real. */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --surface-2:#eef2f9; --line:#dde4f0;
+  --ink:#0d1a30; --ink-2:#4a5a77; --ink-3:#7686a3;
+  --brand:#2457e6; --brand-ink:#ffffff; --brand-soft:#e6edff;
+  --amber:#b45a00; --amber-soft:#fff1de; --amber-line:#f2cf9f;
+  --green:#0b7a56; --green-soft:#def6ec; --green-line:#a9e3cb;
+  --red:#b3261e; --red-soft:#fde8e6;
+  --code-bg:#0f1a2e; --code-ink:#d7e3ff; --code-key:#7fb2ff; --code-str:#9be3b5;
+  --font:'Vazirmatn',Tahoma,'Segoe UI',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1120; --surface:#111b30; --surface-2:#17233d; --line:#243252;
+  --ink:#e8eefc; --ink-2:#a8b6d3; --ink-3:#7686a8;
+  --brand:#6f95ff; --brand-ink:#0a1120; --brand-soft:#16264d;
+  --amber:#ffb45e; --amber-soft:#2d2112; --amber-line:#5a4220;
+  --green:#4fd6a1; --green-soft:#10281f; --green-line:#1f5440;
+  --red:#ff8b82; --red-soft:#321716;
+  --code-bg:#070d1a; --code-ink:#cfdcfb;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1120; --surface:#111b30; --surface-2:#17233d; --line:#243252;
+  --ink:#e8eefc; --ink-2:#a8b6d3; --ink-3:#7686a8;
+  --brand:#6f95ff; --brand-ink:#0a1120; --brand-soft:#16264d;
+  --amber:#ffb45e; --amber-soft:#2d2112; --amber-line:#5a4220;
+  --green:#4fd6a1; --green-soft:#10281f; --green-line:#1f5440;
+  --red:#ff8b82; --red-soft:#321716;
+  --code-bg:#070d1a; --code-ink:#cfdcfb;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.9;direction:rtl;text-align:right;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin-inline:auto}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--mono)}
+h1,h2,h3{text-wrap:balance;line-height:1.5;margin:0}
+p{margin:0}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.bar b{font-weight:800;font-size:15px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chips a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:13.5px;padding:4px 12px;border-radius:99px;border:1px solid transparent}
+.chips a:hover{background:var(--surface-2);color:var(--ink)}
+.chips a.on{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 30%,transparent);font-weight:700}
+
+/* hero */
+.hero{padding-block:48px 36px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(28px,4.6vw,46px);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{margin-top:14px;color:var(--ink-2);font-size:17px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.fact{font-size:13.5px;padding:5px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+/* telegram-style panel preview */
+.phone{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 18px 40px -24px rgba(13,26,48,.35)}
+.phone .msg{background:var(--surface-2);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:14px;color:var(--ink);margin-bottom:12px}
+.phone .msg small{display:block;color:var(--ink-3);font-size:12px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kb span{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.kb span.wide{grid-column:1/-1;background:var(--brand-soft);border-color:transparent;color:var(--brand);font-weight:700}
+
+/* main grid */
+.main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start;padding-bottom:80px}
+.toc{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));font-size:14px}
+.toc h4{margin:0 0 8px;font-size:12px;letter-spacing:.04em;color:var(--ink-3);font-weight:700}
+.toc a{display:block;text-decoration:none;color:var(--ink-2);padding:5px 12px;border-inline-start:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--brand);border-inline-start-color:var(--brand);font-weight:700}
+
+section{padding-block:8px 28px;border-top:1px solid var(--line);margin-top:28px}
+section:first-child{border-top:0;margin-top:0}
+section>h2{font-size:26px;font-weight:800;margin-bottom:6px}
+section>p.sub{color:var(--ink-2);margin-bottom:18px}
+h3{font-size:18px;font-weight:700;margin:26px 0 8px}
+.prose p+p{margin-top:10px}
+.prose{color:var(--ink)}
+.prose code,td code,li code,.note code{background:var(--surface-2);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-size:13.5px;color:var(--ink)}
+
+/* steps (true sequence) */
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 16px;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s,persian);width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;font-size:16px}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--ink-2);font-size:15px}
+
+/* notes */
+.note{display:flex;gap:12px;border-radius:12px;padding:12px 16px;margin:16px 0;font-size:15px;border:1px solid}
+.note strong{white-space:nowrap}
+.note.tip{background:var(--green-soft);border-color:var(--green-line);color:var(--ink)}
+.note.tip strong{color:var(--green)}
+.note.warn{background:var(--amber-soft);border-color:var(--amber-line);color:var(--ink)}
+.note.warn strong{color:var(--amber)}
+.note.danger{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.note.danger strong{color:var(--red)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+th{background:var(--surface-2);text-align:right;font-weight:700;font-size:13px;color:var(--ink-2);padding:10px 14px}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+.where{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-weight:700}
+.where.g{background:var(--green-soft);color:var(--green)}
+.where.a{background:var(--amber-soft);color:var(--amber)}
+
+/* button reference */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grp h3{margin:0 0 10px;font-size:15px;color:var(--brand)}
+.grp dl{margin:0;display:grid;gap:10px}
+.grp dt{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:1px 10px;font-size:14px;font-weight:500}
+.grp dd{margin:4px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+
+/* code */
+.codebox{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:14px;margin:12px 0}
+.codebox pre{margin:0;padding:18px 18px;overflow-x:auto;direction:ltr;text-align:left;font-family:var(--mono);font-size:13.5px;line-height:1.75}
+.codebox .k{color:var(--code-key)} .codebox .s{color:var(--code-str)}
+.copy{position:absolute;top:8px;left:8px;font:inherit;font-size:12.5px;background:rgba(255,255,255,.1);color:var(--code-ink);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:3px 12px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.18)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.fields div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--ink-2)}
+.fields code{display:block;margin-bottom:2px;font-weight:700;color:var(--brand);font-size:15px}
+
+/* timeline (real clock order) */
+.tl{list-style:none;margin:14px 0 0;padding:0;position:relative;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl time{font-family:var(--mono);direction:ltr;text-align:right;font-weight:700;color:var(--brand);font-size:14px;padding-top:2px}
+.tl b{display:block}
+.tl span{color:var(--ink-2);font-size:15px}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+.flow>div{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;position:relative}
+.flow>div b{display:block;font-size:13px;color:var(--brand);margin-bottom:2px}
+.flow>i{align-self:center;color:var(--ink-3);font-style:normal}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 16px 14px;color:var(--ink-2);font-size:15px}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--ink-3);font-size:14px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-block:28px 20px}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  .tl li{grid-template-columns:70px 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <b>راهنمای مدیر</b>
+  <nav class="chips" id="chips" aria-label="فهرست بخش‌ها">
+    <a href="#start">شروع سریع</a><a href="#panel">پنل ادمین</a><a href="#groups">گروه و کانال</a><a href="#users">کاربران و عضویت</a><a href="#quiz">کوییز</a><a href="#auto">قوانین خودکار</a><a href="#sub">اشتراک</a><a href="#backup">بک‌آپ</a><a href="#commands">دستورات</a><a href="#faq">مشکل‌گشایی</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>راهنمای کامل <em>مدیر ربات مطالعه</em></h1>
+    <p class="lead">از اولین /start تا مدیریت گروه، عضویت کاربران، کوییز و بک‌آپ. هر چیزی که به عنوان ادمین رباتت لازم داری، یک‌جا و به ترتیب.</p>
+    <div class="facts">
+      <span class="fact">ادمین کامل ربات خودت هستی</span>
+      <span class="fact">اطلاعات کاربرانت از بقیه جداست</span>
+      <span class="fact">اشتراک ۱ ساله با شمارنده‌ی باقی‌مانده</span><span class="fact">بک‌آپ خودکار برایت ارسال می‌شود</span>
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="msg">به پنل مدیریت خوش آمدید!<small>پیام اول بعد از /start</small></div>
+    <div class="kb">
+      <span>📣 ارسال پیام همگانی</span><span>📤 خروجی اکسل</span>
+      <span>👥 لیست کاربران</span><span>📊 آمار کل</span>
+      <span>📢 تنظیم کانال اجباری</span><span>💎 مدیریت عضویت</span>
+      <span class="wide">📤 آپلود سوالات</span>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+<aside class="toc" id="toc"><h4>در این راهنما</h4>
+  <a href="#start">شروع سریع</a><a href="#panel">دکمه‌های پنل ادمین</a><a href="#groups">گروه‌ها و کانال اجباری</a><a href="#users">کاربران و عضویت</a><a href="#quiz">کوییز و بانک سوال</a><a href="#auto">قوانین خودکار</a><a href="#sub">اشتراک ربات</a><a href="#backup">بک‌آپ و بازیابی</a><a href="#student">دید دانش‌آموز</a><a href="#commands">فهرست دستورات</a><a href="#faq">مشکل‌گشایی</a>
+</aside>
+
+<main>
+
+<section id="start">
+  <h2>شروع سریع</h2>
+  <p class="sub">با این پنج قدم ربات آماده‌ی استفاده می‌شود.</p>
+  <ol class="steps">
+    <li><div><b>ربات را باز کن و /start بزن</b><span>چون ادمین هستی، به‌جای منوی دانش‌آموز مستقیم پنل مدیریت را می‌بینی. هر وقت خواستی با دستور <code>/admin</code> یا دکمه «🛠 پنل ادمین» به آن برگرد.</span></div></li>
+    <li><div><b>ربات را به گروه مطالعه اضافه کن و ادمینش کن</b><span>ربات برای خواندن اعضا، پین کردن بک‌آپ و کوییز باید ادمین گروه باشد.</span></div></li>
+    <li><div><b>در گروه بنویس <code>/addgroup</code></b><span>گروه به‌عنوان «گروه مطالعاتی» ثبت می‌شود. از همان لحظه گزارش‌کار شبانه و رتبه‌بندی هم‌گروهی‌ها برای اعضای آن گروه فعال است.</span></div></li>
+    <li><div><b>گروه اعلان کاربران جدید را تنظیم کن</b><span>گروه مدیریتی بساز، ربات را ادمین کن و در آن بنویس <code>/setaccessgroup</code>. اطلاعات هر کاربر تازه‌وارد همان‌جا می‌آید و با یک دکمه VIP یا رایگانش می‌کنی.</span></div></li>
+    <li><div><b>لینک ربات را به دانش‌آموزان بده</b><span>هر کسی که /start بزند در گروه اعلان نمایش داده می‌شود و منتظر تصمیم تو می‌ماند. سوال‌های کوییز را هم از «📤 آپلود سوالات» اضافه کن.</span></div></li>
+  </ol>
+  <div class="note tip"><strong>پیشنهاد</strong><span>گروه بک‌آپ را هم همان اول با <code>/setbackup</code> تنظیم کن (بخش «بک‌آپ و بازیابی»)؛ اگر یک روز اطلاعات ربات پاک شد، خودکار برمی‌گردد.</span></div>
+</section>
+
+<section id="panel">
+  <h2>دکمه‌های پنل ادمین</h2>
+  <p class="sub">همه‌ی دکمه‌ها فقط در چت خصوصی با ربات کار می‌کنند. در گروه، فقط کوییز فعال است.</p>
+  <div class="groups">
+    <div class="grp"><h3>کاربران</h3><dl>
+      <div><dt>👥 لیست کاربران</dt><dd>فهرست همه‌ی کاربران ثبت‌شده.</dd></div>
+      <div><dt>✅ افزودن کاربر مجاز</dt><dd>آیدی عددی یک یا چند نفر را بفرست تا بدون تایید جداگانه دسترسی بگیرند.</dd></div>
+      <div><dt>❌ حذف کاربر مجاز</dt><dd>دسترسی آیدی‌های واردشده را می‌گیرد.</dd></div>
+      <div><dt>🔎 ادیت گزارش کاربر</dt><dd>کاربر را جستجو کن، تاریخ را بده (<code>2026-12-13</code> یا <code>today</code>) و گزارشش را خودت ثبت یا اصلاح کن.</dd></div>
+      <div><dt>📊 آمار کل</dt><dd>خلاصه‌ی آماری کل ربات.</dd></div>
+    </dl></div>
+    <div class="grp"><h3>عضویت</h3><dl>
+      <div><dt>💎 مدیریت عضویت</dt><dd>مدت رایگان کاربر جدید، مدت پیش‌فرض VIP، هدیه‌ی استفاده‌ی رایگان و ارتقا به VIP. آمار فعال، منقضی و در انتظار هم همین‌جاست.</dd></div>
+    </dl></div>
+    <div class="grp"><h3>محرومیت</h3><dl>
+      <div><dt>👀 مشاهده محرومان</dt><dd>لیست صفحه‌بندی‌شده با دکمه‌ی آزادسازی.</dd></div>
+      <div><dt>🔓 آزاد کردن کاربر</dt><dd>جستجو و آزادسازی یک یا چند نفر.</dd></div>
+      <div><dt>🔓 آزاد کردن همه</dt><dd>با پرسش تایید، همه‌ی محرومان آزاد می‌شوند.</dd></div>
+      <div><dt>⛔ تنظیم مدت محرومیت</dt><dd>تعداد روزهای محرومیت خودکار (پیش‌فرض ۷ روز).</dd></div>
+      <div><dt>🚦 وضعیت محرومیت خودکار</dt><dd>با هر بار زدن، محرومیت خودکار روشن یا خاموش می‌شود.</dd></div>
+    </dl></div>
+    <div class="grp"><h3>ارتباط</h3><dl>
+      <div><dt>📣 ارسال پیام همگانی</dt><dd>یک پیام برای همه‌ی کاربران ربات می‌فرستد.</dd></div>
+      <div><dt>📢 تنظیم کانال اجباری</dt><dd>کاربران باید عضو کانال باشند. قالب: <code>@mychannel | https://t.me/mychannel</code></dd></div>
+      <div><dt>🗑 حذف کانال اجباری</dt><dd>عضویت اجباری را برمی‌دارد.</dd></div>
+    </dl></div>
+    <div class="grp"><h3>کوییز</h3><dl>
+      <div><dt>📤 آپلود سوالات</dt><dd>فایل JSON سوالات را می‌پذیرد (ساختار در بخش کوییز).</dd></div>
+      <div><dt>👤 مدیریت دستیاران</dt><dd>فهرست دستیاران کوییز گروه و حذف آن‌ها.</dd></div>
+      <div><dt>📤 بک‌آپ تست‌ها</dt><dd>فایل JSON همه‌ی رکوردهای تست ثبت‌شده را می‌فرستد.</dd></div>
+    </dl></div>
+    <div class="grp"><h3>داده و بک‌آپ</h3><dl>
+      <div><dt>📤 خروجی اکسل</dt><dd>همه‌ی اطلاعات ربات در یک فایل اکسل.</dd></div>
+      <div><dt>⏱ تنظیم زمان بک‌آپ</dt><dd>فاصله‌ی بک‌آپ خودکار؛ حداقل ۵ دقیقه، حداکثر ۳۰ روز (پیش‌فرض ۳ ساعت).</dd></div>
+      <div><dt>🔄 بازیابی اطلاعات</dt><dd>فایل اکسل بک‌آپ را می‌دهی و اطلاعات فعلی <b>جایگزین</b> می‌شود.</dd></div>
+      <div><dt>🔁 بازیابی ادغامی</dt><dd>اطلاعات بک‌آپ به اطلاعات فعلی <b>اضافه</b> می‌شود و چیزی پاک نمی‌شود.</dd></div>
+      <div><dt>🗑 ریست ربات</dt><dd>همه‌چیز را پاک می‌کند. قبل از اجرا تایید می‌خواهد.</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<section id="groups">
+  <h2>گروه‌ها و کانال اجباری</h2>
+  <p class="sub">دستورهای این بخش را باید داخل خود گروه بفرستی. اعضای عادی گروه نمی‌توانند هیچ دستوری اجرا کنند و ربات پیامشان را بی‌صدا نادیده می‌گیرد.</p>
+  <div class="tw"><table>
+    <thead><tr><th>دستور</th><th>کارش</th></tr></thead>
+    <tbody>
+      <tr><td><code>/addgroup</code></td><td>ثبت گروه به‌عنوان گروه مطالعاتی و شناسایی اعضایش. هر گروه گزارش‌کار، رتبه‌بندی و پیام شبانه‌ی مخصوص خودش را دارد.</td></tr>
+      <tr><td><code>/removegroup</code></td><td>برداشتن گروه از گروه‌های مطالعاتی.</td></tr>
+      <tr><td><code>/groups</code></td><td>فهرست گروه‌ها با تعداد اعضا (در چت خصوصی هم کار می‌کند).</td></tr>
+      <tr><td><code>/refreshgroups</code></td><td>به‌روزرسانی دستی اعضای همه‌ی گروه‌ها. خودکار هم هر چند ساعت انجام می‌شود.</td></tr>
+      <tr><td><code>/reportnow</code></td><td>ارسال فوری گزارش‌کار امروز. در گروه بزنی، فقط برای همان گروه ارسال می‌شود.</td></tr>
+      <tr><td><code>/groupstats</code></td><td>رتبه‌بندی امروز گروه.</td></tr>
+      <tr><td><code>/tagall</code></td><td>تگ ادمین‌های گروه (حداکثر ۶۰ نفر).</td></tr>
+      <tr><td><code>/setbackup</code> <code>/unsetbackup</code></td><td>تعیین و حذف گروه بک‌آپ.</td></tr>
+      <tr><td><code>/setaccessgroup</code> <code>/unsetaccessgroup</code></td><td>تعیین و حذف گروه اعلان کاربران جدید.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><strong>توجه</strong><span>برای عضویت اجباری، ربات باید در کانال هم ادمین باشد تا بتواند عضویت افراد را بررسی کند. اگر ربات ادمین گروه نباشد، <code>/addgroup</code> اعضا را نمی‌شناسد؛ ادمینش کن و دوباره بزن.</span></div>
+</section>
+
+<section id="users">
+  <h2>کاربران و عضویت</h2>
+  <p class="sub">هر کسی که /start بزند، قبل از استفاده باید دسترسی بگیرد. سه راه برای دادن دسترسی داری.</p>
+  <div class="flow">
+    <div><b>۱. کاربر /start می‌زند</b>مشخصاتش در گروه اعلان یا پیوی ادمین‌ها می‌آید.</div><i>←</i>
+    <div><b>۲. تو انتخاب می‌کنی</b>دکمه‌ی VIP یا رایگان زیر همان پیام.</div><i>←</i>
+    <div><b>۳. کاربر خبر می‌گیرد</b>ربات نتیجه و تاریخ پایان را برایش می‌فرستد.</div>
+  </div>
+  <h3>انواع دسترسی</h3>
+  <div class="tw"><table>
+    <thead><tr><th>نوع</th><th>توضیح</th></tr></thead>
+    <tbody>
+      <tr><td>رایگان (آزمایشی)</td><td>مدتش از «💎 مدیریت عضویت» تنظیم می‌شود (پیش‌فرض ۳ روز). محرومیت خودکار برای این کاربران اعمال نمی‌شود.</td></tr>
+      <tr><td>VIP</td><td>پیش‌فرض ۳۰ روز. هنگام ارتقا می‌توانی ۳۰، ۹۰، ۱۸۰ یا ۳۶۵ روز، نامحدود یا مدت دلخواه بدهی.</td></tr>
+      <tr><td>هدیه</td><td>دسترسی رایگان با مدت دلخواه برای افراد مشخص.</td></tr>
+      <tr><td>مجاز دستی</td><td>با «✅ افزودن کاربر مجاز» و آیدی عددی؛ بدون تاریخ انقضا.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">وقتی مدت یک کاربر تمام شود، ربات به او می‌گوید برای تمدید به پشتیبانی پیام بدهد. در ربات اختصاصی تو، آیدی تلگرام خودت به‌عنوان پشتیبان نمایش داده می‌شود.</p>
+  <div class="note tip"><strong>آیدی عددی از کجا؟</strong><span>آیدی عددی کاربر در پیام اعلان گروه (یا پیوی ادمین) نوشته شده است. از دکمه‌های همان پیام هم می‌توانی بدون آیدی استفاده کنی.</span></div>
+</section>
+
+<section id="quiz">
+  <h2>کوییز و بانک سوال</h2>
+  <p class="sub">سوال‌ها را یک‌بار در فایل JSON آماده کن و آپلود کن؛ بعد در هر گروه کوییز بگذار.</p>
+
+  <h3>ساختار فایل سوال‌ها</h3>
+  <p class="prose">فایل باید پسوند <code>.json</code> داشته باشد. چند سوال را داخل یک آرایه بفرست.</p>
+  <div class="codebox"><button class="copy" type="button" data-copy="quiz">کپی</button>
+<pre id="quiz">[
+  {<span class="k">"subject"</span>: <span class="s">"زیست"</span>, <span class="k">"q"</span>: <span class="s">"پایتخت ایران کجاست؟"</span>,
+   <span class="k">"o"</span>: [<span class="s">"اصفهان"</span>, <span class="s">"تهران"</span>, <span class="s">"شیراز"</span>, <span class="s">"مشهد"</span>],
+   <span class="k">"a"</span>: 1, <span class="k">"e"</span>: <span class="s">"تهران پایتخت ایران است."</span>},
+  {<span class="k">"subject"</span>: <span class="s">"ریاضی"</span>, <span class="k">"q"</span>: <span class="s">"۲ + ۲ چند می‌شود؟"</span>,
+   <span class="k">"o"</span>: [<span class="s">"۳"</span>, <span class="s">"۴"</span>], <span class="k">"a"</span>: 1}
+]</pre></div>
+  <div class="fields">
+    <div><code>subject</code>نام درس</div>
+    <div><code>q</code>متن سوال</div>
+    <div><code>o</code>لیست گزینه‌ها</div>
+    <div><code>a</code>شماره‌ی گزینه‌ی درست؛ شمارش از <b>صفر</b>، پس گزینه‌ی دوم می‌شود ۱</div>
+    <div><code>e</code>توضیح پاسخ (اختیاری)</div>
+  </div>
+
+  <h3>برگزاری کوییز در گروه</h3>
+  <ol class="steps">
+    <li><div><b>در گروه <code>/quiz</code> بزن</b><span>فقط ادمین اصلی و دستیاران کوییز مجازند. اگر درسی ثبت شده باشد، درس یا «همه درس‌ها» را انتخاب می‌کنی.</span></div></li>
+    <li><div><b>تعداد سوال برای هر نفر را بنویس</b><span>مثلاً <code>3</code>. بعد ثبت‌نام شرکت‌کنندگان شروع می‌شود.</span></div></li>
+  </ol>
+  <p class="prose" style="margin-top:12px">برای شروع سریع‌تر <code>/quizrandom</code> هم هست.</p>
+
+  <h3>دستیار کوییز</h3>
+  <p class="prose">دستیار کسی است که می‌تواند سوال اضافه کند و کوییز برگزار کند، بدون اینکه ادمین کل ربات باشد. در گروه روی پیام آن شخص ریپلای کن و بنویس <code>/setquizadmin</code> یا <code>تنظیم دکتر ناسا</code>. با تکرار همین کار، دستیار حذف می‌شود. حذف با <code>/removequizadmin</code> هم ممکن است.</p>
+  <p class="prose">دستیار در چت خصوصی این دستورها را دارد: <code>/addquiz</code> افزودن سوال، <code>/quizlist</code> دیدن سوال‌های خودش، <code>/delquiz</code> حذف سوال‌های خودش، <code>/addsubject</code> و <code>/delsubject</code> برای درس‌ها.</p>
+</section>
+
+<section id="auto">
+  <h2>قوانین خودکار</h2>
+  <p class="sub">ربات بدون دخالت تو این کارها را در ساعت‌های مشخص انجام می‌دهد (به وقت تهران).</p>
+  <ul class="tl">
+    <li><time>ساعت دلخواه</time><div><b>یادآوری گزارش</b><span>هر کاربر ساعت یادآوری خودش را تنظیم می‌کند (پیش‌فرض ۲۱:۰۰). اگر تا آن ساعت گزارش نداده باشد، یک پیام می‌گیرد.</span></div></li>
+    <li><time>23:55</time><div><b>گزارش‌کار گروه</b><span>خلاصه‌ی گزارش‌های امروز در هر گروه مطالعاتی ثبت‌شده اعلام می‌شود.</span></div></li>
+    <li><time>23:59</time><div><b>رتبه‌بندی روزانه</b><span>جدول رتبه‌های امروز ارسال می‌شود.</span></div></li>
+    <li><time>00:30 تا 02:00</time><div><b>پیام شبانه برای گزارش‌نداده‌ها</b><span>برای اعضای هر گروه که گزارش نداده‌اند، پیام انگیزشی/سرزنش با لحن بسته به طول استریک ارسال می‌شود.</span></div></li>
+    <li><time>هر ۳ ساعت</time><div><b>بک‌آپ خودکار</b><span>فایل اکسل به گروه بک‌آپ (پین می‌شود) یا پیوی ادمین‌ها می‌رسد. فاصله را از پنل می‌توانی عوض کنی.</span></div></li>
+  </ul>
+  <h3>محرومیت خودکار</h3>
+  <p class="prose">کاربری که <b>۷ روز پیاپی</b> گزارش ثبت نکند، به‌اندازه‌ی «مدت محرومیت» (پیش‌فرض ۲ هفته) محروم می‌شود؛ هر دو عدد از پنل قابل تنظیم‌اند («⏳ تنظیم روزهای بدون گزارش» و «⛔ تنظیم مدت محرومیت»). بازه‌ی روزهای قابل ثبت (پیش‌فرض ۷ روز گذشته و ۷ روز آینده) هم از «📅 تنظیم بازه‌ی ثبت گزارش» عوض می‌شود و بعد از پایان مدت خودکار آزاد می‌شود. ادمین‌ها و کاربران دوره‌ی رایگان استثنا هستند. هر وقت خواستی از پنل خاموشش کن یا کاربر را دستی آزاد کن.</p>
+</section>
+
+<section id="sub">
+  <h2>اشتراک ربات</h2>
+  <p class="sub">هر ربات یک سال از روز ساخته شدن اعتبار دارد. شمارنده‌ی زمان باقی‌مانده را همه‌جا می‌بینی.</p>
+  <div class="tw"><table>
+    <thead><tr><th>کجا</th><th>چه چیزی نشان می‌دهد</th></tr></thead>
+    <tbody>
+      <tr><td>پیام /start و «🛠 پنل ادمین»</td><td>مدت کل، تاریخ شروع و پایان، زمان باقی‌مانده و نوار پیشرفت.</td></tr>
+      <tr><td>«📊 آمار کل»</td><td>همان خلاصه‌ی اشتراک در انتهای آمار.</td></tr>
+      <tr><td>بک‌آپ خودکار و دستی</td><td>در توضیح هر فایل بک‌آپ، تاریخ پایان و باقی‌مانده نوشته می‌شود. داخل فایل اکسل هم شیتی به نام <code>bot_subscription</code> هست.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>هشدار و تمدید</h3>
+  <p class="prose">۳۰، ۷، ۳ و ۱ روز مانده به پایان، از ربات اصلی برایت پیام تمدید می‌آید. برای تمدید در ربات اصلی <code>/mybot</code> را بزن، دکمه‌ی «🔁 تمدید یک‌ساله» را انتخاب کن، مبلغ را واریز و عکس فیش را بفرست. بعد از تایید ادمین، یک سال به <b>تاریخ پایان فعلی</b> اضافه می‌شود؛ تمدید زودهنگام چیزی از زمان باقی‌مانده کم نمی‌کند.</p>
+  <div class="note warn"><strong>بعد از پایان اشتراک</strong><span>ربات خاموش می‌شود ولی اطلاعاتش پاک نمی‌شود. با تمدید، ربات با همان اطلاعات دوباره روشن می‌شود.</span></div>
+</section>
+
+<section id="backup">
+  <h2>بک‌آپ و بازیابی</h2>
+  <p class="sub">داده‌های ربات در یک دیتابیس نگهداری می‌شود و نسخه‌ی اکسل آن به‌صورت خودکار ارسال می‌شود.</p>
+  <div class="note danger"><strong>مهم</strong><span>اگر ربات روی سرویسی با دیسک موقت اجرا شده باشد، با هر استقرار دوباره اطلاعات پاک می‌شود. گروه بک‌آپ دقیقاً برای همین است.</span></div>
+  <ol class="steps">
+    <li><div><b>گروهی بساز و ربات را ادمین کن</b><span>ربات باید اجازه‌ی «Pin messages» داشته باشد.</span></div></li>
+    <li><div><b>در آن گروه <code>/setbackup</code> بزن</b><span>اولین بک‌آپ همان لحظه ارسال و پین می‌شود. بعد از آن به‌صورت دوره‌ای جایگزین می‌شود.</span></div></li>
+    <li><div><b>هر وقت خواستی <code>/backupnow</code> بزن</b><span>بک‌آپ فوری می‌گیرد.</span></div></li>
+  </ol>
+  <p class="prose" style="margin-top:14px">هر بار که ربات روشن می‌شود، آخرین بک‌آپ پین‌شده‌ی گروه را می‌خواند و با اطلاعات فعلی ادغام می‌کند؛ پس بعد از پاک شدن دیتابیس هم اطلاعات برمی‌گردد.</p>
+  <div class="note tip"><strong>بازیابی دستی</strong><span>از «🔄 بازیابی اطلاعات» (جایگزینی کامل) یا «🔁 بازیابی ادغامی» (افزودن به موجود) و فایل اکسل بک‌آپ را بفرست. بعد از بازیابی، ربات می‌پرسد محرومیت خودکار طبق اطلاعات قدیمی اعمال شود یا نه؛ اگر بک‌آپ قدیمی است «نه» را بزن.</span></div>
+</section>
+
+<section id="student">
+  <h2>دید دانش‌آموز</h2>
+  <p class="sub">بدانی کاربرانت چه چیزی می‌بینند، کمک می‌کند بهتر راهنمایی‌شان کنی.</p>
+  <div class="tw"><table>
+    <thead><tr><th>دکمه</th><th>کار</th></tr></thead>
+    <tbody>
+      <tr><td>📚 ثبت/ویرایش گزارش</td><td>انتخاب روز قبل، امروز یا روز بعد؛ سپس ساعت مطالعه، تعداد تست، صفحه، درس‌ها و یادداشت.</td></tr>
+      <tr><td>📊 آمار من</td><td>آمار امروز، هفته و ماه.</td></tr>
+      <tr><td>🏆 رتبه‌بندی</td><td>بر اساس ساعت، تست، استریک و صفحه؛ برای کل ربات یا هم‌گروهی‌ها.</td></tr>
+      <tr><td>🎯 اهداف ماهانه / 🔥 استریک</td><td>تنظیم هدف و دیدن رکورد روزهای پیاپی.</td></tr>
+      <tr><td>📝 ثبت رکورد تست</td><td>ثبت تعداد تست برای یک درس.</td></tr>
+      <tr><td>📅 گزارش‌های قبلی / ⚙️ تنظیمات</td><td>۱۰ گزارش آخر؛ ساعت یادآوری، گروه و هدف.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">ثبت گزارش و آمار فقط در چت خصوصی کار می‌کند. هر دستور دانش‌آموز در گروه بی‌صدا نادیده گرفته می‌شود.</p>
+</section>
+
+<section id="commands">
+  <h2>فهرست دستورات</h2>
+  <div class="tw"><table>
+    <thead><tr><th>دستور</th><th>کجا</th><th>کارش</th></tr></thead>
+    <tbody>
+      <tr><td><code>/start</code></td><td><span class="where">خصوصی</span></td><td>باز کردن پنل (ادمین) یا منوی کاربر.</td></tr>
+      <tr><td><code>/admin</code></td><td><span class="where">خصوصی</span></td><td>پنل ادمین.</td></tr>
+      <tr><td><code>/cancel</code></td><td><span class="where">خصوصی</span></td><td>لغو هر فرایند نیمه‌کاره.</td></tr>
+      <tr><td><code>/help</code></td><td><span class="where">همه</span></td><td>راهنمای داخل ربات.</td></tr>
+      <tr><td><code>/addgroup</code> <code>/removegroup</code></td><td><span class="where g">گروه</span></td><td>ثبت یا حذف گروه مطالعاتی.</td></tr>
+      <tr><td><code>/groups</code> <code>/refreshgroups</code> <code>/reportnow</code></td><td><span class="where">همه</span></td><td>فهرست گروه‌ها، به‌روزرسانی اعضا، گزارش فوری.</td></tr>
+      <tr><td><code>/setbackup</code> <code>/unsetbackup</code></td><td><span class="where g">گروه</span></td><td>گروه بک‌آپ.</td></tr>
+      <tr><td><code>/backupnow</code></td><td><span class="where">همه</span></td><td>بک‌آپ فوری.</td></tr>
+      <tr><td><code>/setaccessgroup</code> <code>/unsetaccessgroup</code></td><td><span class="where g">گروه</span></td><td>گروه اعلان کاربران جدید.</td></tr>
+      <tr><td><code>/quiz</code> <code>/quizrandom</code></td><td><span class="where g">گروه</span></td><td>شروع کوییز.</td></tr>
+      <tr><td><code>/setquizadmin</code> <code>/removequizadmin</code></td><td><span class="where g">گروه</span></td><td>افزودن و حذف دستیار کوییز (با ریپلای).</td></tr>
+      <tr><td><code>/tagall</code> <code>/groupstats</code></td><td><span class="where g">گروه</span></td><td>تگ ادمین‌ها، آمار امروز گروه.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="faq">
+  <h2>مشکل‌گشایی</h2>
+  <details><summary>ربات در گروه جواب نمی‌دهد</summary><p>اول مطمئن شو ربات ادمین گروه است. بعد بررسی کن که دستور را خودت (ادمین ربات) فرستاده‌ای؛ دستورهای اعضای عادی عمداً نادیده گرفته می‌شود.</p></details>
+  <details><summary>کاربر پیام «دسترسی ندارید» می‌گیرد</summary><p>هنوز VIP یا رایگانش نکرده‌ای، یا مدتش تمام شده. از «💎 مدیریت عضویت» یا دکمه‌ی پیام اعلان دسترسی بده.</p></details>
+  <details><summary>کاربر عضو کانال است ولی ربات اجازه نمی‌دهد</summary><p>ربات باید در کانال اجباری ادمین باشد. شناسه را هم با قالب <code>@channel | لینک</code> دوباره ثبت کن.</p></details>
+  <details><summary>فایل کوییز را قبول نمی‌کند</summary><p>پسوند باید <code>.json</code> باشد و ساختار دقیقاً مثل نمونه (آرایه، گیومه‌ی دوتایی، شماره‌ی صفرمبنا برای <code>a</code>). ربات متن خطای JSON را نشان می‌دهد؛ به شماره‌ی خط توجه کن.</p></details>
+  <details><summary>اعلان کاربران جدید را نمی‌بینم</summary><p>اگر گروه اعلان تنظیم نباشد، اعلان‌ها به پیوی ادمین‌ها می‌رود. شاید ربات را مسدود کرده یا هیچ‌وقت /start نزده باشی.</p></details>
+  <details><summary>کاربری به اشتباه محروم شد</summary><p>از «🔓 آزاد کردن کاربر» آزادش کن. اگر نمی‌خواهی این اتفاق تکرار شود، محرومیت خودکار را خاموش کن یا مدتش را کم کن.</p></details>
+  <details><summary>می‌خواهم همه‌چیز را از اول شروع کنم</summary><p>«🗑 ریست ربات» همه‌ی اطلاعات را پاک می‌کند و برنمی‌گردد. اول یک «📤 خروجی اکسل» بگیر.</p></details>
+</section>
+
+<footer>این راهنما برای مدیر ربات نوشته شده است. اگر مورد دیگری لازم داشتی از پشتیبانی بپرس.</footer>
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy); if(!el) return;
+      var txt=el.innerText;
+      var done=function(){var o=b.textContent;b.textContent='کپی شد';setTimeout(function(){b.textContent=o},1500)};
+      try{navigator.clipboard.writeText(txt).then(done,function(){sel(el)})}catch(e){sel(el)}
+    });
+  });
+  function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  // active section highlight
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  var links=[].slice.call(document.querySelectorAll('.toc a,.chips a'));
+  function mark(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);
+    if(on&&a.closest('.chips')){var c=a.parentElement;c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+
+</body>
+</html>
