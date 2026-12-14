@@ -65,6 +65,9 @@ if not IS_CHILD_BOT:
     # مدال‌های کاربران (فقط ربات مادر؛ بعد از کیف پول چون فروش مدال به کیف پول واریز می‌شود)
     import medals
     medals.register_medal_handlers(bot)
+    # هدیه‌ها (فقط ربات مادر؛ بعد از کیف پول و مدال چون جایزه‌هایش به آن‌ها می‌رود)
+    import gifts
+    gifts.register_gift_handlers(bot)
 
 quiz_mgr.register_handlers()
 
@@ -96,9 +99,17 @@ if __name__ == "__main__":
         bot_factory.init_tables()
         wallet.init_tables()
         medals.init_tables()
+        gifts.init_tables()
 
     # خواندن آخرین بک‌آپ پین‌شده‌ی گروه و ادغام با اطلاعات فعلی (قبل از شروع ترد‌ها)
     restore_from_group_pin()
+
+    # رمزگذاری توکن‌ها (فقط اگر TOKEN_ENC_KEY تنظیم باشد). باید بعد از بازیابی از پین و قبل از بک‌آپ بعدی/اجرای فرزندها باشد
+    if not IS_CHILD_BOT:
+        try:
+            bot_factory.migrate_tokens()
+        except Exception as e:
+            print(f"⚠️ مهاجرت رمزگذاری توکن ناموفق: {e}")
 
     # شروع ترد پس‌زمینه (یادآوری، بک‌آپ، محرومیت خودکار و ...)
     threading.Thread(target=reminder_worker, daemon=True).start()

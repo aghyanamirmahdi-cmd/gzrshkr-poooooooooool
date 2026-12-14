@@ -25,6 +25,8 @@ PREFIX = "library_backup_"
 SUFFIX = ".json.gz"
 MIN_INTERVAL, MAX_INTERVAL = 5, 60 * 24 * 30
 FORMAT_VERSION = 1
+MAX_BACKUP_BYTES = 30 * 1024 * 1024        # سقف حجم فایل بک‌آپ
+MAX_UNZIPPED_BYTES = 200 * 1024 * 1024     # سقف حجم باز‌شده (ضد gzip-bomb)
 
 status = "none"          # وضعیت بازیابی هنگام روشن شدن: none | ok | failed
 _send_lock = threading.Lock()
@@ -128,7 +130,15 @@ def file_name() -> str:
 
 def parse(blob: bytes) -> dict:
     try:
-        raw = gzip.decompress(blob) if blob[:2] == b"\x1f\x8b" else blob
+        if len(blob) > MAX_BACKUP_BYTES:
+            raise ValueError("too big")
+        if blob[:2] == b"\x1f\x8b":
+            with gzip.GzipFile(fileobj=io.BytesIO(blob)) as gz:
+                raw = gz.read(MAX_UNZIPPED_BYTES + 1)
+            if len(raw) > MAX_UNZIPPED_BYTES:
+                raise ValueError("too big")
+        else:
+            raw = blob
         data = json.loads(raw.decode("utf-8"))
     except Exception:
         raise ValueError("فایل بک‌آپ معتبر نیست (باید فایل library_backup_*.json.gz همین ربات باشد).")
@@ -160,6 +170,21 @@ def pinned_backup(cid) -> bool:
         return bool(doc and (doc.file_name or "").startswith(PREFIX))
     except Exception:
         return False
+
+
+def _setting_ok(rec) -> bool:
+    """کلید/مقدار تنظیمات واردشده از بک‌آپ باید امن باشد (بک‌آپ می‌تواند توسط خریدار جعل شود)."""
+    k, v = rec.get("key"), rec.get("value")
+    if not isinstance(k, str) or not k or len(k) > 100:
+        return False
+    v = "" if v is None else str(v)
+    if "\x00" in v or len(v) > 4000:
+        return False
+    if k in ("backup_chat_id", "access_chat_id") and v.strip() and not re.fullmatch(r"-?\d{1,20}", v.strip()):
+        return False
+    if k in ("backup_interval_min", "backup_interval_minutes") and v.strip() and not re.fullmatch(r"\d{1,10}", v.strip()):
+        return False
+    return True
 
 
 def _insert(table, rec, replace=False):
@@ -200,7 +225,7 @@ def _restore(data: dict, mode: str) -> dict:
                     if _insert(tb, rec, replace=True) is not None:
                         out[tb] = out.get(tb, 0) + 1
             for rec in t.get("settings", []):
-                if rec.get("key") in ("backup_pin_mid", "backup_pin_chat"):
+                if rec.get("key") in ("backup_pin_mid", "backup_pin_chat") or not _setting_ok(rec):
                     continue
                 _insert("settings", rec, replace=True)
                 out["settings"] += 1
@@ -263,7 +288,7 @@ def _restore(data: dict, mode: str) -> dict:
             _insert("channels", rec)
             out["channels"] += db.conn.total_changes - before
         for s in t.get("settings", []):
-            if s.get("key", "").startswith(("backup_", "last_backup")):
+            if not _setting_ok(s) or s.get("key", "").startswith(("backup_", "last_backup")):
                 continue
             if not db.conn.execute("SELECT 1 FROM settings WHERE key=?", (s["key"],)).fetchone():
                 _insert("settings", s)
@@ -324,6 +349,10 @@ def _send_and_pin(cid, blob, name):
     return True
 
 
+def _all_permanent(errors) -> bool:
+    return all(_is_permanent(e) for e in errors)
+
+
 def send_to_group(force=False) -> bool:
     """بک‌آپ را در گروه بک‌آپ (اگر هست) و در غیر این صورت در پیوی مالک می‌فرستد و پین می‌کند.
     True یعنی در یکی از مقصدها ارسال شد."""
@@ -335,6 +364,7 @@ def send_to_group(force=False) -> bool:
         blob = export_bytes()
         name = file_name()
         sent = False
+        errors = []
         for cid in targets():
             if not has_content() and pinned_backup(cid):
                 _notify("⚠️ کتابخانه خالی است ولی یک بک‌آپ پین‌شده وجود دارد؛ برای حفظ آن، بک‌آپ جدید ارسال نشد.\n"
@@ -349,7 +379,9 @@ def send_to_group(force=False) -> bool:
                 sent = True
                 break
             except Exception as e:
-                _notify(f"⚠️ ارسال بک‌آپ به {'پیوی' if cid == owner_chat() else 'گروه'} ناموفق بود:\n{esc(e)}")
+                errors.append(f"{'پیوی' if cid == owner_chat() else 'گروه'}: {e}")
+        if errors and not sent and not _all_permanent(errors):
+            _notify("⚠️ ارسال بک‌آپ ناموفق بود:\n" + esc("\n".join(errors)))
         if not sent:                      # آخرین راه: فایل را بدون پین برای مالک‌ها بفرست
             for o in OWNER_IDS:
                 try:
@@ -372,9 +404,11 @@ def _restore_from_pin(cid, force, fresh):
     if not doc or not (name.startswith(PREFIX) and name.endswith(SUFFIX)):
         return None
     me = bot.get_me().id
-    if pm.from_user and pm.from_user.id != me:
+    if not pm.from_user or pm.from_user.id != me:
         log.warning("آخرین پین توسط خود ربات ارسال نشده؛ نادیده گرفته شد.")
         return None
+    if (getattr(doc, "file_size", 0) or 0) > MAX_BACKUP_BYTES:
+        raise ValueError("فایل بک‌آپ پین‌شده بیش از حد بزرگ است.")
     data = parse(bot.download_file(bot.get_file(doc.file_id).file_path))
     mode = "replace" if (fresh or force == "replace") else "merge"
     res = restore(data, mode)
@@ -383,6 +417,17 @@ def _restore_from_pin(cid, force, fresh):
     log.info("بازیابی از پین انجام شد (%s): %s", mode, res)
     _notify(f"✅ ربات روشن شد و اطلاعات از بک‌آپ پین‌شده بازیابی شد ({'جایگزینی' if mode == 'replace' else 'ادغام'}).\n{summary(data)}")
     return True
+
+
+_PERMANENT = ("chat not found", "forbidden", "bot was kicked", "bot is not a member", "user is deactivated",
+              "peer_id_invalid", "have no rights", "not enough rights", "group chat was upgraded")
+
+
+def _is_permanent(e) -> bool:
+    """خطای «دائمی» یعنی این چت برای ربات در دسترس نیست (مثلاً مالک هنوز /start نزده یا ربات به گروه اضافه نشده).
+    چنین خطایی برای ربات تازه‌ساخته عادی است و نباید کاربر را بترساند."""
+    t = str(e).lower()
+    return any(x in t for x in _PERMANENT)
 
 
 def startup_restore() -> str:
@@ -403,6 +448,10 @@ def startup_restore() -> str:
                 break                      # پینی در این چت نیست؛ چت بعدی
             except Exception as e:
                 last = e
+                if _is_permanent(e):       # چت در دسترس نیست؛ بی‌صدا برو سراغ مقصد بعدی
+                    log.info("بک‌آپ پین‌شده در %s قابل خواندن نیست (%s)؛ رد شد.", cid, e)
+                    last = None
+                    break
                 time.sleep(3)
         else:
             status = "failed"

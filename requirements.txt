@@ -4,6 +4,7 @@ openpyxl
 python-dotenv
 tzdata
 requests
+cryptography>=42
 
 jdatetime
 reportlab

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راهنمای کاربر ربات مطالعه</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0d1a30;--ink2:#4a5a77;--line:#dde4f0;--brand:#2457e6;--soft:#e6edff;--code:#eef2f9;
+--warn:#fff1de;--warnl:#f2cf9f;--ok:#def6ec;--okl:#a9e3cb}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1120;--card:#111b30;--ink:#e8eefc;--ink2:#a8b6d3;--line:#243252;--brand:#6f95ff;--soft:#16264d;--code:#17233d;
+--warn:#2d2112;--warnl:#5a4220;--ok:#10281f;--okl:#1f5440}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;padding:0 14px 40px}
+.wrap{max-width:860px;margin:0 auto}
+header{padding:26px 0 6px}
+h1{font-size:26px;margin:0 0 4px;line-height:1.6}
+.sub{color:var(--ink2);margin:0 0 14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px}
+nav a{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 13px;text-decoration:none;color:var(--brand);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+h2{font-size:20px;margin:0 0 6px;line-height:1.7}
+h3{font-size:16px;margin:12px 0 2px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-inline-start:22px}
+li{margin:2px 0}
+code,.cmd{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:6px;padding:1px 7px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.btn{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:14.5px;white-space:nowrap}
+.tip,.warn{border-radius:10px;padding:8px 14px;margin:10px 0;font-size:15px}
+.tip{background:var(--ok);border:1px solid var(--okl)}
+.warn{background:var(--warn);border:1px solid var(--warnl)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:right;vertical-align:top}
+th{background:var(--soft)}
+details{border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+footer{color:var(--ink2);font-size:14px;text-align:center;margin-top:20px}
+</style></head><body><div class="wrap">
+<header><h1>📖 راهنمای کاربر ربات مطالعه</h1>
+<p class="sub">گزارش روزانه، آمار، رتبه‌بندی و کوییز، مدال‌ها، کیف پول و ساخت ربات — همه‌چیز قدم‌به‌قدم.</p></header>
+<nav><a href="#start">🚀 شروع سریع</a><a href="#report">📚 ثبت گزارش روزانه</a><a href="#stats">📊 آمار، استریک و اهداف</a><a href="#rank">🏆 رتبه‌بندی</a><a href="#settings">⚙️ تنظیمات</a><a href="#quiz">🧠 کوییز گروهی</a><a href="#medals">🏅 مدال‌ها</a><a href="#wallet">💰 کیف پول</a><a href="#mybot">🤖 ساخت ربات من</a><a href="#gift">🎁 هدیه</a><a href="#access">💎 دسترسی و عضویت</a><a href="#ban">⛔ محرومیت خودکار</a><a href="#faq">❓ سؤال‌های پرتکرار</a><a href="#cmds">⌨️ دستورها</a></nav>
+<section id="start"><h2>🚀 شروع سریع</h2>
+<p>این ربات کمک می‌کند هر روز مطالعه‌ات را ثبت کنی، پیشرفتت را ببینی و با بقیه رقابت دوستانه داشته باشی.</p>
+<ol>
+<li>در ربات <code>/start</code> را بزن تا منوی اصلی بیاید.</li>
+<li>هر روز (ترجیحاً شب) <span class="btn">📚 ثبت/ویرایش گزارش</span> را بزن و گزارش امروز را ثبت کن.</li>
+<li>هر وقت خواستی <span class="btn">📊 آمار من</span> و <span class="btn">🏆 رتبه‌بندی</span> را ببین.</li>
+</ol>
+<table><tr><th>دکمه</th><th>کارش</th></tr>
+<tr><td><span class="btn">📚 ثبت/ویرایش گزارش</span></td><td>ثبت یا اصلاح گزارش یک روز</td></tr>
+<tr><td><span class="btn">📊 آمار من</span></td><td>خلاصه‌ی امروز، هفته و ماه + گزارش PDF</td></tr>
+<tr><td><span class="btn">🏆 رتبه‌بندی</span></td><td>جدول گروه یا کل ربات</td></tr>
+<tr><td><span class="btn">🔥 استریک</span></td><td>روزهای پیاپی گزارش و بهترین رکورد</td></tr>
+<tr><td><span class="btn">📅 گزارش‌های قبلی</span></td><td>۱۰ گزارش آخر</td></tr>
+<tr><td><span class="btn">⚙️ تنظیمات</span></td><td>یادآوری، گروه، هدف، پروفایل</td></tr>
+<tr><td><span class="btn">🏅 مدال‌ها</span></td><td>مدال‌هایی که با پیشرفتت می‌گیری</td></tr>
+<tr><td><span class="btn">💰 کیف پول</span></td><td>موجودی و خرید ربات</td></tr>
+<tr><td><span class="btn">🤖 ساخت ربات من</span></td><td>ربات اختصاصی خودت</td></tr>
+</table></section><section id="report"><h2>📚 ثبت گزارش روزانه</h2>
+<p><span class="btn">📚 ثبت/ویرایش گزارش</span> را بزن و <b>تاریخ</b> را انتخاب کن. بعد ربات این‌ها را یکی‌یکی می‌پرسد:</p>
+<ol>
+<li><b>ساعت مطالعه</b> — عدد؛ اعشار هم مجاز است. مثال: <code>4.5</code></li>
+<li><b>تعداد تست</b> — مثال: <code>250</code></li>
+<li><b>تعداد صفحه</b> — مثال: <code>30</code></li>
+<li><b>درس‌ها</b> — با ویرگول جدا کن. مثال: «زیست، فیزیولوژی»</li>
+<li><b>توضیح اضافه</b> — اختیاری</li>
+</ol>
+<div class="tip">برای هر مورد که نداری فقط یک خط تیره (<code>-</code>) بفرست. برای لغو هر مرحله: <code>/cancel</code></div>
+<p><b>گزارش یک روز دیگر:</b> می‌توانی برای روزهای گذشته یا آینده هم گزارش ثبت یا اصلاح کنی؛ به‌طور پیش‌فرض تا ۷ روز قبل و ۷ روز بعد (ادمین ربات می‌تواند این بازه را عوض کند).</p>
+<p><b>رتبه‌بندی خصوصی:</b> اگر نمی‌خواهی در جدول تست یا صفحات دیده شوی، موقع پرسیدن آن مورد گزینه‌ی <span class="btn">🙈 دوست ندارم</span> را بزن.</p>
+<div class="warn">ثبت گزارش فقط در <b>چت خصوصی</b> با ربات ممکن است، نه در گروه.</div></section><section id="stats"><h2>📊 آمار، استریک و اهداف</h2>
+<h3>📊 آمار من</h3>
+<p>خلاصه‌ی امروز، هفته و ماهت را نشان می‌دهد. با دکمه‌ی «دریافت گزارش کامل (PDF)» یک فایل PDF با نمودار می‌گیری. ساختنش چند ثانیه طول می‌کشد؛ چند بار پشت‌سرهم نزن.</p>
+<h3>🔥 استریک</h3>
+<p>تعداد روزهای <b>پیاپی</b> که گزارش داده‌ای و بهترین رکوردت. امروز هنوز فرصت داری؛ ولی اگر دیروز گزارش نداده باشی استریک از نو شروع می‌شود. برای حفظش حتی یک گزارش کوتاه هم کافی است.</p>
+<h3>🎯 اهداف ماهانه</h3>
+<p>سه هدف می‌توانی بگذاری: <b>ساعت مطالعه، تعداد تست و تعداد صفحه</b> در ماه. از <span class="btn">⚙️ تنظیمات</span> ← <span class="btn">🎯 تنظیم هدف ماهانه</span> تنظیمشان کن و پیشرفتت را داخل <span class="btn">📊 آمار من</span> ببین.</p>
+<h3>📝 ثبت رکورد تست</h3>
+<p>اگر می‌خواهی تعداد تست یک <b>درس مشخص</b> را جدا ثبت کنی، <span class="btn">📚 ثبت/ویرایش گزارش</span> را بزن و در صفحه‌ی انتخاب تاریخ دکمه‌ی <span class="btn">📝 ثبت رکورد تست</span> را بزن؛ بعد درس را انتخاب کن و تعداد را بفرست (مثال <code>250</code>).</p>
+<h3>📅 گزارش‌های قبلی</h3>
+<p>۱۰ گزارش آخرت را می‌بینی.</p></section><section id="rank"><h2>🏆 رتبه‌بندی</h2>
+<p>اول <b>حوزه</b> را انتخاب کن: یکی از گروه‌های مطالعه‌ات یا «🌍 کل ربات». بعد معیار را بزن:</p>
+<ul><li>ساعت مطالعه</li><li>تست</li><li>استریک</li><li>صفحات</li><li>📅 رتبه‌بندی امروز</li></ul>
+<p>برای اینکه در جدول گروه دیده شوی، از <span class="btn">⚙️ تنظیمات</span> ← <span class="btn">👥 تنظیم گروه</span> گروهت را انتخاب کن.</p></section><section id="settings"><h2>⚙️ تنظیمات</h2>
+<table><tr><th>گزینه</th><th>کارش</th></tr>
+<tr><td><span class="btn">⏰ تنظیم ساعت یادآوری</span></td><td>ربات هر روز همان ساعت یادآوری می‌فرستد (مثال <code>21:30</code>)</td></tr>
+<tr><td><span class="btn">🔔 روشن/خاموش یادآوری</span></td><td>یادآوری را موقتاً قطع یا وصل می‌کند</td></tr>
+<tr><td><span class="btn">👥 تنظیم گروه</span></td><td>گروه مطالعه‌ات برای رتبه‌بندی گروهی</td></tr>
+<tr><td><span class="btn">🎯 تنظیم هدف ماهانه</span></td><td>هدف ساعت، تست و صفحه</td></tr>
+<tr><td><span class="btn">👤 پروفایل من</span></td><td>اطلاعات و خلاصه‌ی حساب تو</td></tr></table></section><section id="quiz"><h2>🧠 کوییز گروهی</h2>
+<p>کوییز در <b>گروه</b> برگزار می‌شود (در گروه فقط کوییز فعال است؛ گزارش و آمار فقط در چت خصوصی).</p>
+<ol>
+<li>ادمین اصلی یا «دستیار کوییز» گروه <code>/quiz</code> را می‌زند و درس و تعداد سؤال را انتخاب می‌کند.</li>
+<li>تو در مرحله‌ی ثبت‌نام دکمه‌ی <span class="btn">✅ شرکت در کوییز</span> را می‌زنی.</li>
+<li>بعد از شروع، هر نفر به سؤال‌های خودش جواب می‌دهد و در پایان نتیجه‌ها اعلام می‌شود.</li>
+</ol>
+<p>دستیار کوییز می‌تواند در چت خصوصی با ربات سؤال اضافه کند: <code>/addquiz</code> · <code>/quizlist</code> · <code>/delquiz</code> · <code>/addsubject</code></p>
+<p>ادمین اصلی با ریپلای روی پیام یک نفر و دستور <code>/setquizadmin</code> او را دستیار کوییز می‌کند.</p></section><section id="medals"><h2>🏅 مدال‌ها</h2>
+<p>مدال‌ها <b>خودکار</b> با مطالعه، تست، صفحه، استریک، اهداف، کوییز و رتبه‌بندی به دست می‌آیند. شش رده دارند: 🥉 برنز، 🥈 نقره، 🥇 طلا، 💎 الماس، 👑 افسانه‌ای و 🔱 اسطوره‌ای.</p>
+<table><tr><th>بخش</th><th>کارش</th></tr>
+<tr><td><span class="btn">🗂 مدال‌های من</span></td><td>مدال‌هایی که گرفته‌ای</td></tr>
+<tr><td><span class="btn">🧭 همه‌ی مدال‌ها</span></td><td>فهرست همه‌ی مدال‌ها و شرط هرکدام + پیشرفتت</td></tr>
+<tr><td><span class="btn">🖼 ویترین کنار اسم</span></td><td>چند مدال را کنار اسمت نشان بده</td></tr>
+<tr><td><span class="btn">💰 فروش مدال</span></td><td>مدال‌های قابل‌فروش را به اعتبار کیف پول تبدیل کن (اگر ادمین فروش را فعال کرده باشد)</td></tr>
+<tr><td><span class="btn">🏆 جدول مدال‌ها</span></td><td>رتبه‌ی تو بین بقیه</td></tr>
+<tr><td><span class="btn">⚙️ تنظیم نمایش</span></td><td>نمایش یا پنهان‌کردن مدال کنار اسم</td></tr></table>
+<div class="tip">اعتبار حاصل از فروش مدال غیرنقدی است و فقط برای خرید یا تمدید ربات خرج می‌شود.</div></section><section id="wallet"><h2>💰 کیف پول</h2>
+<ol>
+<li><span class="btn">💰 کیف پول</span> را بزن؛ موجودی‌ات را می‌بینی.</li>
+<li><span class="btn">➕ افزایش موجودی</span> را بزن، مبلغ را کارت‌به‌کارت کن و <b>عکس فیش</b> را بفرست.</li>
+<li>بعد از تایید ادمین موجودی اضافه می‌شود و خبرش را می‌گیری.</li>
+</ol>
+<p><span class="btn">🧾 تراکنش‌های من</span> آخرین واریزها و خرج‌هایت را نشان می‌دهد. موجودی برای ساخت یا تمدید ربات خرج می‌شود.</p>
+<div class="warn">یک فیش را فقط یک بار می‌شود استفاده کرد؛ فیش تکراری پذیرفته نمی‌شود. فیش را واضح و کامل بفرست.</div></section><section id="mybot"><h2>🤖 ساخت ربات من</h2>
+<p>می‌توانی یک ربات <b>اختصاصی</b> روی توکن خودت داشته باشی و ادمین کامل آن باشی. کاربران و اطلاعاتش کاملاً جدا از بقیه است. دو نوع ربات هست: ربات مطالعه و کتابخانه‌ی اپلودی.</p>
+<ol>
+<li>در @BotFather یک ربات بساز و <b>توکن</b> را کپی کن.</li>
+<li><span class="btn">🤖 ساخت ربات من</span> (یا <code>/mybot</code>) را بزن، نوع ربات را انتخاب کن و توکن را بفرست.</li>
+<li>با موجودی کیف پول پرداخت کن (فوری ساخته می‌شود) یا کارت‌به‌کارت کن و عکس فیش بفرست تا ادمین تایید کند.</li>
+<li>وارد رباتت شو، <code>/start</code> بزن و از پنل مدیریت شروع کن.</li>
+</ol>
+<p>اشتراک هر ربات <b>یک‌ساله</b> است. زمان باقی‌مانده را در همین بخش می‌بینی و دکمه‌ی «تمدید» هم همان‌جاست.</p>
+<div class="warn">توکن رباتت یک رمز است؛ به کسی نده و فقط برای همین ربات بفرست.</div></section><section id="gift"><h2>🎁 هدیه</h2>
+<p>گاهی ادمین یک <b>متن مخصوص</b> اعلام می‌کند (مثلاً یک جمله). همان متن را <b>دقیقاً</b> در چت خصوصی ربات بنویس تا جایزه بگیری. جایزه می‌تواند اعتبار کیف پول، چند روز استفاده‌ی رایگان، مدال یا یک ربات رایگان باشد.</p>
+<ul><li>هر نفر برای هر هدیه فقط یک بار می‌تواند بگیرد.</li><li>ظرفیت محدود است و اول‌آمده‌ها می‌گیرند.</li><li>متن باید دقیق باشد؛ اضافه یا کم نکن.</li></ul></section><section id="access"><h2>💎 دسترسی و عضویت</h2>
+<p>کاربر تازه یک <b>دوره‌ی رایگان</b> می‌گیرد (به‌طور پیش‌فرض ۳ روز؛ ادمین می‌تواند عوضش کند). بعد از آن لازم است <b>عضو ویژه (VIP)</b> باشی. وضعیت عضویتت را در پیام شروع ربات می‌بینی. برای تهیه یا تمدید عضویت به پشتیبان ربات پیام بده.</p>
+<p>اگر ادمین «کانال اجباری» گذاشته باشد، برای استفاده باید در آن کانال عضو باشی.</p></section><section id="ban"><h2>⛔ محرومیت خودکار</h2>
+<p>اگر ادمین این قابلیت را روشن کرده باشد و چند روز <b>پیاپی</b> گزارش ندهی (پیش‌فرض ۷ روز)، دسترسی‌ات برای مدتی بسته می‌شود (پیش‌فرض ۱۴ روز). تاریخ پایان محرومیت در پیام ربات نوشته می‌شود و ادمین هم می‌تواند زودتر آزادت کند.</p>
+<div class="tip">راه ساده برای دچار نشدن: هر روز یک گزارش کوتاه ثبت کن؛ حتی اگر مطالعه‌ی کمی داشتی.</div></section><section id="faq"><h2>❓ سؤال‌های پرتکرار</h2><details><summary>ربات جواب نمی‌دهد یا می‌گوید «دسترسی ندارید»؟</summary><p>ابتدا <code>/start</code> را بزن. اگر باز هم پیام دسترسی آمد، دوره‌ی رایگان یا اشتراکت تمام شده یا باید عضو کانال اجباری باشی. به ادمین ربات پیام بده.</p></details><details><summary>گزارش اشتباه ثبت کردم، چطور درستش کنم؟</summary><p><span class="btn">📚 ثبت/ویرایش گزارش</span> را بزن و همان تاریخ را انتخاب کن؛ دوباره ثبت‌کردنش گزارش را اصلاح می‌کند.</p></details><details><summary>چرا نمی‌توانم برای یک روز قدیمی گزارش بزنم؟</summary><p>بازه‌ی مجاز محدود است (پیش‌فرض ۷ روز قبل). برای روزهای قدیمی‌تر از ادمین بخواه.</p></details><details><summary>استریکم صفر شد؟</summary><p>یعنی دیروز گزارشی نداشتی. اگر گزارش دیروز را همین حالا ثبت کنی (در بازه‌ی مجاز) استریک برمی‌گردد.</p></details><details><summary>در گروه دکمه‌ها کار نمی‌کند؟</summary><p>در گروه فقط کوییز فعال است. گزارش، آمار و تنظیمات را در چت خصوصی با ربات انجام بده.</p></details><details><summary>چطور عملیات نیمه‌کاره را لغو کنم؟</summary><p><code>/cancel</code> را بفرست.</p></details></section><section id="cmds"><h2>⌨️ دستورها</h2><table><tr><th>دستور</th><th>کارش</th></tr><tr><td><code>/start</code></td><td>منوی اصلی</td></tr><tr><td><code>/help</code></td><td>راهنما</td></tr><tr><td><code>/cancel</code></td><td>لغو کار در حال انجام</td></tr><tr><td><code>/stats</code></td><td>آمار من</td></tr><tr><td><code>/streak</code></td><td>استریک</td></tr><tr><td><code>/goals</code></td><td>اهداف ماهانه</td></tr><tr><td><code>/reports</code></td><td>گزارش‌های قبلی</td></tr><tr><td><code>/leaderboard</code></td><td>رتبه‌بندی</td></tr><tr><td><code>/quiz</code></td><td>شروع کوییز (در گروه، ادمین یا دستیار)</td></tr><tr><td><code>/mybot</code></td><td>ساخت ربات من</td></tr><tr><td><code>/wallet</code></td><td>کیف پول</td></tr><tr><td><code>/medals</code></td><td>مدال‌ها</td></tr></table></section>
+<footer>اگر چیزی در ربات با این راهنما فرق داشت، ادمین ربات تنظیمش را عوض کرده است.</footer>
+</div></body></html>

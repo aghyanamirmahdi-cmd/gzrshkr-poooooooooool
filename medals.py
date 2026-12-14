@@ -1272,11 +1272,23 @@ def _top_view():
     if not ranked:
         t = "🏆 <b>جدول مدال‌ها</b>\n\nهنوز کسی مدالی نگرفته."
     else:
-        lines = ["🏆 <b>جدول مدال‌ها</b>\n<i>(امتیاز بر پایه‌ی ردیف هر مدال؛ فروش مدال امتیاز را کم نمی‌کند)</i>\n"]
+        top_pts = pts[ranked[0]] or 1
+        podium, rest = [], []
         for i, uid in enumerate(ranked, 1):
-            lines.append(f"{_fa(i)}) {user_display_html(users[uid])} {inline_medals(uid)} — "
-                         f"<b>{_fa(pts[uid])}</b> امتیاز · {_fa(cnt[uid])} مدال")
-        t = "\n".join(lines)
+            if i <= 3:
+                bar = "▰" * max(1, int(round(pts[uid] / top_pts * 8))) + "▱" * (8 - max(1, int(round(pts[uid] / top_pts * 8))))
+                podium.append(f"{['🥇', '🥈', '🥉'][i - 1]} <b>{bot_core.ranking_name_html(users[uid])}</b> {inline_medals(uid)}\n"
+                              f"╰ ⭐ <b>{_fa(pts[uid])}</b> امتیاز  ·  🏅 {_fa(cnt[uid])} مدال\n"
+                              f"╰ <code>{bar}</code>")
+            else:
+                rest.append(f"{_fa(i)}. {bot_core.ranking_name_html(users[uid])} {inline_medals(uid)} — "
+                            f"{_fa(pts[uid])} امتیاز · {_fa(cnt[uid])} مدال")
+        t = ("🏆 <b>جدول مدال‌ها</b>\n"
+             "<i>امتیاز بر پایه‌ی ردیف هر مدال؛ فروش مدال امتیاز را کم نمی‌کند</i>\n\n"
+             "<blockquote>" + "\n\n".join(podium) + "</blockquote>")
+        if rest:
+            t += "\n\n<blockquote>" + "\n".join(rest) + "</blockquote>"
+        t += f"\n\n┈┈┈┈┈┈┈┈┈┈┈┈\n👥 <b>{_fa(len(ranked))}</b> نفر در جدول"
     return t, _back_row(types.InlineKeyboardMarkup())
 
 

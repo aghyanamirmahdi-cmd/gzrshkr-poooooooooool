@@ -24,6 +24,12 @@ if not BOT_TOKEN:
 OWNER_IDS = {int(x) for x in re.split(r"[,\s]+", os.getenv("ADMIN_IDS", os.getenv("OWNER_ID", ""))) if re.fullmatch(r"[0-9]+", x)}
 MAIN_BOT = os.getenv("MAIN_BOT_USERNAME", "").strip().lstrip("@")
 
+try:
+    import group_guard          # ربات مادر کنار این پکیج است
+except ImportError:
+    group_guard = None
+if group_guard:
+    group_guard.install()       # بدون کیبورد پایین‌صفحه در گروه
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML", threaded=True, num_threads=8)
 
 _FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")

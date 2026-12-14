@@ -708,6 +708,9 @@ def handle_state_message(message, st) -> bool:
         if not doc:
             bot.send_message(chat_id, "❌ فایل بک‌آپ (library_backup_….json.gz) را به‌صورت فایل بفرست.")
             return True
+        if (doc.file_size or 0) > backup.MAX_BACKUP_BYTES:
+            bot.send_message(chat_id, "❌ حجم فایل بک‌آپ بیش از حد مجاز است.")
+            return True
         try:
             data = backup.parse(bot.download_file(bot.get_file(doc.file_id).file_path))
         except Exception as e:

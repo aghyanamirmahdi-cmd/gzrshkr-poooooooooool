@@ -76,7 +76,9 @@ def cmd_help(m):
         t, kb = admin_ui.guide.index_view(is_owner(m.from_user.id))
         bot.send_message(m.chat.id, t, reply_markup=kb)
     else:
-        bot.send_message(m.chat.id, "برای شروع /start را بزن و از منو فایل مورد نظرت را پیدا کن.")
+        if not user_ui.gate(m.from_user.id, m.chat.id):
+            return
+        bot.send_message(m.chat.id, user_ui.help_text(), reply_markup=user_ui.help_kb())
 
 
 # ------------------------------------------------------------------ دستورهای گروه بک‌آپ (فقط مالک)

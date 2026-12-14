@@ -49,6 +49,7 @@ _KIND_LABEL = {
     "refund": "➕ بازگشت وجه",
     "medal_sale": "🏅 فروش مدال",
     "medal_clawback": "➖ بازپس‌گیری فروش مدال",
+    "gift": "🎁 هدیه",
 }
 
 
@@ -530,15 +531,24 @@ def _handle_receipt(message, st):
         bot.send_message(chat_id, "⏳ تعداد درخواست‌های در انتظارِ تو به سقف رسیده؛ بعد از بررسی ادمین دوباره تلاش کن.")
         return
     u = message.from_user
-    with db_lock:
-        cur = bot_core.conn.cursor()
-        cur.execute(
-            "INSERT INTO wallet_topups (user_id, username, first_name, amount, receipt_file_id, status, created_at) "
-            "VALUES (?, ?, ?, ?, ?, 'pending', ?)",
-            (uid, u.username or "", u.first_name or "", amount, file_id, dt_str()),
-        )
-        bot_core.conn.commit()
-        tid = cur.lastrowid
+    import bot_factory
+    _ruid = bot_factory.receipt_message_unique_id(message)
+    if not bot_factory.receipt_claim(_ruid, uid, "topup"):
+        bot.send_message(chat_id, bot_factory._DUP_RECEIPT_MSG)
+        return
+    try:
+        with db_lock:
+            cur = bot_core.conn.cursor()
+            cur.execute(
+                "INSERT INTO wallet_topups (user_id, username, first_name, amount, receipt_file_id, status, created_at) "
+                "VALUES (?, ?, ?, ?, ?, 'pending', ?)",
+                (uid, u.username or "", u.first_name or "", amount, file_id, dt_str()),
+            )
+            bot_core.conn.commit()
+            tid = cur.lastrowid
+    except Exception:
+        bot_factory.receipt_release(_ruid)
+        raise
     clear_state(uid)
     bot.send_message(
         chat_id,

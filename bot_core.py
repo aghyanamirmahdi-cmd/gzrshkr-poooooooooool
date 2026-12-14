@@ -8,6 +8,8 @@ import json
 import sqlite3
 import threading
 import tempfile
+import token_crypto as tc
+import report_input
 import time as time_module
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
@@ -42,6 +44,8 @@ from config import BACKUP_CHAT_ID, ACCESS_CHAT_ID, SUPPORT_USERNAME
 # ربات‌های ساخته‌شده از طریق «ساخت ربات من» با این متغیر اجرا می‌شوند و بخش فروش ربات را ندارند
 IS_CHILD_BOT = os.getenv("IS_CHILD_BOT", "") == "1"
 
+import group_guard
+group_guard.install()   # هیچ کیبورد پایین‌صفحه‌ای در گروه فرستاده نمی‌شود
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
 app = Flask(__name__)
 
@@ -108,15 +112,18 @@ ADMIN_BUTTONS = {
     "bot_settings": "💳 تنظیمات فروش ربات",
     "wallet_admin": "💰 کیف پول‌ها",
     "medals_admin": "🏅 مدیریت مدال‌ها",
+    "gifts_admin": "🎁 هدیه‌ها",
     "back": "↩️ بازگشت",
 }
 
 SETTINGS_BUTTONS = {
     "set_reminder": "⏰ تنظیم ساعت یادآوری",
     "toggle_reminder": "🔔 روشن/خاموش یادآوری",
-    "set_group": "👥 تنظیم گروه",
+    "set_group": "👥 گروه من",
     "set_goal": "🎯 تنظیم هدف ماهانه",
     "profile": "👤 پروفایل من",
+    "toggle_id": "🆔 نمایش/پنهان‌کردن آیدی در رتبه‌بندی",
+    "nickname": "🎭 اسم مستعار در رتبه‌بندی",
     "back": "↩️ بازگشت",
 }
 
@@ -177,6 +184,7 @@ FORBIDDEN_IN_GROUP = {
     "⏰ تنظیم ساعت یادآوری",
     "🔔 روشن/خاموش یادآوری",
     "👥 تنظیم گروه",
+    "👥 گروه من",
     "🎯 تنظیم هدف ماهانه",
 }
 
@@ -227,7 +235,9 @@ def init_db():
         banned_by INTEGER DEFAULT NULL,
         banned_until TEXT DEFAULT '',
         auto_ban_hits INTEGER DEFAULT 0,
-        hide_from_leaderboard INTEGER DEFAULT 0
+        hide_from_leaderboard INTEGER DEFAULT 0,
+        show_id_in_ranking INTEGER DEFAULT 0,
+        display_nickname TEXT DEFAULT ''
     )
     """)
     db_exec("""
@@ -351,6 +361,8 @@ def init_db():
     ensure_column("users", "auto_ban_hits INTEGER DEFAULT 0", "auto_ban_hits")
     ensure_column("users", "hide_from_leaderboard INTEGER DEFAULT 0", "hide_from_leaderboard")
     ensure_column("users", "badge TEXT DEFAULT ''", "badge")
+    ensure_column("users", "show_id_in_ranking INTEGER DEFAULT 0", "show_id_in_ranking")
+    ensure_column("users", "display_nickname TEXT DEFAULT ''", "display_nickname")
     ensure_column("reports", "updated_at TEXT DEFAULT ''", "updated_at")
     ensure_column("reports", "edited_by INTEGER DEFAULT NULL", "edited_by")
     ensure_column("reports", "edit_count INTEGER DEFAULT 0", "edit_count")
@@ -358,6 +370,7 @@ def init_db():
     ensure_column("reports", "hide_pages INTEGER DEFAULT 0", "hide_pages")
     ensure_column("users", "grace_until TEXT DEFAULT ''", "grace_until")
     ensure_column("users", "unban_count INTEGER DEFAULT 0", "unban_count")
+    ensure_column("study_group_members", "is_main INTEGER DEFAULT 0", "is_main")   # گروه اصلی کاربر (سرزنش و گزارش‌کار فقط آنجا)
 
     _set_setting_if_missing("required_channel_id", DEFAULT_REQUIRED_CHANNEL)
     _set_setting_if_missing("required_channel_link", DEFAULT_REQUIRED_CHANNEL_LINK)
@@ -848,6 +861,56 @@ def user_display_name(row) -> str:
 def user_display_html(row) -> str:
     return html.escape(user_display_name(row), quote=False)
 
+def wants_id_in_ranking(user_id) -> bool:
+    """آیا خودِ کاربر در تنظیمات اجازه داده آیدی (@یوزرنیم) او در رتبه‌بندی‌ها دیده شود؟ پیش‌فرض: خیر."""
+    try:
+        r = db_exec("SELECT show_id_in_ranking FROM users WHERE user_id=?", (int(user_id),), fetchone=True)
+        return bool(r and int(r["show_id_in_ranking"] or 0))
+    except Exception:
+        return False
+
+NICKNAME_MAX_LEN = 25
+
+def get_nickname(user_id) -> str:
+    """اسم مستعارِ انتخابیِ کاربر برای رتبه‌بندی‌ها؛ اگر نگذاشته باشد رشته‌ی خالی."""
+    try:
+        r = db_exec("SELECT display_nickname FROM users WHERE user_id=?", (int(user_id),), fetchone=True)
+        return ((r["display_nickname"] if r else "") or "").strip()
+    except Exception:
+        return ""
+
+def clean_nickname(text: str) -> Optional[str]:
+    """اسم مستعار را اعتبارسنجی می‌کند؛ None یعنی نامعتبر. («@»، لینک و متن خیلی بلند مجاز نیست تا کسی جای یوزرنیم دیگران ننشیند.)"""
+    t = re.sub(r"\s+", " ", (text or "").strip())
+    if not t or len(t) > NICKNAME_MAX_LEN:
+        return None
+    low = t.lower()
+    if "@" in t or "://" in low or "t.me" in low or "www." in low:
+        return None
+    return t
+
+def ranking_display_name(row) -> str:
+    """نام برای جدول‌های رتبه‌بندی: فقط اسم؛ @یوزرنیم فقط اگر خود فرد اجازه داده باشد. هرگز آیدی عددی نشان داده نمی‌شود."""
+    if row is None:
+        return "—"
+    name = (get_nickname(row["user_id"]) or (row["first_name"] or "")).strip()
+    username = (row["username"] or "").strip()
+    allowed = wants_id_in_ranking(row["user_id"])
+    if allowed and username:
+        return f"{name} (@{username})" if name else f"@{username}"
+    return name or "کاربر"
+
+def ranking_name_html(row) -> str:
+    return html.escape(ranking_display_name(row), quote=False)
+
+def user_admin_link(row) -> str:
+    """نام کاربر به‌صورت لینک آبیِ قابل‌کلیک (باز شدن پروفایل). فقط برای فهرست‌های ادمین.
+    بدون لینک، تلگرام فقط @یوزرنیم‌ها را آبی می‌کند و بقیه‌ی اسم‌ها متن ساده‌اند."""
+    try:
+        return user_link(int(row["user_id"]), user_display_name(row))
+    except Exception:
+        return user_display_html(row)
+
 BADGE_MAX_LEN = 20
 BADGE_PRESETS = ["👑 برتر", "🌟 پرتلاش", "🎓 دستیار", "💎 VIP", "🔥 مستمر", "🧠 نابغه"]
 
@@ -880,9 +943,9 @@ def badge_html(user_id) -> str:
 def ranked_name_html(row) -> str:
     """اسم کاربر + برچسب ادمین (برای رتبه‌بندی‌ها)."""
     try:
-        return user_display_html(row) + badge_html(row["user_id"])
+        return ranking_name_html(row) + badge_html(row["user_id"])
     except Exception:
-        return user_display_html(row)
+        return ranking_name_html(row)
 
 def set_badge(user_id: int, text: str, actor_id: int):
     text = (text or "").strip()
@@ -1284,8 +1347,8 @@ def membership_panel_text() -> str:
 
 def membership_panel_kb():
     kb = types.InlineKeyboardMarkup()
-    kb.row(types.InlineKeyboardButton("🎁 هدیه استفاده رایگان", callback_data="mb:gift"),
-           types.InlineKeyboardButton("💎 ارتقا به VIP", callback_data="mb:vip"))
+    # دکمه‌ی قدیمیِ «🎁 هدیه استفاده رایگان» حذف شد؛ هدیه‌ها حالا فقط از «🎁 هدیه‌ها» (gifts.py) داده می‌شوند.
+    kb.row(types.InlineKeyboardButton("💎 ارتقا به VIP", callback_data="mb:vip"))
     kb.row(types.InlineKeyboardButton("⏳ تنظیم مدت رایگان", callback_data="mb:strial"),
            types.InlineKeyboardButton("⭐ تنظیم مدت VIP", callback_data="mb:svip"))
     kb.row(types.InlineKeyboardButton("🔄 به‌روزرسانی", callback_data="mb:home"))
@@ -1756,8 +1819,7 @@ def main_menu_kb(user_id: int):
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
     kb.row(MENU_BUTTONS["report_today"])
     kb.row(MENU_BUTTONS["my_stats"], MENU_BUTTONS["leaderboard"])
-    kb.row(MENU_BUTTONS["goals"], MENU_BUTTONS["streak"])
-    kb.row(MENU_BUTTONS["add_test"], MENU_BUTTONS["prev_reports"])
+    kb.row(MENU_BUTTONS["streak"], MENU_BUTTONS["prev_reports"])
     kb.row(MENU_BUTTONS["settings"], MENU_BUTTONS["help"])
     if not IS_CHILD_BOT:
         kb.row(MENU_BUTTONS["medals"], MENU_BUTTONS["wallet"])
@@ -1765,6 +1827,82 @@ def main_menu_kb(user_id: int):
     if is_admin(user_id):
         kb.row(MENU_BUTTONS["admin_panel"])
     return kb
+
+def user_help_text(user_id: int) -> str:
+    """راهنمای کاربر؛ متناسب با نقش همین ربات (مادر یا فرزند) و تنظیمات فعلی."""
+    try:
+        back, ahead = get_report_window()
+    except Exception:
+        back, ahead = 7, 7
+    t = (
+        "📖 <b>راهنمای ربات مطالعه</b>\n\n"
+        "📚 <b>ثبت گزارش روزانه</b>\n"
+        "«ثبت/ویرایش گزارش» را بزن و تاریخ را انتخاب کن. ربات به‌ترتیب می‌پرسد: ساعت مطالعه (مثلاً 4.5)، "
+        "تعداد تست، تعداد صفحه، درس‌ها و توضیح اضافه. اگر موردی نداری فقط یک خط تیره (-) بفرست.\n"
+        f"می‌توانی تا <b>{_fa_num(back)}</b> روز قبل و <b>{_fa_num(ahead)}</b> روز بعد را ثبت یا ویرایش کنی. "
+        "برای لغو هر مرحله: /cancel\n\n"
+        "📊 <b>آمار و پیشرفت</b>\n"
+        "• «آمار من»: خلاصه‌ی امروز، هفته و ماه + دکمه‌ی دریافت گزارش کامل (PDF) با نمودار\n"
+        "• «استریک»: تعداد روزهای پیاپی گزارش و بهترین رکوردت\n"
+        "• هدف ساعت، تست و صفحه‌ی ماه را از «تنظیمات» تعیین کن؛ پیشرفتش داخل «آمار من» نشان داده می‌شود\n"
+        "• «ثبت رکورد تست» (داخل «ثبت/ویرایش گزارش»): تعداد تست یک درس مشخص را جدا ثبت کن\n"
+        "• «گزارش‌های قبلی»: ۱۰ گزارش آخرت\n\n"
+        "🏆 <b>رتبه‌بندی</b>\n"
+        "جدول امروز و ماه بر اساس ساعت، تست، استریک و صفحات. اگر نمی‌خواهی در جدول تست یا صفحات دیده شوی، "
+        "هنگام ثبت گزینه‌ی «🙈 دوست ندارم» را بزن.\n\n"
+        "⚙️ <b>تنظیمات</b>\n"
+        "ساعت یادآوری روزانه (و خاموش/روشن‌کردنش)، انتخاب گروه، هدف ماهانه و پروفایل.\n"
+        "🆔 آیدی (@یوزرنیم) تو به‌صورت پیش‌فرض در رتبه‌بندی‌ها نمایش داده <b>نمی‌شود</b>؛ اگر خواستی از «نمایش/پنهان‌کردن آیدی در رتبه‌بندی» روشنش کن. با «اسم مستعار در رتبه‌بندی» هم می‌توانی به‌جای اسم اکانتت یک اسم دلخواه نمایش بدهی.\n\n"
+        "🧠 <b>کوییز گروهی</b>\n"
+        "ادمین یا دستیار کوییز در گروه /quiz را می‌زند و تو با دکمه‌ی «شرکت در کوییز» وارد می‌شوی. در گروه فقط کوییز فعال است؛ گزارش و آمار فقط در چت خصوصی.\n"
+    )
+    try:
+        if autoban_is_enabled():
+            t += (f"\n⚠️ اگر <b>{_fa_num(get_autoban_after_days())}</b> روز پیاپی گزارش ثبت نکنی، "
+                  "ممکن است ربات برای مدتی دسترسی‌ات را ببندد؛ پس هر روز یک گزارش کوتاه هم کافی است.\n")
+    except Exception:
+        pass
+    if not IS_CHILD_BOT:
+        t += (
+            "\n🏅 <b>مدال‌ها</b>\n"
+            "با مطالعه، تست، استریک، اهداف، کوییز و رتبه‌بندی خودکار مدال می‌گیری و می‌توانی چند مدال را کنار اسمت "
+            "در ویترین بگذاری.\n"
+            "__MEDAL_SELL__\n"
+            "💰 <b>کیف پول</b>\n"
+            "«افزایش موجودی» را بزن، کارت‌به‌کارت کن و عکس فیش را بفرست؛ بعد از تایید ادمین موجودی اضافه می‌شود. "
+            "از موجودی برای ساخت یا تمدید ربات استفاده می‌شود و تراکنش‌هایت را همان‌جا می‌بینی.\n\n"
+            "🤖 <b>ساخت ربات من</b> (/mybot)\n"
+            "یک ربات اختصاصی روی توکن خودت می‌سازی (ربات مطالعه یا کتابخانه‌ی اپلودی) و ادمین کامل آن هستی. "
+            "اشتراک هر ربات یک‌ساله است و تمدید می‌شود.\n\n"
+            "🎁 <b>هدیه</b>\n"
+            "گاهی ادمین یک «متن مخصوص» اعلام می‌کند. همان متن را <b>دقیقاً</b> در چت خصوصی ربات بنویس تا جایزه بگیری "
+            "(هر نفر یک بار و تا پر نشدن ظرفیت).\n"
+        )
+        try:
+            import medals as _md
+            sell = (" می‌توانی مدال‌های قابل‌فروش را هم به اعتبار کیف پول تبدیل کنی (این اعتبار فقط برای خرید یا تمدید ربات است)."
+                    if _md.sell_enabled() else "")
+        except Exception:
+            sell = ""
+        t = t.replace("__MEDAL_SELL__\n", (sell.strip() + "\n" if sell else "") + "\n")
+        try:
+            t += membership_status_line(user_id)
+        except Exception:
+            pass
+        t = t.rstrip() + f"\n\n💎 برای عضویت ویژه یا مشکل در استفاده به {SUPPORT_USERNAME} پیام بده."
+    else:
+        sup = os.getenv("SUPPORT_USERNAME", "").strip()
+        try:
+            t += membership_status_line(user_id)
+        except Exception:
+            pass
+        t = t.rstrip()
+        if sup:
+            t += f"\n\n💬 برای سؤال یا مشکل در استفاده به {sup} پیام بده."
+    if is_admin(user_id):
+        t += "\n\n🛠 <b>ادمین:</b> از دکمه‌ی «پنل ادمین» وارد پنل شو و «📖 راهنمای ادمین» را بخوان."
+    t += "\n\n📄 اگر ترجیح می‌دهی با آرامش بخوانی، دکمه‌ی زیر راهنمای کامل را به‌صورت فایل برایت می‌فرستد."
+    return t
 
 _WEEKDAYS_FA = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]  # بر اساس date.weekday()
 _JALALI_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -1812,6 +1950,7 @@ def report_date_kb(user_id: Optional[int] = None):
     for group in (past, future):
         for i in range(0, len(group), 2):
             kb.row(*[mk(d) for d in group[i:i + 2]])
+    kb.row(MENU_BUTTONS["add_test"])      # رکورد تست یک درس؛ از منوی اصلی به اینجا منتقل شد
     kb.row("↩️ انصراف")
     return kb
 
@@ -1824,14 +1963,16 @@ def report_date_prompt_text() -> str:
     return (
         "📅 <b>گزارش کدام روز را ثبت می‌کنی؟</b>\n\n"
         f"می‌توانی برای امروز، {rng} گزارش ثبت کنی. روز مورد نظر را از دکمه‌های پایین انتخاب کن.\n\n"
-        "✅ یعنی برای آن روز قبلاً گزارش ثبت شده؛ با انتخابش گزارش ویرایش می‌شود."
+        "✅ یعنی برای آن روز قبلاً گزارش ثبت شده؛ با انتخابش گزارش ویرایش می‌شود.\n\n"
+        "📝 اگر فقط می‌خواهی تعداد تست یک درس را جدا ثبت کنی، «ثبت رکورد تست» را بزن."
     )
 
 def settings_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
     kb.row(SETTINGS_BUTTONS["set_reminder"], SETTINGS_BUTTONS["toggle_reminder"])
     kb.row(SETTINGS_BUTTONS["set_group"], SETTINGS_BUTTONS["set_goal"])
-    kb.row(SETTINGS_BUTTONS["profile"])
+    kb.row(SETTINGS_BUTTONS["profile"], SETTINGS_BUTTONS["toggle_id"])
+    kb.row(SETTINGS_BUTTONS["nickname"])
     kb.row(SETTINGS_BUTTONS["back"])
     return kb
 
@@ -1845,6 +1986,7 @@ def admin_kb():
     if not IS_CHILD_BOT:
         kb.row(ADMIN_BUTTONS["bot_manage"], ADMIN_BUTTONS["bot_settings"])
         kb.row(ADMIN_BUTTONS["wallet_admin"], ADMIN_BUTTONS["medals_admin"])
+        kb.row(ADMIN_BUTTONS["gifts_admin"])
     kb.row(ADMIN_BUTTONS["back"])
     return kb
 
@@ -1881,11 +2023,12 @@ def admin_backup_kb():
     return kb
 
 def default_lb_scope(user_id: int) -> str:
-    """پیش‌فرض: اولین گروه کاربر؛ اگر گروهی ندارد کل ربات ("a")."""
-    groups = user_study_groups(user_id)
-    return str(int(groups[0]["chat_id"])) if groups else "a"
+    """پیش‌فرض: اگر کاربر عضو گروهی است «هر دو» (گروه‌هایش + کل ربات = "b")؛ وگرنه کل ربات ("a")."""
+    return "b" if user_member_groups(user_id) else "a"
 
 def leaderboard_intro_text(scope: str) -> str:
+    if scope == "b":
+        return "🏆 رتبه‌بندی را انتخاب کن:\n🔀 محدوده: گروه‌های تو + کل ربات (هر دو نمایش داده می‌شود)"
     chat_id = None if scope == "a" else int(scope)
     return "🏆 رتبه‌بندی را انتخاب کن:\n" + scope_label_line(chat_id)
 
@@ -1896,6 +2039,8 @@ def leaderboard_inline(user_id: Optional[int] = None, scope: Optional[str] = Non
         scope = default_lb_scope(user_id) if user_id is not None else "a"
     if groups:
         mark = lambda sc: "✅ " if scope == sc else ""
+        if user_member_groups(user_id):
+            kb.add(types.InlineKeyboardButton(f"{mark('b')}🔀 هر دو (گروه + کل ربات)", callback_data="lbs:b"))
         for g in groups:
             sc = str(int(g["chat_id"]))
             title = (g["chat_title"] or f"گروه {sc}").strip()
@@ -1922,6 +2067,9 @@ def unban_user_inline(user_id: int):
 # =========================
 
 def set_state(user_id: int, state: str = "", data: Optional[Dict[str, Any]] = None):
+    if data and data.get("token"):          # توکن ربات مشتری نباید متن‌ساده در دیتابیس/بک‌آپ بماند
+        data = dict(data)
+        data["token"] = tc.enc(data["token"])
     db_exec(
         """
         INSERT INTO user_state (user_id, state, data_json, updated_at)
@@ -1945,10 +2093,17 @@ def get_state(user_id: int) -> Optional[Dict[str, Any]]:
             data = {}
     except Exception:
         data = {}
+    if data.get("token"):
+        try:
+            data["token"] = tc.dec(data["token"])
+        except tc.TokenCryptoError:
+            data["token"] = ""
     return {"state": row["state"] or "", "data": data}
 
 def cancel_flow(user_id: int, chat_id: int):
     clear_state(user_id)
+    if chat_id < 0:
+        return          # گروه/سوپرگروه: هیچ پیام و هیچ کیبوردی نباید در گروه ظاهر شود
     bot.send_message(chat_id, "✅ فرایند لغو شد.", reply_markup=main_menu_kb(user_id))
 
 # =========================
@@ -2245,6 +2400,86 @@ def track_study_member(chat_id: int, user):
     except Exception:
         pass
 
+def _memberships_by_user() -> dict:
+    """{user_id: [(chat_id, is_main), ...]} به ترتیب قدیمی‌ترین گروه اول."""
+    rows = db_exec(
+        """SELECT m.user_id, m.chat_id, COALESCE(m.is_main,0) AS is_main
+           FROM study_group_members m JOIN study_groups g ON g.chat_id = m.chat_id
+           ORDER BY g.added_at ASC, g.chat_id ASC""", fetchall=True) or []
+    out: dict = {}
+    for r in rows:
+        out.setdefault(int(r["user_id"]), []).append((int(r["chat_id"]), int(r["is_main"])))
+    return out
+
+def _pick_main(ms: list) -> Optional[int]:
+    if not ms:
+        return None
+    for cid, is_main in ms:
+        if is_main:
+            return cid
+    return ms[0][0]      # انتخاب نکرده: قدیمی‌ترین گروهش
+
+def user_main_group_id(user_id: int) -> Optional[int]:
+    """گروهی که سرزنش و گزارش‌کار شبانه‌ی این کاربر در آن ارسال می‌شود."""
+    return _pick_main(_memberships_by_user().get(int(user_id), []))
+
+def user_member_groups(user_id: int) -> list:
+    """گروه‌هایی که کاربر واقعاً عضوشان است (برخلاف user_study_groups که برای ادمین همه را برمی‌گرداند)."""
+    return db_exec(
+        """SELECT g.* FROM study_groups g JOIN study_group_members m ON m.chat_id = g.chat_id
+           WHERE m.user_id = ? ORDER BY g.added_at ASC, g.chat_id ASC""", (int(user_id),), fetchall=True) or []
+
+def set_user_main_group(user_id: int, chat_id: int) -> bool:
+    if not db_exec("SELECT 1 FROM study_group_members WHERE chat_id=? AND user_id=?", (chat_id, user_id), fetchone=True):
+        return False
+    db_exec("UPDATE study_group_members SET is_main=0 WHERE user_id=?", (user_id,))
+    db_exec("UPDATE study_group_members SET is_main=1 WHERE user_id=? AND chat_id=?", (user_id, chat_id))
+    return True
+
+def study_group_primary_member_ids(chat_id: int) -> set:
+    """اعضایی که گروه اصلی‌شان همین گروه است."""
+    return {uid for uid, ms in _memberships_by_user().items() if _pick_main(ms) == int(chat_id)}
+
+def _primary_ids_sql(chat_id: int) -> str:
+    ids = sorted(int(x) for x in study_group_primary_member_ids(chat_id))
+    return "(" + (",".join(str(i) for i in ids) if ids else "NULL") + ")"
+
+def my_group_text(uid: int) -> str:
+    groups = user_member_groups(uid)
+    if not groups:
+        return ("👥 <b>گروه من</b>\n\nهنوز عضو هیچ گروه مطالعاتی‌ای نیستی.\n"
+                "وقتی در گروهی که ادمین ثبت کرده عضو شوی یا پیام بدهی، اینجا نمایش داده می‌شود.")
+    main = user_main_group_id(uid)
+    lines = ["👥 <b>گروه من</b>\n"]
+    for g in groups:
+        cid = int(g["chat_id"])
+        lines.append(f"{'⭐' if cid == main else '▫️'} {html.escape(study_group_title(cid), quote=False)}")
+    if len(groups) > 1:
+        lines.append("\nتو عضو چند گروه هستی. سرزنش شبانه و گزارش‌کار فقط در <b>گروه اصلی (⭐)</b> برایت ارسال می‌شود. "
+                     "گروه اصلی را از دکمه‌های زیر انتخاب کن.")
+    return "\n".join(lines)
+
+def my_group_kb(uid: int):
+    groups = user_member_groups(uid)
+    if len(groups) < 2:
+        return None
+    main = user_main_group_id(uid)
+    kb = types.InlineKeyboardMarkup()
+    for g in groups:
+        cid = int(g["chat_id"])
+        kb.add(types.InlineKeyboardButton(f"{'⭐ ' if cid == main else ''}{study_group_title(cid)[:30]}", callback_data=f"mg:{cid}"))
+    return kb
+
+def user_groups_line(uid: int) -> str:
+    """یک خط برای پروفایل/کارت ادمین: گروه(ها) با ⭐ روی اصلی."""
+    groups = user_member_groups(uid)
+    if not groups:
+        return "—"
+    main = user_main_group_id(uid)
+    if len(groups) == 1:
+        return html.escape(study_group_title(int(groups[0]["chat_id"])), quote=False)
+    return "، ".join(("⭐" if int(g["chat_id"]) == main else "") + html.escape(study_group_title(int(g["chat_id"])), quote=False) for g in groups)
+
 def user_study_groups(user_id: int) -> list:
     """گروه‌هایی که کاربر عضوشان است (ادمین‌ها همه‌ی گروه‌ها را می‌بینند)."""
     if is_admin(user_id):
@@ -2303,12 +2538,110 @@ def refresh_all_study_group_members():
 # =========================
 
 REPORT_STEP_ORDER = [
-    ("study_hours", "⏰ تعداد ساعت مطالعه را بفرست. مثال: 4.5"),
-    ("tests_count", "📝 تعداد تست را بفرست.\nاگر نمی‌خواهی در رنکینگ تست نمایش داده شوی، گزینه «🙈 دوست ندارم» را بزن."),
-    ("pages_count", "📖 تعداد صفحات مطالعه را بفرست.\nاگر نمی‌خواهی در رنکینگ صفحات نمایش داده شوی، گزینه «🙈 دوست ندارم» را بزن."),
-    ("subjects", "📚 درس‌هایی که کار کردی را بنویس. مثال: زیست، فیزیولوژی\n\nاگر نداری فقط یک خط تیره بفرست."),
-    ("notes", "💬 توضیح اضافه اگر داری بفرست. اگر نداری یک خط تیره بفرست."),
+    ("study_hours", "⏰ <b>چند ساعت مطالعه کردی؟</b>\nیکی از دکمه‌ها را بزن یا بنویس (مثال: 4.5 یا 4:30 یا ۹۰ دقیقه)"),
+    ("tests_count", "📝 <b>چند تست زدی؟</b>\nدکمه بزن یا عدد بنویس.\nاگر نمی‌خواهی در رنکینگ تست نمایش داده شوی «🙈 دوست ندارم» را بزن."),
+    ("pages_count", "📖 <b>چند صفحه خواندی؟</b>\nدکمه بزن یا عدد بنویس.\nاگر نمی‌خواهی در رنکینگ صفحات نمایش داده شوی «🙈 دوست ندارم» را بزن."),
+    ("subjects", "📚 <b>چه درس‌هایی کار کردی؟</b>\nاز درس‌های همیشگی‌ات انتخاب کن (می‌توانی چند تا بزنی و در آخر «✅ تمام») یا خودت بنویس. مثال: زیست، فیزیولوژی"),
+    ("notes", "💬 <b>توضیح اضافه داری؟</b> بنویس، یا «⏭ ندارم» را بزن."),
 ]
+
+_B_STEPS = "📝 قدم‌به‌قدم"
+_B_REPEAT = "🔁 مثل آخرین گزارش"
+_B_CONFIRM = "✅ ثبت گزارش"
+_B_EDIT = "✏️ اصلاح مرحله‌ای"
+_B_BACK = "↩️ مرحله قبل"
+_B_KEEP = "✅ همان قبلی"
+_B_HIDE = "🙈 دوست ندارم"
+_B_NOSUBJ = "⏭ بدون درس"
+_B_DONE = "✅ تمام"
+_B_NONOTE = "⏭ ندارم"
+
+_HOURS_PRESETS = [["۱", "۲", "۳", "۴"], ["۵", "۶", "۷", "۸"], ["۰٫۵", "۱٫۵", "۲٫۵", "۳٫۵"]]
+_TESTS_PRESETS = [["۰", "۱۰", "۲۰", "۳۰"], ["۵۰", "۷۵", "۱۰۰", "۱۵۰"]]
+_PAGES_PRESETS = [["۰", "۵", "۱۰", "۲۰"], ["۳۰", "۵۰", "۷۵", "۱۰۰"]]
+
+def recent_subjects(uid: int, limit: int = 6) -> List[str]:
+    """درس‌هایی که کاربر بیشتر در گزارش‌های اخیرش نوشته (برای دکمه‌های انتخاب سریع)."""
+    rows = db_exec("SELECT subjects FROM reports WHERE user_id=? AND subjects<>'' ORDER BY report_date DESC LIMIT 40",
+                   (uid,), fetchall=True) or []
+    cnt: Dict[str, int] = {}
+    for r in rows:
+        for part in re.split(r"[،,;\n/]|\s+و\s+", str(r["subjects"] or "")):
+            part = part.strip()
+            if 1 < len(part) <= 24:
+                cnt[part] = cnt.get(part, 0) + 1
+    return [k for k, _ in sorted(cnt.items(), key=lambda kv: -kv[1])][:limit]
+
+def _fmt_report_summary(data: dict) -> str:
+    h = float(data.get("study_hours") or 0)
+    t = "🙈 مخفی" if int(data.get("hide_tests", 0)) else fmt_num(data.get("tests_count", 0))
+    p = "🙈 مخفی" if int(data.get("hide_pages", 0)) else fmt_num(data.get("pages_count", 0))
+    return (f"📚 مطالعه: <b>{fmt_num(h)}</b> ساعت\n"
+            f"📝 تست: <b>{t}</b>\n"
+            f"📖 صفحات: <b>{p}</b>\n"
+            f"📌 درس‌ها: <b>{html.escape(str(data.get('subjects') or '—')[:300])}</b>\n"
+            f"💬 توضیح: <b>{html.escape(str(data.get('notes') or '—')[:300])}</b>")
+
+def _report_start_kb(data: dict):
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    kb.row(_B_STEPS)
+    if data.get("last_available"):
+        kb.row(_B_REPEAT)
+    kb.row("لغو")
+    return kb
+
+def _report_start_text(data: dict) -> str:
+    rj = to_jalali_str(data["report_date"])
+    edit = data.get("mode") == "edit"
+    head = f"📝 {'ویرایش' if edit else 'ثبت'} گزارش <b>{rj}</b>\n\n"
+    if edit:
+        head += "گزارش فعلی:\n" + _fmt_report_summary(data) + "\n\n"
+    return (head +
+        "هر طوری راحتی وارد کن:\n"
+        "⚡️ <b>یکجا بنویس</b> (هوشمند)، مثلاً:\n"
+        "<code>4.5 ساعت، 60 تست، 30 صفحه، زیست و فیزیولوژی</code>\n"
+        "یا کوتاه: <code>4.5 60 30 زیست</code> (ساعت، تست، صفحه، درس)\n"
+        "با «توضیح: ...» هم می‌توانی توضیح اضافه کنی.\n\n"
+        "👇 یا دکمه‌ی «قدم‌به‌قدم» را بزن؛ آنجا همه‌چیز با دکمه‌ی آماده انتخاب می‌شود."
+        + ("\n🔁 «مثل آخرین گزارش» مقادیر آخرین گزارشت را پر می‌کند." if data.get("last_available") else ""))
+
+def _report_step_kb(key: str, data: dict, uid: int):
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    if key == "study_hours":
+        for row in _HOURS_PRESETS: kb.row(*row)
+    elif key == "tests_count":
+        for row in _TESTS_PRESETS: kb.row(*row)
+        kb.row(_B_HIDE)
+    elif key == "pages_count":
+        for row in _PAGES_PRESETS: kb.row(*row)
+        kb.row(_B_HIDE)
+    elif key == "subjects":
+        subs = recent_subjects(int(data.get('target_user_id') or uid))
+        for i in range(0, len(subs), 2): kb.row(*subs[i:i + 2])
+        kb.row(_B_DONE, _B_NOSUBJ)
+    elif key == "notes":
+        kb.row(_B_NONOTE)
+    if data.get("prefill"):
+        kb.row(_B_KEEP)
+    kb.row(_B_BACK, "لغو")
+    return kb
+
+def _report_ask_step(chat_id: int, uid: int, data: dict, reply_to=None):
+    key, prompt = REPORT_STEP_ORDER[int(data.get("step_index", 0))]
+    hint = ""
+    if data.get("prefill"):
+        cur = data.get(key, "")
+        if key in ("tests_count",) and int(data.get("hide_tests", 0)): cur = "🙈 مخفی"
+        if key in ("pages_count",) and int(data.get("hide_pages", 0)): cur = "🙈 مخفی"
+        hint = f"\n\nمقدار فعلی: <b>{html.escape(fmt_num(cur) if key in ('study_hours','tests_count','pages_count') and cur != '🙈 مخفی' else str(cur or '—')[:300])}</b>"
+    if key == "subjects" and data.get("subj_pick"):
+        hint += f"\n\n✔️ انتخاب‌شده: <b>{html.escape('، '.join(data['subj_pick']))}</b>"
+    txt = prompt + hint
+    kb = _report_step_kb(key, data, uid)
+    if reply_to is not None:
+        bot.reply_to(reply_to, txt, reply_markup=kb)
+    else:
+        bot.send_message(chat_id, txt, reply_markup=kb)
 
 def start_daily_report_flow(message, *, target_user_id: Optional[int] = None, report_date: Optional[str] = None):
     """شروع جریان گزارش با تاریخ مشخص"""
@@ -2325,11 +2658,12 @@ def start_daily_report_flow(message, *, target_user_id: Optional[int] = None, re
 
     uid = target_user_id or message.from_user.id
     rdate = report_date or today_str()
-    rdate_jalali = to_jalali_str(rdate)
 
     existing = get_report(uid, rdate)
+    last = None if existing else get_last_report(uid)
     data = {
         "mode": "edit" if existing else "create",
+        "phase": "start",
         "target_user_id": uid,
         "report_date": rdate,
         "step_index": 0,
@@ -2340,122 +2674,160 @@ def start_daily_report_flow(message, *, target_user_id: Optional[int] = None, re
         "notes": existing["notes"] if existing else "",
         "hide_tests": int(existing["hide_tests"] or 0) if existing else 0,
         "hide_pages": int(existing["hide_pages"] or 0) if existing else 0,
+        "prefill": bool(existing),
+        "last_available": bool(last),
     }
-    
+    if last:
+        data["last"] = {"study_hours": float(last["study_hours"] or 0), "tests_count": int(last["tests_count"] or 0),
+                        "pages_count": int(last["pages_count"] or 0), "subjects": last["subjects"] or ""}
     set_state(message.from_user.id, "report_flow", data)
-    
+    bot.send_message(message.chat.id, _report_start_text(data), reply_markup=_report_start_kb(data))
+
+def _report_go_confirm(message, data: dict, extra: str = ""):
+    data["phase"] = "confirm"
+    set_state(message.from_user.id, "report_flow", data)
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    kb.row("🙈 دوست ندارم")
-    kb.row("لغو")
-    
-    title = "ویرایش" if existing else "ثبت"
-    prefix = f"📝 فرایند {title} گزارش برای <b>{rdate_jalali}</b> شروع شد.\n\n"
-    if existing:
-        prefix = f"📝 ویرایش گزارش <b>{rdate_jalali}</b>\n\n"
-    
+    kb.row(_B_CONFIRM)
+    kb.row(_B_EDIT, "لغو")
+    bot.send_message(message.chat.id,
+                     f"{extra}🧾 گزارش <b>{to_jalali_str(data['report_date'])}</b> این‌طور ثبت می‌شود:\n\n"
+                     + _fmt_report_summary(data) + "\n\nدرست است؟", reply_markup=kb)
+
+def _report_go_steps(message, data: dict, index: int):
+    data["phase"] = "steps"
+    data["step_index"] = index
+    set_state(message.from_user.id, "report_flow", data)
+    _report_ask_step(message.chat.id, message.from_user.id, data)
+
+def _report_save_and_finish(message, data: dict) -> bool:
+    target_user_id = int(data["target_user_id"])
+    report_date = data["report_date"]
+    save_report(
+        target_user_id,
+        report_date,
+        float(data.get("study_hours", 0)),
+        int(data.get("tests_count", 0)),
+        int(data.get("pages_count", 0)),
+        str(data.get("subjects", "")),
+        str(data.get("notes", "")),
+        editor_id=message.from_user.id,
+        hide_tests=int(data.get("hide_tests", 0)),
+        hide_pages=int(data.get("hide_pages", 0)),
+    )
+    clear_state(message.from_user.id)
+
+    current_streak = calc_streak(target_user_id)
+    month = monthly_aggregate(target_user_id)
+    rdate_jalali = to_jalali_str(report_date)
+    today_ag = period_aggregate(target_user_id, report_date, report_date)
+
     bot.send_message(
         message.chat.id,
-        prefix + REPORT_STEP_ORDER[0][1] + "\n\nبرای لغو: /cancel",
-        reply_markup=kb,
+        (
+            f"✅ گزارش برای <b>{rdate_jalali}</b> ثبت شد.\n\n"
+            f"📚 مطالعه: <b>{fmt_num(data.get('study_hours', 0))}</b> ساعت\n"
+            f"📝 تست: <b>{fmt_num(data.get('tests_count', 0))}</b>\n"
+            f"📖 صفحات: <b>{fmt_num(data.get('pages_count', 0))}</b>\n"
+            f"📌 درس‌ها: <b>{html.escape(str(data.get('subjects') or '—')[:600])}</b>\n"
+            f"💬 توضیح: <b>{html.escape(str(data.get('notes') or '—')[:1500])}</b>\n\n"
+            f"📊 <b>آمار روزانه {rdate_jalali}:</b>\n"
+            f"📚 مجموع مطالعه: <b>{fmt_num(today_ag['study_hours'])}</b> ساعت\n"
+            f"📝 مجموع تست: <b>{today_ag['tests_count']}</b>\n"
+            f"📖 مجموع صفحات: <b>{today_ag['pages_count']}</b>\n\n"
+            f"🔥 استریک فعلی: <b>{current_streak}</b> روز\n"
+            f"📅 این ماه: <b>{fmt_num(month['study_hours'])}</b> ساعت / <b>{month['tests_count']}</b> تست"
+        ),
+        reply_markup=main_menu_kb(message.from_user.id),
     )
+    return True
 
 def handle_report_flow(message, st: Dict[str, Any]) -> bool:
-    # ⛔ بررسی مجدد گروه
+    # گزارش فقط در چت خصوصی است. پیام گروه هرگز نباید این جریان را لغو کند یا چیزی در گروه بفرستد
     if message.chat.type in ("group", "supergroup"):
-        cancel_flow(message.from_user.id, message.chat.id)
-        bot.reply_to(
-            message,
-            "⛔ ثبت گزارش <b>فقط در چت خصوصی</b> با ربات کار می‌کند.\n\n"
-            "جریان ثبت گزارش لغو شد. لطفاً در چت خصوصی دوباره تلاش کنید."
-        )
-        return True
-    
+        return False
+
+    uid = message.from_user.id
     data = st["data"] or {}
-    step_index = int(data.get("step_index", 0))
-    
-    if step_index >= len(REPORT_STEP_ORDER):
-        target_user_id = int(data["target_user_id"])
-        report_date = data["report_date"]
-        
-        save_report(
-            target_user_id,
-            report_date,
-            float(data.get("study_hours", 0)),
-            int(data.get("tests_count", 0)),
-            int(data.get("pages_count", 0)),
-            str(data.get("subjects", "")),
-            str(data.get("notes", "")),
-            editor_id=message.from_user.id,
-            hide_tests=int(data.get("hide_tests", 0)),
-            hide_pages=int(data.get("hide_pages", 0)),
-        )
-        
-        clear_state(message.from_user.id)
-        
-        current_streak = calc_streak(target_user_id)
-        month = monthly_aggregate(target_user_id)
-        rdate_jalali = to_jalali_str(report_date)
-        
-        # نمایش آمار روزانه (همیشه کل ساعت و تست و صفحه را نشان می‌دهد، بدون توجه به hide)
-        today_ag = period_aggregate(target_user_id, report_date, report_date)
-        
-        bot.send_message(
-            message.chat.id,
-            (
-                f"✅ گزارش برای <b>{rdate_jalali}</b> ثبت شد.\n\n"
-                f"📚 مطالعه: <b>{fmt_num(data.get('study_hours', 0))}</b> ساعت\n"
-                f"📝 تست: <b>{fmt_num(data.get('tests_count', 0))}</b>\n"
-                f"📖 صفحات: <b>{fmt_num(data.get('pages_count', 0))}</b>\n"
-                f"📌 درس‌ها: <b>{html.escape(str(data.get('subjects') or '—')[:600])}</b>\n"
-                f"💬 توضیح: <b>{html.escape(str(data.get('notes') or '—')[:1500])}</b>\n\n"
-                f"📊 <b>آمار روزانه {rdate_jalali}:</b>\n"
-                f"📚 مجموع مطالعه: <b>{fmt_num(today_ag['study_hours'])}</b> ساعت\n"
-                f"📝 مجموع تست: <b>{today_ag['tests_count']}</b>\n"
-                f"📖 مجموع صفحات: <b>{today_ag['pages_count']}</b>\n\n"
-                f"🔥 استریک فعلی: <b>{current_streak}</b> روز\n"
-                f"📅 این ماه: <b>{fmt_num(month['study_hours'])}</b> ساعت / <b>{month['tests_count']}</b> تست"
-            ),
-            reply_markup=main_menu_kb(message.from_user.id),
-        )
+    text = normalize_text(message.text or "")
+    phase = data.get("phase") or "steps"          # حالت‌های قدیمیِ ذخیره‌شده = مرحله‌ای
+
+    # ---------- فاز شروع: یکجا / قدم‌به‌قدم / مثل آخرین ----------
+    if phase == "start":
+        if text == _B_STEPS:
+            _report_go_steps(message, data, 0); return True
+        if text == _B_REPEAT and data.get("last"):
+            data.update(data["last"]); data["notes"] = ""; data["hide_tests"] = 0; data["hide_pages"] = 0
+            data["prefill"] = True
+            _report_go_confirm(message, data, "🔁 مقادیر آخرین گزارشت پر شد.\n\n"); return True
+        parsed = report_input.parse_report_text(text)
+        if not parsed:
+            bot.reply_to(message, "🤔 نفهمیدم. مثلاً بنویس:\n<code>4.5 ساعت، 60 تست، 30 صفحه، زیست</code>\n"
+                                  "یا فقط ساعت را بفرست (مثل 4.5) تا قدم‌به‌قدم ادامه بدهیم، یا «📝 قدم‌به‌قدم» را بزن.",
+                         reply_markup=_report_start_kb(data))
+            return True
+        if parsed.get("_errors") and not any(k in parsed for k in ("study_hours", "tests_count", "pages_count")):
+            bot.reply_to(message, "❌ " + "\n".join(parsed["_errors"]), reply_markup=_report_start_kb(data)); return True
+        only_number = bool(re.fullmatch(r"[\d۰-۹٠-٩.٫,:]+", text))
+        if only_number and set(parsed) <= {"study_hours"}:        # فقط یک عدد = ساعت؛ ادامه‌ی مرحله‌ای (مثل قبل)
+            data["study_hours"] = float(parsed["study_hours"]); data["prefill"] = data.get("prefill", False)
+            _report_go_steps(message, data, 1); return True
+        for k in ("study_hours", "tests_count", "pages_count", "subjects", "notes"):
+            if k in parsed:
+                data[k] = parsed[k]
+        if "tests_count" in parsed: data["hide_tests"] = 0
+        if "pages_count" in parsed: data["hide_pages"] = 0
+        warn = ("⚠️ " + " ".join(parsed.get("_errors", [])) + "\n\n") if parsed.get("_errors") else ""
+        if "study_hours" not in parsed:                           # ساعت فهمیده نشد: فقط ساعت را می‌پرسیم
+            data["prefill"] = True
+            bot.send_message(message.chat.id, warn + "✅ بقیه را فهمیدم؛ فقط ساعت مطالعه مانده.")
+            _report_go_steps(message, data, 0); return True
+        _report_go_confirm(message, data, warn); return True
+
+    # ---------- فاز تأیید ----------
+    if phase == "confirm":
+        if text == _B_CONFIRM:
+            return _report_save_and_finish(message, data)
+        if text == _B_EDIT:
+            data["prefill"] = True
+            _report_go_steps(message, data, 0); return True
+        bot.reply_to(message, "یکی از دکمه‌های پایین را بزن: «✅ ثبت گزارش» یا «✏️ اصلاح مرحله‌ای».")
         return True
 
+    # ---------- فاز مرحله‌ای ----------
+    step_index = int(data.get("step_index", 0))
+    if step_index >= len(REPORT_STEP_ORDER):
+        return _report_save_and_finish(message, data)
     key, prompt = REPORT_STEP_ORDER[step_index]
-    text = normalize_text(message.text or "")
 
-    if text == "🙈 دوست ندارم":
+    if text == _B_BACK:
+        if step_index == 0:
+            data["phase"] = "start"
+            set_state(uid, "report_flow", data)
+            bot.send_message(message.chat.id, _report_start_text(data), reply_markup=_report_start_kb(data))
+        else:
+            data.pop("subj_pick", None)
+            _report_go_steps(message, data, step_index - 1)
+        return True
+
+    advance = True
+    if text == _B_KEEP and data.get("prefill"):
+        pass                                                      # مقدار قبلی می‌ماند
+    elif text == _B_HIDE:
         if key == "tests_count":
-            data["hide_tests"] = 1
-            data["tests_count"] = 0
+            data["hide_tests"] = 1; data["tests_count"] = 0
             bot.reply_to(message, "✅ تست‌های شما در رنکینگ نمایش داده نمی‌شود.")
         elif key == "pages_count":
-            data["hide_pages"] = 1
-            data["pages_count"] = 0
+            data["hide_pages"] = 1; data["pages_count"] = 0
             bot.reply_to(message, "✅ صفحات شما در رنکینگ نمایش داده نمی‌شود.")
         else:
             bot.reply_to(message, "❌ این گزینه فقط برای تست و صفحات معتبر است.")
             return True
-        
-        step_index += 1
-        data["step_index"] = step_index
-        set_state(message.from_user.id, "report_flow", data)
-        
-        if step_index < len(REPORT_STEP_ORDER):
-            next_key, next_prompt = REPORT_STEP_ORDER[step_index]
-            kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
-            if next_key in ("tests_count", "pages_count"):
-                kb.row("🙈 دوست ندارم")
-            kb.row("لغو")
-            bot.reply_to(message, next_prompt, reply_markup=kb)
-        else:
-            return handle_report_flow(message, {"data": data})
-        return True
-
-    if key == "study_hours":
-        val = safe_float(text.replace("٫", "."), None)
-        if val is None or not (0 <= val <= 24):     # nan و inf هم رد می‌شوند
-            bot.reply_to(message, "❌ عددی بین ۰ تا ۲۴ بفرست. مثال: 3.5")
+    elif key == "study_hours":
+        val = report_input.parse_hours(text)
+        if val is None or not (0 <= val <= 24):
+            bot.reply_to(message, "❌ عددی بین ۰ تا ۲۴ بفرست. مثال: 3.5 یا 3:30 یا ۹۰ دقیقه")
             return True
-        data[key] = float(val)
+        data[key] = round(float(val), 2)
     elif key in ("tests_count", "pages_count"):
         val = safe_int(text, None)
         if val is None or val < 0 or val > 100000:
@@ -2463,31 +2835,34 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
             return True
         data[key] = int(val)
         data["hide_tests" if key == "tests_count" else "hide_pages"] = 0
-    else:
-        if text != "-":
-            data[key] = text
-        elif data.get("mode") != "edit":
+    elif key == "subjects":
+        recents = recent_subjects(int(data.get('target_user_id') or uid))
+        if text in recents:                                       # انتخاب سریع؛ چندتایی
+            pick = data.get("subj_pick") or []
+            if text not in pick: pick.append(text)
+            data["subj_pick"] = pick
+            set_state(uid, "report_flow", data)
+            bot.reply_to(message, f"➕ {html.escape(text)} اضافه شد.\nانتخاب‌شده: <b>{html.escape('، '.join(pick))}</b>\n"
+                                  "درس دیگری هم هست؟ بزن، یا «✅ تمام».", reply_markup=_report_step_kb(key, data, uid))
+            return True
+        if text == _B_DONE:
+            data[key] = "، ".join(data.get("subj_pick") or []) or data.get(key, "")
+        elif text == _B_NOSUBJ or text == "-":
             data[key] = ""
+        else:
+            data[key] = text[:300]
+        data.pop("subj_pick", None)
+    else:  # notes
+        data[key] = "" if text in ("-", _B_NONOTE) else text[:1500]
 
     step_index += 1
+    if step_index >= len(REPORT_STEP_ORDER):
+        return _report_save_and_finish(message, data)
     data["step_index"] = step_index
-    set_state(message.from_user.id, "report_flow", data)
-
-    if step_index < len(REPORT_STEP_ORDER):
-        next_key, next_prompt = REPORT_STEP_ORDER[step_index]
-        current_val = data.get(next_key, "")
-        hint = ""
-        if st["data"].get("mode") == "edit":
-            hint = f"\n\nمقدار فعلی: <b>{html.escape(str(current_val)[:1500]) if current_val != '' else '—'}</b>\nبرای نگه داشتن مقدار قبلی، همان مقدار قبلی را بفرست یا برای متن‌ها «-» بفرست."
-        kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        if next_key in ("tests_count", "pages_count"):
-            kb.row("🙈 دوست ندارم")
-        kb.row("لغو")
-        bot.reply_to(message, next_prompt + hint, reply_markup=kb)
-    else:
-        return handle_report_flow(message, {"data": data})
-
+    set_state(uid, "report_flow", data)
+    _report_ask_step(message.chat.id, uid, data, reply_to=message)
     return True
+
 
 # =========================
 # جریان‌های مدیریتی ادمین
@@ -2662,38 +3037,53 @@ def restore_test_backup(data: List[Dict]) -> int:
 
 ADMIN_GUIDE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "admin_guide.html")
 
-def send_admin_guide(chat_id: int):
-    """راهنمای کامل ادمین (فایل HTML) را می‌فرستد و روش باز کردنش در هر دستگاه را می‌گوید."""
+GUIDE_OPEN_TEXT = (
+    "🧭 <b>چطور فایل راهنما را باز کنم؟</b>\n\n"
+    "📱 <b>اندروید</b>\n"
+    "روی فایل بزن و دانلودش کن، دوباره روی آن بزن و در پنجره‌ی «Open with / باز کردن با» "
+    "<b>Chrome</b> (یا هر مرورگر دیگر) را انتخاب کن. از ⋮ بالای فایل هم می‌شود «Open in browser» را زد.\n\n"
+    "🍎 <b>آیفون و آیپد</b>\n"
+    "روی فایل بزن، دکمه‌ی اشتراک‌گذاری (مربع با فلش) را بزن و <b>Save to Files</b> را انتخاب کن. "
+    "بعد برنامه‌ی <b>Files</b> را باز کن و روی فایل بزن، یا از Share گزینه‌ی <b>Safari</b> را انتخاب کن.\n\n"
+    "💻 <b>ویندوز</b>\n"
+    "فایل را دانلود کن و دوبار کلیک کن. با Chrome، Edge یا Firefox باز می‌شود. "
+    "اگر با برنامه‌ی دیگری (مثل Notepad) باز شد، راست‌کلیک ← Open with ← مرورگر.\n\n"
+    "🖥 <b>مک</b>\n"
+    "دوبار کلیک کن تا در Safari باز شود، یا راست‌کلیک ← Open With ← Chrome.\n\n"
+    "🐧 <b>لینوکس</b>\n"
+    "دوبار کلیک کن یا در ترمینال بزن: <code>xdg-open Guide.html</code>\n\n"
+    "💡 <b>نکته‌ها</b>\n"
+    "• فایل را با ویرایشگر متن باز نکن؛ کد خام می‌بینی.\n"
+    "• فونت زیبا با اینترنت لود می‌شود، ولی بدون اینترنت هم کامل خوانده می‌شود.\n"
+    "• فایل را ذخیره کن تا هر وقت خواستی دوباره بازش کنی."
+)
+
+def _send_guide_file(chat_id: int, path: str, visible_name: str, caption: str):
     try:
-        with open(ADMIN_GUIDE_PATH, "rb") as f:
-            bot.send_document(
-                chat_id, f, visible_file_name="Admin-Guide.html",
-                caption="📖 <b>راهنمای کامل ادمین</b>\n\nفایل را دانلود کن و با <b>مرورگر</b> باز کن (راهنمای هر دستگاه در پیام بعد).",
-            )
+        with open(path, "rb") as f:
+            bot.send_document(chat_id, f, visible_file_name=visible_name, caption=caption, parse_mode="HTML")
     except Exception as e:
         bot.send_message(chat_id, user_error(e, "فایل راهنما در دسترس نیست."))
         return
-    bot.send_message(
-        chat_id,
-        "🧭 <b>چطور فایل راهنما را باز کنم؟</b>\n\n"
-        "📱 <b>اندروید</b>\n"
-        "روی فایل بزن و دانلودش کن، دوباره روی آن بزن و در پنجره‌ی «Open with / باز کردن با» "
-        "<b>Chrome</b> (یا هر مرورگر دیگر) را انتخاب کن. از ⋮ بالای فایل هم می‌شود «Open in browser» را زد.\n\n"
-        "🍎 <b>آیفون و آیپد</b>\n"
-        "روی فایل بزن، دکمه‌ی اشتراک‌گذاری (مربع با فلش) را بزن و <b>Save to Files</b> را انتخاب کن. "
-        "بعد برنامه‌ی <b>Files</b> را باز کن و روی فایل بزن، یا از Share گزینه‌ی <b>Safari</b> را انتخاب کن.\n\n"
-        "💻 <b>ویندوز</b>\n"
-        "فایل را دانلود کن و دوبار کلیک کن. با Chrome، Edge یا Firefox باز می‌شود. "
-        "اگر با برنامه‌ی دیگری (مثل Notepad) باز شد، راست‌کلیک ← Open with ← مرورگر.\n\n"
-        "🖥 <b>مک</b>\n"
-        "دوبار کلیک کن تا در Safari باز شود، یا راست‌کلیک ← Open With ← Chrome.\n\n"
-        "🐧 <b>لینوکس</b>\n"
-        "دوبار کلیک کن یا در ترمینال بزن: <code>xdg-open Admin-Guide.html</code>\n\n"
-        "💡 <b>نکته‌ها</b>\n"
-        "• فایل را با ویرایشگر متن باز نکن؛ کد خام می‌بینی.\n"
-        "• فونت زیبا با اینترنت لود می‌شود، ولی بدون اینترنت هم کامل خوانده می‌شود.\n"
-        "• فایل را ذخیره کن تا هر وقت خواستی دوباره بازش کنی.",
-    )
+    bot.send_message(chat_id, GUIDE_OPEN_TEXT, parse_mode="HTML")
+
+def send_admin_guide(chat_id: int):
+    """راهنمای کامل ادمین (فایل HTML) را می‌فرستد و روش باز کردنش در هر دستگاه را می‌گوید."""
+    _send_guide_file(chat_id, ADMIN_GUIDE_PATH, "Admin-Guide.html",
+                     "📖 <b>راهنمای کامل ادمین</b>\n\nفایل را دانلود کن و با <b>مرورگر</b> باز کن (راهنمای هر دستگاه در پیام بعد).")
+
+_DOCS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
+
+def send_user_guide(chat_id: int):
+    """راهنمای کاربر (فایل HTML)؛ نسخه‌ی مادر یا فرزند."""
+    name = "user_guide_child.html" if IS_CHILD_BOT else "user_guide.html"
+    _send_guide_file(chat_id, os.path.join(_DOCS_DIR, name), "Study-Bot-Guide.html",
+                     "📖 <b>راهنمای کامل ربات مطالعه</b>\n\nفایل را دانلود کن و با <b>مرورگر</b> باز کن (راهنمای هر دستگاه در پیام بعد).")
+
+def user_guide_kb():
+    kb = types.InlineKeyboardMarkup()
+    kb.add(types.InlineKeyboardButton("📄 دریافت راهنمای کامل (فایل HTML)", callback_data="ug:file"))
+    return kb
 
 def reset_bot():
     tables = [
@@ -3034,6 +3424,9 @@ def show_my_stats(message):
         lines.append("")
         lines.append("🎯 <b>پیشرفت اهداف ماهانه:</b>")
         lines.extend(goal_lines)
+    else:
+        lines.append("")
+        lines.append("🎯 هدف ماهانه‌ای تنظیم نشده. از «⚙️ تنظیمات ← 🎯 تنظیم هدف ماهانه» تعیینش کن تا پیشرفتش همین‌جا نشان داده شود.")
 
     # خلاصه‌ی کل عملکرد + دکمه‌ی گزارش کامل PDF
     kb = None
@@ -3098,6 +3491,16 @@ def toggle_reminders(message):
     db_exec("UPDATE users SET reminders_enabled=? WHERE user_id=?", (new_val, uid))
     bot.send_message(message.chat.id, f"✅ یادآوری‌ها {'روشن' if new_val else 'خاموش'} شد.", reply_markup=main_menu_kb(uid))
 
+def toggle_id_in_ranking(message):
+    uid = message.from_user.id
+    new_val = 0 if wants_id_in_ranking(uid) else 1
+    db_exec("UPDATE users SET show_id_in_ranking=? WHERE user_id=?", (new_val, uid))
+    if new_val:
+        txt = "✅ از این به بعد @یوزرنیمت کنار اسمت در رتبه‌بندی‌ها نمایش داده می‌شود."
+    else:
+        txt = "🙈 آیدی‌ات در رتبه‌بندی‌ها پنهان شد؛ فقط اسمت نمایش داده می‌شود."
+    bot.send_message(message.chat.id, txt, reply_markup=settings_kb())
+
 def show_users_list(message):
     rows = db_exec(
         """
@@ -3112,12 +3515,21 @@ def show_users_list(message):
     lines = ["👥 کاربران اخیر:\n"]
     for r in rows:
         lines.append(
-            f"• <code>{r['user_id']}</code> — {user_display_html(r)}"
+            f"• <code>{r['user_id']}</code> — {user_admin_link(r)}"
             f" | دسترسی: {access_label(int(r['user_id']))}"
             f" | بن: {'بله' if int(r['is_banned'] or 0) == 1 else 'خیر'}"
-            f" | گروه: {html.escape(r['group_name'] or '—', quote=False)}"
         )
-    bot.send_message(message.chat.id, "\n".join(lines), reply_markup=admin_users_kb())
+    # محدودیت ۴۰۹۶ کاراکتر تلگرام: لیست را تکه‌تکه می‌فرستیم
+    chunks, cur = [], lines[0]
+    for ln in lines[1:]:
+        if len(cur) + len(ln) + 1 > 3500:
+            chunks.append(cur); cur = ln
+        else:
+            cur += "\n" + ln
+    chunks.append(cur)
+    for i, ch in enumerate(chunks):
+        bot.send_message(message.chat.id, ch, reply_markup=admin_users_kb() if i == len(chunks) - 1 else None,
+                         disable_web_page_preview=True)
 
 def show_global_stats(message):
     users_count = db_exec("SELECT COUNT(*) AS c FROM users", fetchone=True)["c"]
@@ -3235,40 +3647,157 @@ def scope_label_line(chat_id: Optional[int]) -> str:
         return "🌍 محدوده: کل ربات"
     return f"👥 محدوده: هم‌گروهی‌های «{html.escape(study_group_title(chat_id), quote=False)}»"
 
-def leaderboard_text(kind: str, period: str = "month", chat_id: Optional[int] = None) -> str:
+# ---------- قالب نمایشی رتبه‌بندی‌ها (v24.12.2) ----------
+# تلگرام: حداکثر ۴۰۹۶ نویسه و ۱۰۰ entity (هر <b>/<i>/<blockquote> یک entity است) → در ردیف‌های پایین بولد نمی‌گذاریم.
+_JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+                  "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
+_RANK_MEDALS = ["🥇", "🥈", "🥉"]
+_RANK_RULE = "┈┈┈┈┈┈┈┈┈┈┈┈"
+_RANK_QUOTES = [
+    "هر روز یک قدم؛ رتبه‌ها فقط نتیجهٔ همین قدم‌هاست.",
+    "ثبات از استعداد مهم‌تر است.",
+    "امروز بهتر از دیروز؛ همین کافیست.",
+    "جدول عوض می‌شود، فقط ادامه بده.",
+    "کوچک‌ترین پیشرفت هم پیشرفت است.",
+]
+
+def _jalali_month_label(d: Optional[date] = None) -> str:
+    try:
+        d = d or today()
+        jy, jm, _jd = (int(x) for x in to_jalali(d).split("-"))
+        return f"{_JALALI_MONTHS[jm - 1]} {_fa_num(jy)}"
+    except Exception:
+        return ""
+
+def _rank_bar(value: float, top: float, width: int = 8) -> str:
+    """نوار پیشرفت نسبت به نفر اول؛ مثل ▰▰▰▰▱▱▱▱"""
+    try:
+        if top <= 0:
+            return "▱" * width
+        filled = max(1, min(width, int(round(float(value) / float(top) * width)))) if value > 0 else 0
+        return "▰" * filled + "▱" * (width - filled)
+    except Exception:
+        return ""
+
+def _rank_pos(idx: int) -> str:
+    return _RANK_MEDALS[idx - 1] if idx <= 3 else f"{_fa_num(idx)}."
+
+def _rank_fmt_value(kind: str, v: float) -> str:
     if kind == "hours":
-        rows = leaderboard_by_sum("study_hours", period=period, chat_id=chat_id)
-        title = f"🏆 رتبه‌بندی {'امروز' if period == 'today' else 'ماهانه'} بر اساس ساعت مطالعه"
-        formatter = lambda r: f"📚 {fmt_num(r['total'])} ساعت"
-    elif kind == "tests":
-        rows = leaderboard_by_sum("tests_count", period=period, chat_id=chat_id)
-        title = f"🏆 رتبه‌بندی {'امروز' if period == 'today' else 'ماهانه'} بر اساس تست"
-        formatter = lambda r: f"📝 {int(r['total'])} تست"
-    elif kind == "pages":
-        rows = leaderboard_by_sum("pages_count", period=period, chat_id=chat_id)
-        title = f"🏆 رتبه‌بندی {'امروز' if period == 'today' else 'ماهانه'} بر اساس صفحات"
-        formatter = lambda r: f"📖 {int(r['total'])} صفحه"
-    elif kind == "daily":
-        return daily_leaderboard_text(chat_id=chat_id)
-    else:
-        rows = leaderboard_streak(chat_id=chat_id)
-        title = "🔥 رتبه‌بندی بر اساس استریک"
-        formatter = lambda item: f"🔥 {item[1]} روز"
+        return _fmt_hours_fa(v)
+    unit = {"tests": "تست", "pages": "صفحه", "streak": "روز"}.get(kind, "")
+    return f"{_fa_num(int(round(v)))} {unit}".strip()
 
-    lines = [title, scope_label_line(chat_id), ""]
-    if not rows:
-        lines.append("فعلاً داده‌ای وجود ندارد.")
-        return "\n".join(lines)
+def _rank_icon(kind: str) -> str:
+    return {"hours": "📚", "tests": "📝", "pages": "📖", "streak": "🔥"}.get(kind, "•")
 
-    for idx, row in enumerate(rows, 1):
-        if kind == "streak":
-            urow, total = row
-            lines.append(f"{idx}) {ranked_name_html(urow)} — {formatter((urow, total))}")
+def _rank_assemble(head: List[str], podium: List[str], mid: List[str], rest: List[str],
+                   footer: List[str], budget: int = 3900) -> str:
+    """بخش‌ها را به هم می‌چسباند؛ اگر طولانی شد، از انتهای فهرستِ «بقیه» کم می‌کند."""
+    def build(rest_lines: List[str], more: int) -> str:
+        parts = ["\n".join(head)]
+        if podium:
+            parts.append("<blockquote>" + "\n\n".join(podium) + "</blockquote>")
+        if mid:
+            parts.append("<blockquote>" + "\n".join(mid) + "</blockquote>")
+        if rest_lines:
+            tail = f"\n<i>… و {_fa_num(more)} نفر دیگر</i>" if more else ""
+            parts.append("<blockquote expandable>" + "\n".join(rest_lines) + tail + "</blockquote>")
+        if footer:
+            parts.append("\n".join(footer))
+        return "\n\n".join(p for p in parts if p)
+    cur = list(rest); dropped = 0
+    text = build(cur, dropped)
+    while len(text) > budget and cur:
+        cur.pop(); dropped += 1
+        text = build(cur, dropped)
+    if len(text) > budget:   # باز هم طولانی: فقط سه نفر اول + خلاصه
+        text = build([], 0)
+    return text
+
+def _rank_viewer_lines(kind: str, entries: list, viewer_id: Optional[int]) -> List[str]:
+    """خط «جایگاه تو» با فاصله تا نفر بالاتر (فقط وقتی بیننده مشخص باشد)."""
+    if viewer_id is None:
+        return []
+    for i, e in enumerate(entries):
+        if int(e["uid"]) == int(viewer_id):
+            if i == 0:
+                if len(entries) > 1:
+                    gap = e["value"] - entries[1]["value"]
+                    return [f"👑 <b>تو نفر اولی!</b> <i>({_rank_fmt_value(kind, gap)} جلوتر از نفر دوم)</i>"]
+                return ["👑 <b>تو نفر اولی!</b>"]
+            gap = entries[i - 1]["value"] - e["value"]
+            return [f"📍 جایگاه تو: <b>رتبهٔ {_fa_num(i + 1)}</b> <i>({_rank_fmt_value(kind, gap)} تا نفر بالاتر)</i>"]
+    return ["📍 <i>هنوز در این جدول نیستی؛ با ثبت گزارش وارد رتبه‌بندی شو!</i>"]
+
+def _rank_render(title: str, subtitle: str, scope_line: str, kind: str, entries: list,
+                 viewer_id: Optional[int], summary: List[str]) -> str:
+    """entries: لیست دیکشنری {uid, name_html, value, extra(optional)} مرتب‌شده از بهترین به ضعیف‌ترین."""
+    head = [title, f"<i>{subtitle}</i>", f"<i>{scope_line}</i>"]
+    if not entries:
+        return "\n".join(head) + "\n\n<blockquote>فعلاً داده‌ای وجود ندارد.\nاولین نفر باش! 💪</blockquote>"
+    top = max((e["value"] for e in entries), default=0)
+    icon = _rank_icon(kind)
+    vid = int(viewer_id) if viewer_id is not None else None
+
+    def me(e) -> str:
+        return " ⭐ <i>تو</i>" if vid is not None and int(e["uid"]) == vid else ""
+
+    podium, mid, rest = [], [], []
+    for i, e in enumerate(entries, 1):
+        val = _rank_fmt_value(kind, e["value"])
+        if i <= 3:
+            sub = f"╰ {icon} <b>{val}</b>"
+            if e.get("extra"):
+                sub += f"  ·  {e['extra']}"
+            podium.append(f"{_rank_pos(i)} <b>{e['name_html']}</b>{me(e)}\n{sub}\n╰ <code>{_rank_bar(e['value'], top)}</code>")
         else:
-            lines.append(f"{idx}) {ranked_name_html(row)} — {formatter(row)}")
-    return "\n".join(lines)
+            line = f"{_rank_pos(i)} {e['name_html']}{me(e)} — {val}"
+            if i <= 10 and e.get("extra"):
+                line += f"\n    ╰ {e['extra']}"
+            (mid if i <= 10 else rest).append(line)
 
-def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int] = None) -> str:
+    total = sum(e["value"] for e in entries)
+    n = len(entries)
+    foot = [_RANK_RULE]
+    foot.extend(summary)
+    foot.extend(_rank_viewer_lines(kind, entries, viewer_id))
+    foot.append(f"💬 <i>{_RANK_QUOTES[today().toordinal() % len(_RANK_QUOTES)]}</i>")
+    return _rank_assemble(head, podium, mid, rest, foot)
+
+def leaderboard_text(kind: str, period: str = "month", chat_id: Optional[int] = None,
+                     viewer_id: Optional[int] = None) -> str:
+    if kind == "daily":
+        return daily_leaderboard_text(chat_id=chat_id, viewer_id=viewer_id)
+    when = "امروز" if period == "today" else "ماهانه"
+    when_sub = to_jalali_str(today_str()) if period == "today" else _jalali_month_label()
+    scope_line = scope_label_line(chat_id)
+    entries = []
+    if kind in ("hours", "tests", "pages"):
+        col = {"hours": "study_hours", "tests": "tests_count", "pages": "pages_count"}[kind]
+        for r in leaderboard_by_sum(col, period=period, chat_id=chat_id):
+            entries.append({"uid": int(r["user_id"]), "name_html": ranked_name_html(r), "value": float(r["total"] or 0)})
+        label = {"hours": "ساعت مطالعه", "tests": "تعداد تست", "pages": "تعداد صفحات"}[kind]
+        title = f"🏆 <b>رتبه‌بندی {when}</b>"
+        subtitle = f"{_rank_icon(kind)} {label} · 📅 {when_sub}"
+    else:
+        kind = "streak"
+        for urow, st in leaderboard_streak(chat_id=chat_id):
+            entries.append({"uid": int(urow["user_id"]), "name_html": ranked_name_html(urow), "value": float(st)})
+        title = "🔥 <b>رتبه‌بندی استریک</b>"
+        subtitle = "🔥 روزهای پیاپیِ گزارش‌دادن"
+    summary = []
+    if entries:
+        total = sum(e["value"] for e in entries); n = len(entries)
+        if kind == "streak":
+            summary.append(f"👥 <b>{_fa_num(n)}</b> نفر استریک فعال دارند · 🔥 بلندترین: <b>{_rank_fmt_value(kind, entries[0]['value'])}</b>")
+        else:
+            summary.append(f"👥 <b>{_fa_num(n)}</b> نفر · {_rank_icon(kind)} مجموع: <b>{_rank_fmt_value(kind, total)}</b>")
+            summary.append(f"📈 میانگین هر نفر: <b>{_rank_fmt_value(kind, total / n)}</b>")
+    return _rank_render(title, subtitle, scope_line, kind, entries, viewer_id, summary)
+
+def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int] = None,
+                           viewer_id: Optional[int] = None) -> str:
     ds = date_str or today_str()
     scope_sql = ""
     qparams: list = [ds, today_str()]
@@ -3302,22 +3831,29 @@ def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int
         tuple(qparams), fetchall=True,
     ) or []
 
-    lines = [f"📅 رتبه‌بندی روزانه — <b>{to_jalali_str(ds)}</b>\n{scope_label_line(chat_id)}\n\n"]
-    if not rows or all(float(r["hours"] or 0) == 0 for r in rows):
-        lines.append("⚠️ هنوز هیچ گزارشی برای امروز ثبت نشده است.")
-        lines.append("اولین نفری باش که امروز گزارش می‌دی! 📚🔥")
-        return "\n".join(lines)
+    title = "📅 <b>رتبه‌بندی روزانه</b>"
+    subtitle = f"⏱ ساعت مطالعه · 📅 {to_jalali_str(ds)}"
+    scope_line = scope_label_line(chat_id)
+    active = [r for r in rows if float(r["hours"] or 0) > 0]
+    if not active:
+        return (f"{title}\n<i>{subtitle}</i>\n<i>{scope_line}</i>\n\n"
+                "<blockquote>⚠️ هنوز هیچ گزارشی برای امروز ثبت نشده است.\n"
+                "اولین نفری باش که امروز گزارش می‌دی! 📚🔥</blockquote>")
 
-    medals = ["🥇", "🥈", "🥉"]
-    for idx, r in enumerate(rows, 1):
-        medal = medals[idx-1] if idx <= 3 else f"{idx}."
-        name = ranked_name_html(r)
-        hours = fmt_num(r["hours"])
-        tests_display = "🙈" if int(r["hide_tests"] or 0) == 1 else fmt_num(r["tests"])
-        pages_display = "🙈" if int(r["hide_pages"] or 0) == 1 else fmt_num(r["pages"])
-        lines.append(f"{medal} {name}\n   📚 {hours}h   📝 {tests_display}   📖 {pages_display}")
+    def extras(r) -> str:
+        t = "🙈" if int(r["hide_tests"] or 0) == 1 else _fa_num(int(float(r["tests"] or 0)))
+        p = "🙈" if int(r["hide_pages"] or 0) == 1 else _fa_num(int(float(r["pages"] or 0)))
+        return f"📝 {t}  ·  📖 {p}"
 
-    return "\n".join(lines)
+    entries = [{"uid": int(r["user_id"]), "name_html": ranked_name_html(r),
+                "value": float(r["hours"] or 0), "extra": extras(r)} for r in active]
+    total = sum(e["value"] for e in entries); n = len(entries)
+    summary = [f"👥 <b>{_fa_num(n)}</b> نفر گزارش داده‌اند · ⏱ مجموع: <b>{_fmt_hours_fa(total)}</b>",
+               f"📈 میانگین هر نفر: <b>{_fmt_hours_fa(total / n)}</b>"]
+    # ردیف‌های ۴ به بعد: ساعت + تست و صفحه در همان خط
+    text_entries = entries
+    body = _rank_render(title, subtitle, scope_line, "hours", text_entries, viewer_id, summary)
+    return body
 
 def send_daily_leaderboard():
     text = daily_leaderboard_text()
@@ -3395,6 +3931,7 @@ def profile_text(uid: int) -> str:
             lines.append(medals.profile_block(uid))
         except Exception as _e:
             print(f"profile medals error: {_e!r}")
+    lines.append(f"👥 گروه: {user_groups_line(uid)}\n")
     for key, title, _ in PROFILE_FIELDS:
         v = p["values"][key]
         state = ""
@@ -3415,6 +3952,8 @@ def profile_kb(uid: int):
     kb.row(types.InlineKeyboardButton("👁 همه عمومی", callback_data="pf:all:1"),
            types.InlineKeyboardButton("🙈 همه پنهان", callback_data="pf:all:0"))
     kb.row(types.InlineKeyboardButton("👀 نمایش برای دیگران", callback_data="pf:pv:0"))
+    if len(user_member_groups(uid)) > 1:
+        kb.row(types.InlineKeyboardButton("👥 انتخاب گروه اصلی", callback_data="mg:menu"))
     if not IS_CHILD_BOT:
         kb.row(types.InlineKeyboardButton("🏅 مدال‌های من", callback_data="md:home"))
     return kb
@@ -3534,7 +4073,7 @@ def export_excel_bytes() -> bytes:
         "user_id", "username", "first_name", "last_name", "role", "group_name", "created_at", "last_seen",
         "reminder_time", "reminders_enabled", "monthly_goal_hours", "monthly_goal_tests", "monthly_goal_pages",
         "monthly_goal_reports", "last_reminder_date", "is_banned", "ban_reason", "banned_at", "banned_by",
-        "banned_until", "auto_ban_hits", "grace_until", "unban_count", "hide_from_leaderboard", "badge"
+        "banned_until", "auto_ban_hits", "grace_until", "unban_count", "hide_from_leaderboard", "badge", "show_id_in_ranking", "display_nickname"
     ]
     ws.append(user_headers)
     for r in db_exec("SELECT * FROM users ORDER BY user_id ASC", fetchall=True) or []:
@@ -3554,7 +4093,7 @@ def export_excel_bytes() -> bytes:
         ("audit_log", ["id", "actor_user_id", "action", "target_user_id", "detail", "created_at"]),
         ("managed_groups", ["chat_id", "chat_title", "added_by", "added_at"]),
         ("study_groups", ["chat_id", "chat_title", "added_by", "added_at"]),
-        ("study_group_members", ["chat_id", "user_id", "verified_at"]),
+        ("study_group_members", ["chat_id", "user_id", "verified_at", "is_main"]),
         ("quizzes", ["id", "subject", "question", "options", "correct_index", "explanation", "added_by", "added_at"]),
         ("subjects", ["name", "created_at"]),
         ("user_profiles", ["user_id", "major", "university", "term", "gpa", "bio", "public_fields", "updated_at"]),
@@ -3579,6 +4118,11 @@ def export_excel_bytes() -> bytes:
             medals.add_sheets(wb)
         except Exception as e:
             print(f"⚠️ ثبت مدال‌ها در بک‌آپ ناموفق: {e}")
+        try:   # هدیه‌ها (کمپین‌ها، سابقه‌ی دریافت‌ها و کوپن‌های ربات رایگان) هم در بک‌آپ ذخیره شود
+            import gifts
+            gifts.add_sheets(wb)
+        except Exception as e:
+            print(f"⚠️ ثبت هدیه‌ها در بک‌آپ ناموفق: {e}")
     _sd = subscription_dates()
     if _sd:
         wsx = wb.create_sheet("bot_subscription")
@@ -3602,9 +4146,44 @@ def export_excel(message):
     except Exception as e:
         bot.send_message(message.chat.id, user_error(e))
 
+MAX_RESTORE_FILE_BYTES = 15 * 1024 * 1024          # سقف حجم فایل اکسل بازیابی
+MAX_RESTORE_UNZIPPED_BYTES = 150 * 1024 * 1024      # سقف حجم باز‌شده (ضد zip-bomb)
+_NUMERIC_ID_RE = re.compile(r"^-?\d{1,20}$")
+_SETTING_ID_KEYS = {"backup_chat_id", "access_chat_id"}
+_SETTING_INT_KEYS = {"backup_interval_minutes", "backup_interval_min", "backup_pin_msg_id"}
+
+
+def check_restore_file_safe(path: str):
+    """قبل از load_workbook: حجم فایل و حجم باز‌شده‌ی zip را بررسی می‌کند (جلوگیری از پر شدن RAM)."""
+    import zipfile
+    if os.path.getsize(path) > MAX_RESTORE_FILE_BYTES:
+        raise RuntimeError("فایل بازیابی بیش از حد بزرگ است.")
+    try:
+        with zipfile.ZipFile(path) as z:
+            total = sum(i.file_size for i in z.infolist())
+    except zipfile.BadZipFile:
+        raise RuntimeError("فایل اکسل معتبر نیست.")
+    if total > MAX_RESTORE_UNZIPPED_BYTES:
+        raise RuntimeError("محتوای فایل بازیابی بیش از حد بزرگ است.")
+
+
+def sanitize_setting(key, value):
+    """مقدار امن برای تنظیمات واردشده از بک‌آپ؛ None یعنی این تنظیم نادیده گرفته شود."""
+    key = str(key)
+    v = "" if value is None else str(value)
+    if "\x00" in v or len(key) > 100 or len(v) > 4000:
+        return None
+    if key in _SETTING_ID_KEYS and v.strip() and not _NUMERIC_ID_RE.match(v.strip()):
+        return None
+    if key in _SETTING_INT_KEYS and v.strip() and not re.fullmatch(r"\d{1,10}", v.strip()):
+        return None
+    return v
+
+
 def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = False):
     if load_workbook is None:
         raise RuntimeError("openpyxl is not installed")
+    check_restore_file_safe(path)
     wb = load_workbook(path)
     required = {"users", "reports", "test_records", "allowed_users", "settings", "user_state", "audit_log"}
     missing = required - set(wb.sheetnames)
@@ -3639,7 +4218,11 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
                 backup_has = rec.get("value") not in (None, "")
                 if not (startup and (fresh_db or (local_empty and backup_has))):
                     continue
-        set_setting(str(rec["key"]), "" if rec.get("value") is None else str(rec["value"]))
+        _sv = sanitize_setting(rec["key"], rec.get("value"))
+        if _sv is None:
+            print(f"⚠️ تنظیم نامعتبر در بک‌آپ نادیده گرفته شد: {str(rec['key'])[:60]!r}")
+            continue
+        set_setting(str(rec["key"]), _sv)
 
     for rec in rows_from_sheet(wb["users"]):
         if merge and get_user(int(rec.get("user_id") or 0)): continue
@@ -3659,6 +4242,10 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
                   rec.get("banned_until") or "", int(rec.get("auto_ban_hits") or 0),
                   rec.get("grace_until") or "", int(rec.get("unban_count") or 0),
                   int(rec.get("hide_from_leaderboard") or 0)))
+        if (rec.get("display_nickname") or "").strip():
+            db_exec("UPDATE users SET display_nickname=? WHERE user_id=?", (str(rec["display_nickname"]).strip(), int(rec.get("user_id") or 0)))
+        if int(rec.get("show_id_in_ranking") or 0):
+            db_exec("UPDATE users SET show_id_in_ranking=1 WHERE user_id=?", (int(rec.get("user_id") or 0),))
         if (rec.get("badge") or "").strip():
             db_exec("UPDATE users SET badge=? WHERE user_id=?", (str(rec["badge"]).strip(), int(rec.get("user_id") or 0)))
 
@@ -3771,8 +4358,9 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
         if "study_group_members" in wb.sheetnames:
             for rec in rows_from_sheet(wb["study_group_members"]):
                 if not rec.get("chat_id") or not rec.get("user_id"): continue
-                db_exec("INSERT OR IGNORE INTO study_group_members (chat_id, user_id, verified_at) VALUES (?, ?, ?)",
-                        (int(rec.get("chat_id") or 0), int(rec.get("user_id") or 0), rec.get("verified_at") or ""))
+                db_exec("INSERT OR IGNORE INTO study_group_members (chat_id, user_id, verified_at, is_main) VALUES (?, ?, ?, ?)",
+                        (int(rec.get("chat_id") or 0), int(rec.get("user_id") or 0), rec.get("verified_at") or "",
+                         1 if str(rec.get("is_main") or "0").strip() in ("1", "1.0") else 0))
     if not IS_CHILD_BOT and ("child_bots" in wb.sheetnames or "bot_orders" in wb.sheetnames):
         try:   # مشتری‌ها، ربات‌های ساخته‌شده و گروه بک‌آپ هرکدام
             import bot_factory
@@ -3797,6 +4385,14 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
             print(f"✅ {n} ردیف مدال بازیابی شد.")
         except Exception as e:
             print(f"⚠️ بازیابی مدال‌ها ناموفق: {e}")
+    if not IS_CHILD_BOT and any(n in wb.sheetnames for n in ("gift_campaigns", "gift_claims", "gift_vouchers")):
+        try:   # هدیه‌ها (سابقه‌ی دریافت‌ها باید برگردد تا کسی دوباره نگیرد)
+            import gifts
+            gifts.init_tables()
+            n = gifts.restore_sheets(wb, merge)
+            print(f"✅ {n} ردیف هدیه بازیابی شد.")
+        except Exception as e:
+            print(f"⚠️ بازیابی هدیه‌ها ناموفق: {e}")
     print(f"✅ بازیابی {'ادغامی' if merge else 'کامل'} انجام شد.")
 
 def start_restore_flow(message, merge: bool = False):
@@ -3886,14 +4482,15 @@ def restore_from_group_pin() -> str:
                 print("ℹ️ پیام پین‌شده‌ی بک‌آپ در گروه پیدا نشد؛ بدون بازیابی ادامه می‌دهیم.")
                 _startup_restore_status = "none"
                 return "none"
-            try:
-                me_id = bot.get_me().id
-                if pm.from_user and pm.from_user.id != me_id:
-                    print("⚠️ آخرین پین توسط خود ربات ارسال نشده؛ نادیده گرفته شد.")
-                    _startup_restore_status = "none"
-                    return "none"
-            except Exception:
-                pass
+            me_id = bot.get_me().id      # اگر ناموفق بود استثنا می‌رود و تلاش دوباره/خطا اعلام می‌شود (بدون دور زدن چک)
+            if not pm.from_user or pm.from_user.id != me_id:
+                print("⚠️ آخرین پین توسط خود ربات ارسال نشده؛ نادیده گرفته شد.")
+                _startup_restore_status = "none"
+                return "none"
+            if (getattr(pm.document, "file_size", 0) or 0) > MAX_RESTORE_FILE_BYTES:
+                print("⚠️ فایل بک‌آپ پین‌شده بیش از حد بزرگ است؛ نادیده گرفته شد.")
+                _startup_restore_status = "failed"
+                return "failed"
             file_info = bot.get_file(pm.document.file_id)
             data = bot.download_file(file_info.file_path)
             fd_, tmp = tempfile.mkstemp(prefix="restore_pin_", suffix=".xlsx"); os.close(fd_)   # نام یکتا: دو ربات هم‌ثانیه فایل هم را بازیابی نکنند
@@ -4265,8 +4862,8 @@ def send_nightly_scold():
     state = _load_scold_state()
     for group in groups:
         chat_id = int(group["chat_id"])
-        members = study_group_member_ids(chat_id)
-        # فقط اعضای همین گروه سرزنش می‌شوند
+        members = study_group_primary_member_ids(chat_id)
+        # فقط کسانی که «گروه اصلی»‌شان همین گروه است سرزنش می‌شوند (عضو چند گروه فقط یک‌جا)
         targets = [t for t in all_targets if int(t[0]["user_id"]) in members]
         if not targets:
             continue
@@ -4302,8 +4899,7 @@ def build_daily_report_messages(report_date: str, chat_id: Optional[int] = None)
     scope_sql = ""
     scope_params: tuple = ()
     if chat_id is not None:
-        scope_sql = "AND r.user_id IN (SELECT user_id FROM study_group_members WHERE chat_id=?)"
-        scope_params = (chat_id,)
+        scope_sql = f"AND r.user_id IN {_primary_ids_sql(chat_id)}"
     rows = db_exec(
         """
         SELECT r.user_id, r.study_hours, r.tests_count, r.pages_count, r.hide_tests, r.hide_pages,
@@ -4320,7 +4916,7 @@ def build_daily_report_messages(report_date: str, chat_id: Optional[int] = None)
     except Exception:
         jdate = report_date
 
-    elig_scope = "AND u.user_id IN (SELECT user_id FROM study_group_members WHERE chat_id=?)" if chat_id is not None else ""
+    elig_scope = f"AND u.user_id IN {_primary_ids_sql(chat_id)}" if chat_id is not None else ""
     eligible = db_exec(
         """
         SELECT COUNT(*) AS c FROM users u JOIN {access_ids} a ON a.user_id = u.user_id
@@ -4329,37 +4925,43 @@ def build_daily_report_messages(report_date: str, chat_id: Optional[int] = None)
         """.replace("{elig_scope}", elig_scope).replace("{access_ids}", access_ids_sql()), scope_params, fetchone=True)
     eligible_count = int(eligible["c"] or 0) if eligible else 0
     for aid in ADMIN_IDS:
-        extra = " AND u.user_id IN (SELECT user_id FROM study_group_members WHERE chat_id=?)" if chat_id is not None else ""
+        extra = f" AND u.user_id IN {_primary_ids_sql(chat_id)}" if chat_id is not None else ""
         r = db_exec("SELECT 1 FROM users u JOIN " + access_ids_sql() + " a ON a.user_id=u.user_id "
                     "WHERE u.user_id=? AND (u.is_banned=0 OR u.is_banned IS NULL)" + extra,
                     (aid,) + scope_params, fetchone=True)
         if r: eligible_count -= 1
 
     group_line = f"\n👥 {html.escape(study_group_title(chat_id), quote=False)}" if chat_id is not None else ""
-    header = f"🌙 <b>گزارش‌کار امروز</b> 🌙{group_line}\n📅 {jdate}"
+    header = f"🌙 <b>گزارش‌کار امروز</b> 🌙{group_line}\n<i>📅 {jdate}</i>"
     if not rows:
         return [header + "\n\n😶 امروز هنوز هیچ‌کس گزارشی ثبت نکرده!\nفردا جبران کنید 💪"]
 
     visible = [r for r in rows if not int(r["hide_from_leaderboard"] or 0)]
     hidden_count = len(rows) - len(visible)
     medals = ["🥇", "🥈", "🥉"]
+    top_h = float(visible[0]["study_hours"] or 0) if visible else 0.0
     lines = []
     for idx, r in enumerate(visible):
         uid = int(r["user_id"])
-        name = (r["first_name"] or r["username"] or f"User{uid}").strip()
-        badge = medals[idx] if idx < 3 else f"{_fa_num(idx + 1)}."
-        line = f"{badge} {user_link(uid, name)}{badge_html(uid)} — ⏱ <b>{_fmt_hours_fa(r['study_hours'])}</b>"
+        name = html.escape(ranking_display_name(r), quote=False)
         extras = []
         if int(r["tests_count"] or 0) > 0 and not int(r["hide_tests"] or 0):
             extras.append(f"📝 {_fa_num(int(r['tests_count']))} تست")
         if int(r["pages_count"] or 0) > 0 and not int(r["hide_pages"] or 0):
             extras.append(f"📄 {_fa_num(int(r['pages_count']))} صفحه")
-        if extras:
-            line += "\n      " + " · ".join(extras)
+        if idx < 3:   # سکو: اسم و ساعت پررنگ + نوار پیشرفت (بولد فقط برای سه نفر اول؛ سقف entity تلگرام)
+            line = f"{medals[idx]} <b>{name}</b>{badge_html(uid)}\n╰ ⏱ <b>{_fmt_hours_fa(r['study_hours'])}</b>"
+            if extras:
+                line += "  ·  " + "  ·  ".join(extras)
+            line += f"\n╰ <code>{_rank_bar(float(r['study_hours'] or 0), top_h)}</code>"
+        else:
+            line = f"{_fa_num(idx + 1)}. {name}{badge_html(uid)} — ⏱ {_fmt_hours_fa(r['study_hours'])}"
+            if extras:
+                line += "\n    ╰ " + "  ·  ".join(extras)
         lines.append(line)
 
     total_hours = sum(float(r["study_hours"] or 0) for r in visible)
-    summary = ["━━━━━━━━━━━━━━"]
+    summary = []
     n_reporters = len(rows)
     if eligible_count >= n_reporters and eligible_count > 0:
         pct = int(round(n_reporters * 100 / eligible_count))
@@ -4367,13 +4969,16 @@ def build_daily_report_messages(report_date: str, chat_id: Optional[int] = None)
     else:
         summary.append(f"✅ گزارش‌دهنده‌ها: <b>{_fa_num(n_reporters)}</b> نفر")
     summary.append(f"⏱ مجموع مطالعه‌ی گروه: <b>{_fmt_hours_fa(total_hours)}</b>")
-    if visible and float(visible[0]["study_hours"] or 0) > 0:
+    if visible:
+        summary.append(f"📈 میانگین هر نفر: <b>{_fmt_hours_fa(total_hours / len(visible))}</b>")
+    if visible and top_h > 0:
         top = visible[0]
-        tname = (top["first_name"] or top["username"] or f"User{int(top['user_id'])}").strip()
-        summary.append(f"👑 بیشترین مطالعه: {user_link(int(top['user_id']), tname)} ({_fmt_hours_fa(top['study_hours'])})")
+        summary.append(f"👑 بیشترین مطالعه: {html.escape(ranking_display_name(top), quote=False)} ({_fmt_hours_fa(top['study_hours'])})")
+    summary = ["<blockquote>" + "\n".join(summary) + "</blockquote>"]
     if hidden_count:
-        summary.append(f"🙈 {_fa_num(hidden_count)} نفر هم گزارش دادن ولی ترجیح دادن اسمشون نمایش داده نشه")
+        summary.append(f"<i>🙈 {_fa_num(hidden_count)} نفر هم گزارش دادن ولی ترجیح دادن اسمشون نمایش داده نشه</i>")
     summary.append("\n✍️ <i>هر کسی امشب گزارش نداده، هنوز فرصت داره… البته تا نیمه‌شب!</i>")
+    summary.insert(0, "┈┈┈┈┈┈┈┈┈┈┈┈")
 
     # تقسیم لیست به چند پیام در صورت طولانی بودن
     chunks, cur, size = [], [], 0
@@ -4402,7 +5007,7 @@ def send_daily_report_summary(only_chat_id: Optional[int] = None) -> bool:
     for g in groups:
         cid = int(g["chat_id"])
         try:
-            if not study_group_member_ids(cid):
+            if not study_group_primary_member_ids(cid):
                 continue  # هنوز عضوی شناسایی نشده
             for text in build_daily_report_messages(today_str(), chat_id=cid):
                 if not _send_with_retry(cid, text):
@@ -4522,11 +5127,12 @@ def user_card_text(r) -> str:
     banned = int(r["is_banned"] or 0) == 1
     until = (r["banned_until"] or "").strip()
     lines = [
-        f"👤 <b>{user_display_html(r)}</b>",
+        f"👤 <b>{user_admin_link(r)}</b>",
         f"🆔 <code>{uid}</code>",
-        f"👥 گروه: {html.escape(r['group_name'] or '—', quote=False)}",
+        f"👥 گروه: {user_groups_line(uid)}",
         f"🔑 دسترسی: {access_label(uid)}",
         f"🏷 برچسب: {html.escape(get_badge(uid) or '—', quote=False)}",
+        f"🎭 اسم مستعار: {html.escape(get_nickname(uid) or '—', quote=False)}",
         f"🧾 گزارش‌ها: {rep['c']}" + (f" (آخرین: {to_jalali_str(rep['last'])})" if rep and rep["last"] else ""),
     ]
     if not IS_CHILD_BOT:
@@ -4550,6 +5156,8 @@ def user_card_kb(r):
     kb.row(types.InlineKeyboardButton("🔓 آزاد کردن" if banned else "⛔ محروم کردن", callback_data=f"ub:{uid}"),
            types.InlineKeyboardButton("🗑 حذف کاربر", callback_data=f"udel:ask:{uid}"))
     kb.row(types.InlineKeyboardButton("🏷 برچسب", callback_data=f"bg:ask:{uid}"))
+    if get_nickname(uid):
+        kb.row(types.InlineKeyboardButton("🧹 حذف اسم مستعار", callback_data=f"nk:del:{uid}"))
     return kb
 
 def user_pick_kb(rows, prefix: str):
@@ -4665,7 +5273,7 @@ def banned_page_view(page: int = 0):
     kb = types.InlineKeyboardMarkup()
     for r in rows:
         until = (r["banned_until"] or "").strip()
-        lines.append(f"• {user_display_html(r)} · <code>{r['user_id']}</code>\n"
+        lines.append(f"• {user_admin_link(r)} · <code>{r['user_id']}</code>\n"
                      f"   تا: {to_jalali_str(until) if until else 'دائمی'}"
                      + (f" | دلیل: {html.escape(r['ban_reason'], quote=False)}" if (r['ban_reason'] or '').strip() else ""))
         kb.row(types.InlineKeyboardButton(f"🔓 آزاد: {user_display_name(r)}", callback_data=f"bu:{int(r['user_id'])}:{page}"),
@@ -4704,13 +5312,16 @@ def handle_simple_state(message) -> bool:
     if not st or not st["state"]: return False
     state = st["state"]
     text = normalize_text(message.text or "")
+
+    # در گروه فقط جریان‌های مدیریتیِ عضویت پردازش می‌شوند؛ هر state دیگری (گزارش، تست، کوییز و ...)
+    # مال چت خصوصی است و پیام گروه نه آن را لغو می‌کند و نه جوابی در گروه می‌فرستد.
+    if message.chat.type in ("group", "supergroup") \
+            and state != "acc_custom_vip" and not state.startswith("mb_"):
+        return False
+
     if text == "/cancel" or (text == "لغو" and state == "report_flow"):
         cancel_flow(uid, message.chat.id)
         return True
-
-    if message.chat.type in ("group", "supergroup") and state != "report_flow" \
-            and state != "acc_custom_vip" and not state.startswith("mb_"):
-        return False
 
     if handle_membership_state(message, st): return True
 
@@ -4755,6 +5366,23 @@ def handle_simple_state(message) -> bool:
         db_exec("UPDATE users SET reminder_time=?, reminders_enabled=1 WHERE user_id=?", (norm_time(text), uid))
         clear_state(uid)
         bot.send_message(message.chat.id, f"✅ ساعت یادآوری روی <b>{norm_time(text)}</b> تنظیم شد.", reply_markup=main_menu_kb(uid))
+        return True
+
+    # اسم مستعار برای رتبه‌بندی
+    if state == "nickname":
+        if normalize_text(text) in ("حذف", "پاک", "حذف اسم مستعار"):
+            db_exec("UPDATE users SET display_nickname='' WHERE user_id=?", (uid,))
+            clear_state(uid)
+            bot.send_message(message.chat.id, "✅ اسم مستعار حذف شد؛ اسم اصلی‌ات نمایش داده می‌شود.", reply_markup=settings_kb())
+            return True
+        nick = clean_nickname(text)
+        if nick is None:
+            bot.reply_to(message, f"❌ اسم معتبر نیست. حداکثر {_fa_num(NICKNAME_MAX_LEN)} حرف، بدون @ و لینک.")
+            return True
+        db_exec("UPDATE users SET display_nickname=? WHERE user_id=?", (nick, uid))
+        audit(uid, "nickname_set", uid, nick)
+        clear_state(uid)
+        bot.send_message(message.chat.id, f"✅ از این به بعد در رتبه‌بندی‌ها با اسم <b>{html.escape(nick, quote=False)}</b> نمایش داده می‌شوی.", reply_markup=settings_kb())
         return True
 
     # پروفایل
@@ -4923,7 +5551,7 @@ def handle_simple_state(message) -> bool:
             return True
         lines = ["🔎 نتایج جستجو:\n"]
         for r in rows:
-            lines.append(f"• <code>{r['user_id']}</code> — {user_display_html(r)} | مجاز: {'بله' if is_allowed(int(r['user_id'])) else 'خیر'} | بن: {'بله' if int(r['is_banned'] or 0) == 1 else 'خیر'}")
+            lines.append(f"• <code>{r['user_id']}</code> — {user_admin_link(r)} | مجاز: {'بله' if is_allowed(int(r['user_id'])) else 'خیر'} | بن: {'بله' if int(r['is_banned'] or 0) == 1 else 'خیر'}")
         lines.append("\nآیدی عددی دقیق کاربر موردنظر را بفرست.")
         set_state(uid, "admin_pick_user", {"matches": [int(r["user_id"]) for r in rows]})
         bot.send_message(message.chat.id, "\n".join(lines))
@@ -5323,8 +5951,9 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 "• در کوییزهای گروهی شرکت کنی\n\n"
                 "🚀 <b>برای شروع یکی از گزینه‌های زیر رو انتخاب کن:</b>"
             ).format(html.escape(message.from_user.first_name or "کاربر", quote=False))
-            if u and u["group_name"]:
-                greeting += f"\n\n👥 <b>گروه شما:</b> {html.escape(u['group_name'], quote=False)}"
+            _mg = user_main_group_id(message.from_user.id)
+            if _mg:
+                greeting += f"\n\n👥 <b>گروه شما:</b> {html.escape(study_group_title(_mg), quote=False)}"
             greeting += membership_status_line(message.from_user.id)
             bot_instance.send_message(message.chat.id, greeting, reply_markup=main_menu_kb(message.from_user.id), parse_mode="HTML")
         except Exception as e:
@@ -5357,25 +5986,8 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 return
             if not access_gate(message): return
             bot_instance.send_message(message.chat.id,
-                "📖 <b>راهنمای کامل ربات</b>\n\n"
-                "🔹 <b>دستورات اصلی کاربران:</b>\n"
-                "📚 ثبت/ویرایش گزارش → انتخاب تاریخ و ثبت/ویرایش\n"
-                "📊 آمار من → آمار امروز، هفته، ماه\n"
-                "🏆 رتبه‌بندی → بر اساس ساعت، تست، استریک و صفحات\n"
-                "🎯 اهداف ماهانه → تنظیم اهداف\n"
-                "🔥 استریک → نمایش استریک فعلی و بهترین رکورد\n"
-                "📝 ثبت رکورد تست → ثبت تعداد تست در درس خاص\n"
-                "📅 گزارش‌های قبلی → ۱۰ گزارش آخر\n"
-                "⚙️ تنظیمات → یادآوری، گروه، هدف\n\n"
-                "🔹 <b>کوییز در گروه:</b>\n"
-                "/quiz → شروع ویزارد کوییز\n"
-                "/setquizadmin → (ریپلای روی پیام کسی) افزودن/حذف دستیار کوییز\n\n"
-                "🔹 <b>بانک سوالات (چت خصوصی):</b>\n"
-                "/addquiz, /quizlist, /delquiz, /addsubject, /delsubject\n\n"
-                "🔹 <b>دستورات ادمین اصلی:</b>\n"
-                "📣 پیام همگانی، 👥 لیست کاربران، 🔄 بازیابی/بک‌آپ\n\n"
-                "برای لغو هر فرایند در حال اجرا:\n→ /cancel",
-                reply_markup=main_menu_kb(message.from_user.id), parse_mode="HTML")
+                user_help_text(message.from_user.id),
+                reply_markup=user_guide_kb(), parse_mode="HTML")
         except Exception as e:
             print(f"handler error: {e!r}")
             bot_instance.send_message(message.chat.id, "❌ مشکلی پیش آمد. لطفاً دوباره تلاش کن.")
@@ -5384,6 +5996,9 @@ def register_core_handlers(bot_instance, quiz_mgr):
     def cmd_cancel(message):
         uid = message.from_user.id
         if not is_admin(uid) and not is_allowed(uid) and not quiz_mgr.is_quiz_admin_anywhere(uid): return
+        if message.chat.type in ("group", "supergroup"):
+            clear_state(uid)       # در گروه بی‌صدا و بدون کیبورد؛ پیام «لغو شد» هم نمی‌آید
+            return
         clear_state(uid)
         if is_allowed(uid) or is_admin(uid):
             bot_instance.send_message(message.chat.id, "✅ لغو شد.", reply_markup=main_menu_kb(uid))
@@ -5484,7 +6099,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
             text = normalize_text(message.text or "")
 
             # پردازش stateهای کوییز و اصلی
-            if quiz_mgr.handle_quiz_admin_only_state(message): return
+            if message.chat.type == "private" and quiz_mgr.handle_quiz_admin_only_state(message): return
             if handle_simple_state(message): return
 
             # ========== پردازش گروه ==========
@@ -5508,12 +6123,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
 
                 # مسدود کردن تمام دکمه‌های غیرمرتبط با کوییز در گروه
                 if text in FORBIDDEN_IN_GROUP or text.startswith("📅 روز") or text == MENU_BUTTONS["admin_panel"]:
-                    bot_instance.reply_to(
-                        message,
-                        "⛔ ثبت گزارش، آمار، پنل ادمین، تنظیمات و سایر بخش‌ها <b>فقط در چت خصوصی</b> با ربات کار می‌کند.\n\n"
-                        "در گروه فقط دستورات کوییز (/quiz) فعال است."
-                    )
-                    return
+                    return      # بی‌صدا؛ ربات در گروه فقط برای کوییز حرف می‌زند
 
                 return  # سایر پیام‌های گروه نادیده گرفته شوند
 
@@ -5599,9 +6209,19 @@ def register_core_handlers(bot_instance, quiz_mgr):
             if text == SETTINGS_BUTTONS["set_reminder"]:
                 set_state(uid, "reminder_time", {}); bot_instance.send_message(chat_id, "⏰ ساعت یادآوری را به فرم 24 ساعته بفرست. مثال: 21:30\n\nبرای لغو: /cancel"); return
             if text == SETTINGS_BUTTONS["toggle_reminder"]: toggle_reminders(message); return
+            if text == SETTINGS_BUTTONS["toggle_id"]: toggle_id_in_ranking(message); return
+            if text == SETTINGS_BUTTONS["nickname"]:
+                cur = get_nickname(uid)
+                set_state(uid, "nickname", {})
+                bot_instance.send_message(chat_id,
+                    "🎭 <b>اسم مستعار</b>\n"
+                    "اسمی که می‌خواهی به‌جای اسم اکانتت در رتبه‌بندی‌ها نمایش داده شود را بفرست (حداکثر "
+                    f"{_fa_num(NICKNAME_MAX_LEN)} حرف، بدون @ و لینک).\n"
+                    + (f"اسم مستعار فعلی: <b>{html.escape(cur, quote=False)}</b>\n" if cur else "")
+                    + "برای حذف اسم مستعار و برگشت به اسم اصلی، «حذف» را بفرست.\n\nبرای لغو: /cancel"); return
             if text == SETTINGS_BUTTONS["profile"]: show_profile(chat_id, uid); return
             if text == SETTINGS_BUTTONS["set_group"]:
-                set_state(uid, "group_name", {}); bot_instance.send_message(chat_id, "👥 نام گروه/کلاس را بفرست. مثال: پزشکی 1404\n\nبرای لغو: /cancel"); return
+                bot_instance.send_message(chat_id, my_group_text(uid), reply_markup=my_group_kb(uid)); return
             if text == SETTINGS_BUTTONS["set_goal"]:
                 set_state(uid, "goal_hours", {}); bot_instance.send_message(chat_id, "🎯 هدف ماهانهٔ ساعت مطالعه را بفرست. مثال: 120\n\nبرای لغو: /cancel"); return
 
@@ -5660,6 +6280,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
     def on_document(message):
         try:
             if quiz_mgr.handle_quiz_document(message): return
+            if message.chat.type != "private": return      # فایل در گروه به stateهای پیوی ربط ندارد
             uid = message.from_user.id
             st = get_state(uid)
             if st and st["state"] == "restore_excel":
@@ -5667,6 +6288,8 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 doc = message.document
                 if not (doc.file_name or "").lower().endswith((".xlsx", ".xlsm")):
                     bot_instance.reply_to(message, "❌ فقط فایل اکسل ارسال کنید."); return
+                if (doc.file_size or 0) > MAX_RESTORE_FILE_BYTES:
+                    bot_instance.reply_to(message, "❌ حجم فایل بیش از حد مجاز (۱۵ مگابایت) است."); return
                 try:
                     file_info = bot_instance.get_file(doc.file_id)
                     downloaded = bot_instance.download_file(file_info.file_path)
@@ -5706,7 +6329,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
             if not is_allowed(uid) and not is_admin(uid):
                 bot_instance.answer_callback_query(call.id, "⛔ دسترسی ندارید.", show_alert=True); return
             scope = call.data.split(":", 1)[1]
-            if scope != "a":
+            if scope not in ("a", "b"):
                 if not scope.lstrip("-").isdigit() or not can_view_group_scope(uid, int(scope)):
                     bot_instance.answer_callback_query(call.id, "⛔ عضو این گروه نیستی.", show_alert=True); return
             bot_instance.answer_callback_query(call.id)
@@ -5714,6 +6337,25 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 bot_instance.edit_message_text(leaderboard_intro_text(scope), chat_id=call.message.chat.id,
                                                message_id=call.message.message_id,
                                                reply_markup=leaderboard_inline(uid, scope))
+            except Exception:
+                pass
+        except Exception as e:
+            bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
+
+    @bot_instance.callback_query_handler(func=lambda call: (call.data or "").startswith("mg:"))
+    def cb_main_group(call):
+        try:
+            uid = call.from_user.id
+            arg = call.data.split(":", 1)[1]
+            if arg == "menu":
+                bot_instance.answer_callback_query(call.id)
+                bot_instance.send_message(call.message.chat.id, my_group_text(uid), reply_markup=my_group_kb(uid)); return
+            if not arg.lstrip("-").isdigit() or not set_user_main_group(uid, int(arg)):
+                bot_instance.answer_callback_query(call.id, "⛔ عضو این گروه نیستی.", show_alert=True); return
+            bot_instance.answer_callback_query(call.id, "✅ گروه اصلی تغییر کرد")
+            try:
+                bot_instance.edit_message_text(my_group_text(uid), chat_id=call.message.chat.id,
+                                               message_id=call.message.message_id, reply_markup=my_group_kb(uid))
             except Exception:
                 pass
         except Exception as e:
@@ -5738,11 +6380,19 @@ def register_core_handlers(bot_instance, quiz_mgr):
             else:
                 scope, kind = parts[1], parts[2]
             chat_id = None
+            if scope == "b":          # هم گروه(های) خودش، هم کل ربات
+                texts = [leaderboard_text(kind, chat_id=int(g["chat_id"]), viewer_id=uid) for g in user_member_groups(uid)]
+                texts.append(leaderboard_text(kind, viewer_id=uid))
+                bot_instance.answer_callback_query(call.id)
+                for i, t in enumerate(texts):
+                    bot_instance.send_message(call.message.chat.id, t,
+                                              reply_markup=main_menu_kb(uid) if i == len(texts) - 1 else None)
+                return
             if scope != "a":
                 if not scope.lstrip("-").isdigit() or not can_view_group_scope(uid, int(scope)):
                     bot_instance.answer_callback_query(call.id, "⛔ عضو این گروه نیستی.", show_alert=True); return
                 chat_id = int(scope)
-            txt = leaderboard_text(kind, chat_id=chat_id)
+            txt = leaderboard_text(kind, chat_id=chat_id, viewer_id=uid)
             bot_instance.answer_callback_query(call.id)
             bot_instance.send_message(call.message.chat.id, txt, reply_markup=main_menu_kb(uid))
         except Exception as e:
@@ -5840,6 +6490,32 @@ def register_core_handlers(bot_instance, quiz_mgr):
             bot_instance.answer_callback_query(call.id, note)
             r = get_user(target)
             bot_instance.edit_message_text(f"{note}\n\n{user_display_html(r)}{badge_html(target)}", chat_id, call.message.message_id)
+        except Exception as e:
+            bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
+
+    @bot_instance.callback_query_handler(func=lambda call: (call.data or "").startswith("nk:"))
+    def cb_nickname_admin(call):
+        try:
+            if not is_admin(call.from_user.id):
+                bot_instance.answer_callback_query(call.id, "⛔ فقط ادمین", show_alert=True); return
+            parts = call.data.split(":")
+            action, target = parts[1], int(parts[2])
+            if action != "del" or not user_exists(target):
+                bot_instance.answer_callback_query(call.id, "❌ کاربر پیدا نشد.", show_alert=True); return
+            old = get_nickname(target)
+            db_exec("UPDATE users SET display_nickname='' WHERE user_id=?", (target,))
+            audit(call.from_user.id, "nickname_clear", target, old)
+            bot_instance.answer_callback_query(call.id, "🧹 اسم مستعار حذف شد")
+            r = get_user(target)
+            try:
+                bot_instance.edit_message_text(user_card_text(r), call.message.chat.id, call.message.message_id,
+                                               reply_markup=user_card_kb(r))
+            except Exception:
+                pass
+            try:
+                bot_instance.send_message(target, "ℹ️ اسم مستعار تو در رتبه‌بندی‌ها توسط ادمین حذف شد. می‌توانی از «⚙️ تنظیمات ← 🎭 اسم مستعار در رتبه‌بندی» اسم مناسب دیگری بگذاری.")
+            except Exception:
+                pass
         except Exception as e:
             bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
 
@@ -6145,6 +6821,18 @@ def register_core_handlers(bot_instance, quiz_mgr):
             bot_instance.answer_callback_query(call.id)
         except Exception as e:
             bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
+
+    @bot_instance.callback_query_handler(func=lambda call: call.data == "ug:file")
+    def cb_user_guide_file(call):
+        try:
+            uid = call.from_user.id
+            if not (is_admin(uid) or is_allowed(uid)):
+                bot_instance.answer_callback_query(call.id, "⛔ دسترسی نداری.", show_alert=True)
+                return
+            bot_instance.answer_callback_query(call.id, "📄 در حال ارسال فایل…")
+            send_user_guide(call.message.chat.id)
+        except Exception as e:
+            print(f"handler error: {e!r}")
 
     @bot_instance.callback_query_handler(func=lambda call: call.data == "myrep:pdf")
     def cb_my_report_pdf(call):

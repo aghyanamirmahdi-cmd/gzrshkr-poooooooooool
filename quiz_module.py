@@ -621,7 +621,16 @@ class QuizManager:
                 explanation = row["explanation"] or ""
                 first_name = row["first_name"] or ""
                 username = row["username"] or ""
-                user_name = first_name or username or str(user_id)
+                try:   # آیدی (@یوزرنیم) فقط اگر خود فرد در تنظیمات اجازه داده باشد
+                    _opt = self.db_exec("SELECT show_id_in_ranking, display_nickname FROM users WHERE user_id=?", (user_id,), fetchone=True)
+                    _show_id = bool(_opt and int(_opt["show_id_in_ranking"] or 0))
+                    first_name = ((_opt["display_nickname"] if _opt else "") or "").strip() or first_name
+                except Exception:
+                    _show_id = False
+                if _show_id and username:
+                    user_name = f"{first_name} (@{username})" if first_name else f"@{username}"
+                else:
+                    user_name = first_name or "کاربر"
 
                 if round_num not in rounds_data:
                     rounds_data[round_num] = {
@@ -646,14 +655,15 @@ class QuizManager:
 
             result_parts = []
             result_parts.append("🏁 <b>نتیجه کوییز</b>\n")
-            result_parts.append("📊 <b>امتیازات نهایی:</b>")
+            result_parts.append("📊 <b>امتیازات نهایی</b>")
             sorted_scores = sorted(user_scores.items(), key=lambda x: (-x[1]["score"], x[0]))
+            _score_lines = []
             for idx, (uid, data) in enumerate(sorted_scores, 1):
                 medal = ["🥇", "🥈", "🥉"][idx-1] if idx <= 3 else f"{idx}."
-                result_parts.append(
-                    f"{medal} {_h(data['name'])} — {data['score']}/{data['total']} امتیاز"
-                )
-
+                pct = int(round(data["score"] * 100 / data["total"])) if data["total"] else 0
+                _nm = f"<b>{_h(data['name'])}</b>" if idx <= 3 else _h(data["name"])
+                _score_lines.append(f"{medal} {_nm} — {data['score']}/{data['total']} <i>({pct}٪)</i>")
+            result_parts.append("<blockquote>" + "\n".join(_score_lines[:25]) + "</blockquote>")
             result_parts.append("\n" + "═"*30 + "\n")
 
             for round_num in sorted(rounds_data.keys()):
@@ -685,7 +695,13 @@ class QuizManager:
                     if len(chunks[-1]) + len(line) + 1 > max_len:
                         chunks.append("")
                     chunks[-1] += line + "\n"
+                _carry = False   # blockquote باز در انتهای یک تکه را می‌بندد و در تکه‌ی بعد دوباره باز می‌کند
                 for chunk in chunks:
+                    if _carry:
+                        chunk = "<blockquote>" + chunk
+                    _carry = chunk.count("<blockquote>") > chunk.count("</blockquote>")
+                    if _carry:
+                        chunk += "</blockquote>"
                     self._safe_send(chat_id, chunk, parse_mode="HTML")
             else:
                 self._safe_send(chat_id, final_text, parse_mode="HTML")

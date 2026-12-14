@@ -223,8 +223,33 @@ def build_html() -> bytes:
     return (_HTML % {"nav": nav, "body": body}).encode("utf-8")
 
 
+OPEN_HOWTO = (
+    "🧭 <b>چطور فایل راهنما را باز کنم؟</b>\n\n"
+    "📱 <b>اندروید</b>\n"
+    "روی فایل بزن و دانلودش کن، دوباره روی آن بزن و در پنجره‌ی «Open with / باز کردن با» "
+    "<b>Chrome</b> (یا هر مرورگر دیگر) را انتخاب کن. از ⋮ بالای فایل هم می‌شود «Open in browser» را زد.\n\n"
+    "🍎 <b>آیفون و آیپد</b>\n"
+    "روی فایل بزن، دکمه‌ی اشتراک‌گذاری (مربع با فلش) را بزن و <b>Save to Files</b> را انتخاب کن. "
+    "بعد برنامه‌ی <b>Files</b> را باز کن و روی فایل بزن، یا از Share گزینه‌ی <b>Safari</b> را انتخاب کن.\n\n"
+    "💻 <b>ویندوز</b>\n"
+    "فایل را دانلود کن و دوبار کلیک کن. با Chrome، Edge یا Firefox باز می‌شود. "
+    "اگر با برنامه‌ی دیگری (مثل Notepad) باز شد، راست‌کلیک ← Open with ← مرورگر.\n\n"
+    "🖥 <b>مک</b>\n"
+    "دوبار کلیک کن تا در Safari باز شود، یا راست‌کلیک ← Open With ← Chrome.\n\n"
+    "💡 <b>نکته‌ها</b>\n"
+    "• فایل را با ویرایشگر متن باز نکن؛ کد خام می‌بینی.\n"
+    "• بدون اینترنت هم کامل خوانده می‌شود.\n"
+    "• فایل را ذخیره کن تا هر وقت خواستی دوباره بازش کنی."
+)
+
+
+def send_html_bytes(chat_id, data: bytes, visible_name: str, caption: str):
+    f = io.BytesIO(data)
+    f.name = visible_name
+    bot.send_document(chat_id, f, visible_file_name=visible_name, caption=caption)
+    bot.send_message(chat_id, OPEN_HOWTO)
+
+
 def send_html(chat_id):
-    f = io.BytesIO(build_html())
-    f.name = "Library-Guide.html"
-    bot.send_document(chat_id, f, visible_file_name="Library-Guide.html",
-                      caption="📖 <b>راهنمای کامل</b>\n\nفایل را دانلود کن و با مرورگر (Chrome / Safari) باز کن.")
+    send_html_bytes(chat_id, build_html(), "Library-Guide.html",
+                    "📖 <b>راهنمای کامل</b>\n\nفایل را دانلود کن و با مرورگر (Chrome / Safari) باز کن؛ راهنمای باز کردن در پیام بعد است.")

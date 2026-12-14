@@ -20,6 +20,10 @@ import html
 import os
 import re
 import signal
+try:
+    import resource as _resource      # فقط یونیکس
+except ImportError:
+    _resource = None
 import subprocess
 import sys
 import sqlite3
@@ -33,6 +37,7 @@ import requests
 from telebot import types
 
 import bot_core
+import token_crypto as tc
 from bot_core import (
     bot, db_exec, db_lock, get_setting, set_setting, set_state, get_state, clear_state,
     is_admin, ADMIN_IDS, dt_str, normalize_text, user_link, audit,
@@ -92,6 +97,106 @@ _STRIP_ENV = {
     "REQUIRED_CHANNEL", "REQUIRED_CHANNEL_LINK",
     "PUNISHMENT_CHANNEL", "PUNISHMENT_CHANNEL_LINK",
 }
+
+# ---- ایزولاسیون ربات‌های فرزند ------------------------------------------------------------
+# env فرزند «فهرست مجاز» است: فقط این‌ها از مادر می‌رسد و بقیه (کلید رمزگذاری، رازهای دیگر سرویس و ...) نه.
+_CHILD_ENV_ALLOW = {
+    "PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LANGUAGE", "TZ", "TMPDIR", "TEMP", "TMP",
+    "VIRTUAL_ENV", "LD_LIBRARY_PATH", "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE",
+    "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
+    "MPLCONFIGDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME",
+    # تنظیمات رفتاری که قبلاً از مادر به ارث می‌رسید
+    "AUTO_BAN_DAYS", "AUTOBAN_AFTER_DAYS", "REPORT_BACK_DAYS", "REPORT_AHEAD_DAYS",
+}
+_CHILD_ENV_PREFIXES = ("LC_", "PYTHON")
+_NEVER_TO_CHILD = _STRIP_ENV | {"TOKEN_ENC_KEY", "TOKEN_ENC_DECRYPT_ALL", "FORCE_RESTORE", "IS_CHILD_BOT",
+                                "SUBSCRIPTION_START", "SUBSCRIPTION_END", "MAIN_BOT_USERNAME", "OWNER_ID"}
+
+
+def _child_base_env() -> dict:
+    """env پایه‌ی فرزند. اگر چیز لازمی جا افتاد، اسمش را در CHILD_ENV_EXTRA (با کاما) بگذار."""
+    extra = {x.strip() for x in os.getenv("CHILD_ENV_EXTRA", "").split(",") if x.strip()}
+    out = {}
+    for k, v in os.environ.items():
+        if k in _NEVER_TO_CHILD:
+            continue
+        if k in _CHILD_ENV_ALLOW or k in extra or k.startswith(_CHILD_ENV_PREFIXES):
+            out[k] = v
+    return out
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.getenv(name, str(default)).strip()))
+    except ValueError:
+        return default
+
+
+# سقف‌ها سخاوتمندانه‌اند (ربات چندصدنفره‌ی عادی به آن‌ها نمی‌رسد)؛ مقدار ۰ = بدون محدودیت
+CHILD_MAX_RSS_MB = _env_int("CHILD_MAX_RSS_MB", 768)      # حافظه‌ی واقعی؛ نگهبان بررسی می‌کند (نه setrlimit)
+CHILD_MAX_FILE_MB = _env_int("CHILD_MAX_FILE_MB", 1024)   # بزرگ‌ترین فایلی که فرزند می‌تواند بنویسد (دیتابیس/لاگ)
+CHILD_NOFILE = _env_int("CHILD_NOFILE", 2048)             # تعداد فایل/سوکت باز
+CHILD_NICE = _env_int("CHILD_NICE", 5)                    # اولویت پایین‌تر از مادر؛ مادر همیشه پاسخگو می‌ماند
+_RSS_STRIKES_NEEDED = 3                                   # ۳ بررسی پشت‌سرهم (~۴۵ ثانیه) بالای سقف، نه یک اوج لحظه‌ای
+_rss_strikes = {}
+_rss_notified = {}
+
+
+def _apply_limits():
+    """داخل پروسه‌ی فرزند، قبل از اجرا (فقط syscallهای ساده؛ مثل _preexec ایمن)."""
+    try:
+        if _resource is not None:
+            def cap(res, val):
+                soft, hard = _resource.getrlimit(res)
+                if hard != _resource.RLIM_INFINITY:
+                    val = min(val, hard)
+                _resource.setrlimit(res, (val, val))
+            if CHILD_MAX_FILE_MB:
+                cap(_resource.RLIMIT_FSIZE, CHILD_MAX_FILE_MB * 1024 * 1024)
+            if CHILD_NOFILE:
+                cap(_resource.RLIMIT_NOFILE, CHILD_NOFILE)
+        if CHILD_NICE:
+            os.nice(CHILD_NICE)
+    except Exception:
+        pass
+
+
+def _rss_mb(pid: int) -> Optional[float]:
+    try:
+        with open(f"/proc/{pid}/status", "rb") as f:
+            for line in f:
+                if line.startswith(b"VmRSS:"):
+                    return int(line.split()[1]) / 1024.0
+    except Exception:
+        pass
+    return None
+
+
+def _check_rss(cid: int, ch) -> bool:
+    """فرزندی که مدتی طولانی بالای سقف حافظه است بسته می‌شود (نگهبان دوباره سالمش بالا می‌آورد). True = بسته شد."""
+    if not CHILD_MAX_RSS_MB:
+        return False
+    with _procs_lock:
+        p = _procs.get(cid)
+    if p is None or p.poll() is not None:
+        return False
+    mb = _rss_mb(p.pid)
+    if mb is None or mb <= CHILD_MAX_RSS_MB:
+        _rss_strikes.pop(cid, None)
+        return False
+    _rss_strikes[cid] = _rss_strikes.get(cid, 0) + 1
+    if _rss_strikes[cid] < _RSS_STRIKES_NEEDED:
+        return False
+    _rss_strikes.pop(cid, None)
+    print(f"🧯 ربات #{cid} حافظه‌ی زیاد مصرف کرد ({mb:.0f}MB > {CHILD_MAX_RSS_MB}MB)؛ ری‌استارت شد.")
+    _stop(cid)
+    if time_module.time() - _rss_notified.get(cid, 0) > 3600:      # حداکثر ساعتی یک اعلان
+        _rss_notified[cid] = time_module.time()
+        for a in ADMIN_IDS:
+            _tell_owner(a, f"🧯 ربات #{_fa(cid)} (@{_esc(ch['bot_username'])}) بیش از حد حافظه مصرف کرد "
+                           f"({_fa(int(mb))}MB) و ری‌استارت شد.")
+    return True
+
 
 _BUY_BTN = MENU_BUTTONS["make_bot"]
 _ADM_ORDERS_BTN = ADMIN_BUTTONS["bot_manage"]
@@ -219,6 +324,15 @@ def init_tables():
     bot_core.ensure_column("child_bots", "backup_chat_id TEXT DEFAULT ''", "backup_chat_id")
     bot_core.ensure_column("child_bots", "backup_last TEXT DEFAULT ''", "backup_last")
     bot_core.ensure_column("child_bots", "backup_interval TEXT DEFAULT ''", "backup_interval")
+    # ۶: فیش‌های دیده‌شده؛ یک عکس فیش فقط یک‌بار قابل استفاده است (کلید = file_unique_id تلگرام)
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS receipt_seen (
+        unique_id TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        kind TEXT DEFAULT '',
+        created_at TEXT DEFAULT ''
+    )
+    """)
 
 
 def _claim_order(order_id: int, new_status: str, admin_id: int) -> bool:
@@ -237,12 +351,77 @@ def _get_order(order_id: int):
     return db_exec("SELECT * FROM bot_orders WHERE id=?", (order_id,), fetchone=True)
 
 
+_CHAT_ID_RE = re.compile(r"^-?\d{1,20}$")
+
+
+def _clean_chat(v) -> str:
+    v = str(v or "").strip()
+    return v if _CHAT_ID_RE.match(v) else ""
+
+
+def _clean_iv(v) -> str:
+    v = str(v or "").strip()
+    return v if re.fullmatch(r"\d{1,10}", v) else ""
+
+
+def _clean_last(v) -> str:
+    v = str(v or "").replace("\x00", "").strip()
+    return v[:40]
+
+
+def receipt_message_unique_id(message) -> Optional[str]:
+    """file_unique_id عکس/تصویر فیش (برای جلوگیری از استفاده‌ی دوباره)."""
+    try:
+        if message.content_type == "photo":
+            return message.photo[-1].file_unique_id
+        if message.content_type == "document":
+            return message.document.file_unique_id
+    except Exception:
+        pass
+    return None
+
+
+def receipt_claim(unique_id: Optional[str], uid: int, kind: str) -> bool:
+    """True = فیش تازه است و ثبت شد؛ False = قبلاً (توسط هر کاربری) استفاده شده."""
+    if not unique_id:
+        return True
+    with db_lock:
+        cur = bot_core.conn.cursor()
+        cur.execute("INSERT OR IGNORE INTO receipt_seen (unique_id, user_id, kind, created_at) VALUES (?, ?, ?, ?)",
+                    (unique_id, uid, kind, dt_str()))
+        bot_core.conn.commit()
+        return cur.rowcount == 1
+
+
+def receipt_release(unique_id: Optional[str]):
+    """اگر ثبت سفارش بعد از claim شکست خورد، فیش آزاد شود."""
+    if unique_id:
+        db_exec("DELETE FROM receipt_seen WHERE unique_id=?", (unique_id,))
+
+
+_DUP_RECEIPT_MSG = ("❌ این عکس فیش قبلاً استفاده شده است و دوباره پذیرفته نمی‌شود.\n"
+                    "اگر فیش جدیدی داری همان را بفرست؛ وگرنه /cancel بزن.")
+
+
+def _token_stored(table: str, token: str, where: str = "") -> bool:
+    """آیا این توکن (متن ساده) در جدول هست؟ مقدارهای رمزشده و قدیمیِ متن‌ساده هر دو بررسی می‌شوند."""
+    if not token:
+        return False
+    for r in db_exec(f"SELECT token FROM {table} {where}", fetchall=True) or []:
+        try:
+            if tc.dec(r["token"]) == token:
+                return True
+        except tc.TokenCryptoError:
+            continue
+    return False
+
+
 def _token_in_use(token: str) -> Optional[str]:
     if token == BOT_TOKEN:
         return "این توکنِ همین ربات است و قابل استفاده نیست."
-    if db_exec("SELECT 1 FROM child_bots WHERE token=?", (token,), fetchone=True):
+    if _token_stored("child_bots", token):
         return "برای این توکن قبلاً ربات ساخته شده است."
-    if db_exec("SELECT 1 FROM bot_orders WHERE token=? AND status='pending'", (token,), fetchone=True):
+    if _token_stored("bot_orders", token, "WHERE status='pending'"):
         return "برای این توکن یک سفارش در انتظار تایید وجود دارد."
     return None
 
@@ -300,6 +479,7 @@ except Exception:
 
 
 def _preexec():
+    _apply_limits()
     # اگر ربات اصلی بسته شد، ربات‌های فرزند هم بسته شوند (جلوگیری از اجرای دوباره و تداخل polling)
     try:
         if _LIBC is None:
@@ -355,9 +535,9 @@ def _spawn_impl(child, force_restore: Optional[str] = None, replace: bool = Fals
         _last_start[cid] = time_module.time()   # حتی اگر اجرا شکست بخورد، نگهبان هر ۱۵ ثانیه تلاش نکند
     pr = _prod(_row_product(child))
     d = _child_dir(cid)
-    env = {k: v for k, v in os.environ.items() if k not in _STRIP_ENV}
+    env = _child_base_env()
     env.update({
-        "BOT_TOKEN": child["token"],
+        "BOT_TOKEN": tc.dec(child["token"]),
         "ADMIN_IDS": str(child["owner_id"]),
         "DB_PATH": os.path.join(d, pr["db_name"]),
         "MAIN_BOT_USERNAME": _main_bot_username(),
@@ -368,7 +548,7 @@ def _spawn_impl(child, force_restore: Optional[str] = None, replace: bool = Fals
         "PYTHONUNBUFFERED": "1",
     })
     try:
-        bc = (child["backup_chat_id"] or "").strip()
+        bc = _clean_chat(child["backup_chat_id"])
     except Exception:
         bc = ""
     if bc:
@@ -517,11 +697,11 @@ def sync_backup_info():
         st = _read_child_settings(ch)
         if not st:
             continue
-        chat = ch["backup_chat_id"] or ""
+        chat = _clean_chat(ch["backup_chat_id"])
         if "backup_chat_id" in st:
-            chat = (st["backup_chat_id"] or "").strip()
-        last = st.get("last_backup_time") or ch["backup_last"] or ""
-        iv = st.get("backup_interval_minutes") or st.get("backup_interval_min") or ch["backup_interval"] or ""
+            chat = _clean_chat(st["backup_chat_id"])      # دیتابیس فرزند غیرقابل‌اعتماد است
+        last = _clean_last(st.get("last_backup_time") or ch["backup_last"] or "")
+        iv = _clean_iv(st.get("backup_interval_minutes") or st.get("backup_interval_min") or ch["backup_interval"] or "")
         if (chat, last, str(iv)) != (ch["backup_chat_id"] or "", ch["backup_last"] or "", ch["backup_interval"] or ""):
             db_exec("UPDATE child_bots SET backup_chat_id=?, backup_last=?, backup_interval=? WHERE id=?",
                     (chat, last, str(iv), ch["id"]))
@@ -536,6 +716,9 @@ _REG_TABLES = {
 }
 
 
+_RECEIPT_HEADERS = ["unique_id", "user_id", "kind", "created_at"]
+
+
 def add_sheets(wb):
     """به اکسل بک‌آپ، اطلاعات مشتری‌ها و ربات‌های ساخته‌شده (با گروه بک‌آپ هرکدام) اضافه می‌شود."""
     try:
@@ -548,6 +731,11 @@ def add_sheets(wb):
         for r in db_exec(f"SELECT * FROM {name}", fetchall=True) or []:
             keys = r.keys()
             ws.append([r[h] if h in keys else None for h in headers])
+    # تاریخچه‌ی فیش‌ها (ضد استفاده‌ی دوباره‌ی یک عکس فیش)
+    ws = wb.create_sheet("receipt_seen")
+    ws.append(_RECEIPT_HEADERS)
+    for r in db_exec("SELECT * FROM receipt_seen", fetchall=True) or []:
+        ws.append([r[h] for h in _RECEIPT_HEADERS])
 
 
 def restore_sheets(wb, merge: bool):
@@ -574,6 +762,10 @@ def restore_sheets(wb, merge: bool):
             if not row or all(v is None for v in row):
                 continue
             rec = dict(zip(hdr, row))
+            if name == "child_bots":
+                rec["backup_chat_id"] = _clean_chat(rec.get("backup_chat_id"))
+                rec["backup_last"] = _clean_last(rec.get("backup_last"))
+                rec["backup_interval"] = _clean_iv(rec.get("backup_interval"))
             vals = [rec.get(c) for c in cols]
             exists = merge and rec.get("id") is not None and db_exec(
                 f"SELECT * FROM {name} WHERE id=?", (rec["id"],), fetchone=True)
@@ -583,12 +775,98 @@ def restore_sheets(wb, merge: bool):
                         if rec.get(c) and not (exists[c] or ""):
                             db_exec(f"UPDATE child_bots SET {c}=? WHERE id=?", (rec[c], rec["id"]))
                 continue
-            if name == "child_bots" and rec.get("token") and db_exec(
-                    "SELECT 1 FROM child_bots WHERE token=?", (rec["token"],), fetchone=True):
-                continue    # همان توکن با شناسه‌ی دیگر وجود دارد؛ ردیف دوم = دو پروسه با یک توکن (خطای 409)
+            if name == "child_bots" and rec.get("token"):
+                try:
+                    _plain = tc.dec(rec["token"])
+                except tc.TokenCryptoError:
+                    _plain = rec["token"]
+                if _token_stored("child_bots", _plain):
+                    continue    # همان توکن با شناسه‌ی دیگر وجود دارد؛ ردیف دوم = دو پروسه با یک توکن (خطای 409)
             db_exec(f"INSERT OR IGNORE INTO {name} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", tuple(vals))
             restored += 1
+    if "receipt_seen" in wb.sheetnames:
+        # فقط افزوده می‌شود (حتی در بازیابی کامل پاک نمی‌شود)؛ تاریخچه‌ی فیش‌ها نباید کم شود
+        ws = wb["receipt_seen"]
+        hdr = [c.value for c in ws[1]]
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            if not row or all(v is None for v in row):
+                continue
+            rec = dict(zip(hdr, row))
+            uid_ = str(rec.get("unique_id") or "").strip()
+            if not uid_ or len(uid_) > 200 or "\x00" in uid_:
+                continue
+            try:
+                u = int(rec.get("user_id") or 0)
+            except (TypeError, ValueError):
+                u = 0
+            db_exec("INSERT OR IGNORE INTO receipt_seen (unique_id, user_id, kind, created_at) VALUES (?, ?, ?, ?)",
+                    (uid_, u, str(rec.get("kind") or "")[:20], str(rec.get("created_at") or "")[:40]))
+            restored += 1
+    try:
+        migrate_tokens()      # بک‌آپ قدیمی ممکن است توکن متن‌ساده داشته باشد
+    except Exception as e:
+        print(f"⚠️ مهاجرت رمزگذاری توکن ناموفق: {e}")
     return restored
+
+
+def migrate_tokens() -> dict:
+    """
+    توکن‌های متن‌ساده را (در child_bots، bot_orders و حالت‌های نیمه‌تمام) رمز می‌کند؛ اجرای چندباره بی‌خطر است.
+    TOKEN_ENC_DECRYPT_ALL=1 ← برگشت به متن ساده (برای بازگشت اضطراری؛ نیاز به کلید درست).
+    هیچ‌وقت وسط کار چیزی را خراب نمی‌کند: ردیفی که رمزگشایی نشود دست‌نخورده می‌ماند و به ادمین خبر می‌رسد.
+    """
+    import json as _json
+    out = {"encrypted": 0, "decrypted": 0, "bad": 0, "mode": "off"}
+    back = os.getenv("TOKEN_ENC_DECRYPT_ALL", "").strip() == "1"
+    if not tc.enabled():
+        if tc.key_configured():
+            _warn_admins("⚠️ <b>TOKEN_ENC_KEY نامعتبر است</b> (باید خروجی Fernet.generate_key باشد). "
+                         "رمزگذاری توکن غیرفعال ماند؛ اگر توکن رمزشده داری ربات‌هایشان بالا نمی‌آید تا کلید درست شود.")
+        return out
+    out["mode"] = "decrypt" if back else "encrypt"
+    fn = tc.dec if back else tc.enc
+
+    def _conv(v):
+        try:
+            if tc.is_enc(v):
+                tc.dec(v)          # تست باز شدن با کلید فعلی (کلید اشتباه همین‌جا معلوم می‌شود)
+            return fn(v)
+        except tc.TokenCryptoError:
+            out["bad"] += 1
+            return v
+
+    for table in ("child_bots", "bot_orders"):
+        for r in db_exec(f"SELECT id, token FROM {table}", fetchall=True) or []:
+            t = r["token"] or ""
+            if not t:
+                continue
+            new = _conv(t)
+            if new != t:
+                db_exec(f"UPDATE {table} SET token=? WHERE id=?", (new, r["id"]))
+                out["decrypted" if back else "encrypted"] += 1
+    for r in db_exec("SELECT user_id, data_json FROM user_state WHERE data_json LIKE '%\"token\"%'", fetchall=True) or []:
+        try:
+            d = _json.loads(r["data_json"] or "{}")
+        except Exception:
+            continue
+        if isinstance(d, dict) and d.get("token"):
+            new = _conv(d["token"])
+            if new != d["token"]:
+                d["token"] = new
+                db_exec("UPDATE user_state SET data_json=? WHERE user_id=?",
+                        (_json.dumps(d, ensure_ascii=False), r["user_id"]))
+                out["decrypted" if back else "encrypted"] += 1
+    if out["bad"]:
+        _warn_admins(f"⚠️ <b>{_fa(out['bad'])} توکن رمزشده با TOKEN_ENC_KEY فعلی باز نمی‌شود.</b>\n"
+                     "احتمالاً کلید عوض شده یا اشتباه است. ربات‌های مربوط تا درست‌شدنِ کلید بالا نمی‌آیند؛ "
+                     "کلید قبلی را در Render بگذار.")
+    print(f"🔐 توکن‌ها: {out}")
+    return out
+
+
+def _warn_admins(text: str):
+    for a in ADMIN_IDS:
+        _tell_owner(a, text)
 
 
 def export_customers_xlsx() -> Optional[bytes]:
@@ -607,7 +885,7 @@ def export_customers_xlsx() -> Optional[bytes]:
     for r in db_exec("SELECT * FROM child_bots ORDER BY id", fetchall=True) or []:
         ws.append([r["id"], _prod(_row_product(r))["title"], r["bot_username"], r["owner_id"], r["owner_username"],
                    r["status"], r["created_at"], r["expires_at"], r["backup_chat_id"], r["backup_last"],
-                   r["backup_interval"], r["token"]])
+                   r["backup_interval"], tc.mask(r["token"]) if tc.enabled() else r["token"]])
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
@@ -632,6 +910,10 @@ def supervisor_loop():
                 if _is_running(cid):
                     if time_module.time() - _last_start.get(cid, 0) > 120:
                         _quick_fails.pop(cid, None)      # پایدار شد
+                    try:
+                        _check_rss(cid, ch)
+                    except Exception as e:
+                        print(f"rss check error: {e}")
                     continue
                 since = time_module.time() - _last_start.get(cid, 0)
                 if cid in _last_start and since < 120 and cid not in _crash_seen:
@@ -659,13 +941,13 @@ def start_supervisor():
 
 def provision_child(order) -> Optional[int]:
     """ساخت ربات برای سفارش تاییدشده؛ آیدی ربات ساخته‌شده را برمی‌گرداند."""
-    token = order["token"]
+    token = tc.dec(order["token"])
     again = db_exec("SELECT * FROM child_bots WHERE order_id=? ORDER BY id DESC", (order["id"],), fetchone=True)
     if again:      # تلاش دوباره بعد از خطا؛ ردیف دوم با همان توکن نسازیم (دو پروسه = 409)
         if not _is_running(int(again["id"])):
             _spawn(again)
         return int(again["id"])
-    if db_exec("SELECT 1 FROM child_bots WHERE token=?", (token,), fetchone=True):
+    if _token_stored("child_bots", token):
         raise RuntimeError("برای این توکن قبلاً ربات ساخته شده است (سفارش تکراری)")
     try:  # اگر وب‌هوک داشته باشد polling کار نمی‌کند
         _tg_call(token, "deleteWebhook", drop_pending_updates="true")
@@ -675,7 +957,7 @@ def provision_child(order) -> Optional[int]:
     db_exec(
         "INSERT INTO child_bots (order_id, owner_id, owner_username, token, bot_id, bot_username, status, created_at, expires_at, product) "
         "VALUES (?, ?, ?, ?, ?, ?, 'active', ?, ?, ?)",
-        (order["id"], order["user_id"], order["username"] or "", token,
+        (order["id"], order["user_id"], order["username"] or "", tc.enc(token),
          order["bot_id"], order["bot_username"], started.strftime(_SUB_FMT),
          (started + timedelta(days=SUB_DAYS)).strftime(_SUB_FMT), _row_product(order)),
     )
@@ -712,6 +994,14 @@ def _intro_text(uid: Optional[int] = None) -> str:
         if rows:
             mine = "🗂 <b>ربات‌های تو</b>\n" + "\n".join(
                 f"• {_prod(_row_product(r))['emoji']} @{_esc(r['bot_username'])} — {_sub_line(r)}" for r in rows) + "\n\n"
+    try:
+        import gifts
+        nv = gifts.voucher_count(uid) if uid else 0
+    except Exception:
+        nv = 0
+    if nv:
+        mine += (f"🎟 <b>ربات رایگان هدیه:</b> {_fa(nv)} عدد دارید — بعد از ارسال توکن، "
+                 "دکمه‌ی «ساخت با ربات رایگان» را بزن (بدون پرداخت).\n\n")
     catalog = "\n\n".join(
         f"{pr['emoji']} <b>{pr['title']}</b>\n{pr['features']}\n💰 <b>هزینه:</b> {_money(price_toman(pid))} تومان"
         for pid, pr in PRODUCTS.items())
@@ -930,18 +1220,26 @@ def _handle_token(message, st):
         + (f"به نام: <b>{_esc(holder)}</b>\n" if holder else "")
         + "\n📸 بعد از واریز، <b>عکس فیش</b> را همین‌جا بفرست؛ یا با دکمه‌ی زیر از <b>موجودی کیف پول</b> پرداخت کن.\n"
           "برای لغو: /cancel",
-        reply_markup=_pay_kb(uid),
+        reply_markup=_pay_kb(uid, pid, voucher=True),
     )
 
 
-def _pay_kb(uid: int):
-    """دکمه‌ی پرداخت از کیف پول، کنار گزینه‌ی ارسال فیش."""
+def _pay_kb(uid: int, pid: Optional[str] = None, voucher: bool = False):
+    """دکمه‌ی پرداخت از کیف پول (و در صورت داشتن، «ربات رایگان هدیه»)، کنار گزینه‌ی ارسال فیش."""
     try:
         import wallet
         bal = wallet.get_balance(uid)
     except Exception:
         return None
     kb = types.InlineKeyboardMarkup(row_width=1)
+    if voucher and pid:
+        try:
+            import gifts
+            nv = gifts.voucher_count(uid, pid)
+        except Exception:
+            nv = 0
+        if nv:
+            kb.add(types.InlineKeyboardButton(f"🎟 ساخت با ربات رایگان هدیه ({_fa(nv)} عدد)", callback_data="mybot:vpay"))
     kb.add(types.InlineKeyboardButton(f"💰 پرداخت از کیف پول (موجودی {_money(bal)} تومان)", callback_data="mybot:wpay"))
     return kb
 
@@ -1008,7 +1306,7 @@ def _wallet_pay(chat_id: int, uid: int, u):
                 "INSERT INTO bot_orders (user_id, username, first_name, token, bot_id, bot_username, amount, "
                 "receipt_file_id, status, created_at, renew_child_id, product, pay_method) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?, '', 'wallet_processing', ?, ?, ?, 'wallet')",
-                (uid, u.username or "", u.first_name or "", d.get("token", ""), d.get("bot_id", 0),
+                (uid, u.username or "", u.first_name or "", tc.enc(d.get("token", "")), d.get("bot_id", 0),
                  d.get("bot_username", ""), amount, dt_str(), renew_id, pid))
             bot_core.conn.commit()
             oid = cur.lastrowid
@@ -1065,6 +1363,86 @@ def _wallet_pay(chat_id: int, uid: int, u):
             _wpay_busy.discard(uid)
 
 
+def _voucher_pay(chat_id: int, uid: int, u):
+    """ساخت ربات جدید با «کوپن ربات رایگان» هدیه؛ بدون پرداخت و بدون تایید ادمین."""
+    import gifts
+    with _wpay_lock:
+        if uid in _wpay_busy:
+            return
+        _wpay_busy.add(uid)
+    try:
+        st = get_state(uid)
+        if not st or st["state"] != "mybot_receipt":
+            bot.send_message(chat_id, "⌛ این مرحله منقضی شده؛ دوباره از /mybot شروع کن.")
+            return
+        d = st["data"]
+        pid = _pid(d.get("product"))
+        err = _token_in_use(d.get("token", ""))
+        if err:
+            clear_state(uid)
+            bot.send_message(chat_id, f"❌ {err}")
+            return
+        ok_tok, info_tok = validate_token(d.get("token", ""))
+        if not ok_tok:
+            if "ارتباط" not in str(info_tok):
+                clear_state(uid)
+            bot.send_message(chat_id, f"❌ {info_tok}")
+            return
+        vid = gifts.use_voucher(uid, pid)
+        if not vid:
+            bot.send_message(chat_id, "🎟 ربات رایگانِ معتبری برای این محصول نداری.")
+            return
+        with db_lock:
+            cur = bot_core.conn.cursor()
+            cur.execute(
+                "INSERT INTO bot_orders (user_id, username, first_name, token, bot_id, bot_username, amount, "
+                "receipt_file_id, status, created_at, renew_child_id, product, pay_method) "
+                "VALUES (?, ?, ?, ?, ?, ?, 0, '', 'wallet_processing', ?, NULL, ?, 'voucher')",
+                (uid, u.username or "", u.first_name or "", tc.enc(d.get("token", "")), d.get("bot_id", 0),
+                 d.get("bot_username", ""), dt_str(), pid))
+            bot_core.conn.commit()
+            oid = cur.lastrowid
+        gifts.attach_voucher_order(vid, oid)
+
+        def _fail(reason: str):
+            gifts.release_voucher(vid)
+            _set_order_status(oid, "failed")
+            bot.send_message(chat_id, f"❌ {reason}\n🎟 ربات رایگانت مصرف نشد و سالم است؛ دوباره تلاش کن.")
+            for a in ADMIN_IDS:
+                _tell_owner(a, f"⚠️ ساخت ربات با کوپن هدیه (سفارش #{_fa(oid)}) برای کاربر <code>{uid}</code> ناموفق بود "
+                               f"و کوپن برگشت: {_esc(reason)}")
+
+        try:
+            cid = provision_child(_get_order(oid))
+            if not cid:
+                raise RuntimeError("ثبت ربات در دیتابیس ناموفق بود")
+            exp = db_exec("SELECT expires_at FROM child_bots WHERE id=?", (cid,), fetchone=True)["expires_at"]
+        except Exception as e:
+            print(f"❌ سفارش کوپنی #{oid} ناموفق: {e!r}")
+            _fail("ساخت ربات با خطا روبه‌رو شد")
+            return
+        _set_order_status(oid, "approved")
+        clear_state(uid)
+        audit(uid, "bot_order_voucher", uid, f"order={oid} voucher={vid}")
+        left = gifts.voucher_count(uid)
+        bot.send_message(
+            chat_id,
+            f"🎉 <b>رباتت ساخته شد!</b> (با ربات رایگان هدیه 🎁)\n{_ptitle(pid)}\n\n"
+            f"🤖 @{_esc(d.get('bot_username'))}\n🔗 https://t.me/{_esc(d.get('bot_username'))}\n\n"
+            f"📅 اشتراک: <b>۱ سال</b> — تا {_fa(to_jalali(parse_sub_dt(exp).date()))}\n\n"
+            "وارد ربات شو و <b>/start</b> بزن؛ تو ادمین کامل آن هستی و پنل مدیریت را می‌بینی.\n"
+            f"📖 {_prod(pid)['after_create']}"
+            + (f"\n\n🎟 ربات رایگانِ باقی‌مانده: <b>{_fa(left)}</b>" if left else ""),
+            reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or is_admin(uid) else None)
+        for a in ADMIN_IDS:
+            _tell_owner(a, f"🎟 سفارش #{_fa(oid)} با <b>کوپن ربات رایگان (هدیه)</b> ساخته شد\n"
+                           f"👤 {user_link(uid, u.first_name or str(uid))} · <code>{uid}</code>\n"
+                           f"🛍 {_ptitle(pid)} · @{_esc(d.get('bot_username'))}")
+    finally:
+        with _wpay_lock:
+            _wpay_busy.discard(uid)
+
+
 def _handle_receipt(message, st):
     uid, chat_id = message.from_user.id, message.chat.id
     file_id = None
@@ -1094,16 +1472,24 @@ def _handle_receipt(message, st):
             return
     u = message.from_user
     amount = price_toman(pid)
-    with db_lock:
-        cur = bot_core.conn.cursor()
-        cur.execute(
-            "INSERT INTO bot_orders (user_id, username, first_name, token, bot_id, bot_username, amount, "
-            "receipt_file_id, status, created_at, renew_child_id, product) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)",
-            (uid, u.username or "", u.first_name or "", d["token"], d.get("bot_id", 0),
-             d.get("bot_username", ""), amount, file_id, dt_str(), renew_id, pid),
-        )
-        bot_core.conn.commit()
-        oid = cur.lastrowid
+    _ruid = receipt_message_unique_id(message)
+    if not receipt_claim(_ruid, uid, "order"):
+        bot.send_message(chat_id, _DUP_RECEIPT_MSG)
+        return
+    try:
+        with db_lock:
+            cur = bot_core.conn.cursor()
+            cur.execute(
+                "INSERT INTO bot_orders (user_id, username, first_name, token, bot_id, bot_username, amount, "
+                "receipt_file_id, status, created_at, renew_child_id, product) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)",
+                (uid, u.username or "", u.first_name or "", tc.enc(d["token"]), d.get("bot_id", 0),
+                 d.get("bot_username", ""), amount, file_id, dt_str(), renew_id, pid),
+            )
+            bot_core.conn.commit()
+            oid = cur.lastrowid
+    except Exception:
+        receipt_release(_ruid)
+        raise
     clear_state(uid)
     bot.send_message(
         chat_id,
@@ -1259,6 +1645,8 @@ def register_factory_handlers(bot_instance):
                 _begin_renew(chat_id, uid, int(call.data.split(":")[2]))
             elif act == "wpay":
                 _wallet_pay(chat_id, uid, call.from_user)
+            elif act == "vpay":
+                _voucher_pay(chat_id, uid, call.from_user)
             elif act == "cancel":
                 clear_state(uid)
                 try: bot_instance.edit_message_reply_markup(chat_id, call.message.message_id, reply_markup=None)
@@ -1321,7 +1709,7 @@ def register_factory_handlers(bot_instance):
                                 f"✅ <b>اشتراک @{_esc(order['bot_username'])} یک سال تمدید شد.</b>\n"
                                 f"📅 پایان جدید: {_fa(to_jalali(end_dt.date()))}\n⏳ باقی‌مانده: {sub_remaining_text(end_dt)}")
                     return
-                ok_tok, info_tok = validate_token(order["token"])
+                ok_tok, info_tok = validate_token(tc.dec(order["token"]))
                 if not ok_tok and "ارتباط" not in str(info_tok):
                     # توکن بین ثبت سفارش و تایید باطل شده؛ ساخت ربات = حلقه‌ی کرش بی‌پایان
                     with db_lock:
@@ -1418,7 +1806,7 @@ def register_factory_handlers(bot_instance):
                 bot_instance.answer_callback_query(call.id, "در حال ساخت فایل...")
                 data = export_customers_xlsx()
                 if data:
-                    bot_instance.send_document(chat_id, ("customers.xlsx", data), caption="📄 لیست کامل مشتری‌ها و ربات‌ها (شامل گروه بک‌آپ و توکن؛ محرمانه نگه‌دار)")
+                    bot_instance.send_document(chat_id, ("customers.xlsx", data), caption="📄 لیست کامل مشتری‌ها و ربات‌ها (گروه بک‌آپ؛ توکن‌ها فقط ۶ نویسه‌ی آخر)" if tc.enabled() else "📄 لیست کامل مشتری‌ها و ربات‌ها (شامل گروه بک‌آپ و توکن؛ محرمانه نگه‌دار)")
                 else:
                     bot_instance.send_message(chat_id, "❌ openpyxl نصب نیست.")
                 return
