@@ -1,6 +1,0 @@
-pyTelegramBotAPI
-Flask
-openpyxl
-python-dotenv
-tzdata
-requests
