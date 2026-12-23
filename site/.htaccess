@@ -1,0 +1,238 @@
+# =============================================================================
+# .htaccess for SWMC Study With Mr Creator
+# Version: Production Ready - Last Updated: 2026-07-30
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. ENABLE REWRITE ENGINE
+# -----------------------------------------------------------------------------
+RewriteEngine On
+
+# -----------------------------------------------------------------------------
+# 2. ALLOW DIRECT ACCESS TO TEST FILES (CASE-INSENSITIVE)
+# -----------------------------------------------------------------------------
+# این قانون باید قبل از هرگونه مسدودسازی قرار گیرد
+<FilesMatch "(?i)^test.*\.php$">
+    Require all granted
+</FilesMatch>
+
+# مجوز صریح برای Test.php (با حرف بزرگ)
+<FilesMatch "^(Test|test)\.php$">
+    Require all granted
+</FilesMatch>
+
+# -----------------------------------------------------------------------------
+# 3. FRONT CONTROLLER - Redirect all requests to index.php
+# -----------------------------------------------------------------------------
+# فقط درخواست‌هایی که به فایل یا پوشه واقعی اشاره ندارند به index.php هدایت می‌شوند
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# -----------------------------------------------------------------------------
+# 4. SECURITY: BLOCK DIRECT ACCESS TO SENSITIVE PHP FILES
+# -----------------------------------------------------------------------------
+# ⚠️ توجه: index.php در این لیست وجود ندارد تا سایت به درستی کار کند
+<FilesMatch "^(config|database|core|auth|admin|teacher|user|payment|upload|api|exam|publisher|views|botpay|study)\.php$">
+    Require all denied
+</FilesMatch>
+
+# مسدود کردن فایل‌های نصب، به‌روزرسانی و دیباگ
+<FilesMatch "^(install|upgrade|migration|backup|restore|debug|dump|phpinfo)\.php$">
+    Require all denied
+</FilesMatch>
+
+# -----------------------------------------------------------------------------
+# 5. SECURITY: BLOCK SENSITIVE FILE TYPES
+# -----------------------------------------------------------------------------
+<FilesMatch "\.(env|git|htaccess|htpasswd|ini|log|sql|json|yml|yaml|lock|md|backup|bak|old|save|tmp|dist|example|sample|dev|prod|swmc|phar|pem|key|crt|csr|sh|bash|zip|rar|tar|gz)$">
+    Require all denied
+</FilesMatch>
+
+# مسدود کردن فایل‌های خاص بر اساس نام
+<FilesMatch "^(composer\.(json|lock)|package\.json|package-lock\.json|webpack\.config\.js|gulpfile\.js|Makefile|Dockerfile|docker-compose\.yml|\.env|\.env\.example)$">
+    Require all denied
+</FilesMatch>
+
+# -----------------------------------------------------------------------------
+# 6. SECURITY: BLOCK SENSITIVE DIRECTORIES
+# -----------------------------------------------------------------------------
+# مسدود کردن دسترسی مستقیم به پوشه‌های سیستمی
+RewriteRule ^(vendor|backups|logs|views|tests|storage|bootstrap|cache)/ - [F,L]
+
+# جلوگیری از اجرای PHP در پوشه uploads
+RewriteCond %{REQUEST_URI} ^/uploads/.*\.php$ [NC]
+RewriteRule ^ - [F,L]
+
+# مسدود کردن فایل‌ها و پوشه‌های مخفی (dot files) به جز .well-known
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+# -----------------------------------------------------------------------------
+# 7. PREVENT DIRECTORY LISTINGS
+# -----------------------------------------------------------------------------
+Options -Indexes
+
+# -----------------------------------------------------------------------------
+# 8. DEFAULT CHARACTER SET
+# -----------------------------------------------------------------------------
+AddDefaultCharset UTF-8
+
+# -----------------------------------------------------------------------------
+# 9. ERROR DOCUMENTS
+# -----------------------------------------------------------------------------
+# تمام خطاها به index.php هدایت می‌شوند تا توسط فریم‌ورک مدیریت شوند
+ErrorDocument 400 /index.php
+ErrorDocument 401 /index.php
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
+ErrorDocument 500 /index.php
+ErrorDocument 502 /index.php
+ErrorDocument 503 /index.php
+
+# -----------------------------------------------------------------------------
+# 10. SECURITY HEADERS
+# -----------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # جلوگیری از کلیک‌جکینگ
+    Header always set X-Frame-Options "DENY"
+    
+    # جلوگیری از MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # فعال‌سازی فیلتر XSS در مرورگرهای قدیمی
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # سیاست ارجاع‌دهنده
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # محدودیت‌های دسترسی به قابلیت‌های مرورگر
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    
+    # حذف اطلاعات سرور برای افزایش امنیت
+    Header always unset "X-Powered-By"
+    Header always unset "Server"
+    
+    # HSTS - فقط در صورت وجود SSL معتبر فعال شود
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# 11. CACHE CONTROL (با استفاده از mod_expires)
+# -----------------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # مدت زمان پیش‌فرض کش: ۱ ساعت
+    ExpiresDefault "access plus 1 hour"
+    
+    # CSS و JavaScript: ۱ ماه
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    
+    # تصاویر: ۱ سال
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # فونت‌ها: ۱ سال
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    ExpiresByType application/x-font-ttf "access plus 1 year"
+    ExpiresByType application/vnd.ms-fontobject "access plus 1 year"
+    
+    # PDF: ۱ روز
+    ExpiresByType application/pdf "access plus 1 day"
+    
+    # HTML و JSON: بدون کش (محتوای پویا)
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
+    ExpiresByType application/xml "access plus 0 seconds"
+    ExpiresByType application/rss+xml "access plus 0 seconds"
+</IfModule>
+
+# هدرهای کش اضافی برای کنترل دقیق‌تر
+<IfModule mod_headers.c>
+    # فایل‌های CSS و JS: کش عمومی با حداکثر ۱ ماه
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000, must-revalidate"
+    </FilesMatch>
+    
+    # تصاویر و فونت‌ها: کش عمومی با حداکثر ۱ سال
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico|woff|woff2|ttf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    
+    # فایل‌های HTML و PHP: بدون کش
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# 12. COMPRESSION (GZIP)
+# -----------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    # فشرده‌سازی انواع فایل‌های متنی
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE application/x-font-ttf
+    AddOutputFilterByType DEFLATE application/x-font-opentype
+    AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/opentype
+    
+    # رفع باگ‌های مرورگرهای قدیمی
+    BrowserMatch ^Mozilla/4 gzip-only-text/html
+    BrowserMatch ^Mozilla/4\.0[678] no-gzip
+    BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+    Header append Vary User-Agent env=!dont-vary
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# 13. PHP SETTINGS (در صورت اجازه هاست)
+# -----------------------------------------------------------------------------
+<IfModule mod_php.c>
+    # افزایش محدودیت‌های آپلود
+    php_value upload_max_filesize 200M
+    php_value post_max_size 220M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 512M
+    
+    # تنظیمات امنیتی PHP
+    php_value expose_php Off
+    php_value session.cookie_httponly On
+    php_value session.cookie_secure On
+    php_value session.cookie_samesite Lax
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# 14. CORS (در صورت نیاز فعال کنید)
+# -----------------------------------------------------------------------------
+# <IfModule mod_headers.c>
+#     Header set Access-Control-Allow-Origin "*"
+#     Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+#     Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-CSRF-TOKEN"
+# </IfModule>
+
+# =============================================================================
+# END OF .htaccess
+# =============================================================================
