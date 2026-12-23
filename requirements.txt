@@ -1,0 +1,13 @@
+pyTelegramBotAPI>=4.22
+Flask>=3.1
+openpyxl
+python-dotenv
+tzdata
+requests
+cryptography>=42
+
+jdatetime
+reportlab
+matplotlib>=3.8
+arabic-reshaper
+python-bidi

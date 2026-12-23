@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e9">
+  <title>فروشگاه</title>
+  <link rel="stylesheet" href="/shop/static/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="/shop/static/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="backButton" class="icon-button" aria-label="بازگشت">←</button>
+      <div class="brand-lockup">
+        <div id="brandMark" class="brand-mark">ش</div>
+        <div><strong id="shopTitle">فروشگاه</strong><small id="shopSubtitle">انتخاب‌های دوست‌داشتنی</small></div>
+      </div>
+      <button id="ordersButton" class="icon-button" aria-label="سفارش‌ها">▤</button>
+    </header>
+
+    <main id="view" class="view" aria-live="polite">
+      <div class="loading-state"><span class="spinner"></span><p>در حال آماده‌سازی فروشگاه…</p></div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری فروشگاه">
+      <button data-nav="home" class="nav-item active"><span>⌂</span><small>خانه</small></button>
+      <button data-nav="catalog" class="nav-item"><span>▦</span><small>محصولات</small></button>
+      <button data-nav="favorites" class="nav-item"><span>♡</span><small>علاقه‌مندی</small></button>
+      <button data-nav="cart" class="nav-item"><span>🧺</span><small>سبد خرید</small><i id="cartCount" class="cart-count">0</i></button>
+    </nav>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+</body>
+</html>

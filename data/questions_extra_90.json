@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "JUNQ17-C02-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 2,
+  "topic": "اندامک",
+  "difficulty": 1,
+  "question": "محل اصلی سنتز پروتئین‌های ترشحی کجاست؟",
+  "options": [
+   "شبکه زبر",
+   "شبکه صاف",
+   "لیزوزوم",
+   "سانتریول"
+  ],
+  "correct_option": 1,
+  "explanation": "ریبوزوم‌های شبکه‌ی آندوپلاسمی زبر پروتئین ترشحی می‌سازند.",
+  "tags": [
+   "اندامک"
+  ]
+ },
+ {
+  "id": "JUNQ17-C02-302",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 2,
+  "topic": "اندامک",
+  "difficulty": 3,
+  "question": "بسته‌بندی و اصلاح نهایی پروتئین در کجا رخ می‌دهد؟",
+  "options": [
+   "پراکسی‌زوم",
+   "میتوکندری",
+   "دستگاه گلژی",
+   "هسته سلول"
+  ],
+  "correct_option": 3,
+  "explanation": "گلژی پروتئین‌ها را اصلاح و به مقصد می‌فرستد.",
+  "tags": [
+   "اندامک"
+  ]
+ },
+ {
+  "id": "JUNQ17-C03-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 3,
+  "topic": "کروماتین",
+  "difficulty": 2,
+  "question": "واحد ساختاری پایه کروماتین چه نام دارد؟",
+  "options": [
+   "کروموزوم",
+   "سانترومر",
+   "تلومراز",
+   "نوکلئوزوم"
+  ],
+  "correct_option": 4,
+  "explanation": "نوکلئوزوم از DNA پیچیده دور هشت‌تایی هیستونی ساخته می‌شود.",
+  "tags": [
+   "کروماتین"
+  ]
+ },
+ {
+  "id": "JUNQ17-C04-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 4,
+  "topic": "تخصص سطحی",
+  "difficulty": 1,
+  "question": "برجستگی‌های افزایش‌دهنده جذب روده چه نام دارند؟",
+  "options": [
+   "استریوسیلیا",
+   "میکروویلی",
+   "مژک متحرک",
+   "تاژک منفرد"
+  ],
+  "correct_option": 2,
+  "explanation": "میکروویلی سطح جذب سلول روده را بسیار زیاد می‌کند.",
+  "tags": [
+   "تخصص سطحی"
+  ]
+ },
+ {
+  "id": "JUNQ17-C05-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 5,
+  "topic": "همبند",
+  "difficulty": 3,
+  "question": "کلاژن غالب غشای پایه از کدام نوع است؟",
+  "options": [
+   "نوع یک",
+   "نوع دو",
+   "نوع سه",
+   "نوع چهار"
+  ],
+  "correct_option": 4,
+  "explanation": "کلاژن نوع IV شبکه‌ی لامینای پایه را می‌سازد.",
+  "tags": [
+   "همبند"
+  ]
+ },
+ {
+  "id": "JUNQ17-C07-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 7,
+  "topic": "غضروف",
+  "difficulty": 1,
+  "question": "سلول ساکن لاکونا در غضروف کدام است؟",
+  "options": [
+   "استئوسیت",
+   "کندروسیت",
+   "فیبروسیت",
+   "آدیپوسیت"
+  ],
+  "correct_option": 2,
+  "explanation": "کندروسیت‌ها در حفرات ماتریکس غضروف قرار دارند.",
+  "tags": [
+   "غضروف"
+  ]
+ },
+ {
+  "id": "JUNQ17-C08-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 8,
+  "topic": "استخوان",
+  "difficulty": 2,
+  "question": "واحد ساختاری استخوان متراکم چه نام دارد؟",
+  "options": [
+   "ترابکول",
+   "پریوستئوم",
+   "استئون",
+   "صفحه رشد"
+  ],
+  "correct_option": 3,
+  "explanation": "استئون یا سیستم هاورس از لاملاهای هم‌مرکز ساخته شده است.",
+  "tags": [
+   "استخوان"
+  ]
+ },
+ {
+  "id": "JUNQ17-C09-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 9,
+  "topic": "عصبی",
+  "difficulty": 3,
+  "question": "اجسام نیسل از تجمع کدام ساختار پدید می‌آیند؟",
+  "options": [
+   "شبکه زبر",
+   "میتوکندری",
+   "نوروفیلامان",
+   "وزیکول گلژی"
+  ],
+  "correct_option": 1,
+  "explanation": "اجسام نیسل توده‌های شبکه‌ی زبر و ریبوزوم آزادند.",
+  "tags": [
+   "عصبی"
+  ]
+ },
+ {
+  "id": "JUNQ17-C10-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 10,
+  "topic": "عضله",
+  "difficulty": 3,
+  "question": "سه‌تایی عضله اسکلتی در کدام محل است؟",
+  "options": [
+   "مرز نوار A و I",
+   "خط میانی M",
+   "مرکز نوار I",
+   "خط Z سارکومر"
+  ],
+  "correct_option": 1,
+  "explanation": "تریاد از یک لوله‌ی T و دو سیسترنای انتهایی در مرز A–I است.",
+  "tags": [
+   "عضله"
+  ]
+ },
+ {
+  "id": "JUNQ17-C11-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 11,
+  "topic": "قلب",
+  "difficulty": 1,
+  "question": "لایه عضلانی دیواره قلب چه نام دارد؟",
+  "options": [
+   "اندوکارد",
+   "اپی‌کارد",
+   "میوکارد",
+   "پریکارد"
+  ],
+  "correct_option": 3,
+  "explanation": "میوکارد ضخیم‌ترین لایه و مسئول انقباض است.",
+  "tags": [
+   "قلب"
+  ]
+ },
+ {
+  "id": "JUNQ17-C13-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 13,
+  "topic": "خون‌سازی",
+  "difficulty": 3,
+  "question": "آخرین مرحله هسته‌دار رده قرمز کدام است؟",
+  "options": [
+   "رتیکولوسیت خون",
+   "پرواریتروبلاست",
+   "اریتروسیت بالغ",
+   "نورموبلاست ارتوکروم"
+  ],
+  "correct_option": 4,
+  "explanation": "نورموبلاست ارتوکروماتیک هسته را دفع می‌کند و رتیکولوسیت می‌شود.",
+  "tags": [
+   "خون‌سازی"
+  ]
+ },
+ {
+  "id": "JUNQ17-C14-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 14,
+  "topic": "لنفاوی",
+  "difficulty": 2,
+  "question": "مراکز زایا بیشتر در کدام بخش گره لنفی‌اند؟",
+  "options": [
+   "مدولا",
+   "قشر خارجی",
+   "ناف گره",
+   "کپسول"
+  ],
+  "correct_option": 2,
+  "explanation": "فولیکول‌های B با مراکز زایا در قشر خارجی قرار دارند.",
+  "tags": [
+   "لنفاوی"
+  ]
+ },
+ {
+  "id": "JUNQ17-C16-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 16,
+  "topic": "پانکراس",
+  "difficulty": 1,
+  "question": "بخش درون‌ریز پانکراس چه نام دارد؟",
+  "options": [
+   "آسینی‌های سروزی",
+   "مجاری بین‌لوبولی",
+   "سلول‌های مرکزآسینی",
+   "جزایر لانگرهانس"
+  ],
+  "correct_option": 4,
+  "explanation": "جزایر، انسولین و گلوکاگون ترشح می‌کنند.",
+  "tags": [
+   "پانکراس"
+  ]
+ },
+ {
+  "id": "JUNQ17-C16-302",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 16,
+  "topic": "کبد",
+  "difficulty": 3,
+  "question": "فضای دیسه میان کدام دو قرار دارد؟",
+  "options": [
+   "دو هپاتوسیت مجاور",
+   "هپاتوسیت و سینوزوئید",
+   "ورید باب و مجرا",
+   "کپسول کبد و صفاق"
+  ],
+  "correct_option": 2,
+  "explanation": "فضای پیرامون سینوزوئیدی محل تبادل میان خون و هپاتوسیت است.",
+  "tags": [
+   "کبد"
+  ]
+ },
+ {
+  "id": "JUNQ17-C17-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 17,
+  "topic": "تنفس",
+  "difficulty": 1,
+  "question": "اپیتلیوم غالب نای از کدام نوع است؟",
+  "options": [
+   "سنگفرشی مطبق ساده",
+   "مکعبی ساده بی‌مژک",
+   "مطبق کاذب مژک‌دار",
+   "ترانزیشنال چندلایه"
+  ],
+  "correct_option": 3,
+  "explanation": "اپیتلیوم تنفسی مطبق کاذب مژک‌دار با سلول جامی است.",
+  "tags": [
+   "تنفس"
+  ]
+ },
+ {
+  "id": "JUNQ17-C18-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 18,
+  "topic": "پوست",
+  "difficulty": 2,
+  "question": "سلول ارائه‌کننده آنتی‌ژن در اپیدرم کدام است؟",
+  "options": [
+   "سلول لانگرهانس",
+   "سلول ملانوسیت",
+   "سلول حسی مرکل",
+   "سلول کراتینوسیت"
+  ],
+  "correct_option": 1,
+  "explanation": "سلول لانگرهانس از رده‌ی دندریتیک است.",
+  "tags": [
+   "پوست"
+  ]
+ },
+ {
+  "id": "JUNQ17-C20-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 20,
+  "topic": "تیروئید",
+  "difficulty": 1,
+  "question": "کلسی‌تونین را کدام سلول تیروئید می‌سازد؟",
+  "options": [
+   "سلول پارافولیکولی",
+   "سلول فولیکولی تیروئید",
+   "سلول اصلی پاراتیروئید",
+   "سلول اکسی‌فیل بزرگ"
+  ],
+  "correct_option": 1,
+  "explanation": "سلول‌های پارافولیکولی یا C کلسی‌تونین ترشح می‌کنند.",
+  "tags": [
+   "تیروئید"
+  ]
+ },
+ {
+  "id": "JUNQ17-C21-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 21,
+  "topic": "اسپرم",
+  "difficulty": 3,
+  "question": "آکروزوم اسپرم از کدام اندامک ساخته می‌شود؟",
+  "options": [
+   "میتوکندری",
+   "سانتریول",
+   "دستگاه گلژی",
+   "شبکه زبر"
+  ],
+  "correct_option": 3,
+  "explanation": "در اسپرمیوژنز گلژی وزیکول آکروزومی را می‌سازد.",
+  "tags": [
+   "اسپرم"
+  ]
+ },
+ {
+  "id": "JUNQ17-C22-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 22,
+  "topic": "تخمدان",
+  "difficulty": 2,
+  "question": "لایه گلیکوپروتئینی اطراف اووسیت چه نام دارد؟",
+  "options": [
+   "کورونا رادیاتا",
+   "تکا اینترنا",
+   "گرانولوزا",
+   "زونا پلوسیدا"
+  ],
+  "correct_option": 4,
+  "explanation": "زونا پلوسیدا میان اووسیت و سلول‌های فولیکولی است.",
+  "tags": [
+   "تخمدان"
+  ]
+ },
+ {
+  "id": "JUNQ17-C23-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 23,
+  "topic": "چشم",
+  "difficulty": 1,
+  "question": "بخش شفاف قدامی لایه خارجی چشم کدام است؟",
+  "options": [
+   "صلبیه",
+   "قرنیه",
+   "مشیمیه",
+   "شبکیه"
+  ],
+  "correct_option": 2,
+  "explanation": "قرنیه بدون رگ و شفاف است.",
+  "tags": [
+   "چشم"
+  ]
+ },
+ {
+  "id": "JUNQ17-C06-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 6,
+  "topic": "چربی",
+  "difficulty": 2,
+  "question": "ویژگی سلول چربی سفید بالغ کدام است؟",
+  "options": [
+   "قطرات کوچک متعدد",
+   "هسته گرد در مرکز",
+   "سیتوپلاسم پرگرانول",
+   "یک قطره بزرگ چربی"
+  ],
+  "correct_option": 4,
+  "explanation": "آدیپوسیت سفید تک‌حفره‌ای است و هسته‌اش به کنار رانده می‌شود.",
+  "tags": [
+   "چربی"
+  ]
+ },
+ {
+  "id": "JUNQ17-C12-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 12,
+  "topic": "خون",
+  "difficulty": 2,
+  "question": "کدام سلول خون محیطی به ماکروفاژ تبدیل می‌شود؟",
+  "options": [
+   "لنفوسیت",
+   "مونوسیت",
+   "بازوفیل",
+   "ائوزینوفیل"
+  ],
+  "correct_option": 2,
+  "explanation": "مونوسیت پس از ورود به بافت به ماکروفاژ تمایز می‌یابد.",
+  "tags": [
+   "خون"
+  ]
+ },
+ {
+  "id": "JUNQ17-C15-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 15,
+  "topic": "گوارش",
+  "difficulty": 3,
+  "question": "غدد برونر در کدام لایه و کدام ناحیه‌اند؟",
+  "options": [
+   "مخاط ژژونوم",
+   "عضلانی ایلئوم",
+   "زیرمخاط دوازدهه",
+   "زیرمخاط کولون"
+  ],
+  "correct_option": 3,
+  "explanation": "غدد برونر ترشح قلیایی دارند و مشخصه‌ی دوازدهه‌اند.",
+  "tags": [
+   "گوارش"
+  ]
+ },
+ {
+  "id": "JUNQ17-C19-301",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 19,
+  "topic": "کلیه",
+  "difficulty": 3,
+  "question": "حاشیه مسواکی برجسته ویژه کدام لوله است؟",
+  "options": [
+   "پیچیده نزدیک",
+   "پیچیده دور",
+   "شاخه نازک",
+   "جمع‌کننده"
+  ],
+  "correct_option": 1,
+  "explanation": "لوله‌ی پروگزیمال میکروویلی فراوان برای بازجذب دارد.",
+  "tags": [
+   "کلیه"
+  ]
+ },
+ {
+  "id": "LANG15-C02-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 2,
+  "topic": "گامتوژنز",
+  "difficulty": 2,
+  "question": "هر اسپرماتوسیت اولیه چند اسپرماتید می‌سازد؟",
+  "options": [
+   "چهار عدد",
+   "یک عدد",
+   "دو عدد",
+   "هشت عدد"
+  ],
+  "correct_option": 1,
+  "explanation": "دو تقسیم میوز چهار اسپرماتید هاپلوئید می‌دهد.",
+  "tags": [
+   "گامتوژنز"
+  ]
+ },
+ {
+  "id": "LANG15-C03-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 3,
+  "topic": "هفته اول",
+  "difficulty": 1,
+  "question": "توده توپر سلولی حاصل از تسهیم چه نام دارد؟",
+  "options": [
+   "زیگوت",
+   "گاسترولا",
+   "مورولا",
+   "نورولا"
+  ],
+  "correct_option": 3,
+  "explanation": "مورولا حدود روز سوم تا چهارم تشکیل می‌شود.",
+  "tags": [
+   "هفته اول"
+  ]
+ },
+ {
+  "id": "LANG15-C04-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 4,
+  "topic": "هفته دوم",
+  "difficulty": 1,
+  "question": "کدام هورمون در آزمایش بارداری سنجیده می‌شود؟",
+  "options": [
+   "هورمون FSH",
+   "پرولاکتین",
+   "استروژن",
+   "هورمون hCG"
+  ],
+  "correct_option": 4,
+  "explanation": "سنسیشیوتروفوبلاست hCG ترشح می‌کند.",
+  "tags": [
+   "هفته دوم"
+  ]
+ },
+ {
+  "id": "LANG15-C04-302",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 4,
+  "topic": "هفته دوم",
+  "difficulty": 3,
+  "question": "حفره کوریونی درون کدام بافت پدید می‌آید؟",
+  "options": [
+   "اندودرم درون رویانی",
+   "مزودرم خارج رویانی",
+   "اکتودرم سطحی رویان",
+   "دسیدوای قاعده‌ای رحم"
+  ],
+  "correct_option": 2,
+  "explanation": "حفرات مزودرم خارج‌رویانی به هم می‌پیوندند.",
+  "tags": [
+   "هفته دوم"
+  ]
+ },
+ {
+  "id": "LANG15-C05-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 5,
+  "topic": "هفته سوم",
+  "difficulty": 2,
+  "question": "القاکننده اصلی تشکیل صفحه عصبی کدام است؟",
+  "options": [
+   "سومیت‌ها",
+   "آلانتوئیس",
+   "کیسه زرده",
+   "نوتوکورد"
+  ],
+  "correct_option": 4,
+  "explanation": "نوتوکورد و مزودرم پیش‌طنابی اکتودرم رویی را القا می‌کنند.",
+  "tags": [
+   "هفته سوم"
+  ]
+ },
+ {
+  "id": "LANG15-C06-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 6,
+  "topic": "مشتقات",
+  "difficulty": 2,
+  "question": "کدام ساختار از مزودرم بینابینی پدید می‌آید؟",
+  "options": [
+   "دستگاه عصبی",
+   "دستگاه ادراری",
+   "پوشش روده‌ها",
+   "اپیدرم پوست"
+  ],
+  "correct_option": 2,
+  "explanation": "مزودرم بینابینی منشأ کلیه‌ها و مجاری تناسلی است.",
+  "tags": [
+   "مشتقات"
+  ]
+ },
+ {
+  "id": "LANG15-C07-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 7,
+  "topic": "حفرات",
+  "difficulty": 2,
+  "question": "سپتوم عرضی در ساخت کدام ساختار سهم دارد؟",
+  "options": [
+   "پریکارد",
+   "مزانتر پشتی",
+   "دیافراگم",
+   "جدار شکم"
+  ],
+  "correct_option": 3,
+  "explanation": "سپتوم عرضی تاندون مرکزی دیافراگم را می‌سازد.",
+  "tags": [
+   "حفرات"
+  ]
+ },
+ {
+  "id": "LANG15-C08-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 8,
+  "topic": "جفت",
+  "difficulty": 1,
+  "question": "بند ناف طبیعی چند سرخرگ و سیاهرگ دارد؟",
+  "options": [
+   "دو سرخرگ، یک ورید",
+   "یک سرخرگ، دو ورید",
+   "دو سرخرگ، دو ورید",
+   "یک سرخرگ، یک ورید"
+  ],
+  "correct_option": 1,
+  "explanation": "دو سرخرگ خون کم‌اکسیژن و یک ورید خون پراکسیژن را می‌برد.",
+  "tags": [
+   "جفت"
+  ]
+ },
+ {
+  "id": "LANG15-C09-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 9,
+  "topic": "تراتوژن",
+  "difficulty": 2,
+  "question": "حساس‌ترین دوره رویان به تراتوژن‌ها کدام است؟",
+  "options": [
+   "هفته سوم تا هشتم",
+   "هفته اول تا دوم",
+   "ماه چهارم تا ششم",
+   "سه ماهه پایانی"
+  ],
+  "correct_option": 1,
+  "explanation": "دوره‌ی اندام‌زایی بیشترین خطر ناهنجاری ساختاری را دارد.",
+  "tags": [
+   "تراتوژن"
+  ]
+ },
+ {
+  "id": "LANG15-C10-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 10,
+  "topic": "اسکلت",
+  "difficulty": 2,
+  "question": "استخوان‌سازی استخوان‌های پهن جمجمه چگونه است؟",
+  "options": [
+   "داخل غضروفی",
+   "از نوتوکورد",
+   "داخل غشایی",
+   "از اندودرم"
+  ],
+  "correct_option": 3,
+  "explanation": "مزانشیم مستقیماً به استخوان تبدیل می‌شود.",
+  "tags": [
+   "اسکلت"
+  ]
+ },
+ {
+  "id": "LANG15-C11-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 11,
+  "topic": "عضله",
+  "difficulty": 3,
+  "question": "عضلات زبان عمدتاً از کدام منشأ مهاجرت می‌کنند؟",
+  "options": [
+   "قوس حلقی نخست",
+   "مزودرم جدار جانبی",
+   "سومیت‌های سینه‌ای",
+   "سومیت‌های پس‌سری"
+  ],
+  "correct_option": 4,
+  "explanation": "میوبلاست‌های زبان از سومیت‌های پس‌سری‌اند و عصب XII دارند.",
+  "tags": [
+   "عضله"
+  ]
+ },
+ {
+  "id": "LANG15-C12-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 12,
+  "topic": "اندام",
+  "difficulty": 3,
+  "question": "ناحیه تنظیم‌کننده محور قدامی خلفی اندام کدام است؟",
+  "options": [
+   "ستیغ اکتودرمی",
+   "منطقه قطبی‌کننده",
+   "اکتودرم پشتی",
+   "ناحیه پیشرو"
+  ],
+  "correct_option": 2,
+  "explanation": "ZPA در لبه‌ی خلفی با ترشح SHH محور را تعیین می‌کند.",
+  "tags": [
+   "اندام"
+  ]
+ },
+ {
+  "id": "LANG15-C13-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 13,
+  "topic": "قلب",
+  "difficulty": 1,
+  "question": "نخستین دستگاه عملکردی رویان کدام است؟",
+  "options": [
+   "تنفسی",
+   "گوارشی",
+   "ادراری",
+   "قلبی‌عروقی"
+  ],
+  "correct_option": 4,
+  "explanation": "قلب از حدود روز ۲۲ می‌تپد.",
+  "tags": [
+   "قلب"
+  ]
+ },
+ {
+  "id": "LANG15-C14-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 14,
+  "topic": "تنفس",
+  "difficulty": 2,
+  "question": "سورفاکتانت کافی معمولاً از چه زمانی تولید می‌شود؟",
+  "options": [
+   "اوایل بارداری",
+   "اواخر بارداری",
+   "میانه ماه سوم",
+   "پس از زایمان"
+  ],
+  "correct_option": 2,
+  "explanation": "تولید آن در هفته‌های پایانی افزایش می‌یابد و کمبودش در نارس‌ها دیسترس می‌دهد.",
+  "tags": [
+   "تنفس"
+  ]
+ },
+ {
+  "id": "LANG15-C15-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 15,
+  "topic": "گوارش",
+  "difficulty": 3,
+  "question": "پانکراس حلقوی ناشی از اختلال کدام است؟",
+  "options": [
+   "چرخش جوانه پشتی",
+   "رشد جوانه کبدی",
+   "چرخش جوانه شکمی",
+   "بسته شدن مجرای زرده"
+  ],
+  "correct_option": 3,
+  "explanation": "مهاجرت غیرطبیعی دو بخش جوانه‌ی شکمی دوازدهه را احاطه می‌کند.",
+  "tags": [
+   "گوارش"
+  ]
+ },
+ {
+  "id": "LANG15-C16-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 16,
+  "topic": "تناسلی",
+  "difficulty": 2,
+  "question": "ژن تعیین‌کننده تمایز بیضه کدام است؟",
+  "options": [
+   "ژن SRY",
+   "ژن WNT4",
+   "ژن PAX6",
+   "ژن HOXA"
+  ],
+  "correct_option": 1,
+  "explanation": "SRY روی کروموزوم Y قرار دارد.",
+  "tags": [
+   "تناسلی"
+  ]
+ },
+ {
+  "id": "LANG15-C17-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 17,
+  "topic": "صورت",
+  "difficulty": 1,
+  "question": "زبان و غده تیروئید در کدام ناحیه آغاز می‌شوند؟",
+  "options": [
+   "کف حلق ابتدایی",
+   "سقف دهان اولیه",
+   "روده میانی",
+   "اکتودرم گردن"
+  ],
+  "correct_option": 1,
+  "explanation": "جوانه‌ی تیروئید و برجستگی‌های زبان از کف حلق پدید می‌آیند.",
+  "tags": [
+   "صورت"
+  ]
+ },
+ {
+  "id": "LANG15-C18-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 18,
+  "topic": "عصبی",
+  "difficulty": 2,
+  "question": "بطن‌های جانبی درون کدام بخش مغز شکل می‌گیرند؟",
+  "options": [
+   "دیانسفال",
+   "مزانسفال",
+   "تلانسفال",
+   "متانسفال"
+  ],
+  "correct_option": 3,
+  "explanation": "حفره‌ی تلانسفال بطن‌های جانبی را می‌سازد.",
+  "tags": [
+   "عصبی"
+  ]
+ },
+ {
+  "id": "LANG15-C20-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 20,
+  "topic": "چشم",
+  "difficulty": 2,
+  "question": "شبکیه از کدام ساختار جنینی پدید می‌آید؟",
+  "options": [
+   "پلاکود عدسی",
+   "اکتودرم سطحی",
+   "مزودرم سر",
+   "جام بینایی"
+  ],
+  "correct_option": 4,
+  "explanation": "دو لایه‌ی جام بینایی شبکیه‌ی عصبی و رنگدانه‌دار را می‌سازند.",
+  "tags": [
+   "چشم"
+  ]
+ },
+ {
+  "id": "LANG15-C19-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 19,
+  "topic": "گوش",
+  "difficulty": 3,
+  "question": "استخوانچه چکشی از کدام قوس حلقی منشأ دارد؟",
+  "options": [
+   "قوس دوم",
+   "قوس اول",
+   "قوس سوم",
+   "قوس چهارم"
+  ],
+  "correct_option": 2,
+  "explanation": "چکشی و سندانی از قوس اول و رکابی عمدتاً از قوس دوم است.",
+  "tags": [
+   "گوش"
+  ]
+ },
+ {
+  "id": "LANG15-C01-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 1,
+  "topic": "پیام‌رسانی",
+  "difficulty": 3,
+  "question": "مولکول اصلی القاشده از نوتوکورد کدام است؟",
+  "options": [
+   "اینسولین رویانی",
+   "کلاژن نوع دو",
+   "آلفا فیتوپروتئین",
+   "سونیک هج‌هاگ"
+  ],
+  "correct_option": 4,
+  "explanation": "SHH الگوی شکمی لوله‌ی عصبی را تعیین می‌کند.",
+  "tags": [
+   "پیام‌رسانی"
+  ]
+ },
+ {
+  "id": "LANG15-C21-301",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 21,
+  "topic": "پوست",
+  "difficulty": 1,
+  "question": "درم پوست تنه عمدتاً از کدام منشأ می‌گیرد؟",
+  "options": [
+   "اندودرم",
+   "مزودرم",
+   "تروفوبلاست",
+   "نوتوکورد"
+  ],
+  "correct_option": 2,
+  "explanation": "درم از مزودرم و در سر بیشتر از ستیغ عصبی است.",
+  "tags": [
+   "پوست"
+  ]
+ },
+ {
+  "id": "MUR10-C57-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 57,
+  "topic": "طبقه‌بندی",
+  "difficulty": 2,
+  "question": "تکثیر معمول مخمرها به چه روشی انجام می‌شود؟",
+  "options": [
+   "هاگ داخلی",
+   "لقاح دوتایی",
+   "جوانه زدن",
+   "رشد هیفی"
+  ],
+  "correct_option": 3,
+  "explanation": "بیشتر مخمرها با جوانه زدن تکثیر می‌شوند.",
+  "tags": [
+   "طبقه‌بندی"
+  ]
+ },
+ {
+  "id": "MUR10-C57-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 57,
+  "topic": "ساختار",
+  "difficulty": 1,
+  "question": "رشته‌های لوله‌ای سازنده کپک چه نام دارند؟",
+  "options": [
+   "هیف",
+   "کپسول",
+   "اسفرول",
+   "آرتروپود"
+  ],
+  "correct_option": 1,
+  "explanation": "مجموعه‌ی هیف‌ها میسلیوم را می‌سازد.",
+  "tags": [
+   "ساختار"
+  ]
+ },
+ {
+  "id": "MUR10-C58-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 58,
+  "topic": "بیماری‌زایی",
+  "difficulty": 3,
+  "question": "عامل مهم تهاجم کاندیدا آلبیکانس کدام است؟",
+  "options": [
+   "تشکیل هیف",
+   "تولید اسپور",
+   "کپسول ضخیم",
+   "تولید کراتین"
+  ],
+  "correct_option": 1,
+  "explanation": "تبدیل مخمر به هیف چسبندگی و تهاجم بافتی را تقویت می‌کند.",
+  "tags": [
+   "بیماری‌زایی"
+  ]
+ },
+ {
+  "id": "MUR10-C59-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 59,
+  "topic": "کاندیدا",
+  "difficulty": 1,
+  "question": "برفک دهان را بیشتر کدام قارچ ایجاد می‌کند؟",
+  "options": [
+   "آسپرژیلوس نایجر",
+   "موکور سیرسینلوئیدس",
+   "کاندیدا آلبیکانس",
+   "تریکوفایتون روبروم"
+  ],
+  "correct_option": 3,
+  "explanation": "کاندیدا آلبیکانس شایع‌ترین عامل برفک است.",
+  "tags": [
+   "کاندیدا"
+  ]
+ },
+ {
+  "id": "MUR10-C60-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 60,
+  "topic": "کشت",
+  "difficulty": 2,
+  "question": "محیط رایج برای کشت اولیه قارچ‌ها کدام است؟",
+  "options": [
+   "مک‌کانکی آگار",
+   "تایر مارتین",
+   "لوون‌اشتاین",
+   "سابورو دکستروز"
+  ],
+  "correct_option": 4,
+  "explanation": "سابورو با pH اسیدی رشد بیشتر باکتری‌ها را محدود می‌کند.",
+  "tags": [
+   "کشت"
+  ]
+ },
+ {
+  "id": "MUR10-C60-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 60,
+  "topic": "تشخیص",
+  "difficulty": 3,
+  "question": "آزمون لوله زایا برای شناسایی کدام است؟",
+  "options": [
+   "کاندیدا گلابراتا",
+   "کاندیدا آلبیکانس",
+   "کریپتوکوکوس گتی",
+   "مالاسزیا فورفور"
+  ],
+  "correct_option": 2,
+  "explanation": "آلبیکانس در سرم ۳۷ درجه لوله‌ی زایا می‌سازد؛ دوبلینینسیس هم ممکن است.",
+  "tags": [
+   "تشخیص"
+  ]
+ },
+ {
+  "id": "MUR10-C61-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 61,
+  "topic": "داروها",
+  "difficulty": 2,
+  "question": "هدف اثر اکینوکاندین‌ها کدام است؟",
+  "options": [
+   "ساخت ارگوسترول",
+   "ساخت کیتین دیواره",
+   "همانندسازی DNA",
+   "ساخت بتاگلوکان"
+  ],
+  "correct_option": 4,
+  "explanation": "اکینوکاندین‌ها ۱،۳-بتا-دی-گلوکان سنتاز را مهار می‌کنند.",
+  "tags": [
+   "داروها"
+  ]
+ },
+ {
+  "id": "MUR10-C61-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 61,
+  "topic": "داروها",
+  "difficulty": 3,
+  "question": "فلوسیتوزین درون سلول قارچ به چه تبدیل می‌شود؟",
+  "options": [
+   "فلوکونازول",
+   "فلوئورواوراسیل",
+   "گریزئوفولوین",
+   "تربینافین فعال"
+  ],
+  "correct_option": 2,
+  "explanation": "آنزیم سیتوزین دآمیناز آن را به ۵-فلوئورواوراسیل تبدیل می‌کند.",
+  "tags": [
+   "داروها"
+  ]
+ },
+ {
+  "id": "MUR10-C62-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 62,
+  "topic": "درماتوفیت",
+  "difficulty": 1,
+  "question": "اصطلاح تینه‌آ پدیس به کدام محل اشاره دارد؟",
+  "options": [
+   "دست",
+   "سر",
+   "پا",
+   "ران"
+  ],
+  "correct_option": 3,
+  "explanation": "تینه‌آ پدیس همان پای ورزشکاران است.",
+  "tags": [
+   "درماتوفیت"
+  ]
+ },
+ {
+  "id": "MUR10-C62-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 62,
+  "topic": "مو",
+  "difficulty": 3,
+  "question": "شایع‌ترین الگوی اندوتریکس ناشی از کدام است؟",
+  "options": [
+   "تریکوفایتون تونسورانس",
+   "میکروسپوروم اودوئینی",
+   "اپیدرموفایتون فلوکوزوم",
+   "تریکوسپورون آساهی"
+  ],
+  "correct_option": 1,
+  "explanation": "در اندوتریکس آرتروکونیدی‌ها داخل تنه‌ی مو قرار دارند.",
+  "tags": [
+   "مو"
+  ]
+ },
+ {
+  "id": "MUR10-C63-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 63,
+  "topic": "زیرجلدی",
+  "difficulty": 1,
+  "question": "راه معمول ورود عوامل مایکوز زیرجلدی چیست؟",
+  "options": [
+   "تلقیح ضربه‌ای پوست",
+   "استنشاق هاگ‌ها",
+   "خوردن غذای آلوده",
+   "گزش پشه آلوده"
+  ],
+  "correct_option": 1,
+  "explanation": "خار و خرده‌چوب قارچ خاک را وارد پوست می‌کند.",
+  "tags": [
+   "زیرجلدی"
+  ]
+ },
+ {
+  "id": "MUR10-C64-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 64,
+  "topic": "دوشکلی",
+  "difficulty": 2,
+  "question": "راه اصلی کسب مایکوزهای سیستمیک اندمیک چیست؟",
+  "options": [
+   "تماس با فرد بیمار",
+   "گزش حشره ناقل",
+   "استنشاق کونیدی",
+   "بلع سیست قارچی"
+  ],
+  "correct_option": 3,
+  "explanation": "کونیدی‌های محیط استنشاق می‌شوند.",
+  "tags": [
+   "دوشکلی"
+  ]
+ },
+ {
+  "id": "MUR10-C65-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 65,
+  "topic": "کریپتوکوک",
+  "difficulty": 3,
+  "question": "آزمون آنتی‌ژن کریپتوکوک کدام ترکیب را می‌یابد؟",
+  "options": [
+   "گالاکتومانان دیواره",
+   "مانان سطح مخمر",
+   "کیتین دیواره‌ای",
+   "پلی‌ساکارید کپسولی"
+  ],
+  "correct_option": 4,
+  "explanation": "آنتی‌ژن کپسولی در سرم و CSF بسیار حساس و اختصاصی است.",
+  "tags": [
+   "کریپتوکوک"
+  ]
+ },
+ {
+  "id": "MUR10-C65-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 65,
+  "topic": "فرصت‌طلب",
+  "difficulty": 2,
+  "question": "هیف پهن کم‌دیواره با زاویه قائمه مطرح‌کننده چیست؟",
+  "options": [
+   "آسپرژیلوس",
+   "موکورالس‌ها",
+   "فوزاریوم",
+   "کاندیدا"
+  ],
+  "correct_option": 2,
+  "explanation": "هیف نواری و تقریباً بدون تیغه مشخصه‌ی موکورالس است.",
+  "tags": [
+   "فرصت‌طلب"
+  ]
+ },
+ {
+  "id": "MUR10-C66-301",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 66,
+  "topic": "کراتیت",
+  "difficulty": 2,
+  "question": "کراتیت قارچی پس از ضربه گیاهی بیشتر با چیست؟",
+  "options": [
+   "مالاسزیا",
+   "کریپتوکوک",
+   "هیستوپلاسما",
+   "فوزاریوم"
+  ],
+  "correct_option": 4,
+  "explanation": "فوزاریوم و آسپرژیلوس عوامل مهم کراتیت‌اند.",
+  "tags": [
+   "کراتیت"
+  ]
+ },
+ {
+  "id": "MUR10-C59-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 59,
+  "topic": "مایکوتوکسین",
+  "difficulty": 1,
+  "question": "مسمومیت ناشی از خوردن توکسین قارچی چه نام دارد؟",
+  "options": [
+   "مایکوباکتریوز",
+   "مایکوتوکسیکوز",
+   "درماتوفیتوز",
+   "مایکوپلاسموز"
+  ],
+  "correct_option": 2,
+  "explanation": "مایکوتوکسیکوز بدون عفونت و در اثر متابولیت سمی رخ می‌دهد.",
+  "tags": [
+   "مایکوتوکسین"
+  ]
+ },
+ {
+  "id": "MUR10-C67-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 67,
+  "topic": "طبقه‌بندی",
+  "difficulty": 2,
+  "question": "کرم‌های نواری در کدام گروه قرار می‌گیرند؟",
+  "options": [
+   "نماتودها",
+   "ترماتودها",
+   "سستودها",
+   "آمیب‌ها"
+  ],
+  "correct_option": 3,
+  "explanation": "سستودها بدن بندبند و نواری دارند.",
+  "tags": [
+   "طبقه‌بندی"
+  ]
+ },
+ {
+  "id": "MUR10-C68-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 68,
+  "topic": "دفاع",
+  "difficulty": 2,
+  "question": "ایمونوگلوبولین شاخص در عفونت کرمی کدام است؟",
+  "options": [
+   "کلاس IgE",
+   "کلاس IgM",
+   "کلاس IgD",
+   "کلاس IgA"
+  ],
+  "correct_option": 1,
+  "explanation": "پاسخ Th2 تولید IgE و ائوزینوفیلی را بالا می‌برد.",
+  "tags": [
+   "دفاع"
+  ]
+ },
+ {
+  "id": "MUR10-C69-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 69,
+  "topic": "انتقال",
+  "difficulty": 1,
+  "question": "ناقل لیشمانیا به انسان کدام است؟",
+  "options": [
+   "پشه خاکی",
+   "پشه آنوفل",
+   "مگس تسه‌تسه",
+   "ساس بالدار"
+  ],
+  "correct_option": 1,
+  "explanation": "پشه خاکی فلبوتوموس در دنیای قدیم ناقل است.",
+  "tags": [
+   "انتقال"
+  ]
+ },
+ {
+  "id": "MUR10-C70-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 70,
+  "topic": "تشخیص",
+  "difficulty": 3,
+  "question": "زمان نمونه‌گیری خون برای میکروفیلر بانکروفتی کی است؟",
+  "options": [
+   "صبح زود",
+   "ظهر روز",
+   "نیمه شب",
+   "عصرگاه"
+  ],
+  "correct_option": 3,
+  "explanation": "در بیشتر مناطق ووشرریا پریودیسیته‌ی شبانه دارد.",
+  "tags": [
+   "تشخیص"
+  ]
+ },
+ {
+  "id": "MUR10-C71-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 71,
+  "topic": "درمان",
+  "difficulty": 2,
+  "question": "داروی انتخابی تریکومونیازیس کدام است؟",
+  "options": [
+   "کلوتریمازول",
+   "پرازیکوانتل",
+   "مبندازول",
+   "مترونیدازول"
+  ],
+  "correct_option": 4,
+  "explanation": "مترونیدازول یا تینیدازول به کار می‌رود و شریک جنسی هم درمان می‌شود.",
+  "tags": [
+   "درمان"
+  ]
+ },
+ {
+  "id": "MUR10-C71-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 71,
+  "topic": "درمان",
+  "difficulty": 3,
+  "question": "داروی انتخابی استرونژیلوئیدیازیس کدام است؟",
+  "options": [
+   "پرازیکوانتل",
+   "ایورمکتین",
+   "متریفونات",
+   "پیرانتل"
+  ],
+  "correct_option": 2,
+  "explanation": "ایورمکتین مؤثرترین دارو است.",
+  "tags": [
+   "درمان"
+  ]
+ },
+ {
+  "id": "MUR10-C72-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 72,
+  "topic": "ژیاردیا",
+  "difficulty": 1,
+  "question": "محل اصلی استقرار ژیاردیا در انسان کجاست؟",
+  "options": [
+   "روده بزرگ",
+   "معده انسان",
+   "مجاری ادرار",
+   "روده باریک"
+  ],
+  "correct_option": 4,
+  "explanation": "تروفوزوئیت به مخاط دوازدهه و ژژونوم می‌چسبد.",
+  "tags": [
+   "ژیاردیا"
+  ]
+ },
+ {
+  "id": "MUR10-C72-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 72,
+  "topic": "آمیب",
+  "difficulty": 2,
+  "question": "شایع‌ترین محل خارج روده‌ای آمیبیازیس کدام است؟",
+  "options": [
+   "ریه",
+   "کبد",
+   "مغز",
+   "طحال"
+  ],
+  "correct_option": 2,
+  "explanation": "آبسه‌ی آمیبی کبد از راه ورید باب ایجاد می‌شود.",
+  "tags": [
+   "آمیب"
+  ]
+ },
+ {
+  "id": "MUR10-C73-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 73,
+  "topic": "مالاریا",
+  "difficulty": 3,
+  "question": "کدام گونه پلاسمودیوم هیپنوزوئیت دارد؟",
+  "options": [
+   "پلاسمودیوم فالسی",
+   "پلاسمودیوم مالاریه",
+   "پلاسمودیوم اوال",
+   "پلاسمودیوم نولزی"
+  ],
+  "correct_option": 3,
+  "explanation": "ویواکس و اوال در کبد هیپنوزوئیت دارند و عود می‌دهند.",
+  "tags": [
+   "مالاریا"
+  ]
+ },
+ {
+  "id": "MUR10-C73-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 73,
+  "topic": "توکسوپلاسما",
+  "difficulty": 1,
+  "question": "میزبان نهایی توکسوپلاسما گوندی کدام است؟",
+  "options": [
+   "گربه‌سانان",
+   "سگ‌سانان",
+   "جوندگان",
+   "پرندگان"
+  ],
+  "correct_option": 1,
+  "explanation": "چرخه‌ی جنسی فقط در روده‌ی گربه‌سانان رخ می‌دهد.",
+  "tags": [
+   "توکسوپلاسما"
+  ]
+ },
+ {
+  "id": "MUR10-C74-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 74,
+  "topic": "اکسیور",
+  "difficulty": 1,
+  "question": "علامت شاخص آلودگی به کرم سنجاقی کدام است؟",
+  "options": [
+   "خارش شبانه مقعد",
+   "سرفه خونی شدید",
+   "زردی پیشرونده",
+   "تشنج تب‌دار"
+  ],
+  "correct_option": 1,
+  "explanation": "کرم ماده شب‌ها در اطراف مقعد تخم می‌گذارد.",
+  "tags": [
+   "اکسیور"
+  ]
+ },
+ {
+  "id": "MUR10-C74-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 74,
+  "topic": "کرم گرد",
+  "difficulty": 2,
+  "question": "کرم شلاقی انسان کدام نام علمی را دارد؟",
+  "options": [
+   "آسکاریس لومبریکوئیدس",
+   "انتروبیوس ورمیکولاریس",
+   "تریشوریس تریشیورا",
+   "نکاتور آمریکانوس"
+  ],
+  "correct_option": 3,
+  "explanation": "عفونت سنگین تریشوریس پرولاپس رکتوم می‌دهد.",
+  "tags": [
+   "کرم گرد"
+  ]
+ },
+ {
+  "id": "MUR10-C75-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 75,
+  "topic": "ترماتود",
+  "difficulty": 2,
+  "question": "میزبان واسط اول ترماتودهای انسانی معمولاً چیست؟",
+  "options": [
+   "ماهی",
+   "خرچنگ",
+   "پشه",
+   "حلزون"
+  ],
+  "correct_option": 4,
+  "explanation": "چرخه‌ی دیژنه‌آ با حلزون آغاز می‌شود.",
+  "tags": [
+   "ترماتود"
+  ]
+ },
+ {
+  "id": "MUR10-C75-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 75,
+  "topic": "ترماتود",
+  "difficulty": 3,
+  "question": "تخم شیستوزوما هماتوبیوم چه نمایی دارد؟",
+  "options": [
+   "خار جانبی بزرگ",
+   "خار انتهایی",
+   "درپوش قطبی",
+   "پوسته شعاعی"
+  ],
+  "correct_option": 2,
+  "explanation": "مانسونی خار جانبی دارد و هماتوبیوم خار انتهایی.",
+  "tags": [
+   "ترماتود"
+  ]
+ },
+ {
+  "id": "MUR10-C76-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 76,
+  "topic": "سستود",
+  "difficulty": 2,
+  "question": "عفونت تنیا ساژیناتا از چه راهی رخ می‌دهد؟",
+  "options": [
+   "گوشت خوک خام",
+   "ماهی نیم‌پز",
+   "سبزی آلوده",
+   "گوشت گاو خام"
+  ],
+  "correct_option": 4,
+  "explanation": "سیستی‌سرک در عضله‌ی گاو است.",
+  "tags": [
+   "سستود"
+  ]
+ },
+ {
+  "id": "MUR10-C76-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 76,
+  "topic": "سستود",
+  "difficulty": 3,
+  "question": "کرم نواری بدون نیاز اجباری به میزبان واسط کدام است؟",
+  "options": [
+   "تنیا ساژیناتا",
+   "هیمنولپیس نانا",
+   "تنیا سولیوم",
+   "دیفیلوبوتریوم"
+  ],
+  "correct_option": 2,
+  "explanation": "هیمنولپیس نانا می‌تواند مستقیم و با خودآلودگی منتقل شود.",
+  "tags": [
+   "سستود"
+  ]
+ },
+ {
+  "id": "MUR10-C77-301",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 77,
+  "topic": "بندپا",
+  "difficulty": 1,
+  "question": "ناقل اصلی بیماری لایم کدام است؟",
+  "options": [
+   "پشه کولکس",
+   "شپش سر",
+   "کنه ایکسودس",
+   "کک موش"
+  ],
+  "correct_option": 3,
+  "explanation": "کنه‌ی Ixodes بورلیا را منتقل می‌کند.",
+  "tags": [
+   "بندپا"
+  ]
+ },
+ {
+  "id": "MUR10-C69-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 69,
+  "topic": "مخزن",
+  "difficulty": 3,
+  "question": "ناقل بیماری خواب آفریقایی کدام است؟",
+  "options": [
+   "مگس تسه‌تسه",
+   "ساس تریاتوما",
+   "پشه خاکی",
+   "مگس سیاه"
+  ],
+  "correct_option": 1,
+  "explanation": "تریپانوزوما بروسئی با مگس Glossina منتقل می‌شود.",
+  "tags": [
+   "مخزن"
+  ]
+ },
+ {
+  "id": "MUR10-C70-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 70,
+  "topic": "تشخیص",
+  "difficulty": 1,
+  "question": "روش معمول تشخیص ژیاردیا در آزمایشگاه چیست؟",
+  "options": [
+   "آزمایش مدفوع",
+   "کشت خون",
+   "گسترش خون",
+   "کشت خلط"
+  ],
+  "correct_option": 1,
+  "explanation": "کیست و تروفوزوئیت یا آنتی‌ژن در مدفوع جست‌وجو می‌شود.",
+  "tags": [
+   "تشخیص"
+  ]
+ },
+ {
+  "id": "MUR10-C57-303",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 57,
+  "topic": "دوشکلی",
+  "difficulty": 1,
+  "question": "قارچ تک‌سلولی گرد یا بیضی چه نام دارد؟",
+  "options": [
+   "کپک",
+   "هیف",
+   "مخمر",
+   "قارچینه"
+  ],
+  "correct_option": 3,
+  "explanation": "مخمر تک‌سلولی است و معمولاً با جوانه زدن تکثیر می‌شود.",
+  "tags": [
+   "دوشکلی"
+  ]
+ },
+ {
+  "id": "MUR10-C60-303",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 60,
+  "topic": "تشخیص",
+  "difficulty": 1,
+  "question": "رنگ‌آمیزی PAS کدام بخش قارچ را نشان می‌دهد؟",
+  "options": [
+   "هسته",
+   "ریبوزوم",
+   "واکوئول",
+   "دیواره"
+  ],
+  "correct_option": 4,
+  "explanation": "پلی‌ساکاریدهای دیواره با PAS سرخ‌رنگ می‌شوند.",
+  "tags": [
+   "تشخیص"
+  ]
+ },
+ {
+  "id": "MUR10-C61-303",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 61,
+  "topic": "داروها",
+  "difficulty": 1,
+  "question": "عارضه مهم محدودکننده آمفوتریسین B چیست؟",
+  "options": [
+   "ریزش مو",
+   "سمیت کلیه",
+   "کوری رنگ",
+   "پوکی استخوان"
+  ],
+  "correct_option": 2,
+  "explanation": "نفروتوکسیسیته مهم‌ترین عارضه‌ی آن است و فرمولاسیون لیپیدی آن را کم می‌کند.",
+  "tags": [
+   "داروها"
+  ]
+ },
+ {
+  "id": "MUR10-C64-302",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 64,
+  "topic": "دوشکلی",
+  "difficulty": 3,
+  "question": "مخمر با جوانه‌های متعدد چرخ‌مانند متعلق به کیست؟",
+  "options": [
+   "کوکسیدیوئیدس",
+   "هیستوپلاسما",
+   "بلاستومایسس",
+   "پاراکوکسیدیوئیدس"
+  ],
+  "correct_option": 4,
+  "explanation": "نمای سکان کشتی مشخصه‌ی پاراکوکسیدیوئیدس است.",
+  "tags": [
+   "دوشکلی"
+  ]
+ },
+ {
+  "id": "MUR10-C65-303",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 65,
+  "topic": "پنوموسیستیس",
+  "difficulty": 3,
+  "question": "چرا آزول‌ها بر پنوموسیستیس اثر چندانی ندارند؟",
+  "options": [
+   "نداشتن ریبوزوم",
+   "کمبود ارگوسترول",
+   "داشتن کپسول",
+   "نبود دیواره DNA"
+  ],
+  "correct_option": 2,
+  "explanation": "غشای آن بیشتر کلسترول دارد؛ درمان انتخابی کوتریموکسازول است.",
+  "tags": [
+   "پنوموسیستیس"
+  ]
+ },
+ {
+  "id": "MUR10-C67-302",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 67,
+  "topic": "تعریف",
+  "difficulty": 1,
+  "question": "میزبان حامل مرحله لاروی انگل چه نام دارد؟",
+  "options": [
+   "میزبان نهایی",
+   "میزبان مخزن",
+   "میزبان واسط",
+   "ناقل مکانیکی"
+  ],
+  "correct_option": 3,
+  "explanation": "مرحله‌ی لاروی یا غیرجنسی در میزبان واسط است.",
+  "tags": [
+   "تعریف"
+  ]
+ },
+ {
+  "id": "MUR10-C74-303",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 74,
+  "topic": "فیلاریا",
+  "difficulty": 3,
+  "question": "عامل کوری رودخانه کدام کرم است؟",
+  "options": [
+   "اونکوسرکا ولولوس",
+   "ووشرریا بانکروفتی",
+   "لوآ لوآی آفریقایی",
+   "دراکونکولوس مدینی"
+  ],
+  "correct_option": 1,
+  "explanation": "اونکوسرکا با مگس سیاه منتقل می‌شود.",
+  "tags": [
+   "فیلاریا"
+  ]
+ },
+ {
+  "id": "LANG15-C08-302",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 8,
+  "topic": "جفت",
+  "difficulty": 1,
+  "question": "مایع اطراف جنین درون کدام کیسه است؟",
+  "options": [
+   "کیسه آمنیون",
+   "کیسه زرده",
+   "آلانتوئیس",
+   "حفره کوریون"
+  ],
+  "correct_option": 1,
+  "explanation": "مایع آمنیون از جنین محافظت می‌کند.",
+  "tags": [
+   "جفت"
+  ]
+ },
+ {
+  "id": "LANG15-C15-302",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 15,
+  "topic": "گوارش",
+  "difficulty": 3,
+  "question": "بیماری هیرشپرونگ ناشی از نبود مهاجرت چیست؟",
+  "options": [
+   "سلول زایای اولیه",
+   "میوبلاست سومیتی",
+   "سلول ستیغ عصبی",
+   "سلول اندودرمی"
+  ],
+  "correct_option": 3,
+  "explanation": "گانگلیون‌های دیواره‌ی روده در قطعه‌ی انتهایی تشکیل نمی‌شوند.",
+  "tags": [
+   "گوارش"
+  ]
+ }
+]

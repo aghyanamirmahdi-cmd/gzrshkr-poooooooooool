@@ -1,0 +1,1782 @@
+[
+ {
+  "id": "GPT-physiology-gap104-001",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 7,
+  "topic": "اتصال عصبی‌عضلانی",
+  "difficulty": 2,
+  "question": "سم بوتولینوم کدام مرحله انتقال عصبی‌عضلانی را مهار می‌کند؟",
+  "options": [
+   "باز شدن کانال",
+   "رهاسازی میانجی",
+   "تخریب میانجی",
+   "اتصال میانجی"
+  ],
+  "correct_option": 2,
+  "explanation": "این سم پروتئین‌های SNARE را می‌شکند و اگزوسیتوز وزیکول‌های استیل‌کولین را متوقف می‌کند.",
+  "tags": [
+   "اتصال عصبی‌عضلانی"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-002",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 38,
+  "topic": "فضای مرده",
+  "difficulty": 2,
+  "question": "فضای مرده آناتومیک در بزرگسال تقریباً چقدر است؟",
+  "options": [
+   "حدود ۱۰۰۰ میلی‌لیتر",
+   "حدود ۱۵۰ میلی‌لیتر",
+   "حدود ۵۰۰ میلی‌لیتر",
+   "حدود ۱۲۰۰ میلی‌لیتر"
+  ],
+  "correct_option": 2,
+  "explanation": "تهویه در مجاری هادی تبادل گاز ندارد و حجم آن نزدیک ۱۵۰ میلی‌لیتر است.",
+  "tags": [
+   "فضای مرده"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-003",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 14,
+  "topic": "همودینامیک",
+  "difficulty": 3,
+  "question": "اگر شعاع رگ نصف شود، مقاومت تقریباً چند برابر می‌شود؟",
+  "options": [
+   "هشت برابر",
+   "چهار برابر",
+   "شانزده برابر",
+   "سی‌ودو برابر"
+  ],
+  "correct_option": 3,
+  "explanation": "مقاومت با توان چهارم شعاع رابطه عکس دارد.",
+  "tags": [
+   "همودینامیک"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-004",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 19,
+  "topic": "فشار درازمدت",
+  "difficulty": 2,
+  "question": "مهار آنزیم مبدل آنژیوتانسین چه اثری بر فشار دارد؟",
+  "options": [
+   "افزایش آنژیوتانسین",
+   "کاهش فشار شریانی",
+   "افزایش آلدوسترون",
+   "انقباض شریانچه‌ها"
+  ],
+  "correct_option": 2,
+  "explanation": "کاهش آنژیوتانسین دو سبب اتساع عروق و کاهش آلدوسترون و فشار می‌شود.",
+  "tags": [
+   "فشار درازمدت"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-006",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 22,
+  "topic": "نارسایی قلب",
+  "difficulty": 3,
+  "question": "در نارسایی قلب چپ، علت تنگی نفس شبانه کدام است؟",
+  "options": [
+   "کاهش فشار ریوی",
+   "کاهش حجم پلاسما",
+   "بازگشت مایع محیطی",
+   "افزایش برون‌ده"
+  ],
+  "correct_option": 3,
+  "explanation": "در حالت خوابیده مایع اندام‌ها به گردش برمی‌گردد و احتقان ریوی بدتر می‌شود.",
+  "tags": [
+   "نارسایی قلب"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-007",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 28,
+  "topic": "بازجذب توبولی",
+  "difficulty": 2,
+  "question": "بیشترین بازجذب گلوکز در کدام بخش نفرون انجام می‌شود؟",
+  "options": [
+   "توبول پروگزیمال",
+   "مجرای جمع‌کننده",
+   "توبول دیستال",
+   "قوس صعودی هنله"
+  ],
+  "correct_option": 1,
+  "explanation": "گلوکز تقریباً کامل در توبول پروگزیمال با SGLT2 و SGLT1 بازجذب می‌شود.",
+  "tags": [
+   "بازجذب توبولی"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-008",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 29,
+  "topic": "ADH",
+  "difficulty": 2,
+  "question": "ADH بازجذب آب را با افزایش کدام کانال زیاد می‌کند؟",
+  "options": [
+   "ناقل SGLT2",
+   "آکواپورین ۱",
+   "کانال ENaC",
+   "آکواپورین ۲"
+  ],
+  "correct_option": 4,
+  "explanation": "ADH با گیرنده V2 کانال‌های آکواپورین ۲ را به غشای رأسی می‌آورد.",
+  "tags": [
+   "ADH"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-009",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 31,
+  "topic": "اسید و باز",
+  "difficulty": 3,
+  "question": "در اسیدوز متابولیک جبرانی تنفس چگونه تغییر می‌کند؟",
+  "options": [
+   "ایست تنفسی",
+   "افزایش تهویه",
+   "تنفس سطحی",
+   "کاهش تهویه"
+  ],
+  "correct_option": 2,
+  "explanation": "کاهش pH مرکز تنفس را تحریک می‌کند و CO2 را پایین می‌آورد.",
+  "tags": [
+   "اسید و باز"
+  ]
+ },
+ {
+  "id": "GPT-physiology-gap104-010",
+  "subject": "physiology",
+  "book": "Guyton & Hall (14th ed.)",
+  "chapter_no": 33,
+  "topic": "اریتروپویتین",
+  "difficulty": 2,
+  "question": "محل اصلی ساخت اریتروپویتین در بزرگسال کدام است؟",
+  "options": [
+   "پالپ طحال",
+   "پارانشیم کبد",
+   "مغز استخوان",
+   "قشر کلیه"
+  ],
+  "correct_option": 4,
+  "explanation": "سلول‌های بینابینی کلیه با افت اکسیژن اریتروپویتین می‌سازند.",
+  "tags": [
+   "اریتروپویتین"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-001",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 9,
+  "topic": "پریکارد",
+  "difficulty": 3,
+  "question": "کدام ساختارها در جلوی سینوس عرضی پریکارد قرار دارند؟",
+  "options": [
+   "وریدهای ریوی",
+   "دهلیز چپ و مری",
+   "آئورت و تنه ریوی",
+   "اجوف زیرین و مری"
+  ],
+  "correct_option": 3,
+  "explanation": "سینوس عرضی پشت آئورت صعودی و تنه ریوی است و برای گیره‌گذاری جراحی استفاده می‌شود.",
+  "tags": [
+   "پریکارد"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-002",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 13,
+  "topic": "روده",
+  "difficulty": 2,
+  "question": "شاخه‌های ژژونال و ایلئال از کدام شریان جدا می‌شوند؟",
+  "options": [
+   "مزانتریک فوقانی",
+   "مزانتریک تحتانی",
+   "شریان سلیاک",
+   "کولیک میانی"
+  ],
+  "correct_option": 1,
+  "explanation": "روده باریک پایین‌تر از دوازدهه از مزانتریک فوقانی خون می‌گیرد.",
+  "tags": [
+   "روده"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-003",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 17,
+  "topic": "پروستات",
+  "difficulty": 2,
+  "question": "شایع‌ترین ناحیه منشأ سرطان پروستات کدام است؟",
+  "options": [
+   "ناحیه گذرا",
+   "استرومای قدامی",
+   "ناحیه مرکزی",
+   "ناحیه محیطی"
+  ],
+  "correct_option": 4,
+  "explanation": "ناحیه محیطی بیشترین حجم غده را دارد و در لمس رکتال دیده می‌شود.",
+  "tags": [
+   "پروستات"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-004",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 19,
+  "topic": "پرینه",
+  "difficulty": 3,
+  "question": "عصب پودندال از کدام ریشه‌ها منشأ می‌گیرد؟",
+  "options": [
+   "L4 تا S1",
+   "L1 تا L3",
+   "S4 تا Co1",
+   "S2 تا S4"
+  ],
+  "correct_option": 4,
+  "explanation": "عصب پودندال از شبکه ساکرال و ریشه‌های S2 تا S4 می‌آید.",
+  "tags": [
+   "پرینه"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-005",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 21,
+  "topic": "ران",
+  "difficulty": 2,
+  "question": "کدام عصب عضله چهارسر ران را عصب‌دهی می‌کند؟",
+  "options": [
+   "عصب فمورال",
+   "عصب سیاتیک",
+   "عصب ابتوراتور",
+   "عصب گلوتئال"
+  ],
+  "correct_option": 1,
+  "explanation": "چهارسر ران از شبکه کمری و عصب فمورال عصب می‌گیرد.",
+  "tags": [
+   "ران"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-006",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 25,
+  "topic": "شانه",
+  "difficulty": 3,
+  "question": "پارگی کدام عضله روتاتور کاف شایع‌تر است؟",
+  "options": [
+   "گرد کوچک",
+   "تحت‌کتفی",
+   "تحت‌خاری",
+   "فوق‌خاری"
+  ],
+  "correct_option": 4,
+  "explanation": "تاندون فوق‌خاری زیر قوس آکرومیون بیشتر سایش می‌بیند.",
+  "tags": [
+   "شانه"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-007",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 29,
+  "topic": "دست",
+  "difficulty": 3,
+  "question": "فلج کدام عصب علامت دست میمونی ایجاد می‌کند؟",
+  "options": [
+   "عصب مدین",
+   "عصب زیربغلی",
+   "عصب رادیال",
+   "عصب اولنار"
+  ],
+  "correct_option": 1,
+  "explanation": "فلج عصب مدین نشانه دست میمونی با ناتوانی در اپوزیشن شست را می‌دهد.",
+  "tags": [
+   "دست"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-008",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 32,
+  "topic": "اعصاب جمجمه‌ای",
+  "difficulty": 3,
+  "question": "آسیب عصب تروکلئار کدام حرکت چشم را مختل می‌کند؟",
+  "options": [
+   "پایین‌رفتن در حالت داخل",
+   "بالا رفتن در حالت داخل",
+   "بالا رفتن در حالت خارج",
+   "چرخش مستقیم به خارج"
+  ],
+  "correct_option": 1,
+  "explanation": "عضله مایل فوقانی چشم را در حالت نزدیک به بینی پایین می‌برد.",
+  "tags": [
+   "اعصاب جمجمه‌ای"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-009",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 37,
+  "topic": "گردن",
+  "difficulty": 3,
+  "question": "عصب حنجره‌ای راجعه راست دور کدام شریان می‌پیچد؟",
+  "options": [
+   "قوس آئورت چپ",
+   "تنه براکیوسفالیک",
+   "کاروتید مشترک",
+   "ساب‌کلاوین راست"
+  ],
+  "correct_option": 4,
+  "explanation": "عصب راجعه راست دور شریان ساب‌کلاوین راست برمی‌گردد.",
+  "tags": [
+   "گردن"
+  ]
+ },
+ {
+  "id": "GPT-anatomy-gap104-010",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 39,
+  "topic": "حنجره",
+  "difficulty": 3,
+  "question": "فلج کدام عضله باعث ازدست‌رفتن بازشدن تارهای صوتی می‌شود؟",
+  "options": [
+   "تیروآریتنوئید داخلی",
+   "کریکوتیروئید قدامی",
+   "کریکوآریتنوئید جانبی",
+   "کریکوآریتنوئید خلفی"
+  ],
+  "correct_option": 4,
+  "explanation": "این تنها عضله بازکننده گلوت است.",
+  "tags": [
+   "حنجره"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-001",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 6,
+  "topic": "هموگلوبین",
+  "difficulty": 3,
+  "question": "افزایش ۲،۳-بیس‌فسفوگلیسرات منحنی تفکیک اکسیژن را چگونه جابه‌جا می‌کند؟",
+  "options": [
+   "بدون جابه‌جایی",
+   "به سمت بالا",
+   "به سمت چپ",
+   "به سمت راست"
+  ],
+  "correct_option": 4,
+  "explanation": "این ترکیب تمایل هموگلوبین به اکسیژن را کم و آزادسازی آن را بیشتر می‌کند.",
+  "tags": [
+   "هموگلوبین"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-002",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 9,
+  "topic": "تنظیم آنزیم",
+  "difficulty": 2,
+  "question": "فسفوریلاسیون آنزیم چه نوع تنظیمی است؟",
+  "options": [
+   "اتصال آلوستریک",
+   "اصلاح کووالانسی",
+   "مهار رقابتی فعال",
+   "مهار غیررقابتی"
+  ],
+  "correct_option": 2,
+  "explanation": "افزودن فسفات پیوند کووالان ایجاد و فعالیت آنزیم را تغییر می‌دهد.",
+  "tags": [
+   "تنظیم آنزیم"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-003",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 13,
+  "topic": "زنجیره تنفسی",
+  "difficulty": 3,
+  "question": "کدام ماده انتقال الکترون در مجموعه چهار را مهار می‌کند؟",
+  "options": [
+   "آنتی‌مایسین",
+   "آمیتال",
+   "الیگومایسین",
+   "سیانید"
+  ],
+  "correct_option": 4,
+  "explanation": "سیانید به آهن سیتوکروم اکسیداز متصل می‌شود.",
+  "tags": [
+   "زنجیره تنفسی"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-004",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 17,
+  "topic": "گلیکولیز",
+  "difficulty": 3,
+  "question": "کدام آنزیم گلیکولیز با فروکتوز ۲ و ۶ بیس‌فسفات فعال می‌شود؟",
+  "options": [
+   "فسفوفروکتوکیناز ۱",
+   "فسفوگلیسرات کیناز",
+   "پیرووات کیناز",
+   "گلوکوکیناز کبد"
+  ],
+  "correct_option": 1,
+  "explanation": "این فعال‌کننده قوی فسفوفروکتوکیناز ۱ در کبد است.",
+  "tags": [
+   "گلیکولیز"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-005",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 19,
+  "topic": "گلوکونئوژنز",
+  "difficulty": 2,
+  "question": "کوآنزیم پیرووات کربوکسیلاز کدام است؟",
+  "options": [
+   "پیریدوکسین",
+   "تیامین",
+   "بیوتین",
+   "ریبوفلاوین"
+  ],
+  "correct_option": 3,
+  "explanation": "پیرووات کربوکسیلاز برای تبدیل پیرووات به اگزالواستات به بیوتین نیاز دارد.",
+  "tags": [
+   "گلوکونئوژنز"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-006",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 22,
+  "topic": "اکسیداسیون چرب",
+  "difficulty": 3,
+  "question": "نقش کارنیتین در اکسیداسیون اسیدهای چرب چیست؟",
+  "options": [
+   "انتقال به ماتریکس",
+   "برش واحد دو کربنی",
+   "فعال‌سازی اسید چرب",
+   "احیای NAD سیتوزول"
+  ],
+  "correct_option": 1,
+  "explanation": "کارنیتین آسیل بلندزنجیر را از غشای داخلی میتوکندری عبور می‌دهد.",
+  "tags": [
+   "اکسیداسیون چرب"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-007",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 16,
+  "topic": "چرخه سیتریک",
+  "difficulty": 3,
+  "question": "فلوروسیترات حاصل از فلوروستات کدام آنزیم را مهار می‌کند؟",
+  "options": [
+   "مالات دهیدروژناز",
+   "آکونیتاز ماتریکس",
+   "سیترات سنتاز",
+   "فومارات هیدراتاز"
+  ],
+  "correct_option": 2,
+  "explanation": "فلوروسیترات مانع تبدیل سیترات به ایزوسیترات می‌شود.",
+  "tags": [
+   "چرخه سیتریک"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-008",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 31,
+  "topic": "رنگدانه صفراوی",
+  "difficulty": 2,
+  "question": "بیلی‌روبین غیرمزدوج در خون به کدام پروتئین متصل می‌شود؟",
+  "options": [
+   "ترانسفرین",
+   "هاپتوگلوبین",
+   "آلبومین",
+   "سرولوپلاسمین"
+  ],
+  "correct_option": 3,
+  "explanation": "بیلی‌روبین محلول در آب نیست و با آلبومین به کبد می‌رسد.",
+  "tags": [
+   "رنگدانه صفراوی"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-009",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 20,
+  "topic": "پنتوز فسفات",
+  "difficulty": 2,
+  "question": "مسیر پنتوز فسفات عمدتاً کدام کوآنزیم احیا را تولید می‌کند؟",
+  "options": [
+   "FADH2",
+   "NAD مثبت",
+   "NADPH",
+   "NADH"
+  ],
+  "correct_option": 3,
+  "explanation": "NADPH برای سنتز اسید چرب و دفاع آنتی‌اکسیدانی لازم است.",
+  "tags": [
+   "پنتوز فسفات"
+  ]
+ },
+ {
+  "id": "GPT-biochemistry-gap104-010",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 37,
+  "topic": "سنتز پروتئین",
+  "difficulty": 3,
+  "question": "پورومایسین سنتز پروتئین را چگونه متوقف می‌کند؟",
+  "options": [
+   "مهار پپتیدیل ترانسفراز",
+   "خاتمه زودهنگام ترجمه",
+   "مهار جابه‌جایی ریبوزوم",
+   "مهار اتصال ریبوزوم"
+  ],
+  "correct_option": 2,
+  "explanation": "پورومایسین شبیه آمینواسیل‌tRNA است و زنجیره را زودهنگام جدا می‌کند.",
+  "tags": [
+   "سنتز پروتئین"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-001",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 14,
+  "topic": "نقش باکتری‌ها",
+  "difficulty": 2,
+  "question": "کدام باکتری با محیط کشت مصنوعی معمولی رشد نمی‌کند؟",
+  "options": [
+   "کلبسیلا پنومونیه",
+   "ترپونما پالیدوم",
+   "استافیلوکوک طلایی",
+   "باسیلوس سرئوس"
+  ],
+  "correct_option": 2,
+  "explanation": "عامل سیفلیس را نمی‌توان در محیط کشت آزمایشگاهی معمول پرورش داد.",
+  "tags": [
+   "نقش باکتری‌ها"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-002",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 16,
+  "topic": "ضدباکتری",
+  "difficulty": 3,
+  "question": "مقاومت MRSA به بتالاکتام‌ها از کدام تغییر است؟",
+  "options": [
+   "پروتئین PBP2a",
+   "پمپ افلاکس",
+   "بتالاکتاماز",
+   "جهش گیراز"
+  ],
+  "correct_option": 1,
+  "explanation": "ژن mecA پروتئین متصل‌شونده به پنی‌سیلین با میل کم می‌سازد.",
+  "tags": [
+   "ضدباکتری"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-003",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 23,
+  "topic": "هموفیلوس",
+  "difficulty": 2,
+  "question": "واکسن هیب از کدام ماده ساخته می‌شود؟",
+  "options": [
+   "کپسول کونژوگه",
+   "باکتری کشته‌شده",
+   "توکسین غیرفعال",
+   "پیلی باکتری"
+  ],
+  "correct_option": 1,
+  "explanation": "پلی‌ساکارید کپسول به پروتئین حامل متصل می‌شود تا ایمنی وابسته به T بدهد.",
+  "tags": [
+   "هموفیلوس"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-004",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 18,
+  "topic": "استرپتوکوک",
+  "difficulty": 3,
+  "question": "تب روماتیسمی پس از عفونت استرپتوکوکی از چیست؟",
+  "options": [
+   "رسوب کمپلکس کلیوی",
+   "تقلید مولکولی",
+   "ترشح توکسین قلبی",
+   "تهاجم مستقیم قلب"
+  ],
+  "correct_option": 2,
+  "explanation": "پروتئین M با بافت‌های قلب واکنش متقاطع ایمنی می‌دهد.",
+  "tags": [
+   "استرپتوکوک"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-005",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 27,
+  "topic": "هلیکوباکتر",
+  "difficulty": 2,
+  "question": "کدام آنزیم هلیکوباکتر پیلوری برای بقا در اسید معده حیاتی است؟",
+  "options": [
+   "لیپاز",
+   "کوآگولاز",
+   "اوره‌آز",
+   "کاتالاز"
+  ],
+  "correct_option": 3,
+  "explanation": "اوره‌آز با تولید آمونیاک محیط اطراف باکتری را قلیایی می‌کند.",
+  "tags": [
+   "هلیکوباکتر"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-006",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 20,
+  "topic": "لیستریا",
+  "difficulty": 2,
+  "question": "لیستریا در نوزاد بیشتر چه عارضه‌ای می‌دهد؟",
+  "options": [
+   "مننژیت و سپسیس",
+   "پنومونی لوبار",
+   "اندوکاردیت حاد",
+   "سلولیت پوستی"
+  ],
+  "correct_option": 1,
+  "explanation": "لیستریا مونوسیتوژنز عامل مهم مننژیت و سپسیس نوزادی است.",
+  "tags": [
+   "لیستریا"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-007",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 29,
+  "topic": "کلستریدیوم",
+  "difficulty": 2,
+  "question": "کولیت غشای کاذب پس از آنتی‌بیوتیک بیشتر از کدام باکتری است؟",
+  "options": [
+   "کمپیلوباکتر ژژونی",
+   "کلستریدیوم پرفرنجنس",
+   "کلستریدیوم دیفیسیل",
+   "باکتروئیدس فراژیلیس"
+  ],
+  "correct_option": 3,
+  "explanation": "حذف فلور طبیعی به رشد دیفیسیل و تولید سم A و B می‌انجامد.",
+  "tags": [
+   "کلستریدیوم"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-008",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 22,
+  "topic": "نایسریا",
+  "difficulty": 3,
+  "question": "کمبود کدام بخش کمپلمان مستعد عفونت‌های راجعه نایسریایی می‌کند؟",
+  "options": [
+   "اجزای C5 تا C9",
+   "جزء C1q تنها",
+   "جزء C4 تنها",
+   "مهارکننده C1"
+  ],
+  "correct_option": 1,
+  "explanation": "کمپلکس حمله غشایی برای کشتن نایسریا لازم است.",
+  "tags": [
+   "نایسریا"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-009",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 24,
+  "topic": "انتروباکترال",
+  "difficulty": 2,
+  "question": "پروتئوس میرابیلیس با کدام آنزیم سنگ استروویت می‌سازد؟",
+  "options": [
+   "کاتالاز",
+   "کوآگولاز",
+   "لیپاز",
+   "اوره‌آز"
+  ],
+  "correct_option": 4,
+  "explanation": "اوره‌آز ادرار را قلیایی و سنگ‌های منیزیم‌آمونیوم‌فسفات را ایجاد می‌کند.",
+  "tags": [
+   "انتروباکترال"
+  ]
+ },
+ {
+  "id": "GPT-bacteriology-gap104-010",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 25,
+  "topic": "ویبریو",
+  "difficulty": 2,
+  "question": "توکسین وبا اسهال را با فعال‌سازی دائم کدام پروتئین ایجاد می‌کند؟",
+  "options": [
+   "پروتئین Gq",
+   "پروتئین Gs",
+   "پروتئین Ras",
+   "پروتئین Gi"
+  ],
+  "correct_option": 2,
+  "explanation": "افزایش cAMP موجب ترشح زیاد کلرید و آب به روده می‌شود.",
+  "tags": [
+   "ویبریو"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-001",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 35,
+  "topic": "تکثیر ویروس",
+  "difficulty": 2,
+  "question": "ویروس RNA منفی‌رشته به کدام آنزیم همراه ویریون نیاز دارد؟",
+  "options": [
+   "RNA پلیمراز ویروسی",
+   "اینتگراز ویروسی",
+   "ترانس‌کریپتاز معکوس",
+   "DNA پلیمراز ویروسی"
+  ],
+  "correct_option": 1,
+  "explanation": "ژنوم منفی باید به mRNA رونویسی شود و سلول میزبان چنین آنزیمی ندارد.",
+  "tags": [
+   "تکثیر ویروس"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-002",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 38,
+  "topic": "تشخیص ویروسی",
+  "difficulty": 2,
+  "question": "برای نشان‌دادن عفونت اخیر ویروسی کدام آنتی‌بادی بهتر است؟",
+  "options": [
+   "IgM ویژه",
+   "IgE ویژه",
+   "IgA ترشحی",
+   "IgG ویژه"
+  ],
+  "correct_option": 1,
+  "explanation": "IgM زودتر ظاهر می‌شود و نشانه عفونت اخیر است.",
+  "tags": [
+   "تشخیص ویروسی"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-003",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 39,
+  "topic": "ضدویروس",
+  "difficulty": 3,
+  "question": "آسیکلوویر برای فعال‌شدن به کدام آنزیم نیاز دارد؟",
+  "options": [
+   "نورآمینیداز ویروس",
+   "پروتئاز ویروسی",
+   "تیمیدین کیناز ویروس",
+   "اینتگراز ویروسی"
+  ],
+  "correct_option": 3,
+  "explanation": "آنزیم هرپس دارو را در سلول آلوده فسفریله می‌کند.",
+  "tags": [
+   "ضدویروس"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-004",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 40,
+  "topic": "پاپیلوما",
+  "difficulty": 3,
+  "question": "پروتئین E7 در HPV پرخطر کدام مهارکننده تومور را غیرفعال می‌کند؟",
+  "options": [
+   "پروتئین p53",
+   "پروتئین BRCA1",
+   "پروتئین APC",
+   "پروتئین Rb"
+  ],
+  "correct_option": 4,
+  "explanation": "E6 پروتئین p53 و E7 پروتئین Rb را مهار می‌کند.",
+  "tags": [
+   "پاپیلوما"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-005",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 42,
+  "topic": "هرپس‌ویروس",
+  "difficulty": 2,
+  "question": "نهفتگی EBV بیشتر در کدام سلول‌هاست؟",
+  "options": [
+   "لنفوسیت T",
+   "نورون حسی",
+   "لنفوسیت B",
+   "ماکروفاژ مغز"
+  ],
+  "correct_option": 3,
+  "explanation": "EBV لنفوسیت‌های B را آلوده می‌کند و در آن‌ها نهفته می‌ماند.",
+  "tags": [
+   "هرپس‌ویروس"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-006",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 52,
+  "topic": "فلاووی‌ویروس",
+  "difficulty": 2,
+  "question": "ناقل اصلی ویروس تب زرد شهری کدام است؟",
+  "options": [
+   "پشه آئدس",
+   "کنه سخت",
+   "شپش بدن",
+   "پشه آنوفل"
+  ],
+  "correct_option": 1,
+  "explanation": "تب زرد شهری توسط پشه آئدس اژیپتی منتقل می‌شود.",
+  "tags": [
+   "فلاووی‌ویروس"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-007",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 48,
+  "topic": "پارامیکسوویروس",
+  "difficulty": 3,
+  "question": "یاخته‌های غول‌پیکر وارتین‌فینکلدی با کدام ویروس همراه است؟",
+  "options": [
+   "ویروس هاری",
+   "ویروس سرخک",
+   "ویروس روبلا",
+   "ویروس اوریون"
+  ],
+  "correct_option": 2,
+  "explanation": "این یاخته‌های چندهسته‌ای از یافته‌های بافتی سرخک‌اند.",
+  "tags": [
+   "پارامیکسوویروس"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-008",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 56,
+  "topic": "پریون",
+  "difficulty": 3,
+  "question": "عامل بیماری کروتسفلد-یاکوب چه چیزی است؟",
+  "options": [
+   "لیپوپروتئین ویروسی",
+   "ژنوم DNA حلقوی",
+   "پروتئین PrPSc",
+   "ژنوم RNA کوتاه"
+  ],
+  "correct_option": 3,
+  "explanation": "این بیماری با تغییر شکل پروتئین پریونی بدون اسید نوکلئیک رخ می‌دهد.",
+  "tags": [
+   "پریون"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-009",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 46,
+  "topic": "کوروناویروس",
+  "difficulty": 2,
+  "question": "کوروناویروس‌های فصلی انسان بیشتر چه بیماری خفیفی ایجاد می‌کنند؟",
+  "options": [
+   "هپاتیت حاد کبدی",
+   "اسهال خونی شدید",
+   "مننژیت باکتریایی",
+   "سرماخوردگی معمولی"
+  ],
+  "correct_option": 4,
+  "explanation": "گونه‌های فصلی عمدتاً سرماخوردگی و عفونت‌های خفیف تنفسی فوقانی می‌دهند.",
+  "tags": [
+   "کوروناویروس"
+  ]
+ },
+ {
+  "id": "GPT-virology-gap104-010",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 55,
+  "topic": "هپاتیت",
+  "difficulty": 3,
+  "question": "ژنوم HBV از کدام نوع است؟",
+  "options": [
+   "RNA تک‌رشته مثبت",
+   "RNA دورشته خطی",
+   "DNA حلقوی ناقص",
+   "DNA تک‌رشته خطی"
+  ],
+  "correct_option": 3,
+  "explanation": "HBV دارای DNA حلقوی نیمه‌دورشته است و با مرحله رونویسی معکوس تکثیر می‌شود.",
+  "tags": [
+   "هپاتیت"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-001",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 57,
+  "topic": "ساختار قارچ",
+  "difficulty": 2,
+  "question": "ارگوسترول در غشای قارچ چه نقشی دارد؟",
+  "options": [
+   "مهارکننده کیتین",
+   "ذخیره انرژی سلول",
+   "جزء ساختاری غشا",
+   "جزء اصلی دیواره"
+  ],
+  "correct_option": 3,
+  "explanation": "ارگوسترول مانند کلسترول سلول جانوری، غشا را تنظیم می‌کند.",
+  "tags": [
+   "ساختار قارچ"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-002",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 58,
+  "topic": "بیماری‌زایی",
+  "difficulty": 3,
+  "question": "پروتئینازها و فسفولیپازهای کاندیدا چه کمکی می‌کنند؟",
+  "options": [
+   "فرار از فاگوسیت",
+   "ساخت کپسول ضخیم",
+   "تسهیل نفوذ بافتی",
+   "ساخت آفلاتوکسین"
+  ],
+  "correct_option": 3,
+  "explanation": "این آنزیم‌های ترشحی به نفوذ در بافت میزبان کمک می‌کنند.",
+  "tags": [
+   "بیماری‌زایی"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-003",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 59,
+  "topic": "بیماری قارچی",
+  "difficulty": 3,
+  "question": "بیمار دیالیزی با اسیدوز و دفروکسامین به کدام عفونت مستعدتر است؟",
+  "options": [
+   "آسپرژیلوزیس",
+   "پنوموسیستوز",
+   "کاندیدیازیس",
+   "موکورمایکوزیس"
+  ],
+  "correct_option": 4,
+  "explanation": "آهن آزاد و اسیدوز رشد موکورال‌ها را افزایش می‌دهد.",
+  "tags": [
+   "بیماری قارچی"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-004",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 60,
+  "topic": "تشخیص قارچ",
+  "difficulty": 2,
+  "question": "محلول KOH در آزمایش مستقیم چه کاری انجام می‌دهد؟",
+  "options": [
+   "رنگ‌کردن هیف‌ها",
+   "تثبیت سلول قارچ",
+   "کشتن مخمرها",
+   "حل‌کردن کراتین"
+  ],
+  "correct_option": 4,
+  "explanation": "KOH بافت کراتینی را شفاف می‌کند تا قارچ دیده شود.",
+  "tags": [
+   "تشخیص قارچ"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-005",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 61,
+  "topic": "ضدقارچ",
+  "difficulty": 2,
+  "question": "چرا نیستاتین فقط موضعی یا خوراکی غیرجذبی مصرف می‌شود؟",
+  "options": [
+   "سمیت سیستمیک زیاد",
+   "بی‌اثری در دهان",
+   "اثر نکردن بر مخمر",
+   "جذب بسیار سریع"
+  ],
+  "correct_option": 1,
+  "explanation": "نیستاتین به ارگوسترول متصل می‌شود و تزریق آن برای انسان سمی است.",
+  "tags": [
+   "ضدقارچ"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-006",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 62,
+  "topic": "درماتوفیت",
+  "difficulty": 3,
+  "question": "درماتوفیت‌ها برای رشد از کدام پروتئین استفاده می‌کنند؟",
+  "options": [
+   "کراتین",
+   "الاستین",
+   "هیالورونان",
+   "کلاژن"
+  ],
+  "correct_option": 1,
+  "explanation": "این قارچ‌ها به لایه‌های کراتینی پوست، مو و ناخن محدودند.",
+  "tags": [
+   "درماتوفیت"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-007",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 63,
+  "topic": "اسپوروتریکس",
+  "difficulty": 3,
+  "question": "شکل بافتی اسپوروتریکس شنکی چیست؟",
+  "options": [
+   "مخمر کپسول‌دار",
+   "اسفرول اندوسپوردار",
+   "مخمر سیگاری‌شکل",
+   "هیف عریض سپتدار"
+  ],
+  "correct_option": 3,
+  "explanation": "در بافت و دمای بدن به مخمر دوکی یا سیگاری‌شکل درمی‌آید.",
+  "tags": [
+   "اسپوروتریکس"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-008",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 63,
+  "topic": "اسپوروتریکوز",
+  "difficulty": 2,
+  "question": "درمان انتخابی اسپوروتریکوز لنفوکوتانه کدام است؟",
+  "options": [
+   "گریزئوفولوین",
+   "کاسپوفانژین",
+   "ایتراکونازول",
+   "نیستاتین موضعی"
+  ],
+  "correct_option": 3,
+  "explanation": "ایتراکونازول خوراکی درمان معمول فرم جلدی‌لنفاتیک است.",
+  "tags": [
+   "اسپوروتریکوز"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-009",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 65,
+  "topic": "آسپرژیلوس",
+  "difficulty": 2,
+  "question": "شایع‌ترین عامل آسپرژیلوز مهاجم کدام است؟",
+  "options": [
+   "آسپرژیلوس فومیگاتوس",
+   "آسپرژیلوس کلاواتوس",
+   "آسپرژیلوس فلاووس",
+   "آسپرژیلوس نیدولانس"
+  ],
+  "correct_option": 1,
+  "explanation": "آسپرژیلوس فومیگاتوس شایع‌ترین گونه در موارد مهاجم ریوی است.",
+  "tags": [
+   "آسپرژیلوس"
+  ]
+ },
+ {
+  "id": "GPT-mycology-gap104-010",
+  "subject": "mycology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 65,
+  "topic": "پنوموسیستیس",
+  "difficulty": 3,
+  "question": "داروی انتخابی پنوموسیستیس جیروفسی کدام است؟",
+  "options": [
+   "کاسپوفانژین",
+   "فلوکونازول",
+   "آمفوتریسین B",
+   "کوتریموکسازول"
+  ],
+  "correct_option": 4,
+  "explanation": "ترکیب تری‌متوپریم و سولفامتوکسازول درمان اول است.",
+  "tags": [
+   "پنوموسیستیس"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-001",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 67,
+  "topic": "مالاریا",
+  "difficulty": 2,
+  "question": "کدام مرحله پلاسمودیوم از پشه به انسان منتقل می‌شود؟",
+  "options": [
+   "مروزوئیت",
+   "گامتوسیت",
+   "تروفوزوئیت",
+   "اسپوروزوئیت"
+  ],
+  "correct_option": 4,
+  "explanation": "اسپوروزوئیت‌ها با نیش پشه آنوفل وارد خون می‌شوند.",
+  "tags": [
+   "مالاریا"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-002",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 68,
+  "topic": "ایمنی انگل",
+  "difficulty": 2,
+  "question": "پاسخ ایمنی غالب علیه کرم‌ها کدام است؟",
+  "options": [
+   "پاسخ NK",
+   "پاسخ Th2",
+   "پاسخ CTL",
+   "پاسخ Th1"
+  ],
+  "correct_option": 2,
+  "explanation": "IL-4 و IL-5 و IL-13 در دفاع علیه کرم‌ها نقش اصلی دارند.",
+  "tags": [
+   "ایمنی انگل"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-003",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 69,
+  "topic": "مالاریا",
+  "difficulty": 2,
+  "question": "تب هر ۷۲ ساعت با کدام پلاسمودیوم است؟",
+  "options": [
+   "پلاسمودیوم اووال",
+   "پلاسمودیوم فالسیپاروم",
+   "پلاسمودیوم ویواکس",
+   "پلاسمودیوم ملاریه"
+  ],
+  "correct_option": 4,
+  "explanation": "تب کوارتان مخصوص پلاسمودیوم ملاریه است.",
+  "tags": [
+   "مالاریا"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-004",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 70,
+  "topic": "تشخیص انگل",
+  "difficulty": 2,
+  "question": "رنگ‌آمیزی تری‌کروم برای کدام انگل‌ها به کار می‌رود؟",
+  "options": [
+   "تخم کرم‌های روده",
+   "میکروفیلر خون",
+   "اسکولکس‌های کبدی",
+   "تک‌یاخته‌های روده"
+  ],
+  "correct_option": 4,
+  "explanation": "این رنگ برای دیدن ساختار داخلی تروفوزوئیت و کیست در مدفوع کاربرد دارد.",
+  "tags": [
+   "تشخیص انگل"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-005",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 71,
+  "topic": "داروهای انگل",
+  "difficulty": 2,
+  "question": "داروی انتخابی اکسیوریازیس کدام است؟",
+  "options": [
+   "نیکلوزامید",
+   "آلبندازول",
+   "پرازیکوانتل",
+   "مترونیدازول"
+  ],
+  "correct_option": 2,
+  "explanation": "آلبندازول و مبندازول برای عفونت کرم سنجاقک مصرف می‌شوند.",
+  "tags": [
+   "داروهای انگل"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-006",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 72,
+  "topic": "تک‌یاخته روده",
+  "difficulty": 3,
+  "question": "ژیاردیا با چسبیدن به مخاط چه تظاهری ایجاد می‌کند؟",
+  "options": [
+   "زخم فلاسکی روده",
+   "اسهال خونی موکوسی",
+   "آبسه کبد آمیبی",
+   "سوءجذب اسهال چرب"
+  ],
+  "correct_option": 4,
+  "explanation": "چسبیدن انبوه تروفوزوئیت‌ها جذب چربی را مختل می‌کند.",
+  "tags": [
+   "تک‌یاخته روده"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-007",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 73,
+  "topic": "تک‌یاخته بافتی",
+  "difficulty": 3,
+  "question": "لیشمانیا دونووانی کدام بیماری را ایجاد می‌کند؟",
+  "options": [
+   "لیشمانیوز مخاطی",
+   "لیشمانیوز احشایی",
+   "بیماری شاگاس",
+   "لیشمانیوز جلدی"
+  ],
+  "correct_option": 2,
+  "explanation": "این گونه به طحال و کبد و مغز استخوان می‌رود.",
+  "tags": [
+   "تک‌یاخته بافتی"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-008",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 74,
+  "topic": "نماتود",
+  "difficulty": 3,
+  "question": "آسکاریس در کودک چه عارضه‌ای می‌تواند ایجاد کند؟",
+  "options": [
+   "انسداد روده",
+   "کوری رودخانه",
+   "ادم لنفاتیک",
+   "آبسه مغزی"
+  ],
+  "correct_option": 1,
+  "explanation": "توده کرم‌ها در شدت زیاد لومن روده را مسدود می‌کند.",
+  "tags": [
+   "نماتود"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-009",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 75,
+  "topic": "ترماتود",
+  "difficulty": 3,
+  "question": "تخم شیستوزوما مانسونی چه نوع خاری دارد؟",
+  "options": [
+   "بدون خار",
+   "خار انتهایی",
+   "خار جانبی",
+   "خار قاعده‌ای"
+  ],
+  "correct_option": 3,
+  "explanation": "ماسونی خار جانبی و هماتوبیوم خار انتهایی دارد.",
+  "tags": [
+   "ترماتود"
+  ]
+ },
+ {
+  "id": "GPT-parasitology-gap104-010",
+  "subject": "parasitology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 76,
+  "topic": "سستود",
+  "difficulty": 2,
+  "question": "داروی انتخابی تنیازیس روده‌ای کدام است؟",
+  "options": [
+   "مترونیدازول",
+   "پرازیکوانتل",
+   "کلروکین",
+   "آمفوتریسین"
+  ],
+  "correct_option": 2,
+  "explanation": "پرازیکوانتل کرم نواری بالغ را می‌کشد.",
+  "tags": [
+   "سستود"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-001",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 2,
+  "topic": "اندامک‌ها",
+  "difficulty": 2,
+  "question": "ساخت استروئید و سم‌زدایی با کدام اندامک مرتبط است؟",
+  "options": [
+   "لیزوزوم",
+   "شبکه صاف",
+   "شبکه زبر",
+   "پراکسی‌زوم"
+  ],
+  "correct_option": 2,
+  "explanation": "شبکه آندوپلاسمی صاف در سلول‌های استروئیدساز و کبدی فراوان است.",
+  "tags": [
+   "اندامک‌ها"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-002",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 4,
+  "topic": "اپیتلیوم",
+  "difficulty": 2,
+  "question": "پوشش مری از کدام نوع اپیتلیوم است؟",
+  "options": [
+   "مکعبی چندلایه",
+   "انتقالی چندلایه",
+   "سنگفرشی چندلایه",
+   "استوانه‌ای ساده"
+  ],
+  "correct_option": 3,
+  "explanation": "مری برای تحمل ساییدگی اپیتلیوم سنگفرشی غیرشاخی چندلایه دارد.",
+  "tags": [
+   "اپیتلیوم"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-003",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 7,
+  "topic": "غضروف",
+  "difficulty": 2,
+  "question": "ماتریکس غضروف هیالین عمدتاً چه کلاژنی دارد؟",
+  "options": [
+   "کلاژن نوع دو",
+   "کلاژن نوع سه",
+   "کلاژن نوع چهار",
+   "کلاژن نوع یک"
+  ],
+  "correct_option": 1,
+  "explanation": "کلاژن نوع دو ماتریکس غضروف هیالین را تشکیل می‌دهد.",
+  "tags": [
+   "غضروف"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-004",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 8,
+  "topic": "استخوان",
+  "difficulty": 3,
+  "question": "سلول‌های استئوکلاست از کدام منشأ می‌آیند؟",
+  "options": [
+   "پیش‌ساز مونوسیتی",
+   "پیش‌ساز مزانشیمی",
+   "پیش‌ساز استئوسیتی",
+   "پیش‌ساز فیبروبلاستی"
+  ],
+  "correct_option": 1,
+  "explanation": "استئوکلاست‌ها از سلول‌های رده مونوسیت-ماکروفاژ ساخته می‌شوند.",
+  "tags": [
+   "استخوان"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-005",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 9,
+  "topic": "بافت عصبی",
+  "difficulty": 3,
+  "question": "گره رانویه در کدام قسمت رشته عصبی قرار دارد؟",
+  "options": [
+   "بدنه سلول عصبی",
+   "پایانه آکسونی",
+   "محل اتصال سیناپسی",
+   "شکاف میان غلاف‌ها"
+  ],
+  "correct_option": 4,
+  "explanation": "گره رانویه فاصله بین دو سلول میلین‌ساز است و هدایت جهشی را ممکن می‌کند.",
+  "tags": [
+   "بافت عصبی"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-006",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 10,
+  "topic": "عضله",
+  "difficulty": 3,
+  "question": "نوار H در انقباض سارکومر چه می‌شود؟",
+  "options": [
+   "دو برابر می‌شود",
+   "ثابت می‌ماند",
+   "بلندتر می‌شود",
+   "کوتاه می‌شود"
+  ],
+  "correct_option": 4,
+  "explanation": "رشته‌های نازک به هم نزدیک می‌شوند و نوار H و I کوتاه می‌شود.",
+  "tags": [
+   "عضله"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-007",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 22,
+  "topic": "تخمدان",
+  "difficulty": 2,
+  "question": "سلول‌های گرانولوزا با آروماتاز کدام هورمون را می‌سازند؟",
+  "options": [
+   "پرولاکتین",
+   "استروژن",
+   "اکسی‌توسین",
+   "تستوسترون"
+  ],
+  "correct_option": 2,
+  "explanation": "آروماتاز آندروژن تکا را به استروژن تبدیل می‌کند.",
+  "tags": [
+   "تخمدان"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-008",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 14,
+  "topic": "ایمنی",
+  "difficulty": 2,
+  "question": "سلول‌های M در پلاک پیر چه کاری انجام می‌دهند؟",
+  "options": [
+   "ترشح آنتی‌بادی",
+   "انتقال آنتی‌ژن",
+   "ساخت اینترفرون",
+   "ترشح کمپلمان"
+  ],
+  "correct_option": 2,
+  "explanation": "این سلول‌ها آنتی‌ژن روده را به لنفوسیت‌های زیر اپیتلیوم می‌رسانند.",
+  "tags": [
+   "ایمنی"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-009",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 21,
+  "topic": "بیضه",
+  "difficulty": 2,
+  "question": "سلول‌های لیدیگ بیضه کدام ماده را تولید می‌کنند؟",
+  "options": [
+   "هورمون FSH",
+   "اینهیبین",
+   "هورمون LH",
+   "تستوسترون"
+  ],
+  "correct_option": 4,
+  "explanation": "سلول‌های بینابینی لیدیگ با تحریک LH تستوسترون می‌سازند.",
+  "tags": [
+   "بیضه"
+  ]
+ },
+ {
+  "id": "GPT-histology-gap104-010",
+  "subject": "histology",
+  "book": "Junqueira's Basic Histology (17th ed.)",
+  "chapter_no": 16,
+  "topic": "کبد",
+  "difficulty": 2,
+  "question": "سلول‌های کوپفر کبد از چه نوع‌اند؟",
+  "options": [
+   "سلول اندوتلیال",
+   "سلول‌های ایتو",
+   "ماکروفاژ مقیم",
+   "هپاتوسیت بالغ"
+  ],
+  "correct_option": 3,
+  "explanation": "سلول‌های کوپفر ماکروفاژهای ساکن سینوزوئیدهای کبدی هستند.",
+  "tags": [
+   "کبد"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-001",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 2,
+  "topic": "گامتوژنز",
+  "difficulty": 3,
+  "question": "در دختر نوزاد، سلول‌های زایا در کدام مرحله متوقف هستند؟",
+  "options": [
+   "اووگونی فعال",
+   "اووسیت اولیه",
+   "جسم قطبی اول",
+   "اووسیت ثانویه"
+  ],
+  "correct_option": 2,
+  "explanation": "اووسیت اولیه در پروفاز میوز اول تا بلوغ جنسی باقی می‌ماند.",
+  "tags": [
+   "گامتوژنز"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-002",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 3,
+  "topic": "هفته اول",
+  "difficulty": 2,
+  "question": "مرحله مورولا تقریباً در چه روزی پس از لقاح است؟",
+  "options": [
+   "روز دهم",
+   "روز سوم",
+   "روز هفتم",
+   "روز اول"
+  ],
+  "correct_option": 2,
+  "explanation": "مورولا حدود ۱۶ سلول است و در روز سوم تا چهارم دیده می‌شود.",
+  "tags": [
+   "هفته اول"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-003",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 5,
+  "topic": "هفته سوم",
+  "difficulty": 2,
+  "question": "نوتوکورد از کدام ساختار پدید می‌آید؟",
+  "options": [
+   "کیسه زرده",
+   "گره ابتدایی",
+   "رگه ابتدایی",
+   "صفحه پره‌کورد"
+  ],
+  "correct_option": 2,
+  "explanation": "سلول‌های گره اولیه به‌صورت پروسس نوتوکوردی به جلو حرکت می‌کنند.",
+  "tags": [
+   "هفته سوم"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-004",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 8,
+  "topic": "جفت",
+  "difficulty": 3,
+  "question": "لایه سین‌سیشیوتروفوبلاست کدام هورمون را ترشح می‌کند؟",
+  "options": [
+   "هورمون hCG",
+   "هورمون TSH",
+   "هورمون FSH",
+   "هورمون ACTH"
+  ],
+  "correct_option": 1,
+  "explanation": "hCG جسم زرد را نگه می‌دارد و در آزمایش بارداری سنجیده می‌شود.",
+  "tags": [
+   "جفت"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-005",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 12,
+  "topic": "اندام‌ها",
+  "difficulty": 2,
+  "question": "استخوان‌های بلند اندام عمدتاً با کدام نوع استخوان‌سازی می‌آیند؟",
+  "options": [
+   "درون‌غضروفی",
+   "پریوستئال ساده",
+   "درون‌غشایی",
+   "مستقیم مزانشیمی"
+  ],
+  "correct_option": 1,
+  "explanation": "مدل غضروفی هیالین جای خود را به استخوان می‌دهد.",
+  "tags": [
+   "اندام‌ها"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-006",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 8,
+  "topic": "جفت",
+  "difficulty": 2,
+  "question": "بخش جنینی جفت از کدام ساختار تشکیل می‌شود؟",
+  "options": [
+   "دسیدوای پاریتالیس",
+   "دسیدوای کپسولاریس",
+   "کوریون فرونداسوم",
+   "دسیدوای بازالیس"
+  ],
+  "correct_option": 3,
+  "explanation": "بخش جنینی از کوریون پرزدار و بخش مادری از دسیدوای بازالیس است.",
+  "tags": [
+   "جفت"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-007",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 14,
+  "topic": "تنفس",
+  "difficulty": 2,
+  "question": "سورفاکتانت از کدام هفته در پنوموسیت نوع دو ساخته می‌شود؟",
+  "options": [
+   "هفته ۱۰ تا ۱۲",
+   "هفته ۳۸ تا ۴۰",
+   "هفته ۲۴ تا ۲۶",
+   "هفته ۱۶ تا ۱۸"
+  ],
+  "correct_option": 3,
+  "explanation": "ساخت سورفاکتانت حدود هفته بیست‌وچهارم آغاز می‌شود.",
+  "tags": [
+   "تنفس"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-008",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 15,
+  "topic": "گوارش",
+  "difficulty": 2,
+  "question": "فتق نافی فیزیولوژیک در کدام دوره جنینی طبیعی است؟",
+  "options": [
+   "هفته ۱۲ تا ۱۶",
+   "هفته ۶ تا ۱۰",
+   "هفته ۳۰ تا ۳۴",
+   "هفته ۲۰ تا ۲۴"
+  ],
+  "correct_option": 2,
+  "explanation": "حلقه‌های روده به‌طور طبیعی موقتاً وارد بند ناف می‌شوند.",
+  "tags": [
+   "گوارش"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-009",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 16,
+  "topic": "ادراری‌تناسلی",
+  "difficulty": 3,
+  "question": "کلیه نعل اسبی هنگام صعود به کدام شریان گیر می‌کند؟",
+  "options": [
+   "تنه سلیاکی",
+   "مزانتریک تحتانی",
+   "مزانتریک فوقانی",
+   "ایلیاک مشترک"
+  ],
+  "correct_option": 2,
+  "explanation": "اتصال قطبین پایینی کلیه‌ها زیر مزانتریک تحتانی از صعود جلوگیری می‌کند.",
+  "tags": [
+   "ادراری‌تناسلی"
+  ]
+ },
+ {
+  "id": "GPT-embryology-gap104-010",
+  "subject": "embryology",
+  "book": "Langman's Medical Embryology (15th ed.)",
+  "chapter_no": 18,
+  "topic": "دستگاه عصبی",
+  "difficulty": 3,
+  "question": "اسپینا بیفیدا اکولتا بیشتر در کدام ناحیه دیده می‌شود؟",
+  "options": [
+   "ناحیه گردنی بالا",
+   "ناحیه سینه‌ای بالا",
+   "ناحیه کمری‌خاجی",
+   "ناحیه مغزی سری"
+  ],
+  "correct_option": 3,
+  "explanation": "بسته‌نشدن قوس مهره‌ای معمولاً در ناحیه کمری خاجی رخ می‌دهد.",
+  "tags": [
+   "دستگاه عصبی"
+  ]
+ }
+]
