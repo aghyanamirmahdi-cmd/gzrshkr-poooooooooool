@@ -9,6 +9,7 @@ import sqlite3
 import threading
 import tempfile
 import token_crypto as tc
+import promo
 import report_input
 import time as time_module
 from datetime import datetime, date, timedelta
@@ -72,9 +73,11 @@ MENU_BUTTONS = {
     "make_bot": "🤖 ساخت ربات من",
     "wallet": "💰 کیف پول",
     "medals": "🏅 مدال‌ها",
+    "exam_center": "🧪 مرکز آزمون",
 }
 
 ADMIN_BUTTONS = {
+    "exam_qbank": "📝 بانک سوال",
     "broadcast": "📣 ارسال پیام همگانی",
     "export_excel": "📤 خروجی اکسل",
     "backup_tests": "📤 بک‌آپ تست‌ها",
@@ -100,6 +103,8 @@ ADMIN_BUTTONS = {
     "set_backup_interval": "⏱ تنظیم زمان بک‌آپ",
     "membership": "💎 مدیریت عضویت",
     "guide": "📖 راهنمای ادمین",
+    "commands": "📋 دستورهای ادمین",
+    "promo": "📢 پیام تبلیغاتی",
     "menu_users": "👥 کاربران",
     "menu_bans": "⛔ محرومیت‌ها",
     "menu_settings": "⚙️ تنظیمات ربات",
@@ -113,6 +118,8 @@ ADMIN_BUTTONS = {
     "wallet_admin": "💰 کیف پول‌ها",
     "medals_admin": "🏅 مدیریت مدال‌ها",
     "gifts_admin": "🎁 هدیه‌ها",
+    "sms_admin": "📱 یادآور پیامکی",
+    "sellers": "🛡 فروشنده‌ها",
     "back": "↩️ بازگشت",
 }
 
@@ -124,6 +131,7 @@ SETTINGS_BUTTONS = {
     "profile": "👤 پروفایل من",
     "toggle_id": "🆔 نمایش/پنهان‌کردن آیدی در رتبه‌بندی",
     "nickname": "🎭 اسم مستعار در رتبه‌بندی",
+    "homework": "📝 یادآور تکلیف",
     "back": "↩️ بازگشت",
 }
 
@@ -186,6 +194,8 @@ FORBIDDEN_IN_GROUP = {
     "👥 تنظیم گروه",
     "👥 گروه من",
     "🎯 تنظیم هدف ماهانه",
+    "📝 یادآور تکلیف",
+    "📱 یادآور پیامکی",
 }
 
 # =========================
@@ -304,6 +314,12 @@ def init_db():
     )
     """)
     db_exec("""
+    CREATE TABLE IF NOT EXISTS parse_misses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        text TEXT NOT NULL
+    )
+    """)
+    db_exec("""
     CREATE TABLE IF NOT EXISTS audit_log (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         actor_user_id INTEGER DEFAULT NULL,
@@ -342,6 +358,9 @@ def init_db():
 
     # ایجاد جداول کوییز
     init_quiz_tables(db_exec)
+
+    import sms_reminder
+    sms_reminder.init_tables(db_exec)
 
     # پروفایل کاربر (پیش‌فرض همه‌ی فیلدها پنهان است؛ public_fields = فیلدهای قابل‌نمایش برای دیگران)
     db_exec("""
@@ -507,7 +526,8 @@ def safe_int(v: Any, default: Optional[int] = 0) -> Optional[int]:
         s = _digits_en(str(v)).strip()
         if re.fullmatch(r"\d{1,3}([,٬]\d{3})+", s):   # جداکننده‌ی هزارگان: 1,500 → 1500
             s = re.sub(r"[,٬]", "", s)
-        return int(float(s.replace(",", ".")))
+        n = int(float(s.replace(",", ".")))
+        return n if -2 ** 63 <= n < 2 ** 63 else default
     except Exception:
         return default
 
@@ -515,7 +535,10 @@ def safe_float(v: Any, default: Optional[float] = 0.0) -> Optional[float]:
     try:
         if v is None:
             return default
-        return float(str(v).strip().replace(",", "."))
+        s = _digits_en(str(v)).strip()
+        if re.fullmatch(r"\d{1,3}([,٬]\d{3})+", s):   # 12,000 → 12000
+            s = re.sub(r"[,٬]", "", s)
+        return float(re.sub(r"[٫/,]", ".", s))           # ممیز فارسی: 17٫25 و 17/25
     except Exception:
         return default
 
@@ -719,45 +742,9 @@ def required_channel_link() -> str:
     return get_setting("required_channel_link", DEFAULT_REQUIRED_CHANNEL_LINK).strip()
 
 # =========================
-# تبدیل تاریخ میلادی به شمسی
+# تبدیل تاریخ میلادی به شمسی (در jalali.py)
 # =========================
-
-def _gregorian_to_jalali_pure(gy: int, gm: int, gd: int) -> Tuple[int, int, int]:
-    """تبدیل میلادی به شمسی بدون نیاز به کتابخانه (فقط اگر jdatetime نصب نباشد)."""
-    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
-    gy2 = gy + 1 if gm > 2 else gy
-    days = 355666 + 365 * gy + (gy2 + 3) // 4 - (gy2 + 99) // 100 + (gy2 + 399) // 400 + gd + g_d_m[gm - 1]
-    jy = -1595 + 33 * (days // 12053)
-    days %= 12053
-    jy += 4 * (days // 1461)
-    days %= 1461
-    if days > 365:
-        jy += (days - 1) // 365
-        days = (days - 1) % 365
-    if days < 186:
-        jm, jd = 1 + days // 31, 1 + days % 31
-    else:
-        jm, jd = 7 + (days - 186) // 30, 1 + (days - 186) % 30
-    return jy, jm, jd
-
-def gregorian_to_jalali(gy: int, gm: int, gd: int) -> str:
-    try:
-        import jdatetime
-        jd = jdatetime.date.fromgregorian(day=gd, month=gm, year=gy)
-        return f"{jd.year}-{jd.month:02d}-{jd.day:02d}"
-    except ImportError:
-        jy, jm, jd = _gregorian_to_jalali_pure(gy, gm, gd)
-        return f"{jy}-{jm:02d}-{jd:02d}"
-
-def to_jalali(date_obj: date) -> str:
-    return gregorian_to_jalali(date_obj.year, date_obj.month, date_obj.day)
-
-def to_jalali_str(date_str: str) -> str:
-    try:
-        d = date.fromisoformat(date_str)
-        return to_jalali(d)
-    except Exception:
-        return date_str
+from jalali import gregorian_to_jalali, to_jalali, to_jalali_str, jalali_datetime_str, parse_jalali
 
 # =========================
 # اشتراک ربات (برای ربات‌های ساخته‌شده؛ در ربات اصلی غیرفعال است)
@@ -1498,7 +1485,7 @@ def handle_membership_state(message, st) -> bool:
         return True
 
     if state == "mb_ids":
-        ids = [int(x) for x in re.findall(r"\d{5,}", _digits_en(text))]
+        ids = [int(x) for x in re.findall(r"\d{5,}", _digits_en(text)) if int(x) < 2 ** 63]
         if not ids:
             bot.reply_to(message, "❌ آیدی عددی معتبر پیدا نشد. دوباره بفرست (چندتا را با فاصله/ویرگول/خط جدید جدا کن) یا /cancel")
             return True
@@ -1770,6 +1757,8 @@ def access_gate(message, *, require_channel: bool = True) -> bool:
     if is_admin(uid):
         upsert_user(message)
         touch_user(uid)
+        if message.chat.type == "private":
+            refresh_menu(bot, uid)
         return True
 
     if message.chat.type == "private":
@@ -1777,6 +1766,7 @@ def access_gate(message, *, require_channel: bool = True) -> bool:
             ensure_membership(message.from_user)
         except Exception as e:
             print(f"ensure_membership error: {e}")
+        refresh_menu(bot, uid)
 
     if not is_allowed(uid):
         bot.send_message(message.chat.id, access_denied_text(uid))
@@ -1816,14 +1806,15 @@ def access_gate(message, *, require_channel: bool = True) -> bool:
 # =========================
 
 def main_menu_kb(user_id: int):
+    """منوی اصلی؛ هر ردیف یک موضوع: گزارش ← آمار ← آزمون و مدال ← پول و ربات ← تنظیمات و راهنما."""
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
     kb.row(MENU_BUTTONS["report_today"])
-    kb.row(MENU_BUTTONS["my_stats"], MENU_BUTTONS["leaderboard"])
-    kb.row(MENU_BUTTONS["streak"], MENU_BUTTONS["prev_reports"])
-    kb.row(MENU_BUTTONS["settings"], MENU_BUTTONS["help"])
+    kb.row(MENU_BUTTONS["my_stats"], MENU_BUTTONS["prev_reports"])
+    kb.row(MENU_BUTTONS["streak"], MENU_BUTTONS["leaderboard"])
     if not IS_CHILD_BOT:
-        kb.row(MENU_BUTTONS["medals"], MENU_BUTTONS["wallet"])
-        kb.row(MENU_BUTTONS["make_bot"])
+        kb.row(MENU_BUTTONS["exam_center"], MENU_BUTTONS["medals"])
+        kb.row(MENU_BUTTONS["wallet"], MENU_BUTTONS["make_bot"])
+    kb.row(MENU_BUTTONS["settings"], MENU_BUTTONS["help"])
     if is_admin(user_id):
         kb.row(MENU_BUTTONS["admin_panel"])
     return kb
@@ -1972,9 +1963,98 @@ def settings_kb():
     kb.row(SETTINGS_BUTTONS["set_reminder"], SETTINGS_BUTTONS["toggle_reminder"])
     kb.row(SETTINGS_BUTTONS["set_group"], SETTINGS_BUTTONS["set_goal"])
     kb.row(SETTINGS_BUTTONS["profile"], SETTINGS_BUTTONS["toggle_id"])
-    kb.row(SETTINGS_BUTTONS["nickname"])
+    kb.row(SETTINGS_BUTTONS["nickname"], SETTINGS_BUTTONS["homework"])
     kb.row(SETTINGS_BUTTONS["back"])
     return kb
+
+# دستورهایی که در چت خصوصی کار می‌کنند (در منوی ☰ ادمین)
+ADMIN_PRIVATE_COMMANDS = [
+    ("admin", "پنل ادمین"), ("commands", "فهرست همه‌ی دستورها"), ("misses", "پیام‌های گزارشِ فهمیده‌نشده"),
+    ("promo", "ساخت پیام تبلیغاتی"),
+    ("backupnow", "بک‌آپ فوری"), ("reportnow", "ارسال گزارش‌کار امروز به گروه‌ها"),
+    ("groups", "گروه‌های مطالعاتی"), ("refreshgroups", "به‌روزرسانی اعضای گروه‌ها"),
+    ("quizlist", "فهرست کوییزها"), ("addquiz", "افزودن کوییز"), ("delquiz", "حذف کوییز"),
+    ("addsubject", "افزودن درس کوییز"), ("delsubject", "حذف درس کوییز"),
+    ("report", "ثبت گزارش مطالعه"), ("stats", "آمار من"), ("leaderboard", "رتبه‌بندی"),
+    ("streak", "استریک"), ("reports", "گزارش‌های قبلی"), ("goals", "اهداف"),
+    ("start", "منوی اصلی"), ("help", "راهنما"), ("cancel", "لغو عملیات"),
+]
+MOTHER_ONLY_COMMANDS = [("exam", "مرکز آزمون"), ("wallet", "کیف پول"), ("medals", "مدال‌ها"), ("mybot", "ساخت ربات من")]
+# دستورهایی که باید داخل خود گروه زده شوند
+ADMIN_GROUP_COMMANDS = [
+    ("addgroup", "ثبت گروه مطالعاتی"), ("removegroup", "حذف گروه مطالعاتی"),
+    ("setbackup", "تعیین گروه بک‌آپ"), ("unsetbackup", "حذف گروه بک‌آپ"),
+    ("setaccessgroup", "تعیین گروه دسترسی"), ("unsetaccessgroup", "حذف گروه دسترسی"),
+    ("setquizadmin", "تعیین دستیار کوییز"), ("removequizadmin", "حذف دستیار کوییز"),
+    ("quiz", "شروع کوییز"), ("quizrandom", "کوییز تصادفی"),
+    ("groupstats", "آمار گروه"), ("tagall", "تگ ادمین‌های گروه"),
+]
+
+def admin_private_commands():
+    return ADMIN_PRIVATE_COMMANDS + ([] if IS_CHILD_BOT else MOTHER_ONLY_COMMANDS)
+
+def admin_commands_text() -> str:
+    def lines(items):
+        return "\n".join(f"/{c} — {d}" for c, d in items)
+    return ("📋 <b>دستورهای ادمین</b>\n\n<b>در پیوی ربات:</b>\n" + lines(admin_private_commands())
+            + "\n\n<b>داخل گروه:</b>\n" + lines(ADMIN_GROUP_COMMANDS))
+
+USER_COMMANDS = [
+    ("report", "📝 ثبت گزارش مطالعه"), ("stats", "📊 آمار من"), ("leaderboard", "🏆 رتبه‌بندی"),
+    ("streak", "🔥 استریک"), ("reports", "🗂 گزارش‌های قبلی"), ("goals", "🎯 اهداف"),
+]
+QUIZ_ADMIN_COMMANDS = [("addquiz", "افزودن سوال کوییز"), ("quizlist", "سوال‌های من"),
+                       ("delquiz", "حذف سوال"), ("addsubject", "افزودن درس")]
+BASE_COMMANDS = [("start", "منوی اصلی"), ("help", "❓ راهنما"), ("cancel", "لغو عملیات")]
+
+def menu_commands_for(user_id: int, quiz_admin: bool = False) -> list:
+    """دستورهای منوی ☰ متناسب با دسترسیِ همین کاربر."""
+    if is_admin(user_id):
+        return admin_private_commands()
+    mother = [] if IS_CHILD_BOT else MOTHER_ONLY_COMMANDS
+    quiz = QUIZ_ADMIN_COMMANDS if quiz_admin else []
+    if is_allowed(user_id) and not is_banned(user_id):
+        return USER_COMMANDS + mother + quiz + BASE_COMMANDS
+    # بدون دسترسی/محروم: فقط چیزهایی که بدون عضویت کار می‌کنند
+    return quiz + [c for c in mother if c[0] in ("wallet", "mybot")] + BASE_COMMANDS
+
+def _is_quiz_admin(user_id: int) -> bool:
+    return bool(db_exec("SELECT 1 FROM quiz_admins WHERE user_id=? LIMIT 1", (user_id,), fetchone=True))
+
+_menu_cache: Dict[int, tuple] = {}
+
+def refresh_menu(bot_instance, user_id: int, force: bool = False):
+    """فقط وقتی دسترسی کاربر عوض شده باشد (یا بعد از ری‌استارت) به تلگرام درخواست می‌زند."""
+    try:
+        cmds = tuple(menu_commands_for(user_id, _is_quiz_admin(user_id)))
+    except Exception as e:
+        print(f"[menu] {user_id}: {e!r}")
+        return
+    if not force and _menu_cache.get(user_id) == cmds:
+        return
+    _menu_cache[user_id] = cmds
+
+    def _send():
+        try:
+            bot_instance.set_my_commands([types.BotCommand(c, d) for c, d in cmds],
+                                         scope=types.BotCommandScopeChat(user_id))
+            bot_instance.set_chat_menu_button(chat_id=user_id, menu_button=types.MenuButtonCommands(type="commands"))
+        except Exception as e:                   # مثلاً کاربر ربات را بلاک کرده
+            _menu_cache.pop(user_id, None)
+            print(f"[menu] {user_id}: {e!r}")
+    threading.Thread(target=_send, daemon=True).start()
+
+def setup_admin_menu(bot_instance, admin_id: int):
+    refresh_menu(bot_instance, admin_id, force=True)
+
+def setup_default_menu(bot_instance):
+    """منوی پیش‌فرض برای کسی که هنوز تعاملی نداشته."""
+    try:
+        bot_instance.set_my_commands([types.BotCommand(c, d) for c, d in BASE_COMMANDS],
+                                     scope=types.BotCommandScopeAllPrivateChats())
+        bot_instance.set_chat_menu_button(menu_button=types.MenuButtonCommands(type="commands"))
+    except Exception as e:
+        print(f"[menu] default: {e!r}")
 
 def admin_kb():
     """پنل اصلی ادمین: چند بخش مرتب؛ جزئیات هر بخش در زیرمنوی خودش است."""
@@ -1983,10 +2063,12 @@ def admin_kb():
     kb.row(ADMIN_BUTTONS["global_stats"], ADMIN_BUTTONS["broadcast"])
     kb.row(ADMIN_BUTTONS["menu_settings"], ADMIN_BUTTONS["menu_backup"])
     kb.row(ADMIN_BUTTONS["membership"], ADMIN_BUTTONS["guide"])
+    kb.row(ADMIN_BUTTONS["commands"], ADMIN_BUTTONS["promo"])
     if not IS_CHILD_BOT:
         kb.row(ADMIN_BUTTONS["bot_manage"], ADMIN_BUTTONS["bot_settings"])
         kb.row(ADMIN_BUTTONS["wallet_admin"], ADMIN_BUTTONS["medals_admin"])
-        kb.row(ADMIN_BUTTONS["gifts_admin"])
+        kb.row(ADMIN_BUTTONS["gifts_admin"], ADMIN_BUTTONS["exam_qbank"])
+        kb.row(ADMIN_BUTTONS["sellers"])
     kb.row(ADMIN_BUTTONS["back"])
     return kb
 
@@ -2011,6 +2093,7 @@ def admin_settings_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
     kb.row(ADMIN_BUTTONS["set_channel"], ADMIN_BUTTONS["remove_channel"])
     kb.row(ADMIN_BUTTONS["set_report_window"], ADMIN_BUTTONS["set_backup_interval"])
+    kb.row(ADMIN_BUTTONS["sms_admin"])
     kb.row(ADMIN_BUTTONS["home"])
     return kb
 
@@ -2157,6 +2240,14 @@ def best_streak(user_id: int) -> int:
         prev = d
     return max(best, cur)
 
+def jalali_month_bounds(d: Optional[date] = None) -> Tuple[date, date, str]:
+    """(اولین روز، آخرین روز، کلید YYYY-MM) ماه شمسیِ تاریخ d؛ report_date میلادی می‌ماند."""
+    d = d or today()
+    start = d - timedelta(days=int(to_jalali(d)[-2:]) - 1)
+    nxt = start + timedelta(days=32)
+    end = nxt - timedelta(days=int(to_jalali(nxt)[-2:]))
+    return start, end, to_jalali(start)[:7]
+
 def period_range(period: str) -> Tuple[str, str]:
     end = today()
     if period == "today":
@@ -2164,7 +2255,7 @@ def period_range(period: str) -> Tuple[str, str]:
     elif period == "week":
         start = end - timedelta(days=6)
     elif period == "month":
-        start = end.replace(day=1)
+        start = jalali_month_bounds(end)[0]
     else:
         start = end
     return start.isoformat(), end.isoformat()
@@ -2183,9 +2274,9 @@ def period_aggregate(user_id: int, start_date: str, end_date: str):
         (user_id, start_date, end_date), fetchone=True,
     )
 
-def monthly_aggregate(user_id: int, ym: Optional[str] = None):
-    if ym is None:
-        ym = now().strftime("%Y-%m")
+def monthly_aggregate(user_id: int, d: Optional[date] = None):
+    """مجموع ماه شمسیِ تاریخ d (پیش‌فرض: امروز)."""
+    start, end, _ = jalali_month_bounds(d)
     return db_exec(
         """
         SELECT
@@ -2194,9 +2285,9 @@ def monthly_aggregate(user_id: int, ym: Optional[str] = None):
             COALESCE(SUM(pages_count),0) AS pages_count,
             COUNT(*) AS reports_count
         FROM reports
-        WHERE user_id=? AND report_date LIKE ?
+        WHERE user_id=? AND report_date BETWEEN ? AND ?
         """,
-        (user_id, f"{ym}%"), fetchone=True,
+        (user_id, start.isoformat(), end.isoformat()), fetchone=True,
     )
 
 def _medals_hook(user_id: int):
@@ -2296,7 +2387,7 @@ def missed_days_since_last_report(user_id: int) -> int:
 def search_users(query: str, limit: int = 10):
     q = query.strip()
     like = f"%{q}%"
-    if q.isdigit():
+    if q.isdecimal() and int(q) < 2 ** 63:
         rows = db_exec(
             """
             SELECT * FROM users
@@ -2601,6 +2692,7 @@ def _report_start_text(data: dict) -> str:
         "⚡️ <b>یکجا بنویس</b> (هوشمند)، مثلاً:\n"
         "<code>4.5 ساعت، 60 تست، 30 صفحه، زیست و فیزیولوژی</code>\n"
         "یا کوتاه: <code>4.5 60 30 زیست</code> (ساعت، تست، صفحه، درس)\n"
+        "محاوره‌ای هم می‌فهمم: <code>از ۸ تا ۱۲ خوندم و پنجاه تا تست زدم</code>\n"
         "با «توضیح: ...» هم می‌توانی توضیح اضافه کنی.\n\n"
         "👇 یا دکمه‌ی «قدم‌به‌قدم» را بزن؛ آنجا همه‌چیز با دکمه‌ی آماده انتخاب می‌شود."
         + ("\n🔁 «مثل آخرین گزارش» مقادیر آخرین گزارشت را پر می‌کند." if data.get("last_available") else ""))
@@ -2741,6 +2833,52 @@ def _report_save_and_finish(message, data: dict) -> bool:
     )
     return True
 
+def send_promo_picker(bot_instance, chat_id: int):
+    kb = types.InlineKeyboardMarkup(row_width=2)
+    kb.add(*[types.InlineKeyboardButton(v[0], callback_data=f"promo:{k}")
+             for k, v in promo.available(IS_CHILD_BOT).items()])
+    bot_instance.send_message(chat_id, "📢 کدام بخش را تبلیغ کنیم؟", reply_markup=kb)
+
+_promo_pending: Dict[int, str] = {}    # کاربری که پشت عضویت کانال مانده؛ استارت بعدی همان بخش را باز می‌کند
+
+def open_promo_section(bot_instance, message) -> bool:
+    """اگر استارت از لینک تبلیغاتی باشد همان بخش را باز می‌کند (True = رسیدگی شد)."""
+    uid = message.from_user.id
+    key = promo.parse_payload(message.text, IS_CHILD_BOT) or _promo_pending.get(uid)
+    if not key:
+        return False
+    if key in promo.NO_ACCESS_NEEDED:
+        upsert_user(message)
+    elif not access_gate(message):
+        _promo_pending[uid] = key
+        return True
+    _promo_pending.pop(uid, None)
+    clear_state(uid)
+    bot_instance.send_message(message.chat.id, "👋 خوش آمدی!",
+                              reply_markup=admin_kb() if is_admin(uid) else main_menu_kb(uid))
+    if key.startswith("bot_"):         # صفحه‌ی خرید همان ربات
+        import bot_factory
+        bot_factory.send_product_card(message.chat.id, key[4:])
+        return True
+    command = promo.SECTIONS[key][1]
+    if key in promo.BUTTONS:           # قابلیتی که فقط دکمه‌ی منو دارد
+        table, name = promo.BUTTONS[key]
+        message.text = {"MENU_BUTTONS": MENU_BUTTONS, "SETTINGS_BUTTONS": SETTINGS_BUTTONS}[table][name]
+        message.entities = None
+        bot_instance.process_new_messages([message])
+    elif command:                        # همان مسیرِ دستور اصلی، با همه‌ی کنترل‌های دسترسی‌اش
+        message.text = "/" + command
+        message.entities = None
+        bot_instance.process_new_messages([message])
+    return True
+
+def log_parse_miss(text: str):
+    """متن‌هایی که کامل فهمیده نشدند (بدون نام و آیدی) برای بهتر کردن تحلیل‌گر؛ فقط ۲۰۰ تای آخر."""
+    if not text or text.startswith("/") or text == "لغو":
+        return
+    db_exec("INSERT INTO parse_misses (text) VALUES (?)", (text[:300],))
+    db_exec("DELETE FROM parse_misses WHERE id <= (SELECT MAX(id) FROM parse_misses) - 200")
+
 def handle_report_flow(message, st: Dict[str, Any]) -> bool:
     # گزارش فقط در چت خصوصی است. پیام گروه هرگز نباید این جریان را لغو کند یا چیزی در گروه بفرستد
     if message.chat.type in ("group", "supergroup"):
@@ -2760,6 +2898,8 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
             data["prefill"] = True
             _report_go_confirm(message, data, "🔁 مقادیر آخرین گزارشت پر شد.\n\n"); return True
         parsed = report_input.parse_report_text(text)
+        if not parsed or parsed.get("_errors"):
+            log_parse_miss(text)
         if not parsed:
             bot.reply_to(message, "🤔 نفهمیدم. مثلاً بنویس:\n<code>4.5 ساعت، 60 تست، 30 صفحه، زیست</code>\n"
                                   "یا فقط ساعت را بفرست (مثل 4.5) تا قدم‌به‌قدم ادامه بدهیم، یا «📝 قدم‌به‌قدم» را بزن.",
@@ -2771,6 +2911,12 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
         if only_number and set(parsed) <= {"study_hours"}:        # فقط یک عدد = ساعت؛ ادامه‌ی مرحله‌ای (مثل قبل)
             data["study_hours"] = float(parsed["study_hours"]); data["prefill"] = data.get("prefill", False)
             _report_go_steps(message, data, 1); return True
+        added = data.get("mode") == "edit" and report_input.wants_add(text)
+        if added:                                                  # «۲ ساعت دیگه خوندم» → جمع با گزارش فعلی
+            parsed = report_input.add_to(data, parsed)
+            if parsed.get("study_hours", 0) > 24:
+                bot.reply_to(message, "❌ جمع ساعت مطالعه بیشتر از ۲۴ می‌شود.", reply_markup=_report_start_kb(data))
+                return True
         for k in ("study_hours", "tests_count", "pages_count", "subjects", "notes"):
             if k in parsed:
                 data[k] = parsed[k]
@@ -2781,6 +2927,12 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
             data["prefill"] = True
             bot.send_message(message.chat.id, warn + "✅ بقیه را فهمیدم؛ فقط ساعت مطالعه مانده.")
             _report_go_steps(message, data, 0); return True
+        if parsed.get("_info"):                                   # شفافیت: چه چیزهایی جمع زده شد
+            warn += "➕ " + "\n➕ ".join(parsed["_info"]) + "\n\n"
+        if added:
+            warn += "➕ به گزارش قبلیِ این روز اضافه شد (جمع کل را ببین).\n\n"
+        if report_input.mentions_yesterday(text) and data["report_date"] == today_str():
+            warn += "📅 از دیروز/دیشب نوشتی ولی تاریخ این گزارش امروز است. اگر مال دیروز است، «لغو» بزن و تاریخ را عوض کن.\n\n"
         _report_go_confirm(message, data, warn); return True
 
     # ---------- فاز تأیید ----------
@@ -2830,6 +2982,8 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
         data[key] = round(float(val), 2)
     elif key in ("tests_count", "pages_count"):
         val = safe_int(text, None)
+        if val is None:
+            val = report_input.parse_count(text)                  # «۵۰ تا»، «پنجاه»، «نزدم»
         if val is None or val < 0 or val > 100000:
             bot.reply_to(message, "❌ عدد معتبر بفرست. مثال: 120")
             return True
@@ -2869,10 +3023,10 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
 # =========================
 
 def parse_id_list(text: str) -> List[int]:
-    parts = [p.strip() for p in text.replace("\n", ",").replace(";", ",").replace("|", ",").split(",")]
+    parts = re.split(r"[\s,،;؛|]+", text or "")
     ids = []
     for p in parts:
-        if p.isdigit():
+        if p.isdecimal() and int(p) < 2 ** 63:     # سقف عدد در SQLite
             ids.append(int(p))
     return list(dict.fromkeys(ids))
 
@@ -2965,7 +3119,7 @@ def start_unban_flow(message):
 
 def start_admin_date_flow(message, target_user_id: int):
     set_state(message.from_user.id, "admin_pick_date", {"target_user_id": target_user_id})
-    bot.send_message(message.chat.id, "تاریخ گزارش را به شکل YYYY-MM-DD بفرست. اگر برای امروز است، بنویس today.\n\nبرای لغو: /cancel")
+    bot.send_message(message.chat.id, f"تاریخ گزارش را به شمسی بفرست (مثلاً {to_jalali(today())}). اگر برای امروز است، بنویس today.\n\nبرای لغو: /cancel")
 
 # =========================
 # مدیریت دستیاران
@@ -3160,7 +3314,7 @@ def reset_selective(sel: set, chat_ids: Optional[list]) -> Dict[str, int]:
         try:
             if "users" in sel:
                 for t in ("quiz_round_assignments", "user_quiz_history", "quiz_session_users", "study_group_members",
-                          "test_records", "reports", "allowed_users", "memberships", "user_state", "users"):
+                          "test_records", "reports", "allowed_users", "memberships", "user_state", "sms_phones", "homework_reminders", "users"):
                     run(cur, "users" if t == "users" else t, f"DELETE FROM {t}")
             if "reports" in sel and "users" not in sel:
                 if ids is None:
@@ -3326,6 +3480,18 @@ def user_profile_analysis(uid: int):
     return profile_report.analyze(_user_report_rows(uid), today(), to_jalali)
 
 
+def user_exam_analysis(uid: int):
+    """تحلیل مرکز آزمون؛ اگر مرکز آزمون نصب نباشد (مثلاً ربات فرزند) یا خطا بدهد، None."""
+    try:
+        if not table_columns("attempts"):
+            return None
+        from exam_center.analytics import analyze_exams
+        return analyze_exams(lambda sql, params: db_exec(sql, params, fetchall=True) or [], uid)
+    except Exception as e:
+        print(f"[profile_report] exam analysis error: {e!r}")
+        return None
+
+
 def build_user_pdf(uid: int, out_path: str) -> str:
     u = get_user(uid)
     test_rows = db_exec(
@@ -3351,6 +3517,7 @@ def build_user_pdf(uid: int, out_path: str) -> str:
         quiz,
         today(),
         to_jalali,
+        exam=user_exam_analysis(uid),
     )
 
 
@@ -3436,7 +3603,7 @@ def show_my_stats(message):
             lines.append("")
             lines.append("─" * 25)
             lines.append(profile_report.summary_html(a))
-            if a:
+            if a or user_exam_analysis(uid):
                 kb = my_report_inline_kb()
         except Exception as e:
             print(f"[profile_report] summary error: {e}")
@@ -3594,14 +3761,13 @@ def broadcast_to_all_including_banned(text: str):
         time_module.sleep(0.03)
     return sent, failed
 
-def leaderboard_by_sum(column: str, limit: int = 50, period: str = "month", chat_id: Optional[int] = None):
+def leaderboard_by_sum(column: str, period: str = "month", chat_id: Optional[int] = None):
     start_date, end_date = period_range(period)
     scope_sql = ""
     params: list = [start_date, end_date]
     if chat_id is not None:
         scope_sql = "AND u.user_id IN (SELECT user_id FROM study_group_members WHERE chat_id=?)"
         params.append(chat_id)
-    params.append(limit)
     rows = db_exec(
         f"""
         SELECT u.user_id, u.first_name, u.username, u.group_name,
@@ -3614,13 +3780,12 @@ def leaderboard_by_sum(column: str, limit: int = 50, period: str = "month", chat
         GROUP BY u.user_id
         HAVING total > 0
         ORDER BY total DESC, u.user_id ASC
-        LIMIT ?
         """,
         tuple(params), fetchall=True,
     ) or []
     return rows
 
-def leaderboard_streak(limit: int = 50, chat_id: Optional[int] = None):
+def leaderboard_streak(chat_id: Optional[int] = None):
     if chat_id is not None:
         users = db_exec(
             f"""SELECT user_id, first_name, username, group_name FROM users
@@ -3640,7 +3805,7 @@ def leaderboard_streak(limit: int = 50, chat_id: Optional[int] = None):
         if st > 0:
             rows.append((u, st))
     rows.sort(key=lambda x: (-x[1], x[0]["user_id"]))
-    return rows[:limit]
+    return rows
 
 def scope_label_line(chat_id: Optional[int]) -> str:
     if chat_id is None:
@@ -3691,29 +3856,36 @@ def _rank_fmt_value(kind: str, v: float) -> str:
 def _rank_icon(kind: str) -> str:
     return {"hours": "📚", "tests": "📝", "pages": "📖", "streak": "🔥"}.get(kind, "•")
 
+def _tg_len(text: str) -> int:
+    """طول متن به روش تلگرام (بعضی ایموجی‌ها دو حرف حساب می‌شوند)."""
+    return len(text.encode("utf-16-le")) // 2
+
 def _rank_assemble(head: List[str], podium: List[str], mid: List[str], rest: List[str],
-                   footer: List[str], budget: int = 3900) -> str:
-    """بخش‌ها را به هم می‌چسباند؛ اگر طولانی شد، از انتهای فهرستِ «بقیه» کم می‌کند."""
-    def build(rest_lines: List[str], more: int) -> str:
-        parts = ["\n".join(head)]
-        if podium:
-            parts.append("<blockquote>" + "\n\n".join(podium) + "</blockquote>")
-        if mid:
-            parts.append("<blockquote>" + "\n".join(mid) + "</blockquote>")
-        if rest_lines:
-            tail = f"\n<i>… و {_fa_num(more)} نفر دیگر</i>" if more else ""
-            parts.append("<blockquote expandable>" + "\n".join(rest_lines) + tail + "</blockquote>")
-        if footer:
-            parts.append("\n".join(footer))
+                   footer: List[str], budget: int = 3800, max_rows: int = 40) -> List[str]:
+    """همه‌ی نفرات را در یک یا چند پیام می‌چیند؛ برش فقط بین نفرات است و کسی حذف نمی‌شود.
+    max_rows: تلگرام قالب‌بندی بیش از حدود ۱۰۰ مورد در یک پیام را نادیده می‌گیرد."""
+    head_text, foot_text = "\n".join(head), "\n".join(footer)
+    rows = [(0, x) for x in podium] + [(1, x) for x in mid] + [(2, x) for x in rest]
+
+    def build(chunk: list, with_foot: bool) -> str:
+        parts = [head_text]
+        for kind, tag, sep in ((0, "<blockquote>", "\n\n"), (1, "<blockquote>", "\n"), (2, "<blockquote expandable>", "\n")):
+            lines = [x for k, x in chunk if k == kind]
+            if lines:
+                parts.append(tag + sep.join(lines) + "</blockquote>")
+        if with_foot:
+            parts.append(foot_text)
         return "\n\n".join(p for p in parts if p)
-    cur = list(rest); dropped = 0
-    text = build(cur, dropped)
-    while len(text) > budget and cur:
-        cur.pop(); dropped += 1
-        text = build(cur, dropped)
-    if len(text) > budget:   # باز هم طولانی: فقط سه نفر اول + خلاصه
-        text = build([], 0)
-    return text
+
+    messages, cur = [], []
+    for row in rows:
+        if cur and (len(cur) >= max_rows or _tg_len(build(cur + [row], False)) > budget):
+            messages.append(build(cur, False)); cur = []
+        cur.append(row)
+    if cur and _tg_len(build(cur, True)) > budget:
+        messages.append(build(cur, False)); cur = []
+    messages.append(build(cur, True))
+    return messages
 
 def _rank_viewer_lines(kind: str, entries: list, viewer_id: Optional[int]) -> List[str]:
     """خط «جایگاه تو» با فاصله تا نفر بالاتر (فقط وقتی بیننده مشخص باشد)."""
@@ -3731,11 +3903,11 @@ def _rank_viewer_lines(kind: str, entries: list, viewer_id: Optional[int]) -> Li
     return ["📍 <i>هنوز در این جدول نیستی؛ با ثبت گزارش وارد رتبه‌بندی شو!</i>"]
 
 def _rank_render(title: str, subtitle: str, scope_line: str, kind: str, entries: list,
-                 viewer_id: Optional[int], summary: List[str]) -> str:
+                 viewer_id: Optional[int], summary: List[str]) -> List[str]:
     """entries: لیست دیکشنری {uid, name_html, value, extra(optional)} مرتب‌شده از بهترین به ضعیف‌ترین."""
     head = [title, f"<i>{subtitle}</i>", f"<i>{scope_line}</i>"]
     if not entries:
-        return "\n".join(head) + "\n\n<blockquote>فعلاً داده‌ای وجود ندارد.\nاولین نفر باش! 💪</blockquote>"
+        return ["\n".join(head) + "\n\n<blockquote>فعلاً داده‌ای وجود ندارد.\nاولین نفر باش! 💪</blockquote>"]
     top = max((e["value"] for e in entries), default=0)
     icon = _rank_icon(kind)
     vid = int(viewer_id) if viewer_id is not None else None
@@ -3766,7 +3938,7 @@ def _rank_render(title: str, subtitle: str, scope_line: str, kind: str, entries:
     return _rank_assemble(head, podium, mid, rest, foot)
 
 def leaderboard_text(kind: str, period: str = "month", chat_id: Optional[int] = None,
-                     viewer_id: Optional[int] = None) -> str:
+                     viewer_id: Optional[int] = None) -> List[str]:
     if kind == "daily":
         return daily_leaderboard_text(chat_id=chat_id, viewer_id=viewer_id)
     when = "امروز" if period == "today" else "ماهانه"
@@ -3797,7 +3969,7 @@ def leaderboard_text(kind: str, period: str = "month", chat_id: Optional[int] = 
     return _rank_render(title, subtitle, scope_line, kind, entries, viewer_id, summary)
 
 def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int] = None,
-                           viewer_id: Optional[int] = None) -> str:
+                           viewer_id: Optional[int] = None) -> List[str]:
     ds = date_str or today_str()
     scope_sql = ""
     qparams: list = [ds, today_str()]
@@ -3815,7 +3987,8 @@ def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int
             CASE WHEN COALESCE(r.hide_tests, 0) = 1 THEN 0 ELSE COALESCE(r.tests_count, 0) END AS tests,
             CASE WHEN COALESCE(r.hide_pages, 0) = 1 THEN 0 ELSE COALESCE(r.pages_count, 0) END AS pages,
             COALESCE(r.hide_tests, 0) AS hide_tests,
-            COALESCE(r.hide_pages, 0) AS hide_pages
+            COALESCE(r.hide_pages, 0) AS hide_pages,
+            r.user_id IS NOT NULL AS has_report
         FROM users u
         LEFT JOIN reports r ON r.user_id = u.user_id AND r.report_date = ?
         WHERE u.hide_from_leaderboard = 0
@@ -3826,7 +3999,6 @@ def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int
               )
           {scope_sql}
         ORDER BY hours DESC, tests DESC, pages DESC
-        LIMIT 20
         """,
         tuple(qparams), fetchall=True,
     ) or []
@@ -3834,11 +4006,11 @@ def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int
     title = "📅 <b>رتبه‌بندی روزانه</b>"
     subtitle = f"⏱ ساعت مطالعه · 📅 {to_jalali_str(ds)}"
     scope_line = scope_label_line(chat_id)
-    active = [r for r in rows if float(r["hours"] or 0) > 0]
+    active = [r for r in rows if r["has_report"]]
     if not active:
-        return (f"{title}\n<i>{subtitle}</i>\n<i>{scope_line}</i>\n\n"
+        return [(f"{title}\n<i>{subtitle}</i>\n<i>{scope_line}</i>\n\n"
                 "<blockquote>⚠️ هنوز هیچ گزارشی برای امروز ثبت نشده است.\n"
-                "اولین نفری باش که امروز گزارش می‌دی! 📚🔥</blockquote>")
+                "اولین نفری باش که امروز گزارش می‌دی! 📚🔥</blockquote>")]
 
     def extras(r) -> str:
         t = "🙈" if int(r["hide_tests"] or 0) == 1 else _fa_num(int(float(r["tests"] or 0)))
@@ -3856,22 +4028,19 @@ def daily_leaderboard_text(date_str: Optional[str] = None, chat_id: Optional[int
     return body
 
 def send_daily_leaderboard():
-    text = daily_leaderboard_text()
+    texts = daily_leaderboard_text()
     rows = db_exec(f"SELECT user_id FROM {access_ids_sql()}", fetchall=True) or []
     for r in rows:
-        try:
-            bot.send_message(int(r["user_id"]), text)
-        except Exception:
-            pass
-        time_module.sleep(0.03)
+        for text in texts:
+            _send_with_retry(int(r["user_id"]), text, silent=False)
+            time_module.sleep(0.05)
     study_ids = {int(g["chat_id"]) for g in get_study_groups()}
     for g in get_all_managed_groups():
         if int(g["chat_id"]) in study_ids:
             continue  # گروه‌های مطالعاتی گزارش‌کار اختصاصی خودشان را دارند
-        try:
-            bot.send_message(int(g["chat_id"]), text)
-        except Exception:
-            pass
+        for text in texts:
+            _send_with_retry(int(g["chat_id"]), text, silent=False)
+            time_module.sleep(1)
 
 # =========================
 # پروفایل کاربر
@@ -3956,6 +4125,9 @@ def profile_kb(uid: int):
         kb.row(types.InlineKeyboardButton("👥 انتخاب گروه اصلی", callback_data="mg:menu"))
     if not IS_CHILD_BOT:
         kb.row(types.InlineKeyboardButton("🏅 مدال‌های من", callback_data="md:home"))
+    import sms_reminder
+    if sms_reminder.sms_enabled() or sms_reminder.get_phone(uid):
+        kb.row(types.InlineKeyboardButton("📱 شماره برای یادآور پیامکی", callback_data="sms:menu"))
     return kb
 
 def public_profile_text(uid: int) -> str:
@@ -4102,6 +4274,11 @@ def export_excel_bytes() -> bytes:
         ws.append(headers)
         for r in db_exec(f"SELECT * FROM {sheet_name}", fetchall=True) or []:
             ws.append([r[h] if h in r.keys() else None for h in headers])
+    try:   # شماره‌ها فقط رمزشده + یادآورهای تکلیف
+        import sms_reminder
+        sms_reminder.add_sheets(wb)
+    except Exception as e:
+        print(f"⚠️ ثبت یادآور پیامکی در بک‌آپ ناموفق: {type(e).__name__}")
     if not IS_CHILD_BOT:
         try:   # اطلاعات مشتری‌ها و ربات‌های ساخته‌شده (با گروه بک‌آپ هرکدام) هم در بک‌آپ ربات اصلی ذخیره شود
             import bot_factory
@@ -4123,12 +4300,19 @@ def export_excel_bytes() -> bytes:
             gifts.add_sheets(wb)
         except Exception as e:
             print(f"⚠️ ثبت هدیه‌ها در بک‌آپ ناموفق: {e}")
+        try:   # مرکز آزمون (بانک سوال، کارنامه‌ها، سکه و آمار) هم در بک‌آپ ذخیره شود
+            from exam_center import backup as exam_backup
+            exam_backup.add_sheets(wb)
+        except Exception as e:
+            print(f"⚠️ ثبت مرکز آزمون در بک‌آپ ناموفق: {e}")
     _sd = subscription_dates()
     if _sd:
         wsx = wb.create_sheet("bot_subscription")
         wsx.append(["start", "end", "total_days", "remaining", "exported_at"])
         wsx.append([_sd[0].strftime(_SUB_FMT), _sd[1].strftime(_SUB_FMT), (_sd[1] - _sd[0]).days,
                     sub_remaining_text(_sd[1]), dt_str()])
+    import excel_safety
+    excel_safety.neutralize(wb)
     wb.save(fname)
     with open(fname, "rb") as f:
         data = f.read()
@@ -4393,6 +4577,18 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
             print(f"✅ {n} ردیف هدیه بازیابی شد.")
         except Exception as e:
             print(f"⚠️ بازیابی هدیه‌ها ناموفق: {e}")
+    if not IS_CHILD_BOT and any(n.startswith("ex_") for n in wb.sheetnames):
+        try:   # مرکز آزمون (جدول‌ها هنگام ثبت بلوپرینت ساخته شده‌اند)
+            from exam_center import backup as exam_backup
+            n = exam_backup.restore_sheets(wb, merge)
+            print(f"✅ {n} ردیف مرکز آزمون بازیابی شد.")
+        except Exception as e:
+            print(f"⚠️ بازیابی مرکز آزمون ناموفق: {e}")
+    try:
+        import sms_reminder
+        sms_reminder.restore_sheets(wb, merge)
+    except Exception as e:
+        print(f"⚠️ بازیابی یادآور پیامکی ناموفق: {type(e).__name__}")
     print(f"✅ بازیابی {'ادغامی' if merge else 'کامل'} انجام شد.")
 
 def start_restore_flow(message, merge: bool = False):
@@ -4526,7 +4722,7 @@ def _sub_caption() -> str:
     return (f"\n📅 اشتراک تا {to_jalali(d[1].date())} — باقی‌مانده: {sub_remaining_text(d[1])}").translate(_SUB_FA)
 
 def _send_backup_to_group(chat_id: int, data: bytes, fname: str) -> bool:
-    caption = f"🔄 بکآپ خودکار — {now().strftime('%Y-%m-%d %H:%M')}" + _sub_caption()
+    caption = f"🔄 بکآپ خودکار — {jalali_datetime_str(dt_str())}" + _sub_caption()
     msg = bot.send_document(chat_id, (fname, data), caption=caption, disable_notification=True)
     old_id = get_setting("backup_pin_msg_id", "")
     try:
@@ -4560,7 +4756,7 @@ def send_auto_backup():
         if not sent_to_group:
             for admin_id in ADMIN_IDS:
                 try:
-                    bot.send_document(admin_id, (fname, data), caption=f"🔄 بکآپ خودکار — {now().strftime('%Y-%m-%d %H:%M')}" + _sub_caption())
+                    bot.send_document(admin_id, (fname, data), caption=f"🔄 بکآپ خودکار — {jalali_datetime_str(dt_str())}" + _sub_caption())
                 except Exception:
                     pass
         set_setting("last_backup_time", dt_str())
@@ -4832,10 +5028,10 @@ def _chunk_blocks(header: str, blocks: list, footer: str = "", limit: int = 3600
         chunks[-1] += "\n\n" + footer
     return chunks
 
-def _send_with_retry(chat_id: int, text: str) -> bool:
+def _send_with_retry(chat_id: int, text: str, silent: bool = True) -> bool:
     for _ in range(3):
         try:
-            bot.send_message(chat_id, text, parse_mode="HTML", disable_notification=True, disable_web_page_preview=True)
+            bot.send_message(chat_id, text, parse_mode="HTML", disable_notification=silent, disable_web_page_preview=True)
             return True
         except Exception as e:
             retry_after = None
@@ -5100,6 +5296,7 @@ def reminder_worker():
 _USER_DATA_TABLES = [
     "reports", "test_records", "user_state", "allowed_users", "memberships", "study_group_members",
     "quiz_session_users", "quiz_round_assignments", "user_quiz_history", "group_members", "user_profiles",
+    "sms_phones", "homework_reminders",
 ]
 
 def delete_user_account(target_id: int, actor_id: int, block: bool = False) -> Tuple[bool, str]:
@@ -5324,6 +5521,10 @@ def handle_simple_state(message) -> bool:
         return True
 
     if handle_membership_state(message, st): return True
+
+    if state.startswith(("hw_", "sms_")):
+        import sms_reminder
+        return sms_reminder.handle_state(message, st)
 
     # جریان گزارش
     if state == "report_flow":
@@ -5571,7 +5772,7 @@ def handle_simple_state(message) -> bool:
             clear_state(uid)
             return True
         set_state(uid, "admin_pick_date", {"target_user_id": target})
-        bot.send_message(message.chat.id, "تاریخ گزارش را به شکل YYYY-MM-DD بفرست. اگر برای امروز است، بنویس today.\n\nبرای لغو: /cancel")
+        bot.send_message(message.chat.id, f"تاریخ گزارش را به شمسی بفرست (مثلاً {to_jalali(today())}). اگر برای امروز است، بنویس today.\n\nبرای لغو: /cancel")
         return True
 
     if state == "admin_pick_date":
@@ -5580,10 +5781,11 @@ def handle_simple_state(message) -> bool:
             clear_state(uid)
             bot.reply_to(message, "❌ خطا در کاربر هدف.")
             return True
-        rdate = today_str() if text.lower() == "today" else text
-        if not is_valid_date(rdate):
-            bot.reply_to(message, "❌ تاریخ معتبر نیست. نمونه: 2026-06-09")
+        picked = today() if text.lower() in ("today", "امروز") else parse_jalali(text)
+        if not picked:
+            bot.reply_to(message, f"❌ تاریخ معتبر نیست. تاریخ شمسی بفرست، مثلاً {to_jalali(today())}")
             return True
+        rdate = picked.isoformat()
         start_daily_report_flow(message, target_user_id=target_user_id, report_date=rdate)
         return True
 
@@ -5645,6 +5847,10 @@ def reset_pending_input(message) -> bool:
             return False
         uid = message.from_user.id
         st = get_state(uid)
+        # تاریخِ یادآور تکلیف نباید با دکمه‌ی «تاریخ گزارش» اشتباه شود
+        if st and st["state"] == "hw_date" and report_date_from_text(normalize_text(message.text)) is not None \
+                and (message.text or "").strip()[:1].isdigit():
+            return False
         if st and st["state"]:
             clear_state(uid)
             if st["state"] == "report_flow":
@@ -5912,6 +6118,9 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 return
 
             # ==========  چت خصوصی ==========
+            refresh_menu(bot_instance, message.from_user.id, force=True)
+            if open_promo_section(bot_instance, message):
+                return
             if is_admin(message.from_user.id):
                 upsert_user(message)
                 touch_user(message.from_user.id)
@@ -6013,7 +6222,57 @@ def register_core_handlers(bot_instance, quiz_mgr):
         if not is_admin(message.from_user.id):
             bot_instance.send_message(message.chat.id, "⛔ دسترسی ادمین نداری.", reply_markup=main_menu_kb(message.from_user.id))
             return
+        setup_admin_menu(bot_instance, message.from_user.id)
         bot_instance.send_message(message.chat.id, "🛠 پنل ادمین:" + (("\n\n" + subscription_text()) if subscription_text() else ""), reply_markup=admin_kb())
+
+    @bot_instance.message_handler(commands=["commands"], chat_types=["private"])
+    def cmd_admin_commands(message):
+        if not is_admin(message.from_user.id): return
+        setup_admin_menu(bot_instance, message.from_user.id)
+        bot_instance.send_message(message.chat.id, admin_commands_text())
+
+    @bot_instance.message_handler(commands=["misses"], chat_types=["private"])
+    def cmd_parse_misses(message):
+        if not is_admin(message.from_user.id): return
+        rows = db_exec("SELECT text FROM parse_misses ORDER BY id DESC LIMIT 30", fetchall=True) or []
+        body = "\n".join("• " + html.escape(r["text"].replace("\n", " ")[:100]) for r in rows)
+        bot_instance.reply_to(message, "🧩 پیام‌هایی که کامل فهمیده نشدند:\n\n" + body if rows else "✅ چیزی ثبت نشده.")
+
+    @bot_instance.message_handler(commands=["promo"], chat_types=["private"])
+    def cmd_promo(message):
+        if is_admin(message.from_user.id): send_promo_picker(bot_instance, message.chat.id)
+
+    @bot_instance.callback_query_handler(func=lambda c: (c.data or "").startswith("promo:"))
+    def cb_promo(call):
+        key, style = promo.split_style(call.data.split(":", 1)[1])
+        if not is_admin(call.from_user.id) or key not in promo.available(IS_CHILD_BOT):
+            bot_instance.answer_callback_query(call.id, "⛔ دسترسی نداری."); return
+        try:
+            price = ""
+            if key.startswith("bot_"):
+                import bot_factory
+                price = bot_factory._money(bot_factory.price_toman(key[4:]))
+            text, link, label = promo.build(key, bot_instance.get_me().username, price, style)
+            if style is None:
+                style = promo.DEFAULT_STYLE.get(key, 0)
+            fresh = call.data.count(":") == 1          # از فهرست بخش‌ها، نه از منوی قالب
+            kb = types.InlineKeyboardMarkup()
+            kb.add(types.InlineKeyboardButton(label, url=link))
+            bot_instance.send_message(call.message.chat.id, text, parse_mode="HTML",
+                                      reply_markup=kb, disable_web_page_preview=True)
+            promo.send_style_picker(bot_instance, call.message.chat.id, f"promo:{key}", style,
+                                    None if fresh else call.message.message_id)
+            bot_instance.answer_callback_query(call.id, "✅ همین پیام را فوروارد کن.")
+        except Exception as e:
+            bot_instance.answer_callback_query(call.id, "❌ ساخته نشد؛ دوباره امتحان کن.")
+            print(f"[promo] {e!r}")
+
+    @bot_instance.message_handler(commands=["report"], chat_types=["private"])
+    def cmd_report(message):
+        if access_gate(message):
+            clear_state(message.from_user.id)
+            bot_instance.send_message(message.chat.id, report_date_prompt_text(),
+                                      reply_markup=report_date_kb(message.from_user.id))
 
     @bot_instance.message_handler(commands=["stats"])
     def cmd_stats(message):
@@ -6056,7 +6315,8 @@ def register_core_handlers(bot_instance, quiz_mgr):
     def cmd_group_stats(message):
         chat_id = message.chat.id
         register_group(chat_id, message.chat.title or "", message.from_user.id)
-        bot_instance.send_message(chat_id, daily_leaderboard_text(chat_id=chat_id if is_study_group(chat_id) else None))
+        for part in daily_leaderboard_text(chat_id=chat_id if is_study_group(chat_id) else None):
+                _send_with_retry(chat_id, part, silent=False)
 
     @bot_instance.message_handler(commands=["quiz"], chat_types=["group", "supergroup"])
     def cmd_quiz_setup(message):
@@ -6205,6 +6465,9 @@ def register_core_handlers(bot_instance, quiz_mgr):
             if text == MENU_BUTTONS["help"]: cmd_help(message); return
             if text == MENU_BUTTONS["back"]: bot_instance.send_message(chat_id, "↩️ بازگشت به منوی اصلی:", reply_markup=main_menu_kb(uid)); return
 
+            import sms_reminder
+            if sms_reminder.handle_text(message, text): return
+
             # دکمه‌های تنظیمات
             if text == SETTINGS_BUTTONS["set_reminder"]:
                 set_state(uid, "reminder_time", {}); bot_instance.send_message(chat_id, "⏰ ساعت یادآوری را به فرم 24 ساعته بفرست. مثال: 21:30\n\nبرای لغو: /cancel"); return
@@ -6229,6 +6492,8 @@ def register_core_handlers(bot_instance, quiz_mgr):
             if is_admin(uid):
                 if text == MENU_BUTTONS["admin_panel"]: bot_instance.send_message(chat_id, "🛠 پنل ادمین:" + (("\n\n" + subscription_text()) if subscription_text() else ""), reply_markup=admin_kb()); return
                 if text == ADMIN_BUTTONS["guide"]: send_admin_guide(chat_id); return
+                if text == ADMIN_BUTTONS["promo"]: send_promo_picker(bot_instance, chat_id); return
+                if text == ADMIN_BUTTONS["commands"]: bot_instance.send_message(chat_id, admin_commands_text()); return
                 if text == ADMIN_BUTTONS["broadcast"]: start_broadcast_flow(message); return
                 if text == ADMIN_BUTTONS["export_excel"]: export_excel(message); return
                 if text == ADMIN_BUTTONS["backup_tests"]: bot_instance.send_document(chat_id, ("test_backup.json", export_test_backup()), caption="📤 بک‌آپ تمام رکوردهای تست"); return
@@ -6381,8 +6646,8 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 scope, kind = parts[1], parts[2]
             chat_id = None
             if scope == "b":          # هم گروه(های) خودش، هم کل ربات
-                texts = [leaderboard_text(kind, chat_id=int(g["chat_id"]), viewer_id=uid) for g in user_member_groups(uid)]
-                texts.append(leaderboard_text(kind, viewer_id=uid))
+                texts = [t for g in user_member_groups(uid) for t in leaderboard_text(kind, chat_id=int(g["chat_id"]), viewer_id=uid)]
+                texts.extend(leaderboard_text(kind, viewer_id=uid))
                 bot_instance.answer_callback_query(call.id)
                 for i, t in enumerate(texts):
                     bot_instance.send_message(call.message.chat.id, t,
@@ -6392,9 +6657,11 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 if not scope.lstrip("-").isdigit() or not can_view_group_scope(uid, int(scope)):
                     bot_instance.answer_callback_query(call.id, "⛔ عضو این گروه نیستی.", show_alert=True); return
                 chat_id = int(scope)
-            txt = leaderboard_text(kind, chat_id=chat_id, viewer_id=uid)
+            texts = leaderboard_text(kind, chat_id=chat_id, viewer_id=uid)
             bot_instance.answer_callback_query(call.id)
-            bot_instance.send_message(call.message.chat.id, txt, reply_markup=main_menu_kb(uid))
+            for i, t in enumerate(texts):
+                bot_instance.send_message(call.message.chat.id, t,
+                                          reply_markup=main_menu_kb(uid) if i == len(texts) - 1 else None)
         except Exception as e:
             bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
 
@@ -6857,7 +7124,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 with open(path, "rb") as fh:
                     bot_instance.send_document(
                         chat_id, fh, visible_file_name=fname,
-                        caption="📄 گزارش کامل عملکرد شما\nشامل همه‌ی گزارش‌های ثبت‌شده، نمودارها، نقاط قوت و روزهای کم‌کاری.",
+                        caption="📄 گزارش کامل عملکرد شما\nشامل گزارش‌های مطالعه، نمودارها، نقاط قوت و ضعف و تحلیل آزمون‌ها.",
                         reply_markup=main_menu_kb(uid),
                     )
             finally:

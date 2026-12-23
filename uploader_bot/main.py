@@ -8,9 +8,11 @@
 متغیرها: BOT_TOKEN، ADMIN_IDS (مالک)، DB_PATH، SUBSCRIPTION_START/END، MAIN_BOT_USERNAME
 """
 
+import re
 import logging
 import sys
 import time
+from redact import redact
 
 from telebot import types
 
@@ -23,7 +25,7 @@ log = logging.getLogger("uploader")
 db.init()
 
 from .core import bot, is_staff, is_owner, OWNER_IDS, esc, subscription_line, fa, start_cleaner   # noqa: E402
-from . import user_ui, admin_ui, backup                                              # noqa: E402
+from . import user_ui, admin_ui, backup, promo as lib_promo                                              # noqa: E402
 
 
 def _expired() -> bool:
@@ -31,6 +33,9 @@ def _expired() -> bool:
 
 
 # ------------------------------------------------------------------ دستورها
+_pending_feature = {}     # لینک قابلیتی که پشت عضویت اجباری مانده
+
+
 @bot.message_handler(commands=["start"], chat_types=["private"])
 def cmd_start(m):
     uid = m.from_user.id
@@ -43,7 +48,25 @@ def cmd_start(m):
                                     f"{('(@' + esc(m.from_user.username) + ')') if m.from_user.username else ''} <code>{uid}</code>")
             except Exception:
                 pass
+    args = (m.text or "").split(maxsplit=1)
+    if len(args) == 2 and re.fullmatch(r"f_[0-9]{1,12}", args[1]):
+        user_ui.pending_folder[uid] = int(args[1][2:])
+    if len(args) == 2 and args[1].startswith("x_") and args[1][2:] in lib_promo.FEATURES:
+        _pending_feature[uid] = args[1][2:]
     if not user_ui.gate(uid, m.chat.id):
+        return
+    nid = user_ui.pending_folder.pop(uid, None)
+    feature = lib_promo.available().get(_pending_feature.pop(uid, None))
+    if feature:                                                   # لینک تبلیغ یک قابلیت
+        kb = types.InlineKeyboardMarkup()
+        kb.add(types.InlineKeyboardButton(f"🧪 {feature[4]}", callback_data=feature[5]))
+        kb.add(types.InlineKeyboardButton("🏠 منوی اصلی", callback_data="u:h"))
+        bot.send_message(m.chat.id, f"<b>{feature[1]}</b>\nبرای امتحان دکمه‌ی زیر را بزن 👇", reply_markup=kb)
+        return
+    if nid is not None and (not nid or db.is_visible(nid)):        # از لینک تبلیغاتی
+        db.log_event(uid, "open", nid)
+        text, kb = user_ui.folder_view(nid)
+        bot.send_message(m.chat.id, text, reply_markup=kb)
         return
     bot.send_message(m.chat.id, user_ui.welcome_text(m.from_user), reply_markup=user_ui.main_menu_kb(uid))
 
@@ -57,6 +80,12 @@ def cmd_panel(m):
         return
     db.clear_state(uid)
     bot.send_message(m.chat.id, admin_ui.panel_text(uid), reply_markup=admin_ui.panel_kb(uid))
+
+
+@bot.message_handler(commands=["promo"], chat_types=["private"])
+def cmd_promo(m):
+    if is_owner(m.from_user.id):
+        bot.send_message(m.chat.id, "📢 کدام بخش را تبلیغ کنیم؟", reply_markup=lib_promo.picker())
 
 
 @bot.message_handler(commands=["id"], chat_types=["private"])
@@ -121,6 +150,12 @@ def on_callback(call):
             bot.answer_callback_query(call.id)
             return
         db.upsert_user(call.from_user)
+        if (call.data or "").startswith("ad:"):
+            if is_owner(call.from_user.id):
+                lib_promo.handle_callback(call)
+            else:
+                bot.answer_callback_query(call.id, "⛔ دسترسی نداری.")
+            return
         if not (user_ui.handle_callback(call) or admin_ui.handle_callback(call)):
             bot.answer_callback_query(call.id)
     except Exception as e:
@@ -135,7 +170,7 @@ def on_callback(call):
             pass
         if is_staff(call.from_user.id):
             try:
-                bot.send_message(call.message.chat.id, f"⚠️ خطا: <code>{esc(e)}</code>")
+                bot.send_message(call.message.chat.id, f"⚠️ خطا: <code>{esc(redact(e))}</code>")
             except Exception:
                 pass
 
@@ -164,7 +199,7 @@ def on_message(m):
         log.exception("message error: %s", e)
         if is_staff(m.from_user.id):
             try:
-                bot.send_message(m.chat.id, f"⚠️ خطا: <code>{esc(e)}</code>")
+                bot.send_message(m.chat.id, f"⚠️ خطا: <code>{esc(redact(e))}</code>")
             except Exception:
                 pass
 
@@ -190,6 +225,8 @@ def _expiry_watchdog():
 
 def run():
     import threading
+    import admin_alert
+    admin_alert.install(bot, OWNER_IDS)
     threading.Thread(target=_expiry_watchdog, daemon=True).start()
     if not OWNER_IDS:
         log.warning("ADMIN_IDS تنظیم نشده؛ هیچ مالکی وجود ندارد!")

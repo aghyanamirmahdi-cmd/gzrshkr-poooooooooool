@@ -588,6 +588,59 @@ def chart_subjects(a) -> Optional[bytes]:
     return _png(fig)
 
 
+def chart_exam_trend(ex) -> Optional[bytes]:
+    scores = [r["score"] for r in ex["recent"]]
+    if len(scores) < 2:
+        return None
+    n = len(scores)
+    fig = _fig(7.2, 2.1)
+    ax = fig.add_subplot(111)
+    _style_ax(ax)
+    ax.plot(range(n), scores, color=C_INDIGO, linewidth=2, marker="o", markersize=4.5, zorder=3)
+    for i, v in enumerate(scores):
+        ax.annotate(fnum(v, 0), (i, v), textcoords="offset points", xytext=(0, 6), ha="center",
+                    fontsize=7, color=C_TEXT, fontfamily="Vazirmatn")
+    ax.set_xlim(-0.5, n - 0.5)
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xticks(range(n))
+    ax.set_xticklabels([fa(i + 1) for i in range(n)], fontfamily="Vazirmatn")
+    ax.yaxis.set_major_formatter(_fa_formatter())
+    return _png(fig)
+
+
+def _chapter_label(c) -> str:
+    from exam_center.catalog import chapter_label
+
+    return chapter_label(c["chapter_no"])
+
+
+def chart_exam_chapters(ex) -> Optional[bytes]:
+    data = ex["chapters"]
+    if not data:
+        return None
+    if len(data) > 12:       # جا محدود است: ضعیف‌ترین‌ها نشان داده می‌شوند
+        data = sorted(sorted(data, key=lambda c: (c["pct"], -c["answered"]))[:12], key=lambda c: c["chapter_no"])
+    data = data[::-1]
+    cols = [C_GREEN if c["pct"] >= 80 else (C_AMBER if c["pct"] >= 60 else C_RED) for c in data]
+    cols = [col if c["answered"] >= 5 else "#CBD5E1" for col, c in zip(cols, data)]
+    fig = _fig(7.2, max(1.4, 0.3 * len(data) + 0.5))
+    ax = fig.add_subplot(111)
+    _style_ax(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color="#EEF0F4", linewidth=0.8)
+    ax.barh(range(len(data)), [c["pct"] for c in data], color=cols, height=0.6, zorder=3)
+    for i, c in enumerate(data):
+        ax.text(c["pct"] + 1.5, i, mt(f"{fa(c['pct'])}٪ ({fa(c['correct'])} از {fa(c['answered'])})"),
+                va="center", ha="left", fontsize=7, color=C_TEXT, fontfamily="Vazirmatn")
+    ax.set_yticks(range(len(data)))
+    ax.set_yticklabels([mt(_chapter_label(c)) for c in data], fontsize=7.5, fontfamily="Vazirmatn")
+    ax.set_xlim(0, 128)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.xaxis.set_major_formatter(_fa_formatter())
+    return _png(fig)
+
+
 # ---------- رسم PDF ----------
 class _Doc:
     W, H = 595.27, 841.89
@@ -786,10 +839,146 @@ def _overview_text(a, jf) -> str:
     )
 
 
+def _exam_bullets(ex) -> List[Tuple[str, str]]:
+    """جمله‌های تحلیلی (متن، نوع: good / bad / info)."""
+    out: List[Tuple[str, str]] = []
+    if ex["strong"]:
+        names = "، ".join(f"{_chapter_label(c)} ({fa(c['pct'])}٪)" for c in ex["strong"][:3])
+        out.append((f"فصل‌های مسلط: {names}.", "good"))
+    if ex["weak"]:
+        names = "، ".join(f"{_chapter_label(c)} ({fa(c['pct'])}٪)" for c in ex["weak"][:3])
+        out.append((f"فصل‌های نیازمند مرور: {names}.", "bad"))
+    for t in ex["weak_topics"][:3]:
+        out.append((f"مبحث ضعیف: {t['topic']} از {_chapter_label(t)}؛ "
+                    f"{fa(t['correct'])} پاسخ درست از {fa(t['answered'])}.", "bad"))
+    tr = ex["trend"]
+    if tr:
+        diff = tr["recent"] - tr["previous"]
+        head = f"میانگین {fa(tr['size'])} آزمون اخیر {fa(tr['recent'])}٪ و {fa(tr['size'])} آزمون قبل از آن {fa(tr['previous'])}٪ است"
+        if diff >= 5:
+            out.append((head + "؛ روند صعودی.", "good"))
+        elif diff <= -5:
+            out.append((head + "؛ روند نزولی.", "bad"))
+        else:
+            out.append((head + "؛ تقریباً ثابت.", "info"))
+    if ex["blank_pct"] is not None and ex["blank_pct"] >= 20:
+        out.append((f"{fa(ex['blank_pct'])}٪ سؤال‌های آزمون بی‌پاسخ مانده است.", "bad"))
+    if not out:
+        out.append(("برای تشخیص نقاط قوت و ضعف، حداقل پنج سؤال از یک فصل پاسخ دهید.", "info"))
+    return out
+
+
+def _render_exam(d: "_Doc", ex, charts, jf):
+    d.ensure(190)
+    d.section("عملکرد در مرکز آزمون", C_INDIGO)
+    dash = "—"
+    kpis = [
+        (fa(ex["exams"]), "آزمون نمره‌دار", C_INDIGO, f"تمرین: {fa(ex['practices'])}" if ex["practices"] else None),
+        (fnum(ex["avg_score"]) + "٪" if ex["avg_score"] is not None else dash, "میانگین نمره", C_TEAL, None),
+        (fnum(ex["best_score"]) + "٪" if ex["best_score"] is not None else dash, "بهترین نمره", C_GREEN, None),
+        (fa(ex["answered"]), "سؤال پاسخ‌داده", C_AMBER, None),
+        (fa(ex["accuracy"]) + "٪" if ex["accuracy"] is not None else dash, "درصد پاسخ درست", "#EC4899", None),
+        (fa(ex["sec_per_question"]) if ex["sec_per_question"] is not None else dash, "ثانیه برای هر سؤال", C_NAVY, None),
+    ]
+    gap, ch = 10, 58
+    cw = (d.cw - 2 * gap) / 3
+    top = d.y + 12
+    for i, (val, lab, col, sub) in enumerate(kpis):
+        row, colx = divmod(i, 3)
+        _kpi_card(d, d.right - colx * (cw + gap), top - row * (ch + gap), cw, ch, val, lab, col, sub)
+    d.y = top - (2 * ch + gap) - 24
+
+    for text, kind in _exam_bullets(ex):
+        col, bg = {"good": (C_GREEN, "#ECFDF5"), "bad": (C_RED, "#FEF2F2"), "info": (C_MUTED, C_LIGHT)}[kind]
+        lines = d.wrap(text, d.cw - 40, "Vz", 10)
+        need = len(lines) * 17 + 10
+        d.ensure(need)
+        d.rect(d.left, d.y - need + 14, d.cw, need, fill=bg, r=7)
+        d.rect(d.right - 4, d.y - need + 14, 4, need, fill=col)
+        for k, ln in enumerate(lines):
+            d.text(d.right - 14, d.y - 17 * k, ln, "Vz", 10, C_TEXT)
+        d.y -= need + 5
+    d.y -= 12
+
+    def chart(key, title, max_h, note):
+        png = charts.get(key)
+        if not png:
+            return
+        d.ensure(max_h + 56)
+        d.section(title, C_INDIGO)
+        h = d.image(png, d.left, d.y + 8, d.cw, max_h)
+        d.y -= h + 6
+        d.text(d.right, d.y, note, "Vz", 8, C_MUTED)
+        d.y -= 26
+
+    chart("exam_trend", "روند نمره‌ی آزمون‌ها", 140, "از قدیم (۱) به جدید؛ حداکثر ۱۵ آزمون اخیر، بر حسب درصد.")
+    chart("exam_chapters", "درصد پاسخ درست در هر فصل", 250,
+          "خاکستری: کمتر از پنج پاسخ. اگر بیش از ۱۲ فصل باشد، ضعیف‌ترین‌ها آمده‌اند.")
+
+    if ex.get("units"):
+        d.ensure(100)
+        d.section("عملکرد به تفکیک بخش‌های هر درس", C_INDIGO)
+        cols = _fit(d, [("بخش", 230, "r"), ("پاسخ‌داده", 60, "c"), ("درست", 50, "c"), ("درصد", 50, "c")])
+        _simple_table_header(d, cols)
+        for i, u in enumerate(ex["units"]):
+            if d.y < 66:
+                d.new_page()
+                _simple_table_header(d, cols)
+            _simple_table_row(d, cols, [f"{u['course']}: {u['title']}", fa(u["answered"]), fa(u["correct"]),
+                                        fa(u["pct"]) + "٪"], i)
+        d.y -= 14
+
+    if ex["difficulty"]:
+        d.ensure(100)
+        d.section("عملکرد بر اساس سطح دشواری", C_TEAL)
+        cols = _fit(d, [("سطح", 120, "r"), ("پاسخ‌داده", 80, "c"), ("درست", 80, "c"), ("درصد", 80, "c")])
+        _simple_table_header(d, cols)
+        names = {1: "آسان", 2: "متوسط", 3: "سخت"}
+        for i, r in enumerate(ex["difficulty"]):
+            _simple_table_row(d, cols, [names.get(r["level"], fa(r["level"])), fa(r["answered"]),
+                                        fa(r["correct"]), fa(r["pct"]) + "٪"], i)
+        d.y -= 14
+
+    if ex["recent"]:
+        d.ensure(100)
+        d.section("آخرین آزمون‌ها", C_NAVY)
+        cols = _fit(d, [("تاریخ", 62, "c"), ("آزمون", 220, "r"), ("درست", 34, "c"), ("غلط", 34, "c"),
+                        ("نزده", 34, "c"), ("نمره", 46, "c")])
+        _simple_table_header(d, cols)
+        for i, r in enumerate(ex["recent"][::-1]):
+            if d.y < 66:
+                d.new_page()
+                _simple_table_header(d, cols)
+            title = r["title"] + (" (نمره‌ی منفی)" if r["negative"] else "")
+            title = d.wrap(title, cols[1][1] - 10, "Vz", 9, max_lines=1)[0]
+            _simple_table_row(d, cols, [jdate_str(jf, date.fromisoformat(r["date"])), title, fa(r["correct"]),
+                                        fa(r["wrong"]), fa(r["blank"]), fnum(r["score"]) + "٪"], i)
+        d.y -= 14
+
+
+def _exam_only_header(d: "_Doc", user_name: str, group_name: str, jf, gen_date: date):
+    """سرصفحه برای کاربری که آزمون داده ولی هنوز گزارش مطالعه ثبت نکرده."""
+    H = d.H
+    d.gradient_band(0, H - 134, d.W, 134, C_NAVY, "#4338CA")
+    d.text(d.right, H - 48, "گزارش عملکرد مطالعاتی", "Vz-B", 25, "#FFFFFF")
+    d.text(d.right, H - 71, "تحلیل آزمون‌ها؛ هنوز گزارش مطالعه‌ای ثبت نشده است", "Vz", 11, "#C7D2FE")
+    d.text(d.right, H - 101, user_name, "Vz-B", 15, "#FFFFFF")
+    sub = [f"گروه: {group_name}"] if group_name else []
+    sub.append(f"تاریخ تهیه: {jdate_long(jf, gen_date)}")
+    d.text(d.right, H - 120, "  |  ".join(sub), "Vz", 9.5, "#C7D2FE")
+    d.y = H - 134 - 34
+
+
 def _render(path: str, user: Dict[str, Any], a, charts: Dict[str, Optional[bytes]], test_rows, quiz, jf,
-            gen_date: date, total_pages: Optional[int]) -> int:
+            gen_date: date, total_pages: Optional[int], exam: Optional[Dict[str, Any]] = None) -> int:
     user_name = user.get("name") or "کاربر"
     d = _Doc(path, f"گزارش عملکرد {user_name}", total_pages)
+
+    if not a:
+        _exam_only_header(d, user_name, user.get("group") or "", jf, gen_date)
+        _render_exam(d, exam, charts, jf)
+        _render_extras(d, test_rows, quiz)
+        return d.finish()
 
     # ---------- صفحه‌ی ۱ ----------
     _page1_header(d, user_name, user.get("group") or "", a, jf, gen_date)
@@ -927,24 +1116,9 @@ def _render(path: str, user: Dict[str, Any], a, charts: Dict[str, Optional[bytes
             d.y -= 20
         d.y -= 10
 
-    # ---------- رکورد تست / کوییز ----------
-    if test_rows:
-        d.ensure(100)
-        d.section("رکوردهای تست به تفکیک درس", C_AMBER)
-        cols = _fit(d, [("درس", 200, "r"), ("مجموع تست", 90, "c"), ("تعداد ثبت", 80, "c")])
-        _simple_table_header(d, cols)
-        for i, tr in enumerate(test_rows[:25]):
-            _simple_table_row(d, cols, [tr["subject"] or "عمومی", fa(tr["total"]), fa(tr["records"])], i)
-        d.y -= 12
-    if quiz and quiz.get("total", 0) > 0:
-        d.ensure(70)
-        d.section("عملکرد در کوییزها", C_TEAL)
-        acc = pct(quiz["correct"], quiz["total"])
-        txt = (f"در مجموع {fa(quiz['total'])} سؤال کوییز پاسخ داده‌اید؛ {fa(quiz['correct'])} پاسخ درست و "
-               f"{fa(quiz['wrong'])} پاسخ نادرست (دقت {fa(acc)}٪).")
-        d.rect(d.left, d.y - 30, d.cw, 40, fill=C_LIGHT, r=9)
-        d.text(d.right - 14, d.y - 14, txt, "Vz", 10, C_TEXT)
-        d.y -= 56
+    _render_extras(d, test_rows, quiz)
+    if exam:
+        _render_exam(d, exam, charts, jf)
 
     # ---------- جدول کامل ----------
     d.ensure(120)
@@ -998,6 +1172,27 @@ def _render(path: str, user: Dict[str, Any], a, charts: Dict[str, Optional[bytes
     return d.finish()
 
 
+def _render_extras(d: _Doc, test_rows, quiz):
+    # ---------- رکورد تست / کوییز ----------
+    if test_rows:
+        d.ensure(100)
+        d.section("رکوردهای تست به تفکیک درس", C_AMBER)
+        cols = _fit(d, [("درس", 200, "r"), ("مجموع تست", 90, "c"), ("تعداد ثبت", 80, "c")])
+        _simple_table_header(d, cols)
+        for i, tr in enumerate(test_rows[:25]):
+            _simple_table_row(d, cols, [tr["subject"] or "عمومی", fa(tr["total"]), fa(tr["records"])], i)
+        d.y -= 12
+    if quiz and quiz.get("total", 0) > 0:
+        d.ensure(70)
+        d.section("عملکرد در کوییزها", C_TEAL)
+        acc = pct(quiz["correct"], quiz["total"])
+        txt = (f"در مجموع {fa(quiz['total'])} سؤال کوییز پاسخ داده‌اید؛ {fa(quiz['correct'])} پاسخ درست و "
+               f"{fa(quiz['wrong'])} پاسخ نادرست (دقت {fa(acc)}٪).")
+        d.rect(d.left, d.y - 30, d.cw, 40, fill=C_LIGHT, r=9)
+        d.text(d.right - 14, d.y - 14, txt, "Vz", 10, C_TEXT)
+        d.y -= 56
+
+
 def _fit(d: _Doc, cols):
     """عرض ستون‌ها را به عرض کامل صفحه می‌رساند."""
     tot = sum(c_[1] for c_ in cols)
@@ -1039,30 +1234,37 @@ def build_pdf_report(
     quiz: Optional[Dict[str, int]],
     today_d: date,
     jalali_fn: Callable[[date], str],
+    exam: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
     user: {"name": str, "group": str}
     rows: گزارش‌های کاربر (کلیدهای ستون جدول reports)
     test_rows: [{"subject","total","records"}]
     quiz: {"total","correct","wrong"} یا None
+    exam: خروجی exam_center.analytics.analyze_exams یا None
     """
     a = analyze(rows, today_d, jalali_fn)
-    if not a:
+    if not a and not exam:
         raise ValueError("no reports")
     _ensure_fonts()
-    charts = {
-        "daily": chart_daily(a),
-        "weekday": chart_weekday(a),
-        "status": chart_status(a),
-        "monthly": chart_monthly(a),
-        "subjects": chart_subjects(a),
-    }
+    charts: Dict[str, Optional[bytes]] = {}
+    if a:
+        charts.update({
+            "daily": chart_daily(a),
+            "weekday": chart_weekday(a),
+            "status": chart_status(a),
+            "monthly": chart_monthly(a),
+            "subjects": chart_subjects(a),
+        })
+    if exam:
+        charts["exam_trend"] = chart_exam_trend(exam)
+        charts["exam_chapters"] = chart_exam_chapters(exam)
     # پاس اول برای شمارش صفحه‌ها، پاس دوم برای چاپ «صفحه X از N»
     tmp = out_path + ".tmp"
     try:
-        n = _render(tmp, user, a, charts, test_rows, quiz, jalali_fn, today_d, None)
+        n = _render(tmp, user, a, charts, test_rows, quiz, jalali_fn, today_d, None, exam)
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
-    _render(out_path, user, a, charts, test_rows, quiz, jalali_fn, today_d, n)
+    _render(out_path, user, a, charts, test_rows, quiz, jalali_fn, today_d, n, exam)
     return out_path

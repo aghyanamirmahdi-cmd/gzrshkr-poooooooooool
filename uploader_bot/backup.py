@@ -15,9 +15,11 @@ import os
 import re
 import threading
 import time
+from redact import redact
 from datetime import datetime
 
 from . import db
+from jalali import jalali_datetime_str
 from .core import bot, OWNER_IDS, esc, fa, log, subscription_line
 
 TABLES = ["users", "admins", "nodes", "files", "settings", "channels", "events"]
@@ -149,7 +151,7 @@ def parse(blob: bytes) -> dict:
 
 def summary(data: dict) -> str:
     t = data["tables"]
-    return (f"📅 زمان بک‌آپ: {esc(data.get('exported_at', '—'))}\n"
+    return (f"📅 زمان بک‌آپ: {esc(jalali_datetime_str(data.get('exported_at')) or '—')}\n"
             f"📁 پوشه‌ها: {fa(len(t.get('nodes', [])))} · 📄 فایل‌ها: {fa(len(t.get('files', [])))}\n"
             f"👥 کاربران: {fa(len(t.get('users', [])))} · 🛡 ادمین‌ها: {fa(len(t.get('admins', [])))} · "
             f"🔐 کانال‌ها: {fa(len(t.get('channels', [])))}")
@@ -320,7 +322,7 @@ def _notify(text):
 def caption() -> str:
     s = db.stats()
     sub = subscription_line()
-    return (f"🔄 بک‌آپ کتابخانه — {db.now_str()[:16]}\n"
+    return (f"🔄 بک‌آپ کتابخانه — {jalali_datetime_str(db.now_str())}\n"
             f"📁 {fa(s['folders'])} پوشه · 📄 {fa(s['files'])} فایل · 👥 {fa(s['users'])} کاربر"
             + (f"\n{sub}" if sub else ""))
 
@@ -337,7 +339,7 @@ def _send_and_pin(cid, blob, name):
         where = "گروه" if cid != owner_chat() else "پیوی"
         _notify(f"⚠️ بک‌آپ در {where} ارسال شد ولی پین نشد.\n"
                 + ("ربات باید در گروه ادمین باشد و دسترسی «Pin messages» داشته باشد.\n" if where == "گروه" else "")
-                + f"{esc(e)}")
+                + f"{esc(redact(e))}")
         return False
     db.put("backup_pin_mid", msg.message_id)
     db.put("backup_pin_chat", cid)
@@ -379,7 +381,7 @@ def send_to_group(force=False) -> bool:
                 sent = True
                 break
             except Exception as e:
-                errors.append(f"{'پیوی' if cid == owner_chat() else 'گروه'}: {e}")
+                errors.append(f"{'پیوی' if cid == owner_chat() else 'گروه'}: {redact(e)}")
         if errors and not sent and not _all_permanent(errors):
             _notify("⚠️ ارسال بک‌آپ ناموفق بود:\n" + esc("\n".join(errors)))
         if not sent:                      # آخرین راه: فایل را بدون پین برای مالک‌ها بفرست

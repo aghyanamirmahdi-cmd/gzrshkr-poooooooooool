@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "GRAY5-C01-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 1,
+  "topic": "صفحات",
+  "difficulty": 1,
+  "question": "کدام صفحه بدن را به دو نیمه راست و چپ می‌برد؟",
+  "options": [
+   "صفحه تاجی",
+   "صفحه عرضی",
+   "صفحه مایل",
+   "صفحه سهمی"
+  ],
+  "correct_option": 4,
+  "explanation": "صفحه‌ی سهمی میانی بدن را به دو نیمه‌ی راست و چپ تقسیم می‌کند.",
+  "tags": [
+   "صفحات"
+  ]
+ },
+ {
+  "id": "GRAY5-C02-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 2,
+  "topic": "دستگاه‌ها",
+  "difficulty": 1,
+  "question": "کدام رگ خون را از قلب دور می‌کند؟",
+  "options": [
+   "سیاهرگ",
+   "سرخرگ",
+   "مویرگ",
+   "سینوزوئید"
+  ],
+  "correct_option": 2,
+  "explanation": "سرخرگ‌ها صرف‌نظر از میزان اکسیژن، خون را از قلب دور می‌کنند.",
+  "tags": [
+   "دستگاه‌ها"
+  ]
+ },
+ {
+  "id": "GRAY5-C05-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 5,
+  "topic": "عضلات پشت",
+  "difficulty": 2,
+  "question": "کدام عضله پشت را عصب فرعی عصب‌دهی می‌کند؟",
+  "options": [
+   "عضله ذوزنقه",
+   "عضله لوزی بزرگ",
+   "عضله پشتی پهن",
+   "عضله بالابر کتف"
+  ],
+  "correct_option": 1,
+  "explanation": "ذوزنقه عصب حرکتی خود را از عصب جمجمه‌ای XI می‌گیرد.",
+  "tags": [
+   "عضلات پشت"
+  ]
+ },
+ {
+  "id": "GRAY5-C12-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 12,
+  "topic": "صفاق",
+  "difficulty": 2,
+  "question": "سوراخ اپی‌پلوئیک کیسه کوچک را به کجا وصل می‌کند؟",
+  "options": [
+   "حفره لگنی زنان",
+   "فضای پشت صفاق",
+   "کیسه بزرگ صفاق",
+   "حفره پریکارد قلب"
+  ],
+  "correct_option": 3,
+  "explanation": "سوراخ وینسلو پشت لبه‌ی آزاد چادرینه‌ی کوچک قرار دارد.",
+  "tags": [
+   "صفاق"
+  ]
+ },
+ {
+  "id": "GRAY5-C16-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 16,
+  "topic": "لگن",
+  "difficulty": 2,
+  "question": "تفاوت معمول لگن زنانه با مردانه کدام است؟",
+  "options": [
+   "قوس زیرعانه‌ای بازتر",
+   "ورودی لگن قلبی‌شکل‌تر",
+   "خارهای نشیمنی نزدیک‌تر",
+   "خروجی لگن بسیار تنگ‌تر"
+  ],
+  "correct_option": 1,
+  "explanation": "لگن زنانه برای زایمان ورودی و خروجی گشادتر و قوس زیرعانه‌ای پهن‌تری دارد.",
+  "tags": [
+   "لگن"
+  ]
+ },
+ {
+  "id": "GRAY5-C18-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 18,
+  "topic": "لنف لگن",
+  "difficulty": 3,
+  "question": "لنف تخمدان عمدتاً به کدام گره‌ها می‌رود؟",
+  "options": [
+   "گره‌های کشاله ران",
+   "گره‌های ایلیاک خارجی",
+   "گره‌های کنار آئورت",
+   "گره‌های خاجی خلفی"
+  ],
+  "correct_option": 3,
+  "explanation": "لنف همراه عروق تخمدانی به گره‌های لومبار (پاراآئورتیک) می‌رود.",
+  "tags": [
+   "لنف لگن"
+  ]
+ },
+ {
+  "id": "GRAY5-C21-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 21,
+  "topic": "ران",
+  "difficulty": 3,
+  "question": "خون‌رسانی اصلی سر فمور بزرگسال از کدام است؟",
+  "options": [
+   "سیرکومفلکس رانی خارجی",
+   "سیرکومفلکس رانی داخلی",
+   "شریان سوراخ‌کننده اول",
+   "شریان گلوتئال فوقانی"
+  ],
+  "correct_option": 2,
+  "explanation": "شاخه‌های شریان سیرکومفلکس داخلی در گردن فمور بالا می‌روند و در شکستگی آسیب می‌بینند.",
+  "tags": [
+   "ران"
+  ]
+ },
+ {
+  "id": "GRAY5-C24-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 24,
+  "topic": "پا",
+  "difficulty": 2,
+  "question": "کدام رباط بیشتر در پیچ‌خوردگی مچ پا آسیب می‌بیند؟",
+  "options": [
+   "تالوفیبولار خلفی",
+   "کالکانئوفیبولار",
+   "دلتوئید داخلی",
+   "تالوفیبولار قدامی"
+  ],
+  "correct_option": 4,
+  "explanation": "در پیچ‌خوردگی اینورژنی، رباط تالوفیبولار قدامی زودتر آسیب می‌بیند.",
+  "tags": [
+   "پا"
+  ]
+ },
+ {
+  "id": "GRAY5-C25-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 25,
+  "topic": "شانه",
+  "difficulty": 2,
+  "question": "کدام عضله جزو روتاتور کاف نیست؟",
+  "options": [
+   "ترس مینور",
+   "سوپرااسپیناتوس",
+   "سابسکاپولاریس",
+   "ترس ماژور"
+  ],
+  "correct_option": 4,
+  "explanation": "روتاتور کاف شامل سوپرااسپیناتوس، اینفرااسپیناتوس، ترس مینور و سابسکاپولاریس است.",
+  "tags": [
+   "شانه"
+  ]
+ },
+ {
+  "id": "GRAY5-C28-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 28,
+  "topic": "ساعد",
+  "difficulty": 3,
+  "question": "کدام عضله خم‌کننده ساعد از عصب اولنار عصب می‌گیرد؟",
+  "options": [
+   "خم‌کننده رادیال مچ",
+   "خم‌کننده اولنار مچ",
+   "پروناتور گرد ساعد",
+   "کف‌دستی دراز ساعد"
+  ],
+  "correct_option": 2,
+  "explanation": "فلکسور کارپی اولناریس و نیمه‌ی داخلی فلکسور عمقی انگشتان عصب اولنار دارند.",
+  "tags": [
+   "ساعد"
+  ]
+ },
+ {
+  "id": "GRAY5-C30-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 30,
+  "topic": "جمجمه",
+  "difficulty": 1,
+  "question": "کدام استخوان سوراخ بزرگ جمجمه را در خود دارد؟",
+  "options": [
+   "پس‌سری",
+   "گیجگاهی",
+   "آهیانه",
+   "پیشانی"
+  ],
+  "correct_option": 1,
+  "explanation": "سوراخ مگنوم در استخوان پس‌سری قرار دارد.",
+  "tags": [
+   "جمجمه"
+  ]
+ },
+ {
+  "id": "GRAY5-C33-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 33,
+  "topic": "صورت",
+  "difficulty": 1,
+  "question": "عضلات حالت چهره را کدام عصب حرکت می‌دهد؟",
+  "options": [
+   "عصب سه‌قلو",
+   "عصب واگ",
+   "عصب صورتی",
+   "عصب فرعی"
+  ],
+  "correct_option": 3,
+  "explanation": "عصب VII حرکت عضلات بیانی و عصب V حس صورت را تأمین می‌کند.",
+  "tags": [
+   "صورت"
+  ]
+ },
+ {
+  "id": "GRAY5-C36-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 36,
+  "topic": "گیجگاهی",
+  "difficulty": 3,
+  "question": "کدام عضله جویدن دهان را باز می‌کند؟",
+  "options": [
+   "پتریگوئید خارجی",
+   "پتریگوئید داخلی",
+   "عضله گیجگاهی",
+   "عضله ماستر"
+  ],
+  "correct_option": 1,
+  "explanation": "پتریگوئید خارجی کندیل را به جلو می‌کشد؛ سه عضله‌ی دیگر دهان را می‌بندند.",
+  "tags": [
+   "گیجگاهی"
+  ]
+ },
+ {
+  "id": "GRAY5-C38-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 38,
+  "topic": "حلق",
+  "difficulty": 3,
+  "question": "تنها عضله حلق با عصب زبانی‌حلقی کدام است؟",
+  "options": [
+   "پالاتوفارنجئوس",
+   "سالپینگوفارنجئوس",
+   "استیلوفارنجئوس",
+   "تنگ‌کننده میانی"
+  ],
+  "correct_option": 3,
+  "explanation": "استیلوفارنجئوس عصب IX و بقیه عمدتاً عصب واگ دارند.",
+  "tags": [
+   "حلق"
+  ]
+ },
+ {
+  "id": "GRAY5-C40-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 40,
+  "topic": "سینوس‌ها",
+  "difficulty": 2,
+  "question": "سینوس ماگزیلاری به کدام مجرای بینی باز می‌شود؟",
+  "options": [
+   "مآتوس تحتانی",
+   "مآتوس میانی",
+   "مآتوس فوقانی",
+   "دهلیز بینی"
+  ],
+  "correct_option": 2,
+  "explanation": "دهانه‌ی آن در شکاف هلالی مآتوس میانی است.",
+  "tags": [
+   "سینوس‌ها"
+  ]
+ },
+ {
+  "id": "GRAY5-C42-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 42,
+  "topic": "نوروگلیا",
+  "difficulty": 1,
+  "question": "سلول ایمنی مقیم دستگاه عصبی مرکزی کدام است؟",
+  "options": [
+   "آستروسیت",
+   "اپاندیمال",
+   "سلول شوان",
+   "میکروگلیا"
+  ],
+  "correct_option": 4,
+  "explanation": "میکروگلیا نقش بیگانه‌خواری در مغز و نخاع دارد.",
+  "tags": [
+   "نوروگلیا"
+  ]
+ },
+ {
+  "id": "GRAY5-C43-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 43,
+  "topic": "راه‌های عصبی",
+  "difficulty": 2,
+  "question": "حس درد و دما در کدام راه نخاعی بالا می‌رود؟",
+  "options": [
+   "ستون خلفی نخاع",
+   "کورتیکواسپاینال",
+   "اسپینوسربلار خلفی",
+   "اسپینوتالامیک جانبی"
+  ],
+  "correct_option": 4,
+  "explanation": "راه اسپینوتالامیک جانبی نزدیک محل ورود، به سمت مقابل می‌رود.",
+  "tags": [
+   "راه‌های عصبی"
+  ]
+ },
+ {
+  "id": "GRAY5-C46-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 46,
+  "topic": "دیانسفال",
+  "difficulty": 1,
+  "question": "ایستگاه اصلی تقویت حس‌ها پیش از قشر کجاست؟",
+  "options": [
+   "اپی‌فیز",
+   "تالاموس",
+   "مخچه",
+   "پل مغز"
+  ],
+  "correct_option": 2,
+  "explanation": "بیشتر حس‌ها به‌جز بویایی پیش از قشر در تالاموس سیناپس می‌کنند.",
+  "tags": [
+   "دیانسفال"
+  ]
+ },
+ {
+  "id": "GRAY5-C47-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 47,
+  "topic": "قشر",
+  "difficulty": 1,
+  "question": "ناحیه بینایی اولیه در کدام لوب قرار دارد؟",
+  "options": [
+   "لوب پس‌سری",
+   "لوب پیشانی",
+   "لوب آهیانه",
+   "لوب گیجگاهی"
+  ],
+  "correct_option": 1,
+  "explanation": "قشر بینایی اولیه در دو طرف شیار کالکارین است.",
+  "tags": [
+   "قشر"
+  ]
+ },
+ {
+  "id": "GRAY5-C48-201",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 48,
+  "topic": "هسته‌های قاعده‌ای",
+  "difficulty": 3,
+  "question": "آسیب هسته زیرتالاموسی چه حرکتی ایجاد می‌کند؟",
+  "options": [
+   "لرزش استراحتی",
+   "لرزش قصدی",
+   "همی‌بالیسموس",
+   "فلج شل کامل"
+  ],
+  "correct_option": 3,
+  "explanation": "حرکات پرتابی شدید در سمت مقابل ضایعه دیده می‌شود.",
+  "tags": [
+   "هسته‌های قاعده‌ای"
+  ]
+ },
+ {
+  "id": "HARP32-C01-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 1,
+  "topic": "مبانی",
+  "difficulty": 1,
+  "question": "کمبود ژنتیکی آنزیم‌ها چه بیماری‌هایی ایجاد می‌کند؟",
+  "options": [
+   "خطاهای متابولیسم",
+   "بیماری‌های عفونی",
+   "کمبود تغذیه‌ای",
+   "بیماری‌های شغلی"
+  ],
+  "correct_option": 1,
+  "explanation": "نقص ژن رمزکننده‌ی آنزیم مسیر متابولیک را مختل می‌کند.",
+  "tags": [
+   "مبانی"
+  ]
+ },
+ {
+  "id": "HARP32-C04-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 4,
+  "topic": "توالی‌یابی",
+  "difficulty": 2,
+  "question": "معرف ادمن کدام انتهای پپتید را شناسایی می‌کند؟",
+  "options": [
+   "انتهای کربوکسیلی",
+   "پیوند دی‌سولفیدی",
+   "انتهای آمینی",
+   "زنجیره جانبی"
+  ],
+  "correct_option": 3,
+  "explanation": "فنیل‌ایزوتیوسیانات ریشه‌ها را یکی‌یکی از انتهای N جدا می‌کند.",
+  "tags": [
+   "توالی‌یابی"
+  ]
+ },
+ {
+  "id": "HARP32-C10-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 10,
+  "topic": "فلزات",
+  "difficulty": 3,
+  "question": "کدام فلز کوفاکتور سوپراکسید دیسموتاز سیتوزولی است؟",
+  "options": [
+   "آهن و مولیبدن",
+   "مس و روی",
+   "منگنز و کبالت",
+   "سلنیوم و نیکل"
+  ],
+  "correct_option": 2,
+  "explanation": "ایزوآنزیم سیتوزولی Cu/Zn و ایزوآنزیم میتوکندریایی منگنز دارد.",
+  "tags": [
+   "فلزات"
+  ]
+ },
+ {
+  "id": "HARP32-C12-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 12,
+  "topic": "اکسیداسیون",
+  "difficulty": 2,
+  "question": "سیتوکروم P450 از کدام دسته آنزیم‌هاست؟",
+  "options": [
+   "دی‌اکسیژنازها",
+   "پراکسیدازها",
+   "دهیدروژنازها",
+   "مونواکسیژنازها"
+  ],
+  "correct_option": 4,
+  "explanation": "یک اتم اکسیژن وارد سوبسترا و دیگری به آب احیا می‌شود.",
+  "tags": [
+   "اکسیداسیون"
+  ]
+ },
+ {
+  "id": "HARP32-C14-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 14,
+  "topic": "سوخت",
+  "difficulty": 2,
+  "question": "سوخت اصلی مغز در گرسنگی طولانی کدام است؟",
+  "options": [
+   "اسیدهای چرب",
+   "گلیکوژن مغز",
+   "اسیدهای آمینه",
+   "اجسام کتونی"
+  ],
+  "correct_option": 4,
+  "explanation": "مغز با کتون‌ها سازگار می‌شود و مصرف گلوکز کم می‌شود، هرچند گلوکز همچنان لازم است.",
+  "tags": [
+   "سوخت"
+  ]
+ },
+ {
+  "id": "HARP32-C15-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 15,
+  "topic": "قندها",
+  "difficulty": 1,
+  "question": "لاکتوز از کدام دو قند ساده ساخته شده است؟",
+  "options": [
+   "گلوکز و فروکتوز",
+   "گلوکز و گالاکتوز",
+   "دو مولکول گلوکز",
+   "مانوز و فروکتوز"
+  ],
+  "correct_option": 2,
+  "explanation": "لاکتوز با پیوند بتا ۱ به ۴ از گالاکتوز و گلوکز ساخته می‌شود.",
+  "tags": [
+   "قندها"
+  ]
+ },
+ {
+  "id": "HARP32-C21-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 21,
+  "topic": "لیپید",
+  "difficulty": 1,
+  "question": "کدام اسید چرب برای انسان ضروری است؟",
+  "options": [
+   "اسید لینولئیک",
+   "اسید پالمیتیک",
+   "اسید استئاریک",
+   "اسید اولئیک"
+  ],
+  "correct_option": 1,
+  "explanation": "انسان نمی‌تواند پیوند دوگانه را در موقعیت امگا ۶ و ۳ ایجاد کند.",
+  "tags": [
+   "لیپید"
+  ]
+ },
+ {
+  "id": "HARP32-C24-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 24,
+  "topic": "اسفنگولیپید",
+  "difficulty": 3,
+  "question": "کمبود هگزوزآمینیداز A کدام بیماری را می‌دهد؟",
+  "options": [
+   "گوشه",
+   "نیمن‌پیک",
+   "تی‌ساکس",
+   "فابری"
+  ],
+  "correct_option": 3,
+  "explanation": "گانگلیوزید GM2 در نورون‌ها انباشته می‌شود.",
+  "tags": [
+   "اسفنگولیپید"
+  ]
+ },
+ {
+  "id": "HARP32-C27-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 27,
+  "topic": "اسید آمینه",
+  "difficulty": 2,
+  "question": "تیروزین در بدن از کدام اسید آمینه ساخته می‌شود؟",
+  "options": [
+   "فنیل‌آلانین",
+   "تریپتوفان",
+   "هیستیدین",
+   "متیونین"
+  ],
+  "correct_option": 1,
+  "explanation": "فنیل‌آلانین هیدروکسیلاز آن را به تیروزین تبدیل می‌کند.",
+  "tags": [
+   "اسید آمینه"
+  ]
+ },
+ {
+  "id": "HARP32-C30-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 30,
+  "topic": "مشتقات",
+  "difficulty": 2,
+  "question": "پیش‌ساز ساخت سروتونین کدام است؟",
+  "options": [
+   "تیروزین",
+   "هیستیدین",
+   "تریپتوفان",
+   "گلوتامات"
+  ],
+  "correct_option": 3,
+  "explanation": "تریپتوفان هیدروکسیله و سپس دکربوکسیله می‌شود.",
+  "tags": [
+   "مشتقات"
+  ]
+ },
+ {
+  "id": "HARP32-C32-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 32,
+  "topic": "نوکلئوتید",
+  "difficulty": 1,
+  "question": "کدام باز مخصوص RNA است؟",
+  "options": [
+   "تیمین",
+   "اوراسیل",
+   "آدنین",
+   "سیتوزین"
+  ],
+  "correct_option": 2,
+  "explanation": "در RNA اوراسیل جای تیمین را می‌گیرد.",
+  "tags": [
+   "نوکلئوتید"
+  ]
+ },
+ {
+  "id": "HARP32-C34-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 34,
+  "topic": "DNA",
+  "difficulty": 1,
+  "question": "در DNA آدنین با کدام باز جفت می‌شود؟",
+  "options": [
+   "گوانین",
+   "سیتوزین",
+   "اوراسیل",
+   "تیمین"
+  ],
+  "correct_option": 4,
+  "explanation": "جفت A–T دو پیوند هیدروژنی و G–C سه پیوند دارد.",
+  "tags": [
+   "DNA"
+  ]
+ },
+ {
+  "id": "HARP32-C38-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 38,
+  "topic": "تنظیم ژن",
+  "difficulty": 3,
+  "question": "در اپران لک، القاکننده طبیعی کدام است؟",
+  "options": [
+   "گالاکتوز",
+   "گلوکز آزاد",
+   "cAMP تنها",
+   "آلولاکتوز"
+  ],
+  "correct_option": 4,
+  "explanation": "آلولاکتوز به مهارکننده متصل و آن را از اپراتور جدا می‌کند.",
+  "tags": [
+   "تنظیم ژن"
+  ]
+ },
+ {
+  "id": "HARP32-C39-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 39,
+  "topic": "فناوری",
+  "difficulty": 1,
+  "question": "آنزیم برش‌دهنده DNA در توالی اختصاصی چیست؟",
+  "options": [
+   "آنزیم DNA لیگاز",
+   "آنزیم محدودکننده",
+   "آنزیم پلیمراز",
+   "آنزیم هلیکاز"
+  ],
+  "correct_option": 2,
+  "explanation": "اندونوکلئازهای محدودکننده توالی‌های ویژه، اغلب پالیندروم، را می‌شناسند.",
+  "tags": [
+   "فناوری"
+  ]
+ },
+ {
+  "id": "HARP32-C45-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 45,
+  "topic": "آنتی‌اکسیدان",
+  "difficulty": 3,
+  "question": "کدام آنزیم برای فعالیت به سلنیوم نیاز دارد؟",
+  "options": [
+   "گلوتاتیون پراکسیداز",
+   "کاتالاز پراکسی‌زومی",
+   "سوپراکسید دیسموتاز",
+   "گلوتاتیون ردوکتاز"
+  ],
+  "correct_option": 1,
+  "explanation": "گلوتاتیون پراکسیداز سلنوسیستئین دارد و پراکسیدها را احیا می‌کند.",
+  "tags": [
+   "آنتی‌اکسیدان"
+  ]
+ },
+ {
+  "id": "HARP32-C50-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 50,
+  "topic": "ماتریکس",
+  "difficulty": 3,
+  "question": "نقص فیبریلین-۱ کدام بیماری را ایجاد می‌کند؟",
+  "options": [
+   "سندرم آلپورت",
+   "سندرم اهلرز",
+   "سندرم مارفان",
+   "سندرم منکس"
+  ],
+  "correct_option": 3,
+  "explanation": "فیبریلین جزء اصلی میکروفیبریل‌های رشته‌های الاستیک است.",
+  "tags": [
+   "ماتریکس"
+  ]
+ },
+ {
+  "id": "HARP32-C51-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 51,
+  "topic": "عضله",
+  "difficulty": 3,
+  "question": "پروتئین غایب در دیستروفی دوشن کدام است؟",
+  "options": [
+   "دیستروفین",
+   "تیتین",
+   "نبولین",
+   "دسمین"
+  ],
+  "correct_option": 1,
+  "explanation": "دیستروفین اسکلت اکتینی را به مجموعه‌ی غشایی متصل می‌کند.",
+  "tags": [
+   "عضله"
+  ]
+ },
+ {
+  "id": "HARP32-C53-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 53,
+  "topic": "گلبول قرمز",
+  "difficulty": 2,
+  "question": "منبع اصلی ATP در گلبول قرمز بالغ چیست؟",
+  "options": [
+   "چرخه کربس",
+   "بتااکسیداسیون",
+   "مسیر گلیکولیز",
+   "مسیر کتولیز"
+  ],
+  "correct_option": 3,
+  "explanation": "گلبول قرمز بالغ میتوکندری ندارد.",
+  "tags": [
+   "گلبول قرمز"
+  ]
+ },
+ {
+  "id": "G14-C44-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 44,
+  "topic": "ارتفاع",
+  "difficulty": 2,
+  "question": "سازگاری اصلی خون در ارتفاع زیاد کدام است؟",
+  "options": [
+   "کاهش هموگلوبین",
+   "افزایش هماتوکریت",
+   "کاهش گلبول قرمز",
+   "افزایش حجم پلاکت"
+  ],
+  "correct_option": 2,
+  "explanation": "هیپوکسی اریتروپویتین و تولید گلبول قرمز را زیاد می‌کند.",
+  "tags": [
+   "ارتفاع"
+  ]
+ },
+ {
+  "id": "G14-C45-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 45,
+  "topic": "غواصی",
+  "difficulty": 1,
+  "question": "بیماری رفع فشار ناشی از حباب کدام گاز است؟",
+  "options": [
+   "اکسیژن",
+   "هیدروژن",
+   "هلیوم",
+   "نیتروژن"
+  ],
+  "correct_option": 4,
+  "explanation": "با بالا آمدن سریع، نیتروژن محلول در بافت‌ها حباب می‌سازد.",
+  "tags": [
+   "غواصی"
+  ]
+ },
+ {
+  "id": "G14-C48-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 48,
+  "topic": "حس پیکری",
+  "difficulty": 2,
+  "question": "حس لمس دقیق از کدام مسیر منتقل می‌شود؟",
+  "options": [
+   "اسپینوتالامیک",
+   "کورتیکواسپاینال",
+   "روبرواسپاینال",
+   "ستون خلفی نخاع"
+  ],
+  "correct_option": 4,
+  "explanation": "مسیر ستون خلفی–لمنیسک داخلی حس دقیق، ارتعاش و وضعیت را می‌برد.",
+  "tags": [
+   "حس پیکری"
+  ]
+ },
+ {
+  "id": "G14-C51-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 51,
+  "topic": "شبکیه",
+  "difficulty": 2,
+  "question": "کدام سلول مسئول دید در نور کم است؟",
+  "options": [
+   "سلول مخروطی",
+   "سلول استوانه‌ای",
+   "سلول گانگلیونی",
+   "سلول آماکرین"
+  ],
+  "correct_option": 2,
+  "explanation": "استوانه‌ها حساسیت بالایی دارند ولی رنگ را تشخیص نمی‌دهند.",
+  "tags": [
+   "شبکیه"
+  ]
+ },
+ {
+  "id": "G14-C54-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 54,
+  "topic": "چشایی",
+  "difficulty": 1,
+  "question": "مزه اومامی بیشتر با کدام ماده تحریک می‌شود؟",
+  "options": [
+   "ال-گلوتامات",
+   "یون هیدروژن",
+   "کلرید سدیم",
+   "ترکیب کینین"
+  ],
+  "correct_option": 1,
+  "explanation": "گیرنده‌ی اومامی به L-گلوتامات پاسخ می‌دهد.",
+  "tags": [
+   "چشایی"
+  ]
+ },
+ {
+  "id": "G14-C58-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 58,
+  "topic": "حافظه",
+  "difficulty": 2,
+  "question": "کدام ساختار در تثبیت حافظه بلندمدت مهم است؟",
+  "options": [
+   "مخچه قدامی‌تر",
+   "پل مغزی میانی",
+   "هیپوکامپ مغز",
+   "گلوبوس پالیدوس"
+  ],
+  "correct_option": 3,
+  "explanation": "آسیب دو طرفه‌ی هیپوکامپ فراموشی پیش‌گستر می‌دهد.",
+  "tags": [
+   "حافظه"
+  ]
+ },
+ {
+  "id": "G14-C60-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 60,
+  "topic": "خواب",
+  "difficulty": 2,
+  "question": "رؤیاهای واضح بیشتر در کدام مرحله رخ می‌دهد؟",
+  "options": [
+   "خواب REM",
+   "مرحله اول",
+   "مرحله دوم",
+   "خواب عمیق"
+  ],
+  "correct_option": 1,
+  "explanation": "در REM امواج مغزی شبیه بیداری و تون عضلانی بسیار کم است.",
+  "tags": [
+   "خواب"
+  ]
+ },
+ {
+  "id": "G14-C62-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 62,
+  "topic": "مایع مغزی",
+  "difficulty": 3,
+  "question": "محل اصلی ساخت مایع مغزی‌نخاعی کجاست؟",
+  "options": [
+   "پرزهای عنکبوتیه",
+   "سخت‌شامه مغز",
+   "شبکه کوروئید",
+   "سلول‌های عصبی"
+  ],
+  "correct_option": 3,
+  "explanation": "پرزهای عنکبوتیه مایع را بازجذب می‌کنند.",
+  "tags": [
+   "مایع مغزی"
+  ]
+ },
+ {
+  "id": "G14-C64-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 64,
+  "topic": "حرکات گوارش",
+  "difficulty": 2,
+  "question": "حرکت پیش‌برنده اصلی لوله گوارش چه نام دارد؟",
+  "options": [
+   "حرکت قطعه‌ای",
+   "حرکت دودی",
+   "حرکت آونگی",
+   "هوستراسیون"
+  ],
+  "correct_option": 2,
+  "explanation": "پریستالسیس محتوا را به جلو می‌راند و قطعه‌قطعه شدن بیشتر مخلوط می‌کند.",
+  "tags": [
+   "حرکات گوارش"
+  ]
+ },
+ {
+  "id": "G14-C65-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 65,
+  "topic": "ترشح معده",
+  "difficulty": 3,
+  "question": "فاکتور داخلی از کدام سلول معده ترشح می‌شود؟",
+  "options": [
+   "سلول اصلی",
+   "سلول G",
+   "سلول موکوسی",
+   "سلول جداری"
+  ],
+  "correct_option": 4,
+  "explanation": "سلول جداری اسید و فاکتور داخلی لازم برای جذب B12 را می‌سازد.",
+  "tags": [
+   "ترشح معده"
+  ]
+ },
+ {
+  "id": "G14-C67-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 67,
+  "topic": "اختلال گوارش",
+  "difficulty": 1,
+  "question": "عامل عفونی مهم زخم معده کدام است؟",
+  "options": [
+   "اشریشیا کولی روده",
+   "لاکتوباسیلوس معده",
+   "کلستریدیوم دیفیسیل",
+   "هلیکوباکتر پیلوری"
+  ],
+  "correct_option": 4,
+  "explanation": "هلیکوباکتر پیلوری سد مخاطی را آسیب می‌زند.",
+  "tags": [
+   "اختلال گوارش"
+  ]
+ },
+ {
+  "id": "G14-C69-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 69,
+  "topic": "لیپید",
+  "difficulty": 3,
+  "question": "کدام لیپوپروتئین کلسترول را به کبد برمی‌گرداند؟",
+  "options": [
+   "ذره LDL",
+   "ذره HDL",
+   "ذره VLDL",
+   "شیلومیکرون"
+  ],
+  "correct_option": 2,
+  "explanation": "HDL در انتقال معکوس کلسترول نقش دارد.",
+  "tags": [
+   "لیپید"
+  ]
+ },
+ {
+  "id": "G14-C73-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 73,
+  "topic": "متابولیسم",
+  "difficulty": 3,
+  "question": "بیشترین اثر گرمازایی غذا مربوط به کدام است؟",
+  "options": [
+   "پروتئین غذا",
+   "کربوهیدرات غذا",
+   "چربی‌های غذا",
+   "ویتامین‌های غذا"
+  ],
+  "correct_option": 1,
+  "explanation": "پروتئین متابولیسم را تا حدود ۳۰ درصد انرژی خود بالا می‌برد.",
+  "tags": [
+   "متابولیسم"
+  ]
+ },
+ {
+  "id": "G14-C77-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 77,
+  "topic": "تیروئید",
+  "difficulty": 3,
+  "question": "فعال‌ترین شکل هورمون تیروئید در بافت کدام است؟",
+  "options": [
+   "تترایدوتیرونین",
+   "مونویدوتیروزین",
+   "تری‌یدوتیرونین",
+   "دی‌یدوتیروزین"
+  ],
+  "correct_option": 3,
+  "explanation": "T4 در بافت‌ها به T3 تبدیل می‌شود که میل بیشتری به گیرنده دارد.",
+  "tags": [
+   "تیروئید"
+  ]
+ },
+ {
+  "id": "G14-C81-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 81,
+  "topic": "تولیدمثل",
+  "difficulty": 3,
+  "question": "هورمون مهارکننده FSH از سلول سرتولی چیست؟",
+  "options": [
+   "اینهیبین",
+   "اکتیوین",
+   "استرادیول",
+   "تستوسترون"
+  ],
+  "correct_option": 1,
+  "explanation": "اینهیبین B با بازخورد منفی ترشح FSH را کم می‌کند.",
+  "tags": [
+   "تولیدمثل"
+  ]
+ },
+ {
+  "id": "G14-C83-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 83,
+  "topic": "بارداری",
+  "difficulty": 3,
+  "question": "هورمون حفظ‌کننده جسم زرد در اوایل بارداری چیست؟",
+  "options": [
+   "هورمون LH",
+   "هورمون FSH",
+   "هورمون hCG",
+   "پرولاکتین"
+  ],
+  "correct_option": 3,
+  "explanation": "hCG تروفوبلاست جسم زرد را فعال نگه می‌دارد.",
+  "tags": [
+   "بارداری"
+  ]
+ },
+ {
+  "id": "HARP32-C43-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 43,
+  "topic": "هضم",
+  "difficulty": 1,
+  "question": "آنزیم اصلی آغازکننده هضم نشاسته در دهان چیست؟",
+  "options": [
+   "لیپاز زبانی",
+   "آلفاآمیلاز",
+   "لاکتاز روده",
+   "تریپسین"
+  ],
+  "correct_option": 2,
+  "explanation": "آمیلاز بزاقی پیوندهای آلفا ۱ به ۴ نشاسته را می‌شکند.",
+  "tags": [
+   "هضم"
+  ]
+ },
+ {
+  "id": "HARP32-C48-201",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 48,
+  "topic": "بالینی",
+  "difficulty": 1,
+  "question": "کدام آزمایش کنترل قند سه ماه اخیر را نشان می‌دهد؟",
+  "options": [
+   "قند خون ناشتا",
+   "قند ادرار صبح",
+   "کتون خون محیطی",
+   "هموگلوبین A1c"
+  ],
+  "correct_option": 4,
+  "explanation": "HbA1c متناسب با میانگین گلوکز در طول عمر گلبول قرمز است.",
+  "tags": [
+   "بالینی"
+  ]
+ },
+ {
+  "id": "G14-C70-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 70,
+  "topic": "پروتئین",
+  "difficulty": 1,
+  "question": "واحدهای سازنده پروتئین‌ها کدام‌اند؟",
+  "options": [
+   "نوکلئوتیدها",
+   "مونوساکاریدها",
+   "اسیدهای چرب",
+   "آمینواسیدها"
+  ],
+  "correct_option": 4,
+  "explanation": "آمینواسیدها با پیوند پپتیدی به هم متصل می‌شوند.",
+  "tags": [
+   "پروتئین"
+  ]
+ },
+ {
+  "id": "G14-C71-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 71,
+  "topic": "کبد",
+  "difficulty": 1,
+  "question": "آلبومین پلاسما عمدتاً در کدام اندام ساخته می‌شود؟",
+  "options": [
+   "طحال",
+   "کبد",
+   "کلیه",
+   "ریه"
+  ],
+  "correct_option": 2,
+  "explanation": "کبد آلبومین و بیشتر پروتئین‌های پلاسما، به‌جز گاماگلوبولین‌ها، را می‌سازد.",
+  "tags": [
+   "کبد"
+  ]
+ },
+ {
+  "id": "G14-C82-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 82,
+  "topic": "قاعدگی",
+  "difficulty": 2,
+  "question": "محرک مستقیم تخمک‌گذاری افزایش ناگهانی کدام است؟",
+  "options": [
+   "هورمون LH",
+   "هورمون hCG",
+   "پروژسترون",
+   "پرولاکتین"
+  ],
+  "correct_option": 1,
+  "explanation": "اوج LH، ناشی از بازخورد مثبت استروژن، تخمک‌گذاری را القا می‌کند.",
+  "tags": [
+   "قاعدگی"
+  ]
+ },
+ {
+  "id": "G14-C84-201",
+  "subject": "physiology",
+  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+  "chapter_no": 84,
+  "topic": "جنین",
+  "difficulty": 3,
+  "question": "هموگلوبین جنینی چرا میل بیشتری به اکسیژن دارد؟",
+  "options": [
+   "اتصال قوی به BPG",
+   "داشتن دو زنجیره بتا",
+   "اتصال ضعیف به BPG",
+   "نداشتن گروه هِم"
+  ],
+  "correct_option": 3,
+  "explanation": "زنجیره‌های گاما کمتر به 2,3-BPG متصل می‌شوند و منحنی به چپ می‌رود.",
+  "tags": [
+   "جنین"
+  ]
+ }
+]

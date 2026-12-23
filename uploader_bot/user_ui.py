@@ -159,6 +159,8 @@ def main_menu_kb(uid):
     return kb
 
 
+pending_folder = {}      # لینک تبلیغاتی‌ای که پشت عضویت اجباری مانده
+
 def gate(uid, chat_id) -> bool:
     """True یعنی کاربر اجازه‌ی ادامه دارد. در غیر این صورت خودش پیام مناسب را می‌فرستد."""
     if is_staff(uid):
@@ -281,7 +283,11 @@ def handle_callback(call) -> bool:
             return True
         bot.answer_callback_query(call.id, "✅ عضویت تایید شد")
         if gate(uid, chat_id):
-            show(call, welcome_text(call.from_user), main_menu_kb(uid))
+            nid = pending_folder.pop(uid, None)
+            if nid is not None and (not nid or db.is_visible(nid)):
+                show(call, *folder_view(nid))
+            else:
+                show(call, welcome_text(call.from_user), main_menu_kb(uid))
         return True
 
     if not gate(uid, chat_id):

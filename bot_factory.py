@@ -13,11 +13,15 @@
 محصولات قابل فروش (PRODUCTS):
   • study    ← «ربات مطالعه و رتبه‌بندی»  (همین ربات؛ python main.py)
   • uploader ← «کتابخانه اپلودی هوشمند»   (python -m uploader_bot.main)
+  • shop     ← «ربات فروشگاهی»             (python -m shop_bot.main)
 هر محصول قیمت جدا دارد که ادمین از «💳 تنظیمات فروش ربات» تغییر می‌دهد.
 """
 
 import html
 import os
+import hmac
+import hashlib
+import base64
 import re
 import signal
 try:
@@ -37,12 +41,14 @@ import requests
 from telebot import types
 
 import bot_core
+import bot_guides
 import token_crypto as tc
+from redact import redact
 from bot_core import (
     bot, db_exec, db_lock, get_setting, set_setting, set_state, get_state, clear_state,
     is_admin, ADMIN_IDS, dt_str, normalize_text, user_link, audit,
     MENU_BUTTONS, ADMIN_BUTTONS, DB_PATH, BOT_TOKEN, SUPPORT_USERNAME,
-    now, parse_sub_dt, sub_remaining_text, sub_summary, to_jalali, _SUB_FMT,
+    now, parse_sub_dt, sub_remaining_text, sub_summary, to_jalali, jalali_datetime_str, _SUB_FMT,
 )
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +70,21 @@ PRODUCTS = {
             "گزارش مطالعه، رتبه‌بندی، استریک، کوییز، گروه‌های مطالعاتی، پنل ادمین کامل و ..."
         ),
         "after_create": "برای آموزش کامل، در پنل مدیریت دکمه‌ی «راهنمای ادمین» را بزن.\nکاربران، گروه‌ها و کوییزهایت را از همان‌جا مدیریت کن.",
+    },
+    "shop": {
+        "emoji": "🛍",
+        "title": "ربات فروشگاهی + مینی‌اپ",
+        "price_key": "bot_price_shop",
+        "default_price": 650000,
+        "cmd": [sys.executable, "-m", "shop_bot.main"],
+        "db_name": "shop.db",
+        "features": (
+            "فروشگاه مستقل با دسته‌بندی و تنوع محصول، چند تصویر، سبد مشترک چت و مینی‌اپ، کد تخفیف، "
+            "ثبت سفارش و کارت‌به‌کارت، پیگیری سفارش، پنل مدیریت، خروجی اکسل و بک‌آپ کامل"
+        ),
+        "after_create": "وارد ربات شو و /start را بزن. برای مدیریت فروشگاه /panel را بزن؛ "
+                        "مینی‌اپ از دکمه‌ی «ورود به فروشگاه» باز می‌شود. برای نمایش مینی‌اپ، دامنه‌ی HTTPS سرور مادر "
+                        "باید در SHOP_WEBAPP_BASE_URL تنظیم شده باشد.",
     },
     "uploader": {
         "emoji": "🗄",
@@ -123,6 +144,16 @@ def _child_base_env() -> dict:
         if k in _CHILD_ENV_ALLOW or k in extra or k.startswith(_CHILD_ENV_PREFIXES):
             out[k] = v
     return out
+
+
+# کلیدهای دستیار هوشمند مادر؛ فقط به ربات‌های فروشگاهی داده می‌شود (هزینه و سقف مصرف مشترک است)
+_AI_KEYS = ("OPENROUTER_API_KEY", "OPENROUTER_MODEL", "CF_ACCOUNT_ID", "CF_API_TOKEN")
+
+
+def _ai_env(product: str) -> dict:
+    if product != "shop":
+        return {}
+    return {k: os.environ[k] for k in _AI_KEYS if os.environ.get(k, "").strip()}
 
 
 def _env_int(name: str, default: int) -> int:
@@ -318,12 +349,25 @@ def init_tables():
     bot_core.ensure_column("child_bots", "warn_level INTEGER DEFAULT 999", "warn_level")
     bot_core.ensure_column("bot_orders", "renew_child_id INTEGER DEFAULT NULL", "renew_child_id")
     bot_core.ensure_column("bot_orders", "product TEXT DEFAULT 'study'", "product")
-    bot_core.ensure_column("bot_orders", "pay_method TEXT DEFAULT 'card'", "pay_method")   # card | wallet
+    bot_core.ensure_column("bot_orders", "pay_method TEXT DEFAULT 'card'", "pay_method")   # card | wallet | voucher | online
+    bot_core.ensure_column("bot_orders", "pay_nonce TEXT DEFAULT ''", "pay_nonce")        # فقط پرداخت آنلاین
     bot_core.ensure_column("child_bots", "product TEXT DEFAULT 'study'", "product")
     # ثبت گروه بک‌آپ هر ربات ساخته‌شده؛ بعد از پاک شدن دیسک از اینجا به ربات برمی‌گردد (BACKUP_CHAT_ID)
     bot_core.ensure_column("child_bots", "backup_chat_id TEXT DEFAULT ''", "backup_chat_id")
     bot_core.ensure_column("child_bots", "backup_last TEXT DEFAULT ''", "backup_last")
     bot_core.ensure_column("child_bots", "backup_interval TEXT DEFAULT ''", "backup_interval")
+    # کدهای فعال‌سازی خرید سایت (هر کد یک‌بار)
+    db_exec("""
+    CREATE TABLE IF NOT EXISTS bot_activations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        code_id TEXT UNIQUE NOT NULL,
+        product TEXT NOT NULL,
+        user_id INTEGER NOT NULL,
+        status TEXT DEFAULT 'claimed',
+        order_id INTEGER DEFAULT NULL,
+        created_at TEXT DEFAULT ''
+    )
+    """)
     # ۶: فیش‌های دیده‌شده؛ یک عکس فیش فقط یک‌بار قابل استفاده است (کلید = file_unique_id تلگرام)
     db_exec("""
     CREATE TABLE IF NOT EXISTS receipt_seen (
@@ -527,6 +571,10 @@ def _spawn_impl(child, force_restore: Optional[str] = None, replace: bool = Fals
     if not fresh or fresh["status"] != "active":
         return False        # ادمین همین حالا متوقفش کرده یا اشتراک تمام شده؛ نباید دوباره بالا بیاید
     child = fresh
+    import seller_verify
+    if seller_verify.blocked(child):
+        _stop(cid)
+        return False
     if _is_running(cid):
         if not (force_restore or replace):
             return True
@@ -536,6 +584,12 @@ def _spawn_impl(child, force_restore: Optional[str] = None, replace: bool = Fals
     pr = _prod(_row_product(child))
     d = _child_dir(cid)
     env = _child_base_env()
+    # کلید رمزگذاری جدا برای هر ربات (مشتق از کلید مادر؛ خود کلید مادر به فرزند نمی‌رسد)
+    env.pop("PHONE_ENC_KEY", None)
+    master = os.getenv("PHONE_ENC_KEY", "").strip()
+    if master:
+        env["PHONE_ENC_KEY"] = base64.urlsafe_b64encode(
+            hmac.new(master.encode(), f"child:{cid}".encode(), hashlib.sha256).digest()).decode()
     env.update({
         "BOT_TOKEN": tc.dec(child["token"]),
         "ADMIN_IDS": str(child["owner_id"]),
@@ -545,8 +599,12 @@ def _spawn_impl(child, force_restore: Optional[str] = None, replace: bool = Fals
         "SUBSCRIPTION_START": child["created_at"] or "",
         "SUBSCRIPTION_END": child["expires_at"] or "",
         "DISABLE_WEB": "1",
+        "SHOP_ID": str(cid),
+        "SHOP_WEBAPP_BASE_URL": (os.getenv("SHOP_WEBAPP_BASE_URL", "").strip().rstrip("/")
+                                  or os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")),
         "PYTHONUNBUFFERED": "1",
     })
+    env.update(_ai_env(_row_product(child)))
     try:
         bc = _clean_chat(child["backup_chat_id"])
     except Exception:
@@ -698,7 +756,7 @@ def sync_backup_info():
         if not st:
             continue
         chat = _clean_chat(ch["backup_chat_id"])
-        if "backup_chat_id" in st:
+        if st.get("backup_chat_id"):     # مقدار خالی (دیتابیس تازه‌ساخته) گروه ثبت‌شده را پاک نکند
             chat = _clean_chat(st["backup_chat_id"])      # دیتابیس فرزند غیرقابل‌اعتماد است
         last = _clean_last(st.get("last_backup_time") or ch["backup_last"] or "")
         iv = _clean_iv(st.get("backup_interval_minutes") or st.get("backup_interval_min") or ch["backup_interval"] or "")
@@ -712,7 +770,9 @@ _REG_TABLES = {
     "child_bots": ["id", "order_id", "owner_id", "owner_username", "token", "bot_id", "bot_username", "status",
                    "created_at", "expires_at", "warn_level", "product", "backup_chat_id", "backup_last", "backup_interval"],
     "bot_orders": ["id", "user_id", "username", "first_name", "token", "bot_id", "bot_username", "amount",
-                   "receipt_file_id", "status", "created_at", "decided_at", "decided_by", "renew_child_id", "product", "pay_method"],
+                   "receipt_file_id", "status", "created_at", "decided_at", "decided_by", "renew_child_id", "product", "pay_method",
+                   "pay_nonce"],
+    "bot_activations": ["id", "code_id", "product", "user_id", "status", "order_id", "created_at"],
 }
 
 
@@ -731,6 +791,8 @@ def add_sheets(wb):
         for r in db_exec(f"SELECT * FROM {name}", fetchall=True) or []:
             keys = r.keys()
             ws.append([r[h] if h in keys else None for h in headers])
+    import seller_verify
+    seller_verify.add_sheets(wb)
     # تاریخچه‌ی فیش‌ها (ضد استفاده‌ی دوباره‌ی یک عکس فیش)
     ws = wb.create_sheet("receipt_seen")
     ws.append(_RECEIPT_HEADERS)
@@ -784,6 +846,8 @@ def restore_sheets(wb, merge: bool):
                     continue    # همان توکن با شناسه‌ی دیگر وجود دارد؛ ردیف دوم = دو پروسه با یک توکن (خطای 409)
             db_exec(f"INSERT OR IGNORE INTO {name} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", tuple(vals))
             restored += 1
+    import seller_verify
+    restored += seller_verify.restore_sheets(wb, merge)
     if "receipt_seen" in wb.sheetnames:
         # فقط افزوده می‌شود (حتی در بازیابی کامل پاک نمی‌شود)؛ تاریخچه‌ی فیش‌ها نباید کم شود
         ws = wb["receipt_seen"]
@@ -885,7 +949,9 @@ def export_customers_xlsx() -> Optional[bytes]:
     for r in db_exec("SELECT * FROM child_bots ORDER BY id", fetchall=True) or []:
         ws.append([r["id"], _prod(_row_product(r))["title"], r["bot_username"], r["owner_id"], r["owner_username"],
                    r["status"], r["created_at"], r["expires_at"], r["backup_chat_id"], r["backup_last"],
-                   r["backup_interval"], tc.mask(r["token"]) if tc.enabled() else r["token"]])
+                   r["backup_interval"], tc.mask(r["token"])])
+    import excel_safety
+    excel_safety.neutralize(wb)
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
@@ -907,6 +973,10 @@ def supervisor_loop():
                     continue
                 if end:
                     _maybe_warn(ch, end)
+                import seller_verify
+                if seller_verify.blocked(ch):
+                    _stop(cid)
+                    continue
                 if _is_running(cid):
                     if time_module.time() - _last_start.get(cid, 0) > 120:
                         _quick_fails.pop(cid, None)      # پایدار شد
@@ -929,6 +999,8 @@ def supervisor_loop():
                     continue
                 _crash_seen.discard(cid)
                 _spawn(ch)
+            import seller_verify
+            seller_verify.daily_tick()
         except Exception as e:
             print(f"supervisor error: {e}")
         time_module.sleep(15)
@@ -964,7 +1036,10 @@ def provision_child(order) -> Optional[int]:
     row = db_exec("SELECT * FROM child_bots WHERE order_id=? ORDER BY id DESC", (order["id"],), fetchone=True)
     if not row:
         return None
-    if not _spawn(row):
+    import seller_verify
+    if seller_verify.blocked(row):
+        _tell_owner(row["owner_id"], "🛡 فروشگاهت ساخته شد. برای روشن شدن، اول احراز هویت کن: /verify")
+    elif not _spawn(row):
         for a in ADMIN_IDS:
             _tell_owner(a, f"⚠️ ربات #{_fa(row['id'])} (@{_esc(row['bot_username'])}) ثبت شد ولی اجرای اولیه‌اش ناموفق بود؛ "
                            "نگهبان دوباره تلاش می‌کند. لاگ: child_bots/{}/bot.log".format(row["id"]))
@@ -1002,19 +1077,10 @@ def _intro_text(uid: Optional[int] = None) -> str:
     if nv:
         mine += (f"🎟 <b>ربات رایگان هدیه:</b> {_fa(nv)} عدد دارید — بعد از ارسال توکن، "
                  "دکمه‌ی «ساخت با ربات رایگان» را بزن (بدون پرداخت).\n\n")
-    catalog = "\n\n".join(
-        f"{pr['emoji']} <b>{pr['title']}</b>\n{pr['features']}\n💰 <b>هزینه:</b> {_money(price_toman(pid))} تومان"
-        for pid, pr in PRODUCTS.items())
     return mine + (
-        "🤖 <b>ساخت ربات اختصاصی من</b>\n\n"
-        "یکی از ربات‌های زیر را انتخاب کن؛ یک نسخه‌ی کاملاً مستقل روی <b>توکن خودت</b> ساخته می‌شود و "
-        "تو <b>ادمین کامل</b> آن خواهی بود؛ کاربران و اطلاعاتش کاملاً جدا از بقیه است.\n\n"
-        f"{catalog}\n\n"
-        "📋 <b>مراحل:</b>\n"
-        "۱) در @BotFather یک ربات بساز و توکنش را برای من بفرست\n"
-        "۲) مبلغ را از <b>موجودی کیف پول</b> پرداخت کن (بلافاصله ساخته می‌شود) یا کارت‌به‌کارت کن و عکس فیش را بفرست\n"
-        "۳) در حالت کارت‌به‌کارت، بعد از تایید فیش توسط ادمین رباتت ساخته و فعال می‌شود ✅\n\n"
-        "📅 مدت اشتراک هر ربات: <b>۱ سال</b> از روز ساخت؛ زمان باقی‌مانده را در ربات و در بک‌آپ‌ها می‌بینی."
+        "🤖 <b>ربات اختصاصی خودت را داشته باش</b>\n\n"
+        "با اسم و توکن خودت، تو <b>ادمین کامل</b> و اطلاعاتت کاملاً جدا.\n\n"
+        "👇 یکی را انتخاب کن تا اول کامل با آن آشنا شوی:"
     )
 
 
@@ -1023,8 +1089,8 @@ def _intro_kb(uid: Optional[int] = None):
     for r in (_my_bots(uid) if uid else []):
         kb.add(types.InlineKeyboardButton(f"🔁 تمدید یک‌ساله @{r['bot_username']}", callback_data=f"mybot:renew:{r['id']}"))
     for pid, pr in PRODUCTS.items():
-        kb.add(types.InlineKeyboardButton(f"🛒 {pr['emoji']} {pr['title']} — {_money(price_toman(pid))} تومان",
-                                          callback_data=f"mybot:start:{pid}"))
+        kb.add(types.InlineKeyboardButton(f"{pr['emoji']} {pr['title']}",
+                                          callback_data=f"mybot:info:{pid}"))
     kb.add(types.InlineKeyboardButton("❌ انصراف", callback_data="mybot:cancel"))
     return kb
 
@@ -1090,7 +1156,7 @@ def _child_info_text(r) -> str:
         f"🔗 @{_esc(r['bot_username'])} — {run}\n"
         f"👤 مالک: {user_link(r['owner_id'], str(r['owner_id']))}"
         + (f" (@{_esc(r['owner_username'])})" if r["owner_username"] else "") + f" — <code>{r['owner_id']}</code>\n"
-        f"📅 ساخت: {_esc(r['created_at'])}\n{_sub_line(r)}\n\n"
+        f"📅 ساخت: {_esc(jalali_datetime_str(r['created_at']))}\n{_sub_line(r)}\n\n"
         f"💾 <b>بک‌آپ این ربات</b>\n"
         f"• گروه بک‌آپ: {('<code>' + _esc(chat) + '</code>') if chat else '— تنظیم نشده —'}\n"
         f"• آخرین بک‌آپ: {_esc(r['backup_last']) or '—'}\n"
@@ -1142,7 +1208,7 @@ def _begin(chat_id: int, uid: int, pid: str = DEFAULT_PRODUCT):
     if not sales_enabled():
         bot.send_message(chat_id, "⛔ فعلاً ثبت سفارش ربات جدید غیرفعال است. بعداً سر بزن.")
         return
-    if not card_number():
+    if not card_number() and not _online_enabled():
         bot.send_message(chat_id, "⚠️ هنوز اطلاعات پرداخت توسط ادمین تنظیم نشده. کمی بعد دوباره تلاش کن"
                          + (f" یا به {_esc(_support())} پیام بده." if _support() else "."))
         return
@@ -1151,6 +1217,11 @@ def _begin(chat_id: int, uid: int, pid: str = DEFAULT_PRODUCT):
         bot.send_message(chat_id, f"⏳ سفارش قبلی تو (شماره <b>{_fa(pend['id'])}</b>) هنوز در انتظار تایید ادمین است. "
                                   "بعد از بررسی نتیجه به تو اطلاع داده می‌شود.")
         return
+    if pid == "shop":
+        import legal_terms
+        if not legal_terms.accepted(uid):
+            legal_terms.ask(bot, chat_id, "new")
+            return
     set_state(uid, "mybot_token", {"product": pid})
     bot.send_message(
         chat_id,
@@ -1165,27 +1236,60 @@ def _begin(chat_id: int, uid: int, pid: str = DEFAULT_PRODUCT):
     )
 
 
+def _product_kb(pid: str, guide: bool = True):
+    kb = types.InlineKeyboardMarkup(row_width=1)
+    if guide:
+        kb.add(types.InlineKeyboardButton("📖 دیدن راهنمای کامل (رایگان)", callback_data=f"mybot:guide:{pid}"))
+    else:
+        kb.add(types.InlineKeyboardButton("🧭 فایل را چطور باز کنم؟", callback_data="mybot:howto"))
+    kb.add(types.InlineKeyboardButton("🤖 ساخت همین ربات", callback_data=f"mybot:start:{pid}"))
+    return kb
+
+
+def send_product_card(chat_id: int, pid: str):
+    """معرفی یک محصول: اول راهنما، بعد خرید (مقصدِ لینک تبلیغاتی هم همین است)."""
+    pid = _pid(pid)
+    pr = PRODUCTS[pid]
+    bot.send_message(chat_id, f"{pr['emoji']} <b>{pr['title']}</b>\n\n{pr['features']}\n\n"
+                              f"💰 اشتراک یک‌ساله: {_money(price_toman(pid))} تومان\n\n"
+                              "اول فایل راهنما را ببین تا دقیق بدانی چه چیزی می‌گیری 👇",
+                     reply_markup=_product_kb(pid))
+
+
+def send_product_guide(chat_id: int, pid: str):
+    pid = _pid(pid)
+    try:
+        data = bot_guides.build(pid, PRODUCTS[pid]["title"], _money(price_toman(pid)), _main_bot_username())
+        bot.send_document(chat_id, (f"{pid}-bot-guide.html", data),
+                          caption=f"📖 <b>راهنمای {_ptitle(pid)}</b>\n\nفایل را دانلود کن و با مرورگر باز کن.",
+                          reply_markup=_product_kb(pid, guide=False), parse_mode="HTML")
+    except Exception as e:
+        print(f"❌ ارسال راهنمای {pid} ناموفق: {redact(e)}")
+        bot.send_message(chat_id, "❌ ارسال راهنما ناموفق بود؛ کمی بعد دوباره تلاش کن.")
+
+
 def _begin_renew(chat_id: int, uid: int, cid: int):
     ch = db_exec("SELECT * FROM child_bots WHERE id=? AND owner_id=?", (cid, uid), fetchone=True)
     if not ch:
         bot.send_message(chat_id, "❌ این ربات پیدا نشد.")
         return
-    if not sales_enabled() or not card_number():
+    if not sales_enabled() or not (card_number() or _online_enabled()):
         bot.send_message(chat_id, "⚠️ فعلاً امکان ثبت سفارش نیست. کمی بعد دوباره تلاش کن.")
         return
     if db_exec("SELECT 1 FROM bot_orders WHERE user_id=? AND status='pending'", (uid,), fetchone=True):
         bot.send_message(chat_id, "⏳ یک سفارش قبلی تو هنوز در انتظار تایید ادمین است.")
         return
+    if _row_product(ch) == "shop":
+        import legal_terms
+        if not legal_terms.accepted(uid):
+            legal_terms.ask(bot, chat_id, str(cid))
+            return
     set_state(uid, "mybot_renew", {"child_id": cid})
-    holder = card_holder()
     pid = _row_product(ch)
     bot.send_message(
         chat_id,
         f"🔁 <b>تمدید اشتراک @{_esc(ch['bot_username'])}</b>\n{_sub_line(ch)}\n\n"
-        f"مبلغ <b>{_money(price_toman(pid))} تومان</b> (۱ سال تمدید) را کارت‌به‌کارت کن:\n\n"
-        f"<code>{_esc(_fmt_card(card_number()))}</code>\n"
-        + (f"به نام: <b>{_esc(holder)}</b>\n" if holder else "")
-        + "\n📸 بعد از واریز، <b>عکس فیش</b> را بفرست؛ یا با دکمه‌ی زیر از <b>موجودی کیف پول</b> پرداخت کن.\nبرای لغو: /cancel",
+        + _pay_text(price_toman(pid), "(۱ سال تمدید)"),
         reply_markup=_pay_kb(uid),
     )
 
@@ -1208,20 +1312,38 @@ def _handle_token(message, st):
     if not ok:
         bot.send_message(chat_id, f"❌ {info}\nبرای لغو: /cancel")
         return
+    code_id = (st.get("data") or {}).get("activation")
+    if code_id:      # خرید از سایت: پرداخت قبلاً انجام شده
+        import online_pay
+        online_pay.activate(chat_id, message.from_user, token, info, code_id)
+        return
     pid = _pid((st.get("data") or {}).get("product"))
     set_state(uid, "mybot_receipt", {"token": token, "bot_id": info["id"], "bot_username": info.get("username", ""), "product": pid})
-    holder = card_holder()
     bot.send_message(
         chat_id,
         f"✅ ربات <b>@{_esc(info.get('username'))}</b> شناسایی شد.\n\n"
         "💳 <b>مرحله‌ی ۲ از ۲ — پرداخت</b>\n\n"
-        f"{_ptitle(pid)}\nمبلغ <b>{_money(price_toman(pid))} تومان</b> را کارت‌به‌کارت کن:\n\n"
-        f"<code>{_esc(_fmt_card(card_number()))}</code>\n"
-        + (f"به نام: <b>{_esc(holder)}</b>\n" if holder else "")
-        + "\n📸 بعد از واریز، <b>عکس فیش</b> را همین‌جا بفرست؛ یا با دکمه‌ی زیر از <b>موجودی کیف پول</b> پرداخت کن.\n"
-          "برای لغو: /cancel",
+        f"{_ptitle(pid)}\n" + _pay_text(price_toman(pid)),
         reply_markup=_pay_kb(uid, pid, voucher=True),
     )
+
+
+def _online_enabled() -> bool:
+    import online_pay
+    return online_pay.enabled()
+
+
+def _pay_text(amount: int, extra: str = "") -> str:
+    """راهنمای پرداخت؛ روش‌هایی که فعال‌اند: درگاه آنلاین، کارت‌به‌کارت، کیف پول."""
+    head = f"مبلغ: <b>{_money(amount)} تومان</b> {extra}\n\n"
+    if _online_enabled():
+        head += "💳 با دکمه‌ی <b>پرداخت آنلاین</b> بلافاصله تحویل می‌گیری.\n"
+    if card_number():
+        holder = card_holder()
+        head += (("یا " if _online_enabled() else "") + "کارت‌به‌کارت کن و <b>عکس فیش</b> را همین‌جا بفرست:\n"
+                 f"<code>{_esc(_fmt_card(card_number()))}</code>\n"
+                 + (f"به نام: <b>{_esc(holder)}</b>\n" if holder else ""))
+    return head + "\nاز <b>موجودی کیف پول</b> هم می‌توانی پرداخت کنی.\nبرای لغو: /cancel"
 
 
 def _pay_kb(uid: int, pid: Optional[str] = None, voucher: bool = False):
@@ -1232,6 +1354,8 @@ def _pay_kb(uid: int, pid: Optional[str] = None, voucher: bool = False):
     except Exception:
         return None
     kb = types.InlineKeyboardMarkup(row_width=1)
+    if _online_enabled():
+        kb.add(types.InlineKeyboardButton("💳 پرداخت آنلاین (درگاه بانکی)", callback_data="mybot:opay"))
     if voucher and pid:
         try:
             import gifts
@@ -1556,6 +1680,9 @@ def register_factory_handlers(bot_instance):
     def _private(m):
         return getattr(m.chat, "type", "") == "private"
 
+    import online_pay
+    online_pay.register(bot_instance)      # برگشت از درگاه سایت: /start pay_...
+
     @bot_instance.message_handler(commands=["mybot"], chat_types=["private"])
     def cmd_mybot(message):
         try:
@@ -1563,7 +1690,7 @@ def register_factory_handlers(bot_instance):
                 clear_state(message.from_user.id)
             bot_instance.send_message(message.chat.id, _intro_text(message.from_user.id), reply_markup=_intro_kb(message.from_user.id))
         except Exception as e:
-            bot_instance.send_message(message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")
 
     def _mine_text(m):
         try:
@@ -1614,7 +1741,7 @@ def register_factory_handlers(bot_instance):
             if text == _ADM_ORDERS_BTN and is_admin(uid):
                 bot_instance.send_message(chat_id, _children_text(), reply_markup=_children_kb()); return
         except Exception as e:
-            bot_instance.send_message(message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")
 
     def _mine_media(m):
         try:
@@ -1630,7 +1757,7 @@ def register_factory_handlers(bot_instance):
         try:
             _handle_receipt(message, get_state(message.from_user.id))
         except Exception as e:
-            bot_instance.send_message(message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")
 
     @bot_instance.callback_query_handler(func=lambda c: (c.data or "").startswith("mybot:"))
     def cb_user(call):
@@ -1638,13 +1765,36 @@ def register_factory_handlers(bot_instance):
             act = call.data.split(":")[1]
             uid, chat_id = call.from_user.id, call.message.chat.id
             bot_instance.answer_callback_query(call.id)
-            if act == "start":
+            if act in ("info", "guide"):
+                pid = call.data.split(":")[2]
+                (send_product_card if act == "info" else send_product_guide)(chat_id, pid)
+            elif act == "howto":
+                bot_instance.send_message(chat_id, bot_core.GUIDE_OPEN_TEXT, parse_mode="HTML")
+            elif act == "start":
                 parts = call.data.split(":")
                 _begin(chat_id, uid, parts[2] if len(parts) > 2 else DEFAULT_PRODUCT)
             elif act == "renew":
                 _begin_renew(chat_id, uid, int(call.data.split(":")[2]))
+            elif act == "terms":
+                import legal_terms
+                _, _, ver, target = call.data.split(":")
+                if not legal_terms.accept(uid, ver):
+                    bot_instance.send_message(chat_id, "متن قرارداد تغییر کرده؛ دوباره از /mybot شروع کن.")
+                    return
+                try: bot_instance.edit_message_reply_markup(chat_id, call.message.message_id, reply_markup=None)
+                except Exception: pass
+                if target == "act":
+                    import online_pay
+                    online_pay.resume(chat_id, uid)
+                elif target == "new":
+                    _begin(chat_id, uid, "shop")
+                else:
+                    _begin_renew(chat_id, uid, int(target))
             elif act == "wpay":
                 _wallet_pay(chat_id, uid, call.from_user)
+            elif act == "opay":
+                import online_pay
+                online_pay.start(chat_id, uid, call.from_user)
             elif act == "vpay":
                 _voucher_pay(chat_id, uid, call.from_user)
             elif act == "cancel":
@@ -1652,7 +1802,7 @@ def register_factory_handlers(bot_instance):
                 try: bot_instance.edit_message_reply_markup(chat_id, call.message.message_id, reply_markup=None)
                 except Exception: pass
         except Exception as e:
-            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")
 
     @bot_instance.callback_query_handler(func=lambda c: (c.data or "").startswith("bo:"))
     def cb_order(call):
@@ -1740,7 +1890,7 @@ def register_factory_handlers(bot_instance):
                     with db_lock:  # برگرداندن به حالت انتظار تا دوباره قابل تلاش باشد
                         bot_core.conn.execute("UPDATE bot_orders SET status='pending' WHERE id=?", (oid,))
                         bot_core.conn.commit()
-                    bot_instance.send_message(call.message.chat.id, f"❌ ساخت ربات ناموفق بود: <code>{_esc(e)}</code>")
+                    bot_instance.send_message(call.message.chat.id, f"❌ ساخت ربات ناموفق بود: <code>{_esc(redact(e))}</code>")
                     return
                 audit(admin_id, "bot_order_approve", order["user_id"], f"order={oid} child={cid}")
                 _mark_msg(call, f"✅ <b>تایید شد و ربات #{_fa(cid)} ساخته شد</b> — {_esc(who)}")
@@ -1757,7 +1907,7 @@ def register_factory_handlers(bot_instance):
                 except Exception:
                     pass
         except Exception as e:
-            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")
 
     def _mark_msg(call, status_line: str):
         try:
@@ -1792,7 +1942,7 @@ def register_factory_handlers(bot_instance):
                 set_state(uid, prompts[act][0], {"product": pid})
                 bot_instance.send_message(chat_id, prompts[act][1] + "\n\nبرای لغو: /cancel")
         except Exception as e:
-            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")
 
     @bot_instance.callback_query_handler(func=lambda c: (c.data or "").startswith("bc:"))
     def cb_children(call):
@@ -1806,7 +1956,7 @@ def register_factory_handlers(bot_instance):
                 bot_instance.answer_callback_query(call.id, "در حال ساخت فایل...")
                 data = export_customers_xlsx()
                 if data:
-                    bot_instance.send_document(chat_id, ("customers.xlsx", data), caption="📄 لیست کامل مشتری‌ها و ربات‌ها (گروه بک‌آپ؛ توکن‌ها فقط ۶ نویسه‌ی آخر)" if tc.enabled() else "📄 لیست کامل مشتری‌ها و ربات‌ها (شامل گروه بک‌آپ و توکن؛ محرمانه نگه‌دار)")
+                    bot_instance.send_document(chat_id, ("customers.xlsx", data), caption="📄 لیست کامل مشتری‌ها و ربات‌ها (گروه بک‌آپ؛ توکن‌ها فقط ۶ نویسه‌ی آخر)")
                 else:
                     bot_instance.send_message(chat_id, "❌ openpyxl نصب نیست.")
                 return
@@ -1873,4 +2023,4 @@ def register_factory_handlers(bot_instance):
             except Exception:
                 pass
         except Exception as e:
-            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(e)}</code>")
+            bot_instance.send_message(call.message.chat.id, f"❌ خطا: <code>{_esc(redact(e))}</code>")

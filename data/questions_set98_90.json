@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "GRAY5-C03-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 3,
+  "topic": "مهره",
+  "difficulty": 2,
+  "question": "سوراخ عرضی ویژه کدام دسته مهره‌هاست؟",
+  "options": [
+   "سینه‌ای",
+   "گردنی",
+   "کمری",
+   "خاجی"
+  ],
+  "correct_option": 2,
+  "explanation": "سوراخ زائده‌ی عرضی در مهره‌های گردنی محل عبور عروق مهره‌ای (از C6 به بالا) است.",
+  "tags": [
+   "مهره"
+  ]
+ },
+ {
+  "id": "GRAY5-C04-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 4,
+  "topic": "دیسک",
+  "difficulty": 2,
+  "question": "فتق دیسک کمری بیشتر به کدام سمت رخ می‌دهد؟",
+  "options": [
+   "قدامی داخلی",
+   "قدامی خارجی",
+   "خلفی خارجی",
+   "خلفی میانی"
+  ],
+  "correct_option": 3,
+  "explanation": "رباط طولی خلفی باریک است و حلقه‌ی فیبروزی در خلف و خارج ضعیف‌تر است.",
+  "tags": [
+   "دیسک"
+  ]
+ },
+ {
+  "id": "GRAY5-C07-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 7,
+  "topic": "دنده‌ها",
+  "difficulty": 2,
+  "question": "عروق و عصب بین‌دنده‌ای در کجا قرار دارند؟",
+  "options": [
+   "زیر دنده بالایی",
+   "روی دنده پایینی",
+   "پشت استخوان جناغ",
+   "جلوی عضله بیرونی"
+  ],
+  "correct_option": 1,
+  "explanation": "دسته‌ی عصبی‌عروقی در ناودان دنده‌ای زیر دنده‌ی بالایی است؛ پس سوزن از لبه‌ی فوقانی دنده وارد می‌شود.",
+  "tags": [
+   "دنده‌ها"
+  ]
+ },
+ {
+  "id": "GRAY5-C08-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 8,
+  "topic": "ریه",
+  "difficulty": 1,
+  "question": "ریه راست چند لوب دارد؟",
+  "options": [
+   "دو لوب",
+   "چهار لوب",
+   "پنج لوب",
+   "سه لوب"
+  ],
+  "correct_option": 4,
+  "explanation": "ریه‌ی راست سه و ریه‌ی چپ دو لوب دارد.",
+  "tags": [
+   "ریه"
+  ]
+ },
+ {
+  "id": "GRAY5-C09-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 9,
+  "topic": "دریچه‌ها",
+  "difficulty": 1,
+  "question": "دریچه بین دهلیز و بطن چپ کدام است؟",
+  "options": [
+   "سه‌لتی",
+   "آئورتی",
+   "میترال",
+   "ریوی"
+  ],
+  "correct_option": 3,
+  "explanation": "دریچه‌ی میترال دو لت دارد.",
+  "tags": [
+   "دریچه‌ها"
+  ]
+ },
+ {
+  "id": "GRAY5-C09-402",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 9,
+  "topic": "عروق کرونر",
+  "difficulty": 3,
+  "question": "شریان بین‌بطنی قدامی شاخه کدام است؟",
+  "options": [
+   "کرونر چپ",
+   "کرونر راست",
+   "قوس آئورت",
+   "تنه ریوی"
+  ],
+  "correct_option": 1,
+  "explanation": "این شریان (LAD) از کرونر چپ جدا می‌شود.",
+  "tags": [
+   "عروق کرونر"
+  ]
+ },
+ {
+  "id": "GRAY5-C10-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 10,
+  "topic": "مدیاستن",
+  "difficulty": 2,
+  "question": "مجرای سینه‌ای به کدام محل تخلیه می‌شود؟",
+  "options": [
+   "زاویه وریدی راست",
+   "ورید اجوف تحتانی",
+   "ورید آزیگوس سینه",
+   "زاویه وریدی چپ"
+  ],
+  "correct_option": 4,
+  "explanation": "به محل اتصال ورید ژوگولار داخلی و ساب‌کلاوین چپ می‌ریزد.",
+  "tags": [
+   "مدیاستن"
+  ]
+ },
+ {
+  "id": "GRAY5-C13-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 13,
+  "topic": "روده",
+  "difficulty": 2,
+  "question": "کدام ویژگی مخصوص کولون است؟",
+  "options": [
+   "چین‌های حلقوی",
+   "نوارهای تنیا",
+   "پرزهای بلند",
+   "پلاک‌های پایر"
+  ],
+  "correct_option": 2,
+  "explanation": "تنیا کولی، هوسترا و زوائد چربی مشخصه‌ی کولون‌اند.",
+  "tags": [
+   "روده"
+  ]
+ },
+ {
+  "id": "GRAY5-C14-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 14,
+  "topic": "کبد",
+  "difficulty": 3,
+  "question": "سه‌گانه باب در کدام رباط قرار دارد؟",
+  "options": [
+   "کبدی معده‌ای",
+   "کبدی دوازدهه‌ای",
+   "داسی‌شکل کبد",
+   "طحالی کلیوی"
+  ],
+  "correct_option": 2,
+  "explanation": "ورید باب، شریان کبدی و مجرای صفراوی در رباط کبدی‌دوازدهه‌ای‌اند.",
+  "tags": [
+   "کبد"
+  ]
+ },
+ {
+  "id": "GRAY5-C15-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 15,
+  "topic": "کلیه",
+  "difficulty": 1,
+  "question": "غده فوق‌کلیه در کدام محل قرار دارد؟",
+  "options": [
+   "ناف داخلی کلیه",
+   "قطب تحتانی کلیه",
+   "قطب فوقانی کلیه",
+   "لبه خارجی کلیه"
+  ],
+  "correct_option": 3,
+  "explanation": "هر غده روی قطب بالایی کلیه قرار دارد.",
+  "tags": [
+   "کلیه"
+  ]
+ },
+ {
+  "id": "GRAY5-C17-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 17,
+  "topic": "لگن",
+  "difficulty": 2,
+  "question": "حالب در زن از زیر کدام ساختار می‌گذرد؟",
+  "options": [
+   "شریان رحمی",
+   "شریان تخمدانی",
+   "لوله رحمی",
+   "رباط گرد رحم"
+  ],
+  "correct_option": 1,
+  "explanation": "این رابطه در جراحی رحم خطر آسیب حالب دارد.",
+  "tags": [
+   "لگن"
+  ]
+ },
+ {
+  "id": "GRAY5-C26-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 26,
+  "topic": "شبکه بازویی",
+  "difficulty": 3,
+  "question": "آسیب ریشه‌های C5 و C6 چه فلجی می‌دهد؟",
+  "options": [
+   "کلومپکه",
+   "بال کتفی",
+   "مچ افتاده",
+   "ارب دوشن"
+  ],
+  "correct_option": 4,
+  "explanation": "فلج ارب دوشن دست را در حالت چرخش داخلی و کنار تنه قرار می‌دهد.",
+  "tags": [
+   "شبکه بازویی"
+  ]
+ },
+ {
+  "id": "GRAY5-C25-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 25,
+  "topic": "شانه",
+  "difficulty": 1,
+  "question": "عضله اصلی دور کردن بازو کدام است؟",
+  "options": [
+   "عضله ترس ماژور",
+   "عضله غرابی بازویی",
+   "عضله دلتوئید",
+   "عضله پشتی پهن"
+  ],
+  "correct_option": 3,
+  "explanation": "دلتوئید پس از آغاز حرکت توسط سوپرااسپیناتوس، ابداکتور اصلی است.",
+  "tags": [
+   "شانه"
+  ]
+ },
+ {
+  "id": "GRAY5-C27-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 27,
+  "topic": "بازو",
+  "difficulty": 1,
+  "question": "خم‌کننده‌های بازو را کدام عصب عصب‌دهی می‌کند؟",
+  "options": [
+   "عضلانی پوستی",
+   "عصب رادیال",
+   "عصب اولنار",
+   "عصب آگزیلاری"
+  ],
+  "correct_option": 1,
+  "explanation": "عصب موسکولوکوتانئوس سه عضله‌ی قدامی بازو را عصب می‌دهد.",
+  "tags": [
+   "بازو"
+  ]
+ },
+ {
+  "id": "GRAY5-C29-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 29,
+  "topic": "مچ",
+  "difficulty": 3,
+  "question": "استخوان مچ مستعد نکروز پس از شکستگی کدام است؟",
+  "options": [
+   "پیزیفورم",
+   "تراپزیوم",
+   "کپیتیت",
+   "اسکافوئید"
+  ],
+  "correct_option": 4,
+  "explanation": "خون‌رسانی اسکافوئید از انتهای دیستال وارد می‌شود و قطعه‌ی پروگزیمال آسیب‌پذیر است.",
+  "tags": [
+   "مچ"
+  ]
+ },
+ {
+  "id": "GRAY5-C21-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 21,
+  "topic": "ران",
+  "difficulty": 1,
+  "question": "عضله اصلی باز کردن زانو کدام است؟",
+  "options": [
+   "دوسر رانی",
+   "چهارسر رانی",
+   "خیاطه رانی",
+   "گراسیلیس"
+  ],
+  "correct_option": 2,
+  "explanation": "چهارسر ران با عصب فمورال زانو را باز می‌کند.",
+  "tags": [
+   "ران"
+  ]
+ },
+ {
+  "id": "GRAY5-C22-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 22,
+  "topic": "زانو",
+  "difficulty": 3,
+  "question": "کدام عضله قفل زانوی باز را می‌گشاید؟",
+  "options": [
+   "گاستروکنمیوس",
+   "پوپلیتئوس",
+   "پلانتاریس",
+   "سمی‌ممبرانوسوس"
+  ],
+  "correct_option": 2,
+  "explanation": "پوپلیتئوس با چرخاندن فمور روی تیبیا زانو را از قفل خارج می‌کند.",
+  "tags": [
+   "زانو"
+  ]
+ },
+ {
+  "id": "GRAY5-C32-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 32,
+  "topic": "اعصاب",
+  "difficulty": 3,
+  "question": "کدام عصب از سوراخ گرد عبور می‌کند؟",
+  "options": [
+   "مندیبولار",
+   "افتالمیک",
+   "ماگزیلاری",
+   "صورتی"
+  ],
+  "correct_option": 3,
+  "explanation": "V2 از سوراخ روتاندوم و V3 از سوراخ بیضی می‌گذرد.",
+  "tags": [
+   "اعصاب"
+  ]
+ },
+ {
+  "id": "GRAY5-C34-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 34,
+  "topic": "اربیت",
+  "difficulty": 3,
+  "question": "رفلکس مردمک به نور از کدام عصب برمی‌گردد؟",
+  "options": [
+   "عصب سوم",
+   "عصب دوم",
+   "عصب ششم",
+   "عصب چهارم"
+  ],
+  "correct_option": 1,
+  "explanation": "شاخه‌ی آوران عصب II و وابران پاراسمپاتیک همراه عصب III است.",
+  "tags": [
+   "اربیت"
+  ]
+ },
+ {
+  "id": "GRAY5-C37-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 37,
+  "topic": "گردن",
+  "difficulty": 1,
+  "question": "عضله مایل بزرگ گردن کدام نام را دارد؟",
+  "options": [
+   "اسکالن قدامی گردنی",
+   "اسپلنیوس سر و گردن",
+   "استرنوهیوئید سطحی",
+   "استرنوکلیدوماستوئید"
+  ],
+  "correct_option": 4,
+  "explanation": "این عضله گردن را به مثلث‌های قدامی و خلفی تقسیم می‌کند.",
+  "tags": [
+   "گردن"
+  ]
+ },
+ {
+  "id": "GRAY5-C43-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 43,
+  "topic": "نخاع",
+  "difficulty": 3,
+  "question": "قطع نیمه نخاع حس درد کدام سمت را می‌برد؟",
+  "options": [
+   "همان سوی ضایعه",
+   "هر دو سوی بدن",
+   "مقابل زیر ضایعه",
+   "فقط بالای ضایعه"
+  ],
+  "correct_option": 3,
+  "explanation": "در سندرم براون‌سکارد حس درد و دما در سمت مقابل از دست می‌رود.",
+  "tags": [
+   "نخاع"
+  ]
+ },
+ {
+  "id": "GRAY5-C44-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 44,
+  "topic": "ساقه مغز",
+  "difficulty": 2,
+  "question": "هسته قرمز در کدام بخش ساقه مغز است؟",
+  "options": [
+   "مغز میانی",
+   "پل مغزی",
+   "بصل‌النخاع",
+   "دیانسفال"
+  ],
+  "correct_option": 1,
+  "explanation": "هسته‌ی قرمز در تگمنتوم مغز میانی است.",
+  "tags": [
+   "ساقه مغز"
+  ]
+ },
+ {
+  "id": "GRAY5-C49-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 49,
+  "topic": "خودمختار",
+  "difficulty": 1,
+  "question": "خروجی سمپاتیک از کدام سطوح نخاع است؟",
+  "options": [
+   "جمجمه‌ای خاجی",
+   "گردنی فوقانی",
+   "خاجی دنبالچه",
+   "سینه‌ای کمری"
+  ],
+  "correct_option": 4,
+  "explanation": "نورون‌های پیش‌گانگلیونی سمپاتیک در T1 تا L2 هستند.",
+  "tags": [
+   "خودمختار"
+  ]
+ },
+ {
+  "id": "GRAY5-C50-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 50,
+  "topic": "مننژ",
+  "difficulty": 2,
+  "question": "خون در خونریزی ساب‌آراکنوئید کجا جمع می‌شود؟",
+  "options": [
+   "بالای سخت‌شامه",
+   "زیر عنکبوتیه",
+   "زیر سخت‌شامه",
+   "درون بافت مغز"
+  ],
+  "correct_option": 2,
+  "explanation": "این فضا حاوی CSF و عروق مغزی است.",
+  "tags": [
+   "مننژ"
+  ]
+ },
+ {
+  "id": "GRAY5-C51-401",
+  "subject": "anatomy",
+  "book": "Gray's Anatomy for Students (5th ed.)",
+  "chapter_no": 51,
+  "topic": "عروق مغز",
+  "difficulty": 1,
+  "question": "حلقه شریانی قاعده مغز چه نام دارد؟",
+  "options": [
+   "شبکه کوروئید",
+   "حلقه ویلیس",
+   "سینوس کاورنوس",
+   "دسته هیس"
+  ],
+  "correct_option": 2,
+  "explanation": "حلقه‌ی ویلیس سیستم کاروتید و مهره‌ای‌بازیلار را ارتباط می‌دهد.",
+  "tags": [
+   "عروق مغز"
+  ]
+ },
+ {
+  "id": "HARP32-C02-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 2,
+  "topic": "بافر",
+  "difficulty": 2,
+  "question": "مهم‌ترین بافر مایع خارج سلولی کدام است؟",
+  "options": [
+   "فسفات",
+   "پروتئین",
+   "بی‌کربنات",
+   "آمونیاک"
+  ],
+  "correct_option": 3,
+  "explanation": "سیستم بی‌کربنات با تنظیم تنفسی و کلیوی مهم‌ترین بافر است.",
+  "tags": [
+   "بافر"
+  ]
+ },
+ {
+  "id": "HARP32-C03-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 3,
+  "topic": "نقطه ایزوالکتریک",
+  "difficulty": 3,
+  "question": "پروتئین در نقطه ایزوالکتریک چه ویژگی دارد؟",
+  "options": [
+   "بار خالص صفر",
+   "بار کاملاً مثبت",
+   "بار کاملاً منفی",
+   "پیوند شکسته"
+  ],
+  "correct_option": 1,
+  "explanation": "مجموع بار مثبت و منفی صفر است و در میدان الکتریکی حرکت خالص ندارد.",
+  "tags": [
+   "نقطه ایزوالکتریک"
+  ]
+ },
+ {
+  "id": "HARP32-C05-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 5,
+  "topic": "ساختار",
+  "difficulty": 1,
+  "question": "توالی آمینواسیدها کدام سطح ساختاری است؟",
+  "options": [
+   "ساختار دوم",
+   "ساختار سوم",
+   "ساختار چهارم",
+   "ساختار اول"
+  ],
+  "correct_option": 4,
+  "explanation": "ساختار اول ترتیب خطی ریشه‌هاست.",
+  "tags": [
+   "ساختار"
+  ]
+ },
+ {
+  "id": "HARP32-C06-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 6,
+  "topic": "میوگلوبین",
+  "difficulty": 3,
+  "question": "منحنی اتصال اکسیژن میوگلوبین چه شکلی دارد؟",
+  "options": [
+   "سیگموئیدی",
+   "خط مستقیم",
+   "هیپربولیک",
+   "زنگوله‌ای"
+  ],
+  "correct_option": 3,
+  "explanation": "میوگلوبین یک زنجیره دارد و همکاری مثبت ندارد.",
+  "tags": [
+   "میوگلوبین"
+  ]
+ },
+ {
+  "id": "HARP32-C08-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 8,
+  "topic": "سینتیک",
+  "difficulty": 3,
+  "question": "مقدار Km برابر غلظت سوبسترا در کدام سرعت است؟",
+  "options": [
+   "نصف بیشینه",
+   "کل بیشینه",
+   "ربع بیشینه",
+   "دهم بیشینه"
+  ],
+  "correct_option": 1,
+  "explanation": "طبق میکائیلیس–منتن در [S]=Km سرعت نصف Vmax است.",
+  "tags": [
+   "سینتیک"
+  ]
+ },
+ {
+  "id": "HARP32-C09-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 9,
+  "topic": "تنظیم",
+  "difficulty": 3,
+  "question": "مهار پسخوری معمولاً بر کدام آنزیم اثر دارد؟",
+  "options": [
+   "آخرین مرحله مسیر",
+   "سریع‌ترین برگشت‌پذیر",
+   "خارج‌سلولی هضم‌کننده",
+   "نخستین متعهدکننده"
+  ],
+  "correct_option": 4,
+  "explanation": "محصول نهایی آنزیم نخستین گام متعهدکننده را مهار می‌کند.",
+  "tags": [
+   "تنظیم"
+  ]
+ },
+ {
+  "id": "HARP32-C13-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 13,
+  "topic": "فسفریلاسیون",
+  "difficulty": 2,
+  "question": "ماده جداکننده تنفس از فسفریلاسیون کدام است؟",
+  "options": [
+   "روتنون",
+   "دینیتروفنل",
+   "الیگومایسین",
+   "آنتی‌مایسین"
+  ],
+  "correct_option": 2,
+  "explanation": "DNP شیب پروتون را از بین می‌برد و انرژی به گرما تبدیل می‌شود.",
+  "tags": [
+   "فسفریلاسیون"
+  ]
+ },
+ {
+  "id": "HARP32-C16-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 16,
+  "topic": "چرخه کربس",
+  "difficulty": 1,
+  "question": "محل انجام چرخه کربس در سلول کجاست؟",
+  "options": [
+   "سیتوزول سیتوپلاسم",
+   "ماتریکس میتوکندری",
+   "وزیکول‌های گلژی",
+   "نوکلئوپلاسم هسته"
+  ],
+  "correct_option": 2,
+  "explanation": "آنزیم‌های چرخه عمدتاً در ماتریکس‌اند.",
+  "tags": [
+   "چرخه کربس"
+  ]
+ },
+ {
+  "id": "HARP32-C17-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 17,
+  "topic": "گلیکولیز",
+  "difficulty": 1,
+  "question": "محصول نهایی گلیکولیز هوازی کدام است؟",
+  "options": [
+   "لاکتات",
+   "اتانول",
+   "پیرووات",
+   "گلیکوژن"
+  ],
+  "correct_option": 3,
+  "explanation": "در شرایط هوازی پیرووات وارد میتوکندری می‌شود.",
+  "tags": [
+   "گلیکولیز"
+  ]
+ },
+ {
+  "id": "HARP32-C18-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 18,
+  "topic": "گلیکوژن",
+  "difficulty": 1,
+  "question": "آنزیم اصلی تجزیه گلیکوژن کدام است؟",
+  "options": [
+   "گلیکوژن فسفریلاز",
+   "گلیکوژن سنتاز",
+   "هگزوکیناز کبدی",
+   "آنزیم شاخه‌ساز"
+  ],
+  "correct_option": 1,
+  "explanation": "فسفریلاز گلوکز ۱-فسفات آزاد می‌کند.",
+  "tags": [
+   "گلیکوژن"
+  ]
+ },
+ {
+  "id": "HARP32-C20-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 20,
+  "topic": "اکسیداتیو",
+  "difficulty": 3,
+  "question": "کمبود G6PD چه پیامدی در گلبول قرمز دارد؟",
+  "options": [
+   "انعقاد داخل رگی",
+   "تجمع گلیکوژنی",
+   "کاهش سنتز هِم",
+   "همولیز اکسیداتیو"
+  ],
+  "correct_option": 4,
+  "explanation": "کمبود NADPH احیای گلوتاتیون را مختل می‌کند.",
+  "tags": [
+   "اکسیداتیو"
+  ]
+ },
+ {
+  "id": "HARP32-C22-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 22,
+  "topic": "کتون",
+  "difficulty": 2,
+  "question": "کدام بافت اجسام کتونی را می‌سازد ولی مصرف نمی‌کند؟",
+  "options": [
+   "مغز",
+   "قلب",
+   "کبد",
+   "عضله"
+  ],
+  "correct_option": 3,
+  "explanation": "کبد آنزیم لازم برای فعال‌سازی استواستات (تیوفوراز) را ندارد.",
+  "tags": [
+   "کتون"
+  ]
+ },
+ {
+  "id": "HARP32-C26-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 26,
+  "topic": "کلسترول",
+  "difficulty": 2,
+  "question": "کلسترول پیش‌ساز کدام ترکیبات است؟",
+  "options": [
+   "اسیدهای صفراوی",
+   "اسیدهای آمینه",
+   "بازهای پورینی",
+   "کتون‌بادی‌ها"
+  ],
+  "correct_option": 1,
+  "explanation": "کلسترول پیش‌ساز اسید صفراوی، استروئیدها و ویتامین D است.",
+  "tags": [
+   "کلسترول"
+  ]
+ },
+ {
+  "id": "HARP32-C28-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 28,
+  "topic": "چرخه اوره",
+  "difficulty": 3,
+  "question": "آنزیم محدودکننده چرخه اوره کدام است؟",
+  "options": [
+   "آرژینوسوکسینات لیاز",
+   "اورنیتین دکربوکسیلاز",
+   "آرژیناز میتوکندریایی",
+   "کاربامویل فسفات سنتاز"
+  ],
+  "correct_option": 4,
+  "explanation": "CPS-I با N-استیل‌گلوتامات فعال می‌شود.",
+  "tags": [
+   "چرخه اوره"
+  ]
+ },
+ {
+  "id": "HARP32-C37-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 37,
+  "topic": "رمز ژنتیک",
+  "difficulty": 2,
+  "question": "رمزگذاری چند کدون برای یک اسید آمینه چیست؟",
+  "options": [
+   "همپوشانی رمز",
+   "تباهیدگی رمز",
+   "ابهام در رمز",
+   "جهش بی‌معنی"
+  ],
+  "correct_option": 2,
+  "explanation": "این ویژگی را دژنره بودن رمز می‌گویند.",
+  "tags": [
+   "رمز ژنتیک"
+  ]
+ },
+ {
+  "id": "HARP32-C35-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 35,
+  "topic": "ترمیم",
+  "difficulty": 3,
+  "question": "نقص ترمیم برشی نوکلئوتید کدام بیماری است؟",
+  "options": [
+   "سندرم لینچ کولون",
+   "زرودرما پیگمنتوزوم",
+   "کم‌خونی داسی‌شکل",
+   "فنیل‌کتونوری کلاسیک"
+  ],
+  "correct_option": 2,
+  "explanation": "دیمرهای تیمین حاصل از UV ترمیم نمی‌شوند.",
+  "tags": [
+   "ترمیم"
+  ]
+ },
+ {
+  "id": "HARP32-C44-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 44,
+  "topic": "ویتامین",
+  "difficulty": 2,
+  "question": "کوآنزیم TPP از کدام ویتامین ساخته می‌شود؟",
+  "options": [
+   "ریبوفلاوین",
+   "نیاسین",
+   "تیامین",
+   "بیوتین"
+  ],
+  "correct_option": 3,
+  "explanation": "تیامین پیروفسفات کوآنزیم دکربوکسیلاسیون اکسیداتیو است.",
+  "tags": [
+   "ویتامین"
+  ]
+ },
+ {
+  "id": "HARP32-C44-402",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 44,
+  "topic": "ویتامین",
+  "difficulty": 1,
+  "question": "کمبود ویتامین D در کودک چه ایجاد می‌کند؟",
+  "options": [
+   "راشیتیسم",
+   "اسکوروی",
+   "بری‌بری",
+   "پلاگر"
+  ],
+  "correct_option": 1,
+  "explanation": "معدنی شدن ماتریکس استخوان مختل می‌شود.",
+  "tags": [
+   "ویتامین"
+  ]
+ },
+ {
+  "id": "HARP32-C52-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 52,
+  "topic": "پلاسما",
+  "difficulty": 1,
+  "question": "پروتئین اصلی فشار انکوتیک پلاسما کدام است؟",
+  "options": [
+   "فیبرینوژن",
+   "ترانسفرین",
+   "هاپتوگلوبین",
+   "آلبومین"
+  ],
+  "correct_option": 4,
+  "explanation": "آلبومین فراوان‌ترین پروتئین پلاسماست.",
+  "tags": [
+   "پلاسما"
+  ]
+ },
+ {
+  "id": "MUR10-C11-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 11,
+  "topic": "ساختار",
+  "difficulty": 2,
+  "question": "مقاومت اسپور باکتری بیشتر ناشی از کدام ترکیب است؟",
+  "options": [
+   "لیپوپروتئین",
+   "تیکوئیک اسید",
+   "دی‌پیکولینات",
+   "اسید هیالورونیک"
+  ],
+  "correct_option": 3,
+  "explanation": "کلسیم دی‌پیکولینات و آب‌زدایی هسته مقاومت اسپور را زیاد می‌کنند.",
+  "tags": [
+   "ساختار"
+  ]
+ },
+ {
+  "id": "MUR10-C12-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 12,
+  "topic": "ژنتیک",
+  "difficulty": 2,
+  "question": "برداشت DNA آزاد محیط توسط باکتری چه نام دارد؟",
+  "options": [
+   "ترانسفورماسیون",
+   "ترانسداکشن",
+   "کونژوگاسیون",
+   "ترانسپوزیشن"
+  ],
+  "correct_option": 1,
+  "explanation": "باکتری مستعد DNA برهنه را جذب و وارد ژنوم می‌کند.",
+  "tags": [
+   "ژنتیک"
+  ]
+ },
+ {
+  "id": "MUR10-C16-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 16,
+  "topic": "آنتی‌بیوتیک",
+  "difficulty": 3,
+  "question": "داروی مهارکننده زیرواحد ۳۰S کدام است؟",
+  "options": [
+   "اریترومایسین",
+   "کلیندامایسین",
+   "لینزولید",
+   "جنتامایسین"
+  ],
+  "correct_option": 4,
+  "explanation": "آمینوگلیکوزیدها به ۳۰S متصل می‌شوند؛ سه داروی دیگر بر ۵۰S اثر دارند.",
+  "tags": [
+   "آنتی‌بیوتیک"
+  ]
+ },
+ {
+  "id": "MUR10-C17-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 17,
+  "topic": "استافیلوکوک",
+  "difficulty": 3,
+  "question": "پروتئین A چگونه از فاگوسیتوز جلوگیری می‌کند؟",
+  "options": [
+   "تخریب جزء C3 سرم",
+   "اتصال به ناحیه Fc",
+   "مهار بلع با کپسول",
+   "تجزیه زنجیره IgA"
+  ],
+  "correct_option": 2,
+  "explanation": "پروتئین A قطعه‌ی Fc ایمونوگلوبولین G را می‌گیرد.",
+  "tags": [
+   "استافیلوکوک"
+  ]
+ },
+ {
+  "id": "MUR10-C18-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 18,
+  "topic": "استرپتوکوک",
+  "difficulty": 2,
+  "question": "آزمون حساسیت به باسیتراسین برای کدام است؟",
+  "options": [
+   "استرپتوکوک آگالاکتیه",
+   "استرپتوکوک پیوژنز",
+   "استرپتوکوک پنومونیه",
+   "انتروکوک فکالیس"
+  ],
+  "correct_option": 2,
+  "explanation": "استرپتوکوک گروه A به باسیتراسین حساس است.",
+  "tags": [
+   "استرپتوکوک"
+  ]
+ },
+ {
+  "id": "MUR10-C19-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 19,
+  "topic": "باسیلوس",
+  "difficulty": 1,
+  "question": "عامل سیاه‌زخم کدام ویژگی را دارد؟",
+  "options": [
+   "کوکسی گرم منفی",
+   "اسپیروکت نازک",
+   "باسیل گرم مثبت",
+   "باکتری بی‌دیواره"
+  ],
+  "correct_option": 3,
+  "explanation": "باسیلوس آنتراسیس باسیل گرم مثبت اسپوردار است.",
+  "tags": [
+   "باسیلوس"
+  ]
+ },
+ {
+  "id": "MUR10-C21-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 21,
+  "topic": "سل",
+  "difficulty": 1,
+  "question": "رنگ‌آمیزی تشخیصی مایکوباکتریوم کدام است؟",
+  "options": [
+   "زیل نلسون",
+   "رنگ گرم ساده",
+   "گیمسا رقیق",
+   "مرکب چین"
+  ],
+  "correct_option": 1,
+  "explanation": "دیواره‌ی پر از اسید مایکولیک رنگ را در برابر اسید نگه می‌دارد.",
+  "tags": [
+   "سل"
+  ]
+ },
+ {
+  "id": "MUR10-C22-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 22,
+  "topic": "نایسریا",
+  "difficulty": 2,
+  "question": "مننگوکوک و گنوکوک با تخمیر کدام افتراق می‌یابند؟",
+  "options": [
+   "گلوکز",
+   "لاکتوز",
+   "ساکارز",
+   "مالتوز"
+  ],
+  "correct_option": 4,
+  "explanation": "مننگوکوک گلوکز و مالتوز و گنوکوک فقط گلوکز را اکسید می‌کند.",
+  "tags": [
+   "نایسریا"
+  ]
+ },
+ {
+  "id": "MUR10-C23-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 23,
+  "topic": "بوردتلا",
+  "difficulty": 3,
+  "question": "توکسین سیاه‌سرفه کدام مسیر سلولی را مختل می‌کند؟",
+  "options": [
+   "فعال‌سازی پروتئین Gs",
+   "مهار فاکتور EF-2",
+   "مهار پروتئین Gi",
+   "برش پروتئین SNARE"
+  ],
+  "correct_option": 3,
+  "explanation": "با ADP-ریبوزیله کردن Gi مقدار cAMP بالا می‌رود.",
+  "tags": [
+   "بوردتلا"
+  ]
+ },
+ {
+  "id": "MUR10-C24-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 24,
+  "topic": "انتروباکترال",
+  "difficulty": 1,
+  "question": "عامل اسهال خونی باسیلی کدام است؟",
+  "options": [
+   "شیگلا",
+   "پروتئوس",
+   "کلبسیلا",
+   "سراشیا"
+  ],
+  "correct_option": 1,
+  "explanation": "شیگلا با دوز کم به مخاط کولون تهاجم می‌کند.",
+  "tags": [
+   "انتروباکترال"
+  ]
+ },
+ {
+  "id": "MUR10-C27-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 27,
+  "topic": "هلیکوباکتر",
+  "difficulty": 3,
+  "question": "آزمون تنفسی اوره کدام باکتری را می‌یابد؟",
+  "options": [
+   "کمپیلوباکتر ژژونی",
+   "ویبریو کلرای التور",
+   "سالمونلا انتریتیدیس",
+   "هلیکوباکتر پیلوری"
+  ],
+  "correct_option": 4,
+  "explanation": "اوره‌آز هلیکوباکتر اوره‌ی نشان‌دار را تجزیه می‌کند.",
+  "tags": [
+   "هلیکوباکتر"
+  ]
+ },
+ {
+  "id": "MUR10-C29-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 29,
+  "topic": "کلستریدیوئیدس",
+  "difficulty": 3,
+  "question": "اسهال پس از آنتی‌بیوتیک بیشتر با کدام است؟",
+  "options": [
+   "کلستریدیوم سپتیکوم",
+   "کلستریدیوئیدس دیفیسیل",
+   "اکتینومایسس ایسرائلی",
+   "پروپیونی‌باکتریوم آکنس"
+  ],
+  "correct_option": 2,
+  "explanation": "برهم خوردن فلور روده زمینه‌ی تکثیر و تولید توکسین A و B می‌شود.",
+  "tags": [
+   "کلستریدیوئیدس"
+  ]
+ },
+ {
+  "id": "MUR10-C31-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 31,
+  "topic": "سیفلیس",
+  "difficulty": 1,
+  "question": "عامل بیماری سیفلیس کدام است؟",
+  "options": [
+   "بورلیا رکارنتیس",
+   "ترپونما پالیدوم",
+   "لپتوسپیرا کرشنری",
+   "نایسریا گنوره‌آ"
+  ],
+  "correct_option": 2,
+  "explanation": "ترپونما پالیدوم اسپیروکتی است که در کشت معمول رشد نمی‌کند.",
+  "tags": [
+   "سیفلیس"
+  ]
+ },
+ {
+  "id": "MUR10-C32-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 32,
+  "topic": "مایکوپلاسما",
+  "difficulty": 1,
+  "question": "کدام باکتری دیواره سلولی ندارد؟",
+  "options": [
+   "لژیونلا",
+   "بروسلا",
+   "مایکوپلاسما",
+   "کلبسیلا"
+  ],
+  "correct_option": 3,
+  "explanation": "به همین علت به بتالاکتام‌ها مقاوم است.",
+  "tags": [
+   "مایکوپلاسما"
+  ]
+ },
+ {
+  "id": "MUR10-C34-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 34,
+  "topic": "کلامیدیا",
+  "difficulty": 2,
+  "question": "کلامیدیا برای رشد در کشت به چه چیزی نیاز دارد؟",
+  "options": [
+   "سلول زنده میزبان",
+   "محیط آگار خون‌دار",
+   "محیط بدون اکسیژن",
+   "فاکتورهای X و V"
+  ],
+  "correct_option": 1,
+  "explanation": "کلامیدیا انگل اجباری درون‌سلولی است.",
+  "tags": [
+   "کلامیدیا"
+  ]
+ },
+ {
+  "id": "MUR10-C35-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 35,
+  "topic": "ساختار",
+  "difficulty": 1,
+  "question": "پوشش پروتئینی اطراف ژنوم ویروس چیست؟",
+  "options": [
+   "پپلومر",
+   "ویرویید",
+   "کپسول",
+   "کپسید"
+  ],
+  "correct_option": 4,
+  "explanation": "کپسید از کپسومرها ساخته می‌شود.",
+  "tags": [
+   "ساختار"
+  ]
+ },
+ {
+  "id": "MUR10-C35-402",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 35,
+  "topic": "تکثیر",
+  "difficulty": 2,
+  "question": "مرحله‌ای که ویریون قابل شناسایی نیست چیست؟",
+  "options": [
+   "دوره کمون",
+   "دوره نقاهت",
+   "دوره اکلیپس",
+   "دوره لگاریتمی"
+  ],
+  "correct_option": 3,
+  "explanation": "پس از برهنه شدن تا سرهم شدن ذرات جدید، ویریون عفونی یافت نمی‌شود.",
+  "tags": [
+   "تکثیر"
+  ]
+ },
+ {
+  "id": "MUR10-C36-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 36,
+  "topic": "ایمنی",
+  "difficulty": 3,
+  "question": "سلول کشنده طبیعی کدام سلول آلوده را می‌کشد؟",
+  "options": [
+   "فاقد MHC یک",
+   "دارای MHC دو",
+   "فاقد هسته سلولی",
+   "دارای CD4 بالا"
+  ],
+  "correct_option": 1,
+  "explanation": "کاهش MHC I توسط ویروس، سلول را هدف NK می‌کند.",
+  "tags": [
+   "ایمنی"
+  ]
+ },
+ {
+  "id": "MUR10-C39-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 39,
+  "topic": "داروها",
+  "difficulty": 2,
+  "question": "داروی انتخابی رتینیت سیتومگالوویروسی کدام است؟",
+  "options": [
+   "آمانتادین",
+   "اوسلتامیویر",
+   "لامیوودین",
+   "گانسیکلوویر"
+  ],
+  "correct_option": 4,
+  "explanation": "گانسیکلوویر یا والگانسیکلوویر؛ فعال‌سازی اولیه با کیناز UL97 است.",
+  "tags": [
+   "داروها"
+  ]
+ },
+ {
+  "id": "MUR10-C40-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 40,
+  "topic": "HPV",
+  "difficulty": 1,
+  "question": "زگیل تناسلی را بیشتر کدام تیپ‌ها می‌سازند؟",
+  "options": [
+   "۱۶ و ۱۸",
+   "۶ و ۱۱",
+   "۳۱ و ۳۳",
+   "۴۵ و ۵۲"
+  ],
+  "correct_option": 2,
+  "explanation": "تیپ‌های ۶ و ۱۱ کم‌خطرند.",
+  "tags": [
+   "HPV"
+  ]
+ },
+ {
+  "id": "MUR10-C42-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 42,
+  "topic": "هرپس",
+  "difficulty": 1,
+  "question": "عامل آبله‌مرغان کدام ویروس است؟",
+  "options": [
+   "هرپس سیمپلکس",
+   "واریسلا زوستر",
+   "اپشتین بار",
+   "سیتومگالو"
+  ],
+  "correct_option": 2,
+  "explanation": "VZV عفونت اولیه‌ی آبله‌مرغان و فعال شدن مجدد زونا را می‌دهد.",
+  "tags": [
+   "هرپس"
+  ]
+ },
+ {
+  "id": "MUR10-C42-402",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 42,
+  "topic": "HHV-6",
+  "difficulty": 2,
+  "question": "روزئولای شیرخواران را بیشتر کدام ویروس می‌دهد؟",
+  "options": [
+   "هرپس تیپ ۸",
+   "هرپس تیپ ۴",
+   "هرپس تیپ ۶",
+   "هرپس تیپ ۲"
+  ],
+  "correct_option": 3,
+  "explanation": "تب بالا و سپس بثورات پس از قطع تب مشخصه است.",
+  "tags": [
+   "HHV-6"
+  ]
+ },
+ {
+  "id": "MUR10-C43-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 43,
+  "topic": "پاکس",
+  "difficulty": 2,
+  "question": "ضایعه ناف‌دار مرواریدی پوست مطرح‌کننده چیست؟",
+  "options": [
+   "مولوسکوم",
+   "آبله‌مرغان",
+   "زگیل کف پا",
+   "تبخال لب"
+  ],
+  "correct_option": 1,
+  "explanation": "مولوسکوم کنتاژیوزوم یک پاکس‌ویروس است.",
+  "tags": [
+   "پاکس"
+  ]
+ },
+ {
+  "id": "MUR10-C44-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 44,
+  "topic": "B19",
+  "difficulty": 3,
+  "question": "عفونت B19 در جنین چه خطری دارد؟",
+  "options": [
+   "کاتاراکت دوطرفه",
+   "میکروسفالی شدید",
+   "نقص دیواره قلب",
+   "هیدروپس جنینی"
+  ],
+  "correct_option": 4,
+  "explanation": "کم‌خونی شدید جنین به نارسایی قلب و ادم منتشر می‌انجامد.",
+  "tags": [
+   "B19"
+  ]
+ },
+ {
+  "id": "MUR10-C45-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 45,
+  "topic": "انتقال",
+  "difficulty": 1,
+  "question": "راه اصلی انتقال پولیوویروس کدام است؟",
+  "options": [
+   "خونی جنسی",
+   "گزش بندپا",
+   "مدفوعی دهانی",
+   "مادر به جنین"
+  ],
+  "correct_option": 3,
+  "explanation": "ویروس در حلق و روده تکثیر و با مدفوع دفع می‌شود.",
+  "tags": [
+   "انتقال"
+  ]
+ },
+ {
+  "id": "MUR10-C48-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 48,
+  "topic": "اوریون",
+  "difficulty": 2,
+  "question": "تظاهر شاخص بیماری اوریون کدام است؟",
+  "options": [
+   "تورم غده پاروتید",
+   "لکه کوپلیک دهان",
+   "بثورات تاول‌دار",
+   "زردی و تیرگی ادرار"
+  ],
+  "correct_option": 1,
+  "explanation": "پاروتیت دردناک، و گاه اورکیت، مشخصه است.",
+  "tags": [
+   "اوریون"
+  ]
+ },
+ {
+  "id": "MUR10-C48-402",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 48,
+  "topic": "پاراآنفلوانزا",
+  "difficulty": 3,
+  "question": "شایع‌ترین عامل کروپ کودکان کدام است؟",
+  "options": [
+   "آنفلوانزای C",
+   "رینوویروس",
+   "آدنوویروس",
+   "پاراآنفلوانزا"
+  ],
+  "correct_option": 4,
+  "explanation": "پاراآنفلوانزا، به‌ویژه تیپ ۱، لارنگوتراکئوبرونشیت می‌دهد.",
+  "tags": [
+   "پاراآنفلوانزا"
+  ]
+ },
+ {
+  "id": "MUR10-C49-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 49,
+  "topic": "دارو",
+  "difficulty": 3,
+  "question": "کدام نوع آنفلوانزا دچار شیفت آنتی‌ژنی می‌شود؟",
+  "options": [
+   "نوع B",
+   "نوع A",
+   "نوع C",
+   "نوع D"
+  ],
+  "correct_option": 2,
+  "explanation": "مخزن حیوانی گسترده امکان بازآرایی را در نوع A فراهم می‌کند.",
+  "tags": [
+   "دارو"
+  ]
+ },
+ {
+  "id": "MUR10-C52-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 52,
+  "topic": "سرخجه",
+  "difficulty": 2,
+  "question": "خطرناک‌ترین زمان سرخجه در بارداری کدام است؟",
+  "options": [
+   "سه ماهه دوم",
+   "سه ماهه نخست",
+   "سه ماهه سوم",
+   "هنگام زایمان"
+  ],
+  "correct_option": 2,
+  "explanation": "عفونت اوایل بارداری ناشنوایی، کاتاراکت و نقص قلبی می‌دهد.",
+  "tags": [
+   "سرخجه"
+  ]
+ },
+ {
+  "id": "MUR10-C54-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 54,
+  "topic": "HIV",
+  "difficulty": 3,
+  "question": "کدام آنزیم HIV ژنوم را در DNA میزبان وارد می‌کند؟",
+  "options": [
+   "پروتئاز",
+   "ترانسکریپتاز",
+   "اینتگراز",
+   "نورآمینیداز"
+  ],
+  "correct_option": 3,
+  "explanation": "اینتگراز DNA پروویروسی را درج می‌کند.",
+  "tags": [
+   "HIV"
+  ]
+ },
+ {
+  "id": "MUR10-C55-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 55,
+  "topic": "هپاتیت",
+  "difficulty": 1,
+  "question": "کدام ویروس هپاتیت ژنوم DNA دارد؟",
+  "options": [
+   "هپاتیت B",
+   "هپاتیت A",
+   "هپاتیت C",
+   "هپاتیت E"
+  ],
+  "correct_option": 1,
+  "explanation": "HBV یک هپادناویروس با DNA نسبتاً دو رشته‌ای است.",
+  "tags": [
+   "هپاتیت"
+  ]
+ },
+ {
+  "id": "MUR10-C55-402",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 55,
+  "topic": "هپاتیت C",
+  "difficulty": 3,
+  "question": "داروهای مستقیم‌الاثر کدام هپاتیت را درمان می‌کنند؟",
+  "options": [
+   "هپاتیت A",
+   "هپاتیت E",
+   "هپاتیت D",
+   "هپاتیت C"
+  ],
+  "correct_option": 4,
+  "explanation": "این داروها در بیشتر بیماران پاسخ ویروسی پایدار می‌دهند.",
+  "tags": [
+   "هپاتیت C"
+  ]
+ },
+ {
+  "id": "HARP32-C11-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 11,
+  "topic": "بیوانرژتیک",
+  "difficulty": 2,
+  "question": "واکنش خودبه‌خودی چه تغییر انرژی آزادی دارد؟",
+  "options": [
+   "ΔG مثبت",
+   "ΔG صفر",
+   "ΔG منفی",
+   "ΔG نامعین"
+  ],
+  "correct_option": 3,
+  "explanation": "واکنش انرژی‌زا (اگزرگونیک) ΔG منفی دارد.",
+  "tags": [
+   "بیوانرژتیک"
+  ]
+ },
+ {
+  "id": "HARP32-C19-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 19,
+  "topic": "قند خون",
+  "difficulty": 1,
+  "question": "هورمون اصلی کاهنده قند خون کدام است؟",
+  "options": [
+   "انسولین",
+   "گلوکاگون",
+   "کورتیزول",
+   "اپی‌نفرین"
+  ],
+  "correct_option": 1,
+  "explanation": "انسولین برداشت و ذخیره‌ی گلوکز را زیاد می‌کند.",
+  "tags": [
+   "قند خون"
+  ]
+ },
+ {
+  "id": "HARP32-C23-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 23,
+  "topic": "ایکوزانوئید",
+  "difficulty": 2,
+  "question": "پیش‌ساز اصلی پروستاگلاندین‌ها کدام است؟",
+  "options": [
+   "اسید پالمیتولئیک",
+   "اسید استئاریک آزاد",
+   "اسید میریستیک آزاد",
+   "اسید آراشیدونیک"
+  ],
+  "correct_option": 4,
+  "explanation": "فسفولیپاز A2 آراشیدونات را از فسفولیپید غشا آزاد می‌کند.",
+  "tags": [
+   "ایکوزانوئید"
+  ]
+ },
+ {
+  "id": "HARP32-C31-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 31,
+  "topic": "پورفیرین",
+  "difficulty": 3,
+  "question": "آنزیم محدودکننده ساخت هِم در کبد کدام است؟",
+  "options": [
+   "ALA دهیدراتاز",
+   "ALA سنتاز",
+   "فروکلاتاز",
+   "هِم اکسیژناز"
+  ],
+  "correct_option": 2,
+  "explanation": "ALAS1 کبدی با بازخورد هِم تنظیم می‌شود.",
+  "tags": [
+   "پورفیرین"
+  ]
+ },
+ {
+  "id": "HARP32-C36-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 36,
+  "topic": "RNA",
+  "difficulty": 1,
+  "question": "کدام RNA اسید آمینه را به ریبوزوم می‌آورد؟",
+  "options": [
+   "RNA پیک",
+   "RNA ناقل",
+   "RNA ریبوزومی",
+   "RNA هسته‌ای"
+  ],
+  "correct_option": 2,
+  "explanation": "tRNA آنتی‌کدون و اسید آمینه‌ی متناظر را دارد.",
+  "tags": [
+   "RNA"
+  ]
+ },
+ {
+  "id": "HARP32-C46-401",
+  "subject": "biochemistry",
+  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+  "chapter_no": 46,
+  "topic": "گلیکوپروتئین",
+  "difficulty": 3,
+  "question": "اتصال N-گلیکانی روی کدام اسید آمینه است؟",
+  "options": [
+   "سرین آزاد",
+   "ترئونین",
+   "آسپاراژین",
+   "سیستئین"
+  ],
+  "correct_option": 3,
+  "explanation": "N-گلیکان به نیتروژن آمیدی آسپاراژین متصل می‌شود.",
+  "tags": [
+   "گلیکوپروتئین"
+  ]
+ },
+ {
+  "id": "MUR10-C13-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 13,
+  "topic": "بیماری‌زایی",
+  "difficulty": 1,
+  "question": "اندوتوکسین جزء کدام گروه باکتری است؟",
+  "options": [
+   "گرم منفی",
+   "گرم مثبت",
+   "اسیدفست‌ها",
+   "بی‌دیواره‌ها"
+  ],
+  "correct_option": 1,
+  "explanation": "اندوتوکسین همان لیپید A در LPS است.",
+  "tags": [
+   "بیماری‌زایی"
+  ]
+ },
+ {
+  "id": "MUR10-C17-402",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 17,
+  "topic": "استافیلوکوک",
+  "difficulty": 2,
+  "question": "آزمون افتراق استافیلوکوک از استرپتوکوک چیست؟",
+  "options": [
+   "کوآگولاز",
+   "اکسیداز",
+   "اوره‌آز",
+   "کاتالاز"
+  ],
+  "correct_option": 4,
+  "explanation": "استافیلوکوک کاتالاز مثبت و استرپتوکوک کاتالاز منفی است.",
+  "tags": [
+   "استافیلوکوک"
+  ]
+ },
+ {
+  "id": "MUR10-C20-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 20,
+  "topic": "لیستریا",
+  "difficulty": 3,
+  "question": "لیستریا با کدام ابزار بین سلول‌ها منتشر می‌شود؟",
+  "options": [
+   "تاژک در دمای بدن",
+   "کپسول پلی‌ساکاریدی",
+   "رشته اکتینی میزبان",
+   "پیلی نوع چهارم"
+  ],
+  "correct_option": 3,
+  "explanation": "پلیمریزه کردن اکتین باکتری را به سلول مجاور می‌راند.",
+  "tags": [
+   "لیستریا"
+  ]
+ },
+ {
+  "id": "MUR10-C26-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 26,
+  "topic": "سودوموناس",
+  "difficulty": 2,
+  "question": "رنگدانه سبز آبی ویژه کدام باکتری است؟",
+  "options": [
+   "سودوموناس آئروژینوزا",
+   "سراشیا مارسسنس قرمز",
+   "استافیلوکوک اورئوس",
+   "کلبسیلا اکسی‌توکا"
+  ],
+  "correct_option": 1,
+  "explanation": "پیوسیانین و پیووردین رنگ مشخص ایجاد می‌کنند.",
+  "tags": [
+   "سودوموناس"
+  ]
+ },
+ {
+  "id": "MUR10-C33-401",
+  "subject": "bacteriology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 33,
+  "topic": "ریکتزیا",
+  "difficulty": 2,
+  "question": "ناقل تب منقوط کوه‌های راکی کدام است؟",
+  "options": [
+   "شپش تن",
+   "کک موش",
+   "پشه آنوفل",
+   "کنه سخت"
+  ],
+  "correct_option": 4,
+  "explanation": "ریکتزیا ریکتزی با کنه‌های سخت مانند Dermacentor منتقل می‌شود.",
+  "tags": [
+   "ریکتزیا"
+  ]
+ },
+ {
+  "id": "MUR10-C41-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 41,
+  "topic": "آدنوویروس",
+  "difficulty": 1,
+  "question": "ژنوم آدنوویروس از کدام نوع است؟",
+  "options": [
+   "DNA تک‌رشته‌ای",
+   "DNA دو رشته‌ای",
+   "RNA دو رشته‌ای",
+   "RNA تک‌رشته‌ای"
+  ],
+  "correct_option": 2,
+  "explanation": "آدنوویروس بدون پوشش با DNA خطی دو رشته‌ای است.",
+  "tags": [
+   "آدنوویروس"
+  ]
+ },
+ {
+  "id": "MUR10-C51-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 51,
+  "topic": "روتاویروس",
+  "difficulty": 3,
+  "question": "کدام ویژگی پایداری روتاویروس را توضیح می‌دهد؟",
+  "options": [
+   "پوشش لیپیدی",
+   "کپسید چندلایه",
+   "ژنوم تک‌رشته",
+   "آنزیم اینتگراز"
+  ],
+  "correct_option": 2,
+  "explanation": "کپسید سه‌لایه‌ی بدون پوشش در محیط و اسید مقاوم است.",
+  "tags": [
+   "روتاویروس"
+  ]
+ },
+ {
+  "id": "MUR10-C56-401",
+  "subject": "virology",
+  "book": "Murray Medical Microbiology (10th ed.)",
+  "chapter_no": 56,
+  "topic": "پریون",
+  "difficulty": 1,
+  "question": "کدام روش معمول پریون را کاملاً غیرفعال نمی‌کند؟",
+  "options": [
+   "هیپوکلریت غلیظ",
+   "سود سوزآور غلیظ",
+   "الکل معمولی",
+   "سوزاندن کامل"
+  ],
+  "correct_option": 3,
+  "explanation": "پریون به الکل، فرمالین و روش‌های معمول مقاوم است.",
+  "tags": [
+   "پریون"
+  ]
+ }
+]

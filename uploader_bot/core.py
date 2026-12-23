@@ -13,6 +13,7 @@ import telebot
 from telebot import types
 
 from . import db
+from jalali import to_jalali
 
 log = logging.getLogger("uploader")
 
@@ -31,6 +32,9 @@ except ImportError:
 if group_guard:
     group_guard.install()       # بدون کیبورد پایین‌صفحه در گروه
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML", threaded=True, num_threads=8)
+import update_gate                                   # noqa: E402
+from .db import DB_PATH                              # noqa: E402
+update_gate.install(bot, DB_PATH)                    # باید قبل از همه‌ی هندلرها باشد
 
 _FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 _EN = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
@@ -146,11 +150,7 @@ def subscription_line() -> str:
         except Exception:
             return ""
     left = end - datetime.now(db.TZ)
-    try:
-        import jdatetime
-        d = jdatetime.date.fromgregorian(date=end.date()).strftime("%Y/%m/%d")
-    except Exception:
-        d = end.strftime("%Y-%m-%d")
+    d = to_jalali(end.date()).replace("-", "/")
     if left.total_seconds() <= 0:
         return f"⛔ اشتراک تمام شده ({fa(d)})"
     days = left.days

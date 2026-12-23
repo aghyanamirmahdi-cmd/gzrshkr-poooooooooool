@@ -8,11 +8,13 @@ import sqlite3
 import tempfile
 import threading
 import time
+from redact import redact
 from datetime import datetime, timedelta
 
 from telebot import types
 
 from . import db
+from jalali import jalali_datetime_str
 from .core import (bot, esc, fa, en, clip, human_size, paginate, nav_row, show, send_file, html_ok,
                    is_owner, is_staff, is_global, can_node, can_manage_folder, can_write_root, visible_roots,
                    subscription_line, KIND_ICON, safe_html, retry_after, OWNER_IDS, log, is_num)
@@ -90,6 +92,7 @@ def panel_kb(uid):
         kb.add(B("📢 پیام همگانی", callback_data="a:bc"), B("🔐 عضویت اجباری", callback_data="a:j"))
         kb.add(B("👥 ادمین‌ها", callback_data="a:ad"), B("👤 کاربران", callback_data="a:us"))
         kb.add(B("💾 بک‌آپ و بازیابی", callback_data="a:bk"), B("📖 راهنمای کامل", callback_data="a:gd"))
+        kb.add(B("📢 پیام تبلیغاتی", callback_data="ad:menu"))
     else:
         kb.add(B("📖 راهنما", callback_data="a:gd"))
     kb.add(B("🏠 منوی کاربر", callback_data="u:h"))
@@ -174,7 +177,7 @@ def file_detail(fid):
             f"نوع: {esc(f['kind'])} · حجم: {esc(human_size(f['size'])) or '—'}\n"
             f"دانلود: {fa(f['downloads'])} · وضعیت: {'🟢 نمایان' if f['active'] else '🔴 مخفی'}\n"
             f"کپشن اختصاصی: {esc(f['caption']) or '—'}\n"
-            f"آپلود: {esc(f['created_at'])}")
+            f"آپلود: {esc(jalali_datetime_str(f['created_at']))}")
     kb = types.InlineKeyboardMarkup(row_width=2)
     kb.add(B("✏️ تغییر نام", callback_data=f"a:xn:{fid}"), B("📝 کپشن", callback_data=f"a:xc:{fid}"))
     kb.add(B("🙈 مخفی کردن" if f["active"] else "👁 نمایان کردن", callback_data=f"a:xv:{fid}"),
@@ -350,7 +353,7 @@ def _run_broadcast(admin_chat, src_chat, mids, target):
         bot.send_message(admin_chat, f"✅ <b>پیام همگانی تمام شد</b>\n\nموفق: {fa(sent)}\nناموفق (ربات را بلاک کرده‌اند و ...): {fa(failed)}")
     except Exception as e:
         log.error("broadcast failed: %s", e)
-        bot.send_message(admin_chat, f"❌ خطا در ارسال همگانی: <code>{esc(e)}</code>")
+        bot.send_message(admin_chat, f"❌ خطا در ارسال همگانی: <code>{esc(redact(e))}</code>")
     finally:
         _bc_running.clear()
 
@@ -503,7 +506,7 @@ def set_backup_group(cid: int):
         if m.status not in ("administrator", "creator"):
             return False, "ربات در این گروه ادمین نیست. ربات را ادمین کن و دسترسی «Pin messages» بده."
     except Exception as e:
-        return False, f"دسترسی به گروه ممکن نشد: {esc(e)}"
+        return False, f"دسترسی به گروه ممکن نشد: {esc(redact(e))}"
     keep_pin = not backup.has_content() and backup.pinned_backup(cid)
     db.put("backup_chat_id", cid)
     db.put("backup_pin_mid", "")
@@ -633,7 +636,7 @@ def handle_state_message(message, st) -> bool:
         try:
             chat = _resolve_chat(message)
         except Exception as e:
-            bot.send_message(chat_id, f"❌ کانال پیدا نشد: <code>{esc(e)}</code>\n"
+            bot.send_message(chat_id, f"❌ کانال پیدا نشد: <code>{esc(redact(e))}</code>\n"
                                       "یک پیام از کانال فوروارد کن، یا @username / آیدی عددی بفرست.")
             return True
         try:
@@ -714,7 +717,7 @@ def handle_state_message(message, st) -> bool:
         try:
             data = backup.parse(bot.download_file(bot.get_file(doc.file_id).file_path))
         except Exception as e:
-            bot.send_message(chat_id, f"❌ {esc(e)}")
+            bot.send_message(chat_id, f"❌ {esc(redact(e))}")
             return True
         db.set_state(uid, "bk_conf", {"file_id": doc.file_id, "mode": data_mode(st)})
         mode = data_mode(st)
@@ -1126,7 +1129,7 @@ def handle_callback(call) -> bool:
                 send_backup_file(chat_id)                      # نسخه‌ی ایمنی از وضعیت فعلی
             res = backup.restore(data, d_["mode"])
         except Exception as e:
-            show(call, f"❌ بازیابی ناموفق: <code>{esc(e)}</code>", back_panel_kb())
+            show(call, f"❌ بازیابی ناموفق: <code>{esc(redact(e))}</code>", back_panel_kb())
             return True
         show(call, "✅ <b>بازیابی انجام شد</b>\n\n" + "\n".join(f"• {k}: {fa(v)}" for k, v in res.items()), back_panel_kb())
         return True

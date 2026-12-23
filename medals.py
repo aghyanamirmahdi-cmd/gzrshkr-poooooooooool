@@ -16,7 +16,6 @@
     medals.inline_medals(uid)     # ایموجی ویترین برای کنار اسم
 """
 
-import calendar
 import html
 import threading
 import time as _time
@@ -264,7 +263,7 @@ def _longest_month_run(months: List[Tuple[int, int]]) -> int:
 def compute_metrics(uid: int) -> Dict[str, float]:
     today = bot_core.today()
     td = today.isoformat()
-    cur_ym = td[:7]
+    cur_ym = bot_core.jalali_month_bounds(today)[2]
     m: Dict[str, float] = {}
 
     rows = db_exec(
@@ -331,8 +330,10 @@ def compute_metrics(uid: int) -> Dict[str, float]:
 
     # ---- ماه‌ها
     months: Dict[str, List[float]] = {}
+    month_len: Dict[str, int] = {}
     for d, (h, t, p) in days.items():
-        k = d.isoformat()[:7]
+        start, end, k = bot_core.jalali_month_bounds(d)
+        month_len[k] = (end - start).days + 1
         a = months.setdefault(k, [0.0, 0, 0, 0])
         a[0] += h; a[1] += t; a[2] += p; a[3] += 1
     m["best_month_hours"] = max([a[0] for a in months.values()] or [0])
@@ -341,8 +342,7 @@ def compute_metrics(uid: int) -> Dict[str, float]:
     for k, a in months.items():
         if k >= cur_ym:
             continue
-        y, mo = int(k[:4]), int(k[5:7])
-        if a[3] >= calendar.monthrange(y, mo)[1]:
+        if a[3] >= month_len[k]:
             full += 1
     m["full_months"] = full
     m["fridays_active"] = sum(1 for d in sd if d.weekday() == 4)
@@ -520,18 +520,6 @@ def on_activity(uid: int):
 # =========================
 # رتبه‌بندی ماهانه ← مدال‌های رتبه
 # =========================
-def _months_between(first_ym: str, last_ym_excl: str) -> List[str]:
-    out = []
-    y, mo = int(first_ym[:4]), int(first_ym[5:7])
-    ly, lm = int(last_ym_excl[:4]), int(last_ym_excl[5:7])
-    while (y, mo) < (ly, lm):
-        out.append(f"{y:04d}-{mo:02d}")
-        mo += 1
-        if mo > 12:
-            y, mo = y + 1, 1
-    return out
-
-
 def process_rank_months() -> List[int]:
     """ماه‌های تمام‌شده‌ی پردازش‌نشده را رتبه‌بندی می‌کند؛ آیدی کاربران رتبه‌دار را برمی‌گرداند."""
     touched: List[int] = []
@@ -539,18 +527,30 @@ def process_rank_months() -> List[int]:
     if not first or not first["d"]:
         return touched
     td = bot_core.today_str()
-    for ym in _months_between(str(first["d"])[:7], td[:7]):
+    # ماه‌هایی که قبلاً با تقویم میلادی رتبه‌بندی شده‌اند دوباره مدال رتبه نمی‌دهند
+    old = db_exec("SELECT MAX(ym) AS m FROM medal_rank_done WHERE ym>='2000'", fetchone=True)
+    old_end = ""
+    if old and old["m"]:
+        y, mo = int(old["m"][:4]), int(old["m"][5:7])
+        old_end = (date(y + mo // 12, mo % 12 + 1, 1) - timedelta(days=1)).isoformat()
+    cur_start = bot_core.jalali_month_bounds()[0]
+    day = date.fromisoformat(str(first["d"])[:10])
+    while day < cur_start:
+        start, end, ym = bot_core.jalali_month_bounds(day)
+        day = end + timedelta(days=1)
+        if (start + timedelta(days=15)).isoformat() <= old_end:
+            continue
         if db_exec("SELECT 1 FROM medal_rank_done WHERE ym=?", (ym,), fetchone=True):
             continue
         rows = db_exec(
             f"""
             SELECT r.user_id, SUM(MIN(MAX(COALESCE(r.study_hours,0),0),{CAP_HOURS_PER_DAY})) AS total
             FROM reports r JOIN users u ON u.user_id = r.user_id
-            WHERE r.report_date LIKE ? AND r.report_date<=? AND u.hide_from_leaderboard=0
+            WHERE r.report_date BETWEEN ? AND ? AND r.report_date<=? AND u.hide_from_leaderboard=0
               AND r.user_id IN {bot_core.access_ids_sql()}
             GROUP BY r.user_id HAVING total>0
             ORDER BY total DESC, r.user_id ASC
-            """, (f"{ym}%", td), fetchall=True) or []
+            """, (start.isoformat(), end.isoformat(), td), fetchall=True) or []
         parts = len(rows)
         totals = [float(r["total"]) for r in rows]
         for r in rows:
@@ -1055,6 +1055,13 @@ def add_sheets(wb):
             ws.append([r[h] if h in keys else None for h in headers])
 
 
+def _empty_text_cols(table: str) -> set:
+    """ستون‌های متنی‌ای که خانه‌ی خالی اکسل باید در آن‌ها دوباره '' شود (نه NULL)."""
+    info = db_exec(f"PRAGMA table_info({table})", fetchall=True) or []
+    return {r["name"] for r in info
+            if r["type"].upper() == "TEXT" and str(r["dflt_value"]).upper() != "NULL"}
+
+
 def restore_sheets(wb, merge: bool) -> int:
     """بازیابی مدال‌ها. ادغامی: ردیف‌های موجود دست‌نخورده می‌مانند. کامل: جایگزین می‌شود."""
     restored = 0
@@ -1066,6 +1073,7 @@ def restore_sheets(wb, merge: bool) -> int:
         if not merge:
             db_exec(f"DELETE FROM {name}")
         cols = [h for h in hdr if h in headers and not (name == "user_medals" and h == "id")]
+        empty = _empty_text_cols(name)
         for row in ws.iter_rows(min_row=2, values_only=True):
             if not row or all(v is None for v in row):
                 continue
@@ -1076,7 +1084,7 @@ def restore_sheets(wb, merge: bool) -> int:
             if merge and db_exec(f"SELECT 1 FROM {name} WHERE {where}", tuple(rec[k] for k in keycols), fetchone=True):
                 continue
             db_exec(f"INSERT OR IGNORE INTO {name} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
-                    tuple(rec.get(c) for c in cols))
+                    tuple("" if rec.get(c) is None and c in empty else rec.get(c) for c in cols))
             restored += 1
     _invalidate()
     return restored

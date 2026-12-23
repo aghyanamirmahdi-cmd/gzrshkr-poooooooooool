@@ -50,6 +50,9 @@ _KIND_LABEL = {
     "medal_sale": "🏅 فروش مدال",
     "medal_clawback": "➖ بازپس‌گیری فروش مدال",
     "gift": "🎁 هدیه",
+    "coin_buy": "🪙 خرید سکه",
+    "coin_sell": "🪙 فروش سکه",
+    "exam_reward": "🧪 پاداش آزمون",
 }
 
 
@@ -299,6 +302,13 @@ def add_sheets(wb):
             ws.append([r[h] if h in keys else None for h in headers])
 
 
+def _empty_text_cols(table: str) -> set:
+    """ستون‌های متنی‌ای که خانه‌ی خالی اکسل باید در آن‌ها دوباره '' شود (نه NULL)."""
+    info = db_exec(f"PRAGMA table_info({table})", fetchall=True) or []
+    return {r["name"] for r in info
+            if r["type"].upper() == "TEXT" and str(r["dflt_value"]).upper() != "NULL"}
+
+
 def restore_sheets(wb, merge: bool) -> int:
     """بازیابی کیف‌پول‌ها. ادغامی: ردیف‌های موجود دست‌نخورده می‌مانند. کامل: جایگزین می‌شود."""
     restored = 0
@@ -312,6 +322,7 @@ def restore_sheets(wb, merge: bool) -> int:
             db_exec(f"DELETE FROM {name}")
         cols = [h for h in hdr if h in headers]
         k = keycol[name]
+        empty = _empty_text_cols(name)
         for row in ws.iter_rows(min_row=2, values_only=True):
             if not row or all(v is None for v in row):
                 continue
@@ -320,7 +331,7 @@ def restore_sheets(wb, merge: bool) -> int:
                 continue
             if merge and db_exec(f"SELECT 1 FROM {name} WHERE {k}=?", (rec[k],), fetchone=True):
                 continue
-            vals = tuple(rec.get(c) for c in cols)
+            vals = tuple("" if rec.get(c) is None and c in empty else rec.get(c) for c in cols)
             db_exec(f"INSERT OR IGNORE INTO {name} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", vals)
             restored += 1
     return restored
@@ -329,10 +340,26 @@ def restore_sheets(wb, merge: bool) -> int:
 # =========================
 # متن‌ها و کیبوردها
 # =========================
+def _coin_info(uid: int):
+    """(موجودی سکه، تنظیمات ارزش)؛ اگر مرکز آزمون بالا نیامده باشد None."""
+    try:
+        import coins
+        return (coins.balance(bot_core.conn, bot_core.db_lock, uid),
+                coins.load(bot_core.conn, bot_core.db_lock))
+    except Exception:
+        return None
+
+
 def _wallet_text(uid: int) -> str:
     bal = get_balance(uid)
     pend = _pending_count(uid)
     t = f"💰 <b>کیف پول تو</b>\n\n💵 موجودی: <b>{_money(bal)}</b> تومان"
+    info = _coin_info(uid)
+    if info:
+        have, rates = info
+        t += f"\n🪙 سکه: <b>{_money(have)}</b>"
+        if have and rates.sell_price:
+            t += f" (قابل تبدیل به {_money(have * rates.sell_price)} تومان)"
     try:
         ms = db_exec("SELECT COALESCE(SUM(amount),0) AS s FROM wallet_tx WHERE user_id=? AND kind='medal_sale'",
                      (uid,), fetchone=True)
@@ -349,7 +376,8 @@ def _wallet_text(uid: int) -> str:
 def _wallet_kb():
     kb = types.InlineKeyboardMarkup(row_width=1)
     kb.add(types.InlineKeyboardButton("➕ افزایش موجودی", callback_data="wl:add"))
-    kb.add(types.InlineKeyboardButton("🧾 تراکنش‌های من", callback_data="wl:tx"))
+    kb.row(types.InlineKeyboardButton("🪙 سکه‌ها و تبدیل", callback_data="cx:home"),
+           types.InlineKeyboardButton("🧾 تراکنش‌های پول", callback_data="wl:tx"))
     return kb
 
 
@@ -369,6 +397,8 @@ def _admin_text() -> str:
     num, holder, from_sales = card_info()
     tot = db_exec("SELECT COUNT(*) AS c, COALESCE(SUM(balance),0) AS s FROM wallets WHERE balance>0", fetchone=True)
     note = " <i>(از تنظیمات فروش ربات)</i>" if from_sales else ""
+    info = _coin_info(0)
+    coin_line = f"\n• ارزش هر سکه: <b>{_money(info[1].value)}</b> تومان" if info else ""
     return (
         "💰 <b>مدیریت کیف پول</b>\n\n"
         f"• وضعیت: <b>{'فعال ✅' if enabled() else 'غیرفعال ⛔'}</b>\n"
@@ -377,6 +407,7 @@ def _admin_text() -> str:
         f"• کیف‌پول‌های دارای موجودی: <b>{_fa(tot['c'])}</b>\n"
         f"• مجموع موجودی کاربران: <b>{_money(tot['s'])}</b> تومان\n"
         f"• درخواست در انتظار تایید: <b>{_fa(_pending_count())}</b>"
+        + coin_line
     )
 
 
@@ -387,6 +418,7 @@ def _admin_kb():
     kb.row(types.InlineKeyboardButton(f"🧾 در انتظار ({_fa(_pending_count())})", callback_data="wa:pend"),
            types.InlineKeyboardButton("📋 لیست کیف‌پول‌ها", callback_data="wa:list:0"))
     kb.add(types.InlineKeyboardButton("🔎 مدیریت موجودی یک کاربر", callback_data="wa:user"))
+    kb.add(types.InlineKeyboardButton("🪙 سکه و ارزش آن", callback_data="cx:admin"))
     kb.add(types.InlineKeyboardButton("⛔ غیرفعال کردن کیف پول" if enabled() else "✅ فعال کردن کیف پول",
                                       callback_data="wa:toggle"))
     return kb
@@ -419,7 +451,7 @@ def _find_user(q: str):
     q = _digits_en(normalize_text(q or "")).strip().lstrip("@")
     if not q:
         return None
-    if q.isdigit():
+    if q.isdecimal() and int(q) < 2 ** 63:
         uid = int(q)
         u = db_exec("SELECT * FROM users WHERE user_id=?", (uid,), fetchone=True)
         w = db_exec("SELECT * FROM wallets WHERE user_id=?", (uid,), fetchone=True)
@@ -436,15 +468,20 @@ def _find_user(q: str):
 
 
 def _user_admin_text(uid: int, name: str) -> str:
+    info = _coin_info(uid)
     return (f"👤 <b>{_esc(name)}</b>\n🆔 <code>{uid}</code>\n\n"
-            f"💵 موجودی کیف پول: <b>{_money(get_balance(uid))}</b> تومان")
+            f"💵 موجودی کیف پول: <b>{_money(get_balance(uid))}</b> تومان"
+            + (f"\n🪙 سکه: <b>{_money(info[0])}</b>" if info else ""))
 
 
 def _user_admin_kb(uid: int):
     kb = types.InlineKeyboardMarkup(row_width=2)
     kb.row(types.InlineKeyboardButton("➕ افزایش", callback_data=f"wa:add:{uid}"),
            types.InlineKeyboardButton("➖ کاهش", callback_data=f"wa:sub:{uid}"))
-    kb.add(types.InlineKeyboardButton("🧾 تراکنش‌ها", callback_data=f"wa:tx:{uid}"))
+    kb.add(types.InlineKeyboardButton("🧾 تراکنش‌های پول", callback_data=f"wa:tx:{uid}"))
+    if _coin_info(uid):
+        kb.row(types.InlineKeyboardButton("🪙 افزایش/کاهش سکه", callback_data=f"cx:adj:{uid}"),
+               types.InlineKeyboardButton("🧾 تاریخچه‌ی سکه", callback_data=f"cx:uhist:{uid}"))
     return kb
 
 
@@ -766,7 +803,9 @@ def register_wallet_handlers(bot_instance):
             act = call.data.split(":")[1]
             uid, chat_id = call.from_user.id, call.message.chat.id
             bot_instance.answer_callback_query(call.id)
-            if act == "add":
+            if act == "home":
+                _show_wallet(chat_id, uid)
+            elif act == "add":
                 _begin_topup(chat_id, uid)
             elif act == "tx":
                 bot_instance.send_message(chat_id, _tx_text(uid))
@@ -813,7 +852,10 @@ def register_wallet_handlers(bot_instance):
                 bot_instance.answer_callback_query(call.id, "⛔ فقط ادمین‌ها", show_alert=True); return
             parts = call.data.split(":")
             act = parts[1]
-            if act == "toggle":
+            if act == "home":
+                bot_instance.answer_callback_query(call.id)
+                bot_instance.send_message(chat_id, _admin_text(), reply_markup=_admin_kb())
+            elif act == "toggle":
                 bot_instance.answer_callback_query(call.id)
                 set_setting("wallet_enabled", "0" if enabled() else "1")
                 bot_instance.edit_message_text(_admin_text(), chat_id, call.message.message_id, reply_markup=_admin_kb())

@@ -11,6 +11,8 @@ from bot_core import (
     restore_from_group_pin,
     register_core_handlers,
     register_group_command_guard,
+    setup_admin_menu,
+    setup_default_menu,
     register_membership_handlers,
     db_exec,
     set_state,
@@ -54,10 +56,16 @@ quiz_mgr = QuizManager(
 )
 # محافظ دستورات گروه: باید قبل از ثبت بقیه‌ی هندلرها باشد تا اولویت داشته باشد
 register_group_command_guard(bot, quiz_mgr)
+# بعد از آپدیت: تا کاربر استارت نزند، فقط پیام «ربات آپدیت شده» (قبل از بقیه‌ی هندلرها)
+import update_gate
+from config import DB_PATH
+update_gate.install(bot, DB_PATH)
 register_membership_handlers(bot)
 
 # بخش «ساخت ربات من» (فقط در ربات اصلی؛ قبل از هندلرهای عمومی ثبت می‌شود تا اولویت داشته باشد)
 if not IS_CHILD_BOT:
+    import seller_verify
+    seller_verify.register_handlers(bot)
     bot_factory.register_factory_handlers(bot)
     # کیف پول کاربران (فقط ربات مادر)
     import wallet
@@ -68,6 +76,16 @@ if not IS_CHILD_BOT:
     # هدیه‌ها (فقط ربات مادر؛ بعد از کیف پول و مدال چون جایزه‌هایش به آن‌ها می‌رود)
     import gifts
     gifts.register_gift_handlers(bot)
+    # مرکز آزمون (مینی‌اپ تلگرام): API روی همان Flask، دکمه‌ی منو و اعلان نتیجه. قبل از هندلرهای عمومی ثبت می‌شود.
+    from exam_center import register_exam_center
+    register_exam_center(app, bot)
+    # فروشگاه‌ها از همین سرور مادر میزبانی می‌شوند؛ ربات‌های فرزند وب‌سرور عمومی ندارند.
+    from shop_bot.web import register_shop_web
+    register_shop_web(app)
+
+# یادآور پیامکی و تکلیف (ربات مادر و ربات‌های ساخته‌شده)
+import sms_reminder
+sms_reminder.register_handlers(bot)
 
 quiz_mgr.register_handlers()
 
@@ -93,6 +111,11 @@ def start_polling():
 # اجرای ربات و سرور Flask
 # =========================
 if __name__ == "__main__":
+    # خبر دادن خطاها به ادمین در پیوی
+    import admin_alert
+    from bot_core import ADMIN_IDS
+    admin_alert.install(bot, ADMIN_IDS)
+
     # ایجاد جداول دیتابیس (شامل جداول کوییز)
     init_db()
     if not IS_CHILD_BOT:
@@ -104,6 +127,14 @@ if __name__ == "__main__":
     # خواندن آخرین بک‌آپ پین‌شده‌ی گروه و ادغام با اطلاعات فعلی (قبل از شروع ترد‌ها)
     restore_from_group_pin()
 
+    # بانک سوال: فایل‌های پوشه‌ی data/ وارد می‌شوند (بعد از بازیابی، تا شناسه‌ی سوال‌ها با کارنامه‌ها یکی بماند)
+    if not IS_CHILD_BOT:
+        try:
+            from exam_center.autoload import load_question_files
+            load_question_files()
+        except Exception as e:
+            print(f"⚠️ واردکردن سوال‌های مرکز آزمون ناموفق: {e}")
+
     # رمزگذاری توکن‌ها (فقط اگر TOKEN_ENC_KEY تنظیم باشد). باید بعد از بازیابی از پین و قبل از بک‌آپ بعدی/اجرای فرزندها باشد
     if not IS_CHILD_BOT:
         try:
@@ -113,6 +144,14 @@ if __name__ == "__main__":
 
     # شروع ترد پس‌زمینه (یادآوری، بک‌آپ، محرومیت خودکار و ...)
     threading.Thread(target=reminder_worker, daemon=True).start()
+    sms_reminder.start_worker()
+
+    # منوی ☰: پیش‌فرض برای همه، نسخه‌ی کامل برای ادمین‌ها (منوی بقیه با اولین تعاملشان تنظیم می‌شود)
+    def _menus():
+        setup_default_menu(bot)
+        for a in ADMIN_IDS:
+            setup_admin_menu(bot, a)
+    threading.Thread(target=_menus, daemon=True).start()
 
     if IS_CHILD_BOT:
         # ربات ساخته‌شده: بدون وب‌سرور؛ polling در ترد اصلی
