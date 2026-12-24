@@ -14,7 +14,7 @@ import coins as coins_ledger
 import online_pay
 
 from . import config as cfg
-from . import site_access, site_export
+from . import errlog, site_access, site_export
 from .service import MARKED_TITLE, MISTAKES_TITLE, REPORT_REASONS
 
 INTERVAL = 20
@@ -119,7 +119,7 @@ def _effects(service, aid: int, d: dict, acked: bool) -> None:
     try:
         service.on_finished(a)
     except Exception as e:
-        print(f"[exam_center] site result effects failed for {aid}: {e!r}")
+        errlog.log("results", f"effects failed for {aid}: {e!r}")
 
 
 def save_report(service, d: dict) -> bool:
@@ -162,7 +162,7 @@ def sync_once(service, since: int = 0, send=None) -> set:
                     elif kind != "gone":
                         continue          # نوع ناشناخته: تأیید نمی‌شود
                 except (sqlite3.Error, KeyError, TypeError, ValueError) as e:
-                    print(f"[exam_center] site item {item.get('id')} not saved: {type(e).__name__}: {e}")
+                    errlog.log("results", f"item {item.get('id')} not saved: {type(e).__name__}: {e}")
                     continue
                 if not acked:
                     done.append(ack)
@@ -189,7 +189,7 @@ def sync_before_report(timeout: float = 15) -> None:
         try:
             _run(_service)
         except Exception as e:
-            print(f"[exam_center] sync before report: {e}")
+            errlog.log("pdf-sync", e)
 
     t = threading.Thread(target=work, daemon=True)
     t.start()
@@ -212,7 +212,7 @@ def _loop(service):
             delay = min(MAX_BACKOFF, delay * 2)
             if str(e) != last:
                 last = str(e)
-                print(f"[exam_center] site results: {e}")
+                errlog.log("results", e)
 
 
 _access_check = None

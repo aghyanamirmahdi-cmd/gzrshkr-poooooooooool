@@ -154,6 +154,13 @@ CREATE TABLE IF NOT EXISTS site_attempts (
     created_at  INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS exam_error_log (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at  INTEGER NOT NULL,
+    tag         TEXT NOT NULL,
+    message     TEXT NOT NULL
+);
+
 -- تنظیمات مدیریتی مرکز آزمون (بسته بودن، فصل‌های پنهان)
 CREATE TABLE IF NOT EXISTS exam_settings (
     key   TEXT PRIMARY KEY,

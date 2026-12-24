@@ -13,7 +13,7 @@ import time
 
 import online_pay
 
-from . import site_export
+from . import errlog, site_export
 
 LINK_TTL = 600
 INTERVAL = 15
@@ -83,7 +83,7 @@ def _loop(access_check):
             delay = min(MAX_BACKOFF, delay * 2)
             if str(e) != last:          # همان خطا هر بار در لاگ تکرار نشود
                 last = str(e)
-                print(f"[exam_center] access sync: {e}")
+                errlog.log("access", e)
 
 
 def send_link(bot, chat: int, uid: int, access_check) -> None:
@@ -100,7 +100,7 @@ def send_link(bot, chat: int, uid: int, access_check) -> None:
         if not push([uid], access_check):       # وضعیت باید قبل از لینک به سایت برسد
             raise site_export.ExportError("وضعیت کاربر ساخته نشد")
     except Exception as e:
-        print(f"[exam_center] login link for {uid} failed: {e}")
+        errlog.log("login", f"{uid}: {e}")
         bot.send_message(chat, "⚠️ سایت فعلاً در دسترس نیست؛ چند دقیقه دیگر دوباره بزن.")
         return
     kb = types.InlineKeyboardMarkup()
