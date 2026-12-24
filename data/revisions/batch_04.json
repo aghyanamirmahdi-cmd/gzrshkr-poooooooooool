@@ -1,0 +1,4602 @@
+[
+ {
+  "old_hash": "0487977a062e31ec009c6c6385a22ec3ffd0aa49",
+  "question": {
+   "id": "GPT-biochemistry-gap100-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 1,
+   "topic": "مبانی متابولیسم",
+   "difficulty": 3,
+   "question": "هپاتوسیتی پس از غذا از استیل‌کوآ و NADPH اسید چرب می‌سازد. این فرایند از نظر متابولیک چگونه توصیف می‌شود؟",
+   "options": [
+    "آنابولیک، احیایی و مصرف‌کننده‌ی ATP",
+    "کاتابولیک، اکسیدان و تولیدکننده‌ی ATP",
+    "کاتابولیک، احیایی و مصرف‌کننده‌ی ATP",
+    "آنابولیک، اکسیدان و تولیدکننده‌ی ATP"
+   ],
+   "correct_option": 1,
+   "explanation": "مسیرهای ساختنی انرژی و معمولاً توان احیایی NADPH مصرف می‌کنند.",
+   "tags": [
+    "مبانی متابولیسم"
+   ]
+  }
+ },
+ {
+  "old_hash": "5fef84018e286c360c7f192d948ddf9291ab9c78",
+  "question": {
+   "id": "HARP32-C01-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 1,
+   "topic": "مبانی",
+   "difficulty": 3,
+   "question": "در نوزادی با نقص یک آنزیم مسیر متابولیک، کدام الگوی بیوشیمیایی مورد انتظارتر است؟",
+   "options": [
+    "تجمع پیش‌ساز و کمبود محصول",
+    "کاهش هر دو بدون مسیر فرعی",
+    "تجمع محصول و کمبود پیش‌ساز",
+    "تجمع هر دو با سرعت یکسان"
+   ],
+   "correct_option": 1,
+   "explanation": "توقف یک مرحله، ماده‌ی پیش از سد را انباشته و محصول پس از آن را کم می‌کند.",
+   "tags": [
+    "مبانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "8cfa8ac2372863303fcc809882da4653fae17ed0",
+  "question": {
+   "id": "HARP32-C02-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 2,
+   "topic": "pH",
+   "difficulty": 3,
+   "question": "در خون سرخرگی pH برابر ۷٫۲۵، HCO3 برابر ۱۵ و PCO2 کاهش‌یافته است. تفسیر درست کدام است؟",
+   "options": [
+    "آلکالوز متابولیک با جبران تنفسی",
+    "اسیدوز متابولیک با جبران تنفسی",
+    "آلکالوز تنفسی با جبران کلیوی",
+    "اسیدوز تنفسی با جبران کلیوی"
+   ],
+   "correct_option": 2,
+   "explanation": "کاهش بی‌کربنات علت اولیه است و افت PCO2 پاسخ جبرانی است.",
+   "tags": [
+    "pH"
+   ]
+  }
+ },
+ {
+  "old_hash": "4cacac689b564b220ede74682dde0561fbac8e50",
+  "question": {
+   "id": "HARP32-C02-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 2,
+   "topic": "بافر",
+   "difficulty": 3,
+   "question": "چرا بافر بی‌کربنات با وجود pKa حدود ۶٫۱ در پلاسما بسیار مؤثر است؟",
+   "options": [
+    "دو جزء آن را ریه و کلیه تنظیم می‌کنند",
+    "مقدار pKa آن با pH خون برابر است",
+    "بدون آنزیم و بدون تغییر گاز عمل می‌کند",
+    "غلظت آن در پلاسما تقریباً ناچیز است"
+   ],
+   "correct_option": 1,
+   "explanation": "سامانه باز است و CO2 و HCO3 جداگانه تنظیم می‌شوند.",
+   "tags": [
+    "بافر"
+   ]
+  }
+ },
+ {
+  "old_hash": "49b7c85acb61e470c9261a41cb85ca0e326bd576",
+  "question": {
+   "id": "HARP32-C03-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 3,
+   "topic": "اسید آمینه",
+   "difficulty": 3,
+   "question": "کدام اسید آمینه فعالیت نوری ندارد و کوچکی زنجیره‌اش آن را در پیچ‌های فشرده‌ی کلاژن مناسب می‌کند؟",
+   "options": [
+    "آلانین",
+    "گلیسین",
+    "پرولین",
+    "سرین"
+   ],
+   "correct_option": 2,
+   "explanation": "زنجیره‌ی جانبی گلیسین یک هیدروژن است و کربن آلفای آن نامتقارن نیست.",
+   "tags": [
+    "اسید آمینه"
+   ]
+  }
+ },
+ {
+  "old_hash": "e365d0ced1d4c6bd1a1e738976a743e1dbfeade0",
+  "question": {
+   "id": "HARP32-C03-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 3,
+   "topic": "نقطه ایزوالکتریک",
+   "difficulty": 3,
+   "question": "پروتئینی با pI برابر ۵ در بافر با pH برابر ۸ الکتروفورز می‌شود. چه رخ می‌دهد؟",
+   "options": [
+    "بار منفی دارد و به سوی کاتد می‌رود",
+    "بار مثبت دارد و به سوی کاتد می‌رود",
+    "بار منفی دارد و به سوی آند می‌رود",
+    "بدون بار است و در مبدأ می‌ماند"
+   ],
+   "correct_option": 3,
+   "explanation": "در pH بالاتر از pI بار خالص منفی است و پروتئین به قطب مثبت می‌رود.",
+   "tags": [
+    "نقطه ایزوالکتریک"
+   ]
+  }
+ },
+ {
+  "old_hash": "28599b4822cca41ce3d995b4532c17d0b6adc941",
+  "question": {
+   "id": "GPT-biochemistry-gap99-008",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 4,
+   "topic": "تعیین توالی",
+   "difficulty": 3,
+   "question": "پپتید Ala-Lys-Gly-Phe-Arg-Val با تریپسین هضم می‌شود. چند قطعه و با کدام انتها پدید می‌آید؟",
+   "options": [
+    "سه قطعه؛ برش پس از Lys و Arg",
+    "دو قطعه؛ برش تنها پس از Phe",
+    "سه قطعه؛ برش پیش از Lys و Arg",
+    "چهار قطعه؛ برش پس از Lys و Phe و Arg"
+   ],
+   "correct_option": 1,
+   "explanation": "تریپسین در سمت کربوکسیلی لیزین و آرژینین می‌برد.",
+   "tags": [
+    "تعیین توالی"
+   ]
+  }
+ },
+ {
+  "old_hash": "8a19069444d57b48e8921619545656abe06214f3",
+  "question": {
+   "id": "HARP32-C04-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 4,
+   "topic": "توالی‌یابی",
+   "difficulty": 3,
+   "question": "چرا تخریب ادمن برای تعیین توالی مفیدتر از هیدرولیز کامل اسیدی است؟",
+   "options": [
+    "تنها پیوند دی‌سولفیدی را باز می‌کند",
+    "هر بار فقط ریشه‌ی آمینی را جدا می‌کند",
+    "هر بار ریشه‌ی کربوکسیلی را جدا می‌کند",
+    "هر بار همه‌ی پیوندها را یک‌جا می‌برد"
+   ],
+   "correct_option": 2,
+   "explanation": "باقی پپتید سالم می‌ماند و چرخه تکرار می‌شود.",
+   "tags": [
+    "توالی‌یابی"
+   ]
+  }
+ },
+ {
+  "old_hash": "731eff06705f2e59e6762c3b179de5b8e9e8c9a9",
+  "question": {
+   "id": "HARP32-C05-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 5,
+   "topic": "ساختار پروتئین",
+   "difficulty": 3,
+   "question": "چرا قرارگرفتن پرولین در میانه‌ی مارپیچ آلفا آن را ناپایدار می‌کند؟",
+   "options": [
+    "زنجیره‌ی آن بار مثبت قوی و بزرگی دارد",
+    "نیتروژن پیوندی آن هیدروژن برای پیوند ندارد",
+    "با سیستئین مجاور پیوند دی‌سولفید می‌سازد",
+    "کربن آلفای آن هیچ نامتقارنی ندارد"
+   ],
+   "correct_option": 2,
+   "explanation": "حلقه‌ی پرولین چرخش را محدود و پیوند هیدروژنی را مختل می‌کند.",
+   "tags": [
+    "ساختار پروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "32510a7549e468b2bfd22102e1a92124d73584b6",
+  "question": {
+   "id": "HARP32-C05-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 5,
+   "topic": "ساختار",
+   "difficulty": 3,
+   "question": "پروتئینی با اوره و مرکاپتواتانول دناتوره شده است. کدام سطح ساختاری باقی می‌ماند؟",
+   "options": [
+    "ساختار اول",
+    "ساختار سوم",
+    "ساختار چهارم",
+    "ساختار دوم"
+   ],
+   "correct_option": 1,
+   "explanation": "این عوامل پیوندهای پپتیدی را نمی‌شکنند.",
+   "tags": [
+    "ساختار"
+   ]
+  }
+ },
+ {
+  "old_hash": "4d0589d2f9be68fc10755d0387963fb402adf1e7",
+  "question": {
+   "id": "GPT-biochemistry-gap102-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 6,
+   "topic": "هموگلوبین",
+   "difficulty": 3,
+   "question": "2,3-BPG چرا میل هموگلوبین جنینی را کمتر از هموگلوبین بالغ کاهش می‌دهد؟",
+   "options": [
+    "هموگلوبین جنینی تنها در حالت T می‌ماند",
+    "زنجیره‌ی گاما بار مثبت کمتری در جایگاه دارد",
+    "مقدار BPG در خون مادر تقریباً صفر است",
+    "زنجیره‌ی گاما هیچ گروه هِم فعالی ندارد"
+   ],
+   "correct_option": 2,
+   "explanation": "در زنجیره‌ی گاما سرین جای هیستیدین را گرفته و اتصال BPG ضعیف‌تر است.",
+   "tags": [
+    "هموگلوبین"
+   ]
+  }
+ },
+ {
+  "old_hash": "bef27624889c82ef7c7f3b08d2e263523a0af7ff",
+  "question": {
+   "id": "GPT-biochemistry-gap104-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 6,
+   "topic": "هموگلوبین",
+   "difficulty": 3,
+   "question": "فردی به ارتفاع می‌رود و BPG گلبول قرمزش افزایش می‌یابد. نتیجه‌ی کارکردی آن کدام است؟",
+   "options": [
+    "P50 بالا و اشباع ریوی بسیار بیشتر",
+    "P50 ثابت و ظرفیت حمل اکسیژن دو برابر",
+    "P50 بالا و تحویل اکسیژن به بافت بیشتر",
+    "P50 پایین و تحویل اکسیژن به بافت کمتر"
+   ],
+   "correct_option": 3,
+   "explanation": "جابه‌جایی منحنی به راست، رهاسازی اکسیژن در بافت را آسان می‌کند.",
+   "tags": [
+    "هموگلوبین"
+   ]
+  }
+ },
+ {
+  "old_hash": "b6e35f102d93cacc49f114086181a0168fa8c145",
+  "question": {
+   "id": "HARP32-C06-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 6,
+   "topic": "هموگلوبین",
+   "difficulty": 3,
+   "question": "در عضله‌ی در حال ورزش، کدام مجموعه آزاد شدن اکسیژن از هموگلوبین را بیشتر می‌کند؟",
+   "options": [
+    "افت pH، کاهش CO2 و دما",
+    "افزایش pH، کاهش CO2 و دما",
+    "افت pH، افزایش CO2 و دما",
+    "افزایش pH، افزایش CO2 و کاهش دما"
+   ],
+   "correct_option": 3,
+   "explanation": "اثر بور و دما میل هموگلوبین به اکسیژن را کاهش می‌دهند.",
+   "tags": [
+    "هموگلوبین"
+   ]
+  }
+ },
+ {
+  "old_hash": "733f4043f1b66fc2209f1f9fae332f6b1994ed9c",
+  "question": {
+   "id": "HARP32-C06-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 6,
+   "topic": "میوگلوبین",
+   "difficulty": 3,
+   "question": "چرا میوگلوبین برای انتقال اکسیژن از ریه به بافت ناقل مناسبی نیست؟",
+   "options": [
+    "در فشار زیاد ریوی هرگز اشباع نمی‌شود",
+    "همکاری چهار زیرواحد آن بسیار زیاد است",
+    "اکسیژن را تنها به آهن فریک متصل می‌کند",
+    "در فشار کم بافتی هنوز بیشتر اشباع می‌ماند"
+   ],
+   "correct_option": 4,
+   "explanation": "منحنی هیپربولیک و P50 بسیار پایین مانع رهاسازی در بافت می‌شود.",
+   "tags": [
+    "میوگلوبین"
+   ]
+  }
+ },
+ {
+  "old_hash": "7f4dfc3a72475da4fadda16a1d587cce5c9cfc33",
+  "question": {
+   "id": "GPT-biochemistry-gap100-002",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 7,
+   "topic": "کوآنزیم",
+   "difficulty": 3,
+   "question": "بیماری با مصرف ایزونیازید فعالیت ALT و AST آزمایشگاهی‌اش کم می‌شود. کمبود کدام کوآنزیم محتمل است؟",
+   "options": [
+    "فلاوین آدنین دی‌نوکلئوتید",
+    "تیامین پیروفسفات",
+    "نیکوتین‌آمید دی‌نوکلئوتید",
+    "پیریدوکسال فسفات"
+   ],
+   "correct_option": 4,
+   "explanation": "ایزونیازید ویتامین B6 را غیرفعال می‌کند.",
+   "tags": [
+    "کوآنزیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "f943598193ef0797bb3f70629a08eadb24080e3c",
+  "question": {
+   "id": "HARP32-C07-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 7,
+   "topic": "آنزیم",
+   "difficulty": 3,
+   "question": "آنزیمی سرعت واکنشی را هزار برابر می‌کند. اثر آن بر واکنش برگشت و ثابت تعادل چیست؟",
+   "options": [
+    "برگشت و ثابت تعادل هر دو بدون تغییر",
+    "برگشت بدون تغییر، ثابت تعادل هزار برابر",
+    "برگشت هزار برابر کندتر، ثابت هزار برابر",
+    "برگشت هزار برابر، ثابت تعادل بدون تغییر"
+   ],
+   "correct_option": 4,
+   "explanation": "کاتالیزور هر دو جهت را به یک نسبت تند می‌کند.",
+   "tags": [
+    "آنزیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "1de207fe8607836f9e6afd8a1e22bc61143a8ad3",
+  "question": {
+   "id": "GPT-biochemistry-gap101-002",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 8,
+   "topic": "مهار انزیم",
+   "difficulty": 3,
+   "question": "در نمودار لاینویور-برک، با افزودن مهارکننده دو خط موازی به دست می‌آید. نوع مهار کدام است؟",
+   "options": [
+    "غیررقابتی خالص",
+    "رقابتی خالص",
+    "نارقابتی خالص",
+    "آلوستریک فعال‌کننده"
+   ],
+   "correct_option": 3,
+   "explanation": "کاهش متناسب Km و Vmax شیب را ثابت نگه می‌دارد.",
+   "tags": [
+    "مهار انزیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "30c5a86b3b38a110e6aa9874a43a4a1487a52342",
+  "question": {
+   "id": "HARP32-C08-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 8,
+   "topic": "سینتیک",
+   "difficulty": 3,
+   "question": "مهار آنزیمی با افزایش بسیار زیاد سوبسترا برطرف می‌شود. در لاینویور-برک چه دیده می‌شود؟",
+   "options": [
+    "خطوط روی محور افقی هم را قطع می‌کنند",
+    "خطوط روی محور عمودی هم را قطع می‌کنند",
+    "خطوط با هم کاملاً موازی باقی می‌مانند",
+    "خطوط در مبدأ مختصات هم را قطع می‌کنند"
+   ],
+   "correct_option": 2,
+   "explanation": "در مهار رقابتی Vmax ثابت و Km ظاهری بیشتر است.",
+   "tags": [
+    "سینتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "b060634b1409c49d675be80a481a70527be638dd",
+  "question": {
+   "id": "HARP32-C08-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 8,
+   "topic": "سینتیک",
+   "difficulty": 3,
+   "question": "اگر غلظت سوبسترا سه برابر Km باشد، سرعت آنزیم میکائیلیسی چه کسری از Vmax است؟",
+   "options": [
+    "نه‌دهم",
+    "سه‌چهارم",
+    "دو‌سوم",
+    "یک‌سوم"
+   ],
+   "correct_option": 2,
+   "explanation": "طبق رابطه، v برابر ۳Km تقسیم بر ۴Km از Vmax است.",
+   "tags": [
+    "سینتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "dcc9fe898f1ea341ca877840b684fe214e36efc2",
+  "question": {
+   "id": "GPT-biochemistry-gap104-002",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 9,
+   "topic": "تنظیم آنزیم",
+   "difficulty": 3,
+   "question": "ویژگی اصلی تنظیم آنزیم با فسفریلاسیون در مقایسه با تنظیم آلوستریک چیست؟",
+   "options": [
+    "پیوند کووالان می‌سازد و با فسفاتاز برمی‌گردد",
+    "فقط مقدار آنزیم را از راه رونویسی تغییر می‌دهد",
+    "زنجیره‌ی پپتیدی را می‌برد و برگشت‌ناپذیر است",
+    "پیوند غیرکووالان می‌سازد و خودبه‌خود برمی‌گردد"
+   ],
+   "correct_option": 1,
+   "explanation": "کیناز فسفات را اضافه و فسفاتاز آن را برمی‌دارد.",
+   "tags": [
+    "تنظیم آنزیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "264737ab682f2de4d6363f18b0b45fe3b78d59a1",
+  "question": {
+   "id": "HARP32-C09-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 9,
+   "topic": "تنظیم",
+   "difficulty": 3,
+   "question": "کدام تغییر تنظیمی آنزیم با آنزیم دیگری قابل برگشت نیست؟",
+   "options": [
+    "فسفریلاسیون ریشه‌ی سرین",
+    "ADP-ریبوزیلاسیون آرژینین",
+    "برش پروتئولیتیک زیموژن",
+    "استیلاسیون ریشه‌ی لیزین"
+   ],
+   "correct_option": 3,
+   "explanation": "پیوند پپتیدی بریده‌شده در سلول دوباره بسته نمی‌شود.",
+   "tags": [
+    "تنظیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "55b3b6a02b10b1922fc7351b5d742edd13f63cc3",
+  "question": {
+   "id": "HARP32-C09-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 9,
+   "topic": "تنظیم",
+   "difficulty": 3,
+   "question": "در مسیر A→B→C→D که B به شاخه‌ی دیگر هم می‌رود و B→C برگشت‌ناپذیر است، D منطقی‌تر است کدام را مهار کند؟",
+   "options": [
+    "تبدیل C به D",
+    "تبدیل B به C",
+    "مصرف نهایی D",
+    "تبدیل A به B"
+   ],
+   "correct_option": 2,
+   "explanation": "مهار نخستین مرحله‌ی متعهدکننده‌ی شاخه، شاخه‌ی دیگر را حفظ می‌کند.",
+   "tags": [
+    "تنظیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "c865bf1fc1ca9445e72aeed3b75de4dcbeaecdac",
+  "question": {
+   "id": "GPT-biochemistry-gap99-009",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 10,
+   "topic": "فلزات واسطه",
+   "difficulty": 3,
+   "question": "کمبود کبالامین علاوه بر متیل‌مالونیک اسید، کدام متابولیت را بالا می‌برد؟",
+   "options": [
+    "هموسیستئین",
+    "سوکسینیل‌کوآ",
+    "متیونین",
+    "تتراهیدروفولات"
+   ],
+   "correct_option": 1,
+   "explanation": "متیونین سنتاز وابسته به B12 هموسیستئین را به متیونین تبدیل می‌کند.",
+   "tags": [
+    "فلزات واسطه"
+   ]
+  }
+ },
+ {
+  "old_hash": "4e828b65aa4b323e9f25112b7bfd229044a7eb4d",
+  "question": {
+   "id": "HARP32-C10-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 10,
+   "topic": "فلزات",
+   "difficulty": 3,
+   "question": "نقص SOD1 سیتوزولی با کمبود کدام فلزها بیشتر توضیح داده می‌شود؟",
+   "options": [
+    "آهن و روی",
+    "مس و روی",
+    "منگنز و آهن",
+    "سلنیوم و مس"
+   ],
+   "correct_option": 2,
+   "explanation": "نوع سیتوزولی مس و روی دارد و نوع میتوکندریایی منگنز.",
+   "tags": [
+    "فلزات"
+   ]
+  }
+ },
+ {
+  "old_hash": "052d7d273c3da6a0be73cab6dcd79556d7d88413",
+  "question": {
+   "id": "HARP32-C11-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 11,
+   "topic": "بیوانرژتیک",
+   "difficulty": 3,
+   "question": "چرا ATP می‌تواند گروه فسفات را به گلوکز بدهد ولی از فسفوانول‌پیرووات فسفات می‌گیرد؟",
+   "options": [
+    "توان انتقال فسفات آن از همه‌ی ترکیبات بیشتر است",
+    "توان انتقال فسفات آن میان این دو ترکیب است",
+    "هیدرولیز آن تغییر انرژی آزاد مثبت دارد",
+    "پیوندهای آن در واکنش خودبه‌خود انرژی می‌سازند"
+   ],
+   "correct_option": 2,
+   "explanation": "جایگاه میانی ATP آن را ناقل انرژی مناسب می‌کند.",
+   "tags": [
+    "بیوانرژتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "f1aba8a431ffdefd0cbba967a6231fdd0bc99e5d",
+  "question": {
+   "id": "HARP32-C11-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 11,
+   "topic": "بیوانرژتیک",
+   "difficulty": 3,
+   "question": "واکنشی ΔG استاندارد مثبت دارد اما در سلول پیش می‌رود. توضیح درست کدام است؟",
+   "options": [
+    "نسبت محصول به سوبسترا بسیار بالا نگه داشته می‌شود",
+    "دمای سلول ثابت تعادل را بی‌اثر می‌کند",
+    "نسبت محصول به سوبسترا بسیار پایین نگه داشته می‌شود",
+    "آنزیم علامت ΔG استاندارد را منفی می‌کند"
+   ],
+   "correct_option": 3,
+   "explanation": "ΔG واقعی به غلظت‌ها وابسته است و مصرف محصول آن را منفی می‌کند.",
+   "tags": [
+    "بیوانرژتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "d7e4c1743d5f5566e7447eee44eefb53726e5030",
+  "question": {
+   "id": "GPT-biochemistry-gap100-003",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 12,
+   "topic": "اکسیداز",
+   "difficulty": 3,
+   "question": "کدام آنزیم H2O2 را بدون نیاز به گلوتاتیون تجزیه می‌کند و در پراکسی‌زوم فراوان است؟",
+   "options": [
+    "کاتالاز",
+    "میلوپراکسیداز",
+    "سوپراکسید دیسموتاز",
+    "گلوتاتیون پراکسیداز"
+   ],
+   "correct_option": 1,
+   "explanation": "کاتالاز دو مولکول پراکسید را به آب و اکسیژن تبدیل می‌کند.",
+   "tags": [
+    "اکسیداز"
+   ]
+  }
+ },
+ {
+  "old_hash": "1b92a05f8f368e989cb3336a7cfc516d3029c86d",
+  "question": {
+   "id": "HARP32-C12-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 12,
+   "topic": "اکسیداسیون",
+   "difficulty": 3,
+   "question": "در هیدروکسیلاسیون دارو با سیتوکروم P450، دو اتم O2 چه سرنوشتی دارند؟",
+   "options": [
+    "هر دو در مولکول آب",
+    "هر دو در ساختار دارو",
+    "یکی در دارو و دیگری در CO2",
+    "یکی در دارو و دیگری در آب"
+   ],
+   "correct_option": 4,
+   "explanation": "مونواکسیژناز با الکترون NADPH یک اتم اکسیژن را وارد سوبسترا می‌کند.",
+   "tags": [
+    "اکسیداسیون"
+   ]
+  }
+ },
+ {
+  "old_hash": "3c5314e504d845380726c309325de383fbab21a4",
+  "question": {
+   "id": "GPT-biochemistry-gap101-004",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 13,
+   "topic": "جداکننده",
+   "difficulty": 3,
+   "question": "مصرف دی‌نیتروفنل چرا دمای بدن را بالا می‌برد؟",
+   "options": [
+    "ATP سنتاز با سرعت بیشتری ATP می‌سازد",
+    "انتقال الکترون در کمپلکس چهار قطع می‌شود",
+    "انرژی گرادیان پروتون به گرما تبدیل می‌شود",
+    "گرادیان پروتون دو برابر و اکسیداسیون متوقف می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "پروتون بدون عبور از ATP سنتاز به ماتریکس برمی‌گردد.",
+   "tags": [
+    "جداکننده"
+   ]
+  }
+ },
+ {
+  "old_hash": "f1f2e90510bc53a47ac2d80a161baa09faa01f3e",
+  "question": {
+   "id": "GPT-biochemistry-gap104-003",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 13,
+   "topic": "زنجیره تنفسی",
+   "difficulty": 3,
+   "question": "در حضور مهارکننده‌ی کمپلکس چهار، وضعیت ناقل‌های زنجیره‌ی پیش از آن چگونه است؟",
+   "options": [
+    "نیمی اکسید و نیمی احیا",
+    "از غشا جدا و حذف می‌شوند",
+    "احیاشده باقی می‌مانند",
+    "اکسیدشده باقی می‌مانند"
+   ],
+   "correct_option": 3,
+   "explanation": "الکترون‌ها راه خروج به اکسیژن ندارند و پشت سد جمع می‌شوند.",
+   "tags": [
+    "زنجیره تنفسی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b51897ef3ca674399697c2a7061a98189622de27",
+  "question": {
+   "id": "HARP32-C13-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 13,
+   "topic": "زنجیره تنفسی",
+   "difficulty": 3,
+   "question": "بیمار مسموم با سیانید را با نیتریت درمان می‌کنند. منطق این درمان چیست؟",
+   "options": [
+    "جداسازی تنفس از فسفریلاسیون",
+    "ساخت مت‌هموگلوبین برای جذب سیانید",
+    "احیای آهن کمپلکس سوم زنجیره",
+    "ساخت کربوکسی‌هموگلوبین برای دفع سیانید"
+   ],
+   "correct_option": 2,
+   "explanation": "آهن فریک مت‌هموگلوبین سیانید را از سیتوکروم اکسیداز دور می‌کند.",
+   "tags": [
+    "زنجیره تنفسی"
+   ]
+  }
+ },
+ {
+  "old_hash": "394c13f98242d907be0246c8ea7c24543fa7b429",
+  "question": {
+   "id": "HARP32-C13-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 13,
+   "topic": "فسفریلاسیون",
+   "difficulty": 3,
+   "question": "الیگومایسین تنفس میتوکندری را کم کرده است. افزودن دی‌نیتروفنل چه می‌کند؟",
+   "options": [
+    "ساخت ATP برمی‌گردد ولی اکسیژن مصرف نمی‌شود",
+    "مصرف اکسیژن برمی‌گردد ولی ATP ساخته نمی‌شود",
+    "هیچ‌کدام از دو فرایند تغییری نمی‌کنند",
+    "مصرف اکسیژن و ساخت ATP هر دو برمی‌گردند"
+   ],
+   "correct_option": 2,
+   "explanation": "جداکننده فشار گرادیان را برمی‌دارد ولی ATP سنتاز همچنان مسدود است.",
+   "tags": [
+    "فسفریلاسیون"
+   ]
+  }
+ },
+ {
+  "old_hash": "71a97dc40d054f8570495cb2c3308882bbd078a9",
+  "question": {
+   "id": "GPT-biochemistry-gap100-004",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 14,
+   "topic": "سیری و گرسنگی",
+   "difficulty": 3,
+   "question": "پس از غذای پرکربوهیدرات، کدام تغییر هماهنگ در کبد رخ می‌دهد؟",
+   "options": [
+    "مهار استیل‌کوآ کربوکسیلاز با فسفریلاسیون",
+    "افزایش کارنیتین پالمیتوئیل یک با کاهش مالونیل",
+    "فعال شدن گلیکوژن سنتاز با دفسفریلاسیون",
+    "فعال شدن گلیکوژن فسفریلاز با فسفریلاسیون"
+   ],
+   "correct_option": 3,
+   "explanation": "انسولین فسفاتازها را فعال می‌کند.",
+   "tags": [
+    "سیری و گرسنگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "773e8e5879168dc6c3f29afb847cf7111dbdb4be",
+  "question": {
+   "id": "HARP32-C14-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 14,
+   "topic": "سوخت",
+   "difficulty": 3,
+   "question": "چرا در هفته‌ی سوم گرسنگی، تجزیه‌ی پروتئین عضله کاهش می‌یابد؟",
+   "options": [
+    "مغز بیشتر کتون مصرف و کمتر گلوکز می‌خواهد",
+    "مغز به مصرف مستقیم اسید چرب روی می‌آورد",
+    "کبد کتون می‌سوزاند و گلوکز نمی‌سازد",
+    "عضله گلوکز آزاد وارد خون می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "کاهش نیاز مغز به گلوکز، نیاز به اسیدآمینه‌ی گلوکوژن را کم می‌کند.",
+   "tags": [
+    "سوخت"
+   ]
+  }
+ },
+ {
+  "old_hash": "5230bc599457af310f20d40b93d7bb90c3244a72",
+  "question": {
+   "id": "GPT-biochemistry-gap100-005",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 15,
+   "topic": "پلی‌ساکاریدها",
+   "difficulty": 3,
+   "question": "چرا ذخیره‌ی گلوکز به شکل گلیکوژن پرشاخه برای بسیج سریع مناسب است؟",
+   "options": [
+    "انتهاهای احیاکننده‌ی زیادی دارد",
+    "پیوندهای بتا ۱ و ۴ فراوان دارد",
+    "فشار اسمزی را بسیار بالا می‌برد",
+    "انتهاهای غیراحیاکننده‌ی زیادی دارد"
+   ],
+   "correct_option": 4,
+   "explanation": "آنزیم‌ها هم‌زمان روی انتهاهای متعدد کار می‌کنند.",
+   "tags": [
+    "پلی‌ساکاریدها"
+   ]
+  }
+ },
+ {
+  "old_hash": "52fecd4d7ca377949a42358cc420d3e894f7c419",
+  "question": {
+   "id": "HARP32-C15-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 15,
+   "topic": "قندها",
+   "difficulty": 3,
+   "question": "شیرخواری پس از شیر خوردن اسهال و نفخ دارد و مدفوعش اسیدی است. کدام پیوند هضم نمی‌شود؟",
+   "options": [
+    "بتا ۱ و ۴ میان گالاکتوز و گلوکز",
+    "آلفا ۱ و ۲ میان گلوکز و فروکتوز",
+    "آلفا ۱ و ۴ میان دو مولکول گلوکز",
+    "آلفا ۱ و ۶ میان دو مولکول گلوکز"
+   ],
+   "correct_option": 1,
+   "explanation": "کمبود لاکتاز لاکتوز را برای تخمیر باکتریایی باقی می‌گذارد.",
+   "tags": [
+    "قندها"
+   ]
+  }
+ },
+ {
+  "old_hash": "c0c6b4759dd2c065f8231ad6a731cac4c6bd8475",
+  "question": {
+   "id": "GPT-biochemistry-gap101-007",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 16,
+   "topic": "چرخه کربس",
+   "difficulty": 3,
+   "question": "مالونات کدام آنزیم را رقابتی مهار می‌کند و در نتیجه چه ماده‌ای انباشته می‌شود؟",
+   "options": [
+    "آکونیتاز؛ سیترات",
+    "مالات دهیدروژناز؛ مالات",
+    "فوماراز؛ فومارات",
+    "سوکسینات دهیدروژناز؛ سوکسینات"
+   ],
+   "correct_option": 4,
+   "explanation": "مالونات مشابه سوکسینات است.",
+   "tags": [
+    "چرخه کربس"
+   ]
+  }
+ },
+ {
+  "old_hash": "8294708c01e318ca34a022e632e3c44933f0f57e",
+  "question": {
+   "id": "GPT-biochemistry-gap104-007",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 16,
+   "topic": "چرخه سیتریک",
+   "difficulty": 3,
+   "question": "فردی با فلوئورواستات مسموم شده است. کدام متابولیت بیشتر انباشته می‌شود؟",
+   "options": [
+    "اگزالواستات",
+    "ایزوسیترات",
+    "سیترات",
+    "سوکسینات"
+   ],
+   "correct_option": 3,
+   "explanation": "فلوروسیترات آکونیتاز را مهار می‌کند.",
+   "tags": [
+    "چرخه سیتریک"
+   ]
+  }
+ },
+ {
+  "old_hash": "3d18d198e5ae618073a44b38143282f9ad035f3f",
+  "question": {
+   "id": "HARP32-C16-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 16,
+   "topic": "چرخه کربس",
+   "difficulty": 3,
+   "question": "از اکسیداسیون یک مولکول استیل‌کوآ در چرخه‌ی کربس، تقریباً چند ATP معادل حاصل می‌شود؟",
+   "options": [
+    "ده",
+    "هفت و نیم",
+    "دوازده و نیم",
+    "سی‌ودو"
+   ],
+   "correct_option": 1,
+   "explanation": "سه NADH، یک FADH2 و یک GTP حدود ده ATP می‌دهند.",
+   "tags": [
+    "چرخه کربس"
+   ]
+  }
+ },
+ {
+  "old_hash": "e5900d3e392a91f7460ee0d5a4f48694eb10dc71",
+  "question": {
+   "id": "HARP32-C16-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 16,
+   "topic": "چرخه کربس",
+   "difficulty": 3,
+   "question": "چرا چرخه‌ی کربس در نبود اکسیژن متوقف می‌شود، با اینکه اکسیژن مصرف نمی‌کند؟",
+   "options": [
+    "آنزیم‌های آن از ماتریکس خارج می‌شوند",
+    "استیل‌کوآ مستقیماً با اکسیژن ترکیب می‌شود",
+    "اگزالواستات به اکسیژن پیوند می‌خورد",
+    "NAD و FAD اکسیدشده بازسازی نمی‌شوند"
+   ],
+   "correct_option": 4,
+   "explanation": "بازسازی کوآنزیم‌ها به زنجیره‌ی انتقال الکترون وابسته است.",
+   "tags": [
+    "چرخه کربس"
+   ]
+  }
+ },
+ {
+  "old_hash": "1af41769feafca0587500dbb0d7e0db8bf998743",
+  "question": {
+   "id": "GPT-biochemistry-gap101-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 17,
+   "topic": "آرسنات",
+   "difficulty": 3,
+   "question": "در گلبول قرمز مسموم با آرسنات، گلیکولیز ادامه دارد. بازده خالص ATP هر گلوکز چه می‌شود؟",
+   "options": [
+    "چهار",
+    "صفر",
+    "یک",
+    "دو"
+   ],
+   "correct_option": 2,
+   "explanation": "دور زدن فسفوگلیسرات کیناز دو ATP را حذف می‌کند.",
+   "tags": [
+    "آرسنات"
+   ]
+  }
+ },
+ {
+  "old_hash": "9afa41b9fe0a82851ae71ab714d62f945c5de388",
+  "question": {
+   "id": "GPT-biochemistry-gap104-004",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 17,
+   "topic": "گلیکولیز",
+   "difficulty": 3,
+   "question": "گلوکاگون در کبد چگونه گلیکولیز را از راه فروکتوز ۲ و ۶ بیس‌فسفات کاهش می‌دهد؟",
+   "options": [
+    "با فعال کردن PFK-1 و مصرف این ماده",
+    "با مهار مستقیم هگزوکیناز و کاهش این ماده",
+    "با فسفریله کردن PFK-2 و کاهش این ماده",
+    "با دفسفریله کردن PFK-2 و افزایش این ماده"
+   ],
+   "correct_option": 3,
+   "explanation": "PKA بخش کینازی را خاموش و بخش فسفاتازی را روشن می‌کند.",
+   "tags": [
+    "گلیکولیز"
+   ]
+  }
+ },
+ {
+  "old_hash": "d357abfd16a706d404cce49da60420eba7f8016b",
+  "question": {
+   "id": "HARP32-C17-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 17,
+   "topic": "گلیکولیز",
+   "difficulty": 3,
+   "question": "کدام ترکیب اثر، PFK-1 کبدی را بیشتر فعال می‌کند؟",
+   "options": [
+    "افزایش AMP و فروکتوز ۲ و ۶ بیس‌فسفات",
+    "کاهش AMP و افزایش سیترات سیتوزولی",
+    "افزایش ATP و سیترات سیتوزولی",
+    "افزایش ATP و کاهش فروکتوز بیس‌فسفات"
+   ],
+   "correct_option": 1,
+   "explanation": "AMP و F2,6BP فعال‌کننده و ATP و سیترات مهارکننده‌اند.",
+   "tags": [
+    "گلیکولیز"
+   ]
+  }
+ },
+ {
+  "old_hash": "fbc47655b1670bf479529e52d3f2195ff30c7851",
+  "question": {
+   "id": "HARP32-C17-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 17,
+   "topic": "گلیکولیز",
+   "difficulty": 3,
+   "question": "در عضله‌ی بی‌اکسیژن، تبدیل پیرووات به لاکتات برای ادامه‌ی گلیکولیز چرا لازم است؟",
+   "options": [
+    "ATP اضافی در همین واکنش تولید می‌کند",
+    "NADH را برای زنجیره‌ی تنفسی می‌سازد",
+    "پیرووات را به گلیکوژن عضله برمی‌گرداند",
+    "NAD مثبت را برای گلیسرآلدئید دهیدروژناز برمی‌گرداند"
+   ],
+   "correct_option": 4,
+   "explanation": "لاکتات دهیدروژناز NADH را اکسید می‌کند.",
+   "tags": [
+    "گلیکولیز"
+   ]
+  }
+ },
+ {
+  "old_hash": "0773b53e31878c3d725f11d458a577ca4fe730f5",
+  "question": {
+   "id": "GPT-biochemistry-gap102-002",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 18,
+   "topic": "گلیکوژن",
+   "difficulty": 3,
+   "question": "تزریق گلوکاگون قند خون را بالا می‌برد اما گلیکوژن عضله ثابت می‌ماند. چرا؟",
+   "options": [
+    "عضله گیرنده‌ی آدرنرژیک ندارد",
+    "عضله گلیکوژن فسفریلاز ندارد",
+    "عضله گیرنده‌ی گلوکاگون ندارد",
+    "عضله هگزوکیناز فعال ندارد"
+   ],
+   "correct_option": 3,
+   "explanation": "گلوکاگون عمدتاً بر کبد اثر می‌کند.",
+   "tags": [
+    "گلیکوژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "b620667dbbb4fe09a9b7aff6b80f315af0720f2d",
+  "question": {
+   "id": "HARP32-C18-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 18,
+   "topic": "گلیکوژن",
+   "difficulty": 3,
+   "question": "کودکی با هیپوگلیسمی، لاکتات بالا، اوریک اسید بالا و کبد بزرگ کدام کمبود را دارد؟",
+   "options": [
+    "آنزیم شاخه‌شکن کبدی",
+    "گلوکز ۶ فسفاتاز",
+    "آلفاگلوکوزیداز لیزوزومی",
+    "میوفسفریلاز عضله"
+   ],
+   "correct_option": 2,
+   "explanation": "بیماری فون ژیرکه خروج گلوکز کبد را می‌بندد.",
+   "tags": [
+    "گلیکوژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "efe40b02dba1944890257a125da919f512a9c508",
+  "question": {
+   "id": "HARP32-C18-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 18,
+   "topic": "گلیکوژن",
+   "difficulty": 3,
+   "question": "فرآورده‌ی اصلی اثر گلیکوژن فسفریلاز و مزیت انرژی آن در عضله چیست؟",
+   "options": [
+    "گلوکز ۶ فسفات با مصرف دو ATP",
+    "UDP گلوکز بدون مصرف ATP",
+    "گلوکز آزاد با مصرف یک ATP",
+    "گلوکز ۱ فسفات بدون مصرف ATP"
+   ],
+   "correct_option": 4,
+   "explanation": "فسفرولیز با فسفات معدنی، قند فسفریله می‌دهد.",
+   "tags": [
+    "گلیکوژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "d11511ec65c7ebaead56b63667e371d37ef65a8e",
+  "question": {
+   "id": "GPT-biochemistry-gap101-010",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 19,
+   "topic": "گلوکونئوژنز",
+   "difficulty": 3,
+   "question": "چرا اسیدهای چرب زوج‌کربن در انسان منبع خالص گلوکز نیستند؟",
+   "options": [
+    "استیل‌کوآ هرگز وارد میتوکندری کبد نمی‌شود",
+    "واکنش پیرووات کربوکسیلاز برگشت‌ناپذیر است",
+    "چرخه‌ی کربس در کبد انسان وجود ندارد",
+    "واکنش پیرووات دهیدروژناز برگشت‌ناپذیر است"
+   ],
+   "correct_option": 4,
+   "explanation": "استیل‌کوآ نمی‌تواند به پیرووات برگردد و دو کربن در چرخه به CO2 از دست می‌رود.",
+   "tags": [
+    "گلوکونئوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "e615361ff6c5468b32ada3e5fe5d36e624e797e9",
+  "question": {
+   "id": "GPT-biochemistry-gap104-005",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 19,
+   "topic": "گلوکونئوژنز",
+   "difficulty": 3,
+   "question": "مصرف زیاد سفیده‌ی تخم‌مرغ خام کدام واکنش گلوکونئوژنز را مختل می‌کند؟",
+   "options": [
+    "پیرووات به اگزالواستات",
+    "اگزالواستات به فسفوانول‌پیرووات",
+    "فروکتوز بیس‌فسفات به فروکتوز ۶ فسفات",
+    "گلوکز ۶ فسفات به گلوکز"
+   ],
+   "correct_option": 1,
+   "explanation": "آویدین بیوتین، کوآنزیم پیرووات کربوکسیلاز، را می‌بندد.",
+   "tags": [
+    "گلوکونئوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "22aa194bf16d3fcc7d5fa86c6383cbbc3bba108d",
+  "question": {
+   "id": "HARP32-C19-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 19,
+   "topic": "گلوکونئوژنز",
+   "difficulty": 3,
+   "question": "در گرسنگی، استیل‌کوآ حاصل از بتااکسیداسیون چگونه پیرووات را به سوی گلوکز می‌برد؟",
+   "options": [
+    "هر دو آنزیم را به یک اندازه فعال می‌کند",
+    "کربوکسیلاز را مهار و دهیدروژناز را فعال می‌کند",
+    "کربوکسیلاز را فعال و دهیدروژناز را مهار می‌کند",
+    "خود مستقیماً به گلوکز تبدیل می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "این تنظیم پیرووات را برای ساخت اگزالواستات حفظ می‌کند.",
+   "tags": [
+    "گلوکونئوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "e8d3fae418d1a84c70bbfb1883661b2ea3392612",
+  "question": {
+   "id": "HARP32-C19-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 19,
+   "topic": "قند خون",
+   "difficulty": 3,
+   "question": "کدام اثر انسولین بدون ورود GLUT4 به غشا رخ می‌دهد؟",
+   "options": [
+    "انتقال وزیکول GLUT4 در عضله",
+    "افزایش برداشت گلوکز عضله",
+    "افزایش برداشت گلوکز بافت چربی",
+    "افزایش گلیکوژن‌سازی در کبد"
+   ],
+   "correct_option": 4,
+   "explanation": "کبد از GLUT2 استفاده می‌کند و انسولین آنزیم‌های آن را تنظیم می‌کند.",
+   "tags": [
+    "قند خون"
+   ]
+  }
+ },
+ {
+  "old_hash": "1b1c8df7860d93c2cdaecd0caefbe1f3dbd23364",
+  "question": {
+   "id": "GPT-biochemistry-gap102-003",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 20,
+   "topic": "پنتوز فسفات",
+   "difficulty": 3,
+   "question": "چرا مصرف NADPH در تنش اکسیداتیو، شاخه‌ی اکسیداتیو پنتوز فسفات را تند می‌کند؟",
+   "options": [
+    "NADH آنزیم G6PD را فسفریله می‌کند",
+    "مهار G6PD با NADPH برداشته می‌شود",
+    "ریبوز ۵ فسفات مستقیم G6PD را فعال می‌کند",
+    "انسولین بی‌درنگ مقدار G6PD را دو برابر می‌کند"
+   ],
+   "correct_option": 2,
+   "explanation": "NADPH مهارکننده‌ی محصولی G6PD است.",
+   "tags": [
+    "پنتوز فسفات"
+   ]
+  }
+ },
+ {
+  "old_hash": "f0f8d1ac50e698e85a0504bcc677fecbded62d8e",
+  "question": {
+   "id": "GPT-biochemistry-gap104-009",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 20,
+   "topic": "پنتوز فسفات",
+   "difficulty": 3,
+   "question": "سلولی به NADPH بسیار بیش از ریبوز نیاز دارد. سرنوشت ریبولوز ۵ فسفات چیست؟",
+   "options": [
+    "تبدیل مستقیم به استیل‌کوآ",
+    "تبدیل کامل به نوکلئوتیدها",
+    "دفع از سلول به صورت قند آزاد",
+    "بازگشت به واسطه‌های گلیکولیز"
+   ],
+   "correct_option": 4,
+   "explanation": "ترانس‌کتولاز و ترانس‌آلدولاز قندها را بازیافت می‌کنند.",
+   "tags": [
+    "پنتوز فسفات"
+   ]
+  }
+ },
+ {
+  "old_hash": "e8a4a2bc863d856de0b24cc802b723871eaf2876",
+  "question": {
+   "id": "HARP32-C20-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 20,
+   "topic": "پنتوز فسفات",
+   "difficulty": 3,
+   "question": "NADPH در گلبول قرمز مستقیماً برای احیای کدام ماده به کار می‌رود؟",
+   "options": [
+    "پیرووات سیتوزولی",
+    "گلوتاتیون اکسیدشده",
+    "هیدروژن پراکسید",
+    "هموگلوبین اکسیژن‌دار"
+   ],
+   "correct_option": 2,
+   "explanation": "گلوتاتیون ردوکتاز GSSG را به GSH برمی‌گرداند.",
+   "tags": [
+    "پنتوز فسفات"
+   ]
+  }
+ },
+ {
+  "old_hash": "9ca3acd0bfebd3ff1bc4a022b7ac6f9d2e45ceb7",
+  "question": {
+   "id": "HARP32-C20-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 20,
+   "topic": "اکسیداتیو",
+   "difficulty": 3,
+   "question": "مردی پس از مصرف پریماکین زردی و اجسام هاینز دارد. سازوکار کدام است؟",
+   "options": [
+    "کمبود GSH و رسوب اکسیدشده‌ی هموگلوبین",
+    "کمبود BPG و افزایش میل به اکسیژن",
+    "کمبود ATP و تورم پمپ‌های سدیمی",
+    "کمبود هِم و کوچک شدن گلبول‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "کمبود G6PD توان احیای گلوتاتیون را کم می‌کند.",
+   "tags": [
+    "اکسیداتیو"
+   ]
+  }
+ },
+ {
+  "old_hash": "1582f4c64f09154fac0a93f842f7de0281a3c206",
+  "question": {
+   "id": "GPT-biochemistry-gap100-006",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 21,
+   "topic": "فسفولیپید",
+   "difficulty": 3,
+   "question": "نوزاد نارس دچار زجر تنفسی است. نقش ماده‌ی کم‌شده‌ی سورفاکتانت چیست؟",
+   "options": [
+    "افزایش کشش سطحی در پایان بازدم",
+    "تجزیه‌ی موکوس در مجاری بزرگ",
+    "افزایش انتشار CO2 با حمل فعال",
+    "کاهش کشش سطحی در پایان بازدم"
+   ],
+   "correct_option": 4,
+   "explanation": "دی‌پالمیتویل فسفاتیدیل کولین مانع روی هم خوابیدن آلوئول می‌شود.",
+   "tags": [
+    "فسفولیپید"
+   ]
+  }
+ },
+ {
+  "old_hash": "a557fc26c6650cfc301092f3193420262729bac2",
+  "question": {
+   "id": "HARP32-C21-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 21,
+   "topic": "لیپید",
+   "difficulty": 3,
+   "question": "چرا انسان اسید لینولئیک را نمی‌سازد؟",
+   "options": [
+    "توان ساخت استئارات را ندارد",
+    "آنزیم طویل‌کننده‌ی زنجیره ندارد",
+    "دسچوراز فراتر از کربن ۹ ندارد",
+    "دسچوراز در کربن ۹ ندارد"
+   ],
+   "correct_option": 3,
+   "explanation": "انسان نمی‌تواند پیوند دوگانه در امگا ۶ ایجاد کند.",
+   "tags": [
+    "لیپید"
+   ]
+  }
+ },
+ {
+  "old_hash": "1e5e4fd43217cc6d427d55d833631d30ec5df1e3",
+  "question": {
+   "id": "GPT-biochemistry-gap101-006",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 22,
+   "topic": "مالونیل کوآ",
+   "difficulty": 3,
+   "question": "در حالت سیری، چرا اسید چرب تازه‌ساخته‌شده فوراً اکسید نمی‌شود؟",
+   "options": [
+    "مالونیل‌کوآ ورود آن به میتوکندری را می‌بندد",
+    "استیل‌کوآ کربوکسیلاز در سیری خاموش است",
+    "کارنیتین در کبد پس از غذا ناپدید می‌شود",
+    "مالونیل‌کوآ بتااکسیداسیون را در سیتوزول می‌برد"
+   ],
+   "correct_option": 1,
+   "explanation": "مالونیل‌کوآ CPT-I را مهار می‌کند.",
+   "tags": [
+    "مالونیل کوآ"
+   ]
+  }
+ },
+ {
+  "old_hash": "67ab33a67ce5412551642b6ef2e46125dbd569b2",
+  "question": {
+   "id": "GPT-biochemistry-gap101-008",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 22,
+   "topic": "مصرف کتون",
+   "difficulty": 3,
+   "question": "کدام واکنش در سلول قلب فعال است ولی در کبد تقریباً انجام نمی‌شود؟",
+   "options": [
+    "احیای استواستات به بتاهیدروکسی‌بوتیرات",
+    "شکستن HMG-کوآ به استواستات",
+    "ساخت HMG-کوآ از استواستیل‌کوآ",
+    "انتقال کوآ از سوکسینیل‌کوآ به استواستات"
+   ],
+   "correct_option": 4,
+   "explanation": "تیوفوراز برای مصرف کتون لازم است.",
+   "tags": [
+    "مصرف کتون"
+   ]
+  }
+ },
+ {
+  "old_hash": "c3509283724102ded05298f7a492d028e243180a",
+  "question": {
+   "id": "GPT-biochemistry-gap104-006",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 22,
+   "topic": "اکسیداسیون چرب",
+   "difficulty": 3,
+   "question": "کودکی پس از ناشتایی هیپوگلیسمی کم‌کتون و ضعف عضلانی دارد و کارنیتین پلاسما کم است. نقص اصلی چیست؟",
+   "options": [
+    "انتقال آسیل کوتاه از ماتریکس",
+    "ورود پیرووات به میتوکندری",
+    "انتقال آسیل بلند به ماتریکس",
+    "ساخت مالونیل‌کوآ در سیتوزول"
+   ],
+   "correct_option": 3,
+   "explanation": "بدون کارنیتین، اسیدهای چرب بلند اکسید نمی‌شوند.",
+   "tags": [
+    "اکسیداسیون چرب"
+   ]
+  }
+ },
+ {
+  "old_hash": "ef178f831740b2fd7d1bd9319051e733270e0e41",
+  "question": {
+   "id": "HARP32-C22-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 22,
+   "topic": "اسید چرب",
+   "difficulty": 3,
+   "question": "کدام اسید چرب بدون وابستگی عمده به شاتل کارنیتین وارد میتوکندری می‌شود؟",
+   "options": [
+    "اسید اولئیک",
+    "اسید استئاریک",
+    "اسید پالمیتیک",
+    "اسید اکتانوئیک"
+   ],
+   "correct_option": 4,
+   "explanation": "اسیدهای چرب زنجیره‌متوسط مستقیماً وارد می‌شوند.",
+   "tags": [
+    "اسید چرب"
+   ]
+  }
+ },
+ {
+  "old_hash": "9ce627159a72febd455b8305f47203f717e2401d",
+  "question": {
+   "id": "HARP32-C22-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 22,
+   "topic": "کتون",
+   "difficulty": 3,
+   "question": "آنزیم تنظیمی ساخت اجسام کتونی و محل آن کدام است؟",
+   "options": [
+    "HMG-کوآ سنتاز سیتوزولی",
+    "HMG-کوآ ردوکتاز شبکه‌ای",
+    "HMG-کوآ سنتاز میتوکندریایی",
+    "تیوفوراز میتوکندریایی"
+   ],
+   "correct_option": 3,
+   "explanation": "ایزوزیم میتوکندریایی کبد کتون می‌سازد.",
+   "tags": [
+    "کتون"
+   ]
+  }
+ },
+ {
+  "old_hash": "8231e7a0098f7c75987a9c43edef2d259b2dbe01",
+  "question": {
+   "id": "GPT-biochemistry-gap102-004",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 23,
+   "topic": "ایکوزانوئید",
+   "difficulty": 3,
+   "question": "چرا اثر ضدپلاکتی یک دوز کم آسپیرین چند روز می‌ماند؟",
+   "options": [
+    "آسپیرین روزها در پلاسما باقی می‌ماند",
+    "پلاکت بی‌هسته آنزیم تازه نمی‌سازد",
+    "کبد ساخت ترومبوکسان را خاموش می‌کند",
+    "پلاکت آنزیم تازه را بسیار کند تجزیه می‌کند"
+   ],
+   "correct_option": 2,
+   "explanation": "استیلاسیون برگشت‌ناپذیر تا عمر پلاکت باقی است.",
+   "tags": [
+    "ایکوزانوئید"
+   ]
+  }
+ },
+ {
+  "old_hash": "af3f62ad27bdd75de978fad3b4d5bcbe83beba52",
+  "question": {
+   "id": "HARP32-C23-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 23,
+   "topic": "سنتز چربی",
+   "difficulty": 3,
+   "question": "کدام وضعیت استیل‌کوآ کربوکسیلاز را بیشتر فعال می‌کند؟",
+   "options": [
+    "پالمیتوئیل‌کوآ بالا و سیترات پایین",
+    "سیترات پایین و فسفریلاسیون",
+    "پالمیتوئیل‌کوآ بالا و فسفریلاسیون",
+    "سیترات بالا و دفسفریلاسیون"
+   ],
+   "correct_option": 4,
+   "explanation": "سیترات پلیمر شدن را و انسولین دفسفریلاسیون را پیش می‌برد.",
+   "tags": [
+    "سنتز چربی"
+   ]
+  }
+ },
+ {
+  "old_hash": "570c5479a16f2ec95065c5c1736dd8211a375bf0",
+  "question": {
+   "id": "HARP32-C23-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 23,
+   "topic": "ایکوزانوئید",
+   "difficulty": 3,
+   "question": "کورتیکواستروئیدها ساخت همه‌ی ایکوزانوئیدها را کاهش می‌دهند. مرحله‌ی مهم اثر کدام است؟",
+   "options": [
+    "تبدیل آراشیدونات به پروستاگلاندین تنها",
+    "تبدیل پروستاگلاندین به ترومبوکسان",
+    "تبدیل لینولئات به اولئات",
+    "آزاد شدن آراشیدونات از فسفولیپید"
+   ],
+   "correct_option": 4,
+   "explanation": "مهار غیرمستقیم فسفولیپاز A2 هر دو مسیر را محدود می‌کند.",
+   "tags": [
+    "ایکوزانوئید"
+   ]
+  }
+ },
+ {
+  "old_hash": "93707f6128f3e0bc98594085ab3f2027d0a04e7f",
+  "question": {
+   "id": "GPT-biochemistry-gap100-007",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 24,
+   "topic": "اسفنگولیپید",
+   "difficulty": 3,
+   "question": "بیماری با طحال بزرگ، درد استخوان و ماکروفاژهای چروک‌خورده، کدام آنزیم را کم دارد؟",
+   "options": [
+    "اسفنگومیلیناز",
+    "آلفاگالاکتوزیداز A",
+    "هگزوزآمینیداز A",
+    "بتاگلوکوسربروزیداز"
+   ],
+   "correct_option": 4,
+   "explanation": "بیماری گوشه گلوکوسربروزید را انباشته می‌کند.",
+   "tags": [
+    "اسفنگولیپید"
+   ]
+  }
+ },
+ {
+  "old_hash": "1c91759f5afc78e7115693b414222be0ee1a5fd6",
+  "question": {
+   "id": "HARP32-C24-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 24,
+   "topic": "اسفنگولیپید",
+   "difficulty": 3,
+   "question": "شیرخواری پسرفت عصبی و لکه‌ی قرمز آلبالویی دارد ولی کبد و طحال طبیعی است. چه چیزی انباشته شده؟",
+   "options": [
+    "گلوکوسربروزید",
+    "اسفنگومیلین",
+    "گلوبوتری‌آسیل سرامید",
+    "گانگلیوزید GM2"
+   ],
+   "correct_option": 4,
+   "explanation": "تی‌ساکس بدون بزرگی احشا است و با نیمن‌پیک فرق می‌کند.",
+   "tags": [
+    "اسفنگولیپید"
+   ]
+  }
+ },
+ {
+  "old_hash": "85e44780d8b26936e37077ff39ebea1e462d981d",
+  "question": {
+   "id": "GPT-biochemistry-gap100-008",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 25,
+   "topic": "لیپوپروتئین",
+   "difficulty": 3,
+   "question": "تری‌گلیسرید ناشتای بسیار بالا با شیلومیکرون‌های مانده، با نقص کدام جفت سازگار است؟",
+   "options": [
+    "گیرنده‌ی LDL یا آپو B-100",
+    "لیپاز کبدی یا آپو A-I",
+    "لیپوپروتئین لیپاز یا آپو C-II",
+    "LCAT یا آپو A-II"
+   ],
+   "correct_option": 3,
+   "explanation": "بدون این دو، تری‌گلیسرید شیلومیکرون هیدرولیز نمی‌شود.",
+   "tags": [
+    "لیپوپروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "577085293690a49fc255b3315a6bb7e5923af78d",
+  "question": {
+   "id": "HARP32-C25-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 25,
+   "topic": "لیپوپروتئین",
+   "difficulty": 3,
+   "question": "شیلومیکرون تازه از روده، آپو C-II و آپو E را از کدام ذره می‌گیرد؟",
+   "options": [
+    "HDL",
+    "IDL",
+    "LDL",
+    "VLDL تازه"
+   ],
+   "correct_option": 1,
+   "explanation": "HDL مخزن این آپوپروتئین‌ها است.",
+   "tags": [
+    "لیپوپروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "52fe68aa72891433cfdf1e80961628f226697f88",
+  "question": {
+   "id": "GPT-biochemistry-gap102-005",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 26,
+   "topic": "کلسترول",
+   "difficulty": 3,
+   "question": "استاتین سبب افزایش گیرنده‌ی LDL می‌شود. واسطه‌ی سلولی این پاسخ کدام است؟",
+   "options": [
+    "افزایش تجزیه‌ی گیرنده با PCSK9",
+    "فعال شدن ACAT با افت کلسترول",
+    "فعال شدن SREBP-2 با افت کلسترول",
+    "مهار SREBP-2 با افت کلسترول"
+   ],
+   "correct_option": 3,
+   "explanation": "کاهش کلسترول سلولی SREBP-2 را به هسته می‌فرستد.",
+   "tags": [
+    "کلسترول"
+   ]
+  }
+ },
+ {
+  "old_hash": "df060640f65ac401fa29404dda367f52ed002047",
+  "question": {
+   "id": "HARP32-C26-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 26,
+   "topic": "کلسترول",
+   "difficulty": 3,
+   "question": "کدام تغییر HMG-CoA ردوکتاز را کم‌فعال می‌کند؟",
+   "options": [
+    "دفسفریلاسیون با انسولین",
+    "کاهش کلسترول درون سلول",
+    "فسفریلاسیون با AMPK",
+    "افزایش تیروکسین خون"
+   ],
+   "correct_option": 3,
+   "explanation": "AMPK مسیرهای مصرف انرژی را خاموش می‌کند.",
+   "tags": [
+    "کلسترول"
+   ]
+  }
+ },
+ {
+  "old_hash": "430470df1ab9c3d281c13fd0edfba0475a833e41",
+  "question": {
+   "id": "HARP32-C26-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 26,
+   "topic": "کلسترول",
+   "difficulty": 3,
+   "question": "کلستیرامین که اسید صفراوی را در روده می‌بندد، چگونه LDL را کم می‌کند؟",
+   "options": [
+    "کبد کلسترول کمتری به اسید صفراوی تبدیل می‌کند",
+    "جذب دوباره‌ی صفرا در ایلئوم بیشتر می‌شود",
+    "ساخت آپو B در روده متوقف می‌شود",
+    "کبد کلسترول بیشتری به اسید صفراوی تبدیل می‌کند"
+   ],
+   "correct_option": 4,
+   "explanation": "برداشتن مهار ۷-آلفا هیدروکسیلاز برداشت LDL را بالا می‌برد.",
+   "tags": [
+    "کلسترول"
+   ]
+  }
+ },
+ {
+  "old_hash": "b1b87691d59c6472974df3effe9768f1392e5675",
+  "question": {
+   "id": "GPT-biochemistry-gap103-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 27,
+   "topic": "سنتز اسید آمینه",
+   "difficulty": 3,
+   "question": "کودک مبتلا به فنیل‌کتونوری رنگ پوست و موی روشن دارد. علت اصلی چیست؟",
+   "options": [
+    "افزایش ملانین و دفع آن در ادرار",
+    "کمبود تیروزین و مهار تیروزیناز",
+    "کمبود تریپتوفان و کاهش سروتونین",
+    "افزایش تیروزین و فعال شدن تیروزیناز"
+   ],
+   "correct_option": 2,
+   "explanation": "فنیل‌آلانین بالا تیروزیناز را رقابتی مهار می‌کند.",
+   "tags": [
+    "سنتز اسید آمینه"
+   ]
+  }
+ },
+ {
+  "old_hash": "a6337884ef7679c3a63fd547c8f66c805d0f162f",
+  "question": {
+   "id": "HARP32-C27-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 27,
+   "topic": "اسید آمینه",
+   "difficulty": 3,
+   "question": "فنیل‌کتونوری با وجود فنیل‌آلانین هیدروکسیلاز سالم. کمبود کدام کوفاکتور محتمل است؟",
+   "options": [
+    "تتراهیدروبیوپترین",
+    "بیوتین",
+    "پیریدوکسال فسفات",
+    "تتراهیدروفولات"
+   ],
+   "correct_option": 1,
+   "explanation": "بازسازی BH4 برای هیدروکسیلاز لازم است.",
+   "tags": [
+    "اسید آمینه"
+   ]
+  }
+ },
+ {
+  "old_hash": "6569c92ebbcb11a4df002e8f40f7fbfa5c49d50c",
+  "question": {
+   "id": "GPT-biochemistry-gap101-005",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 28,
+   "topic": "چرخه اوره",
+   "difficulty": 3,
+   "question": "نقص N-استیل گلوتامات سنتاز کدام تابلوی آزمایشگاهی را می‌دهد؟",
+   "options": [
+    "آمونیاک کم و اوره‌ی خون بسیار زیاد",
+    "آمونیاک طبیعی و سیترولین بسیار زیاد",
+    "آمونیاک بالا و اوروتیک اسید بسیار زیاد",
+    "آمونیاک بالا و اوروتیک اسید طبیعی یا کم"
+   ],
+   "correct_option": 4,
+   "explanation": "CPS-I فعال نمی‌شود و کارباموئیل فسفات اضافی ساخته نمی‌شود.",
+   "tags": [
+    "چرخه اوره"
+   ]
+  }
+ },
+ {
+  "old_hash": "98b855a7203418790581c1a831317f44b76add96",
+  "question": {
+   "id": "HARP32-C28-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 28,
+   "topic": "نیتروژن",
+   "difficulty": 3,
+   "question": "دو اتم نیتروژن اوره مستقیماً از کدام منابع می‌آیند؟",
+   "options": [
+    "گلوتامات و اورنیتین",
+    "آسپارتات و آرژینین آزاد",
+    "آمونیاک آزاد و گلوتامین",
+    "آمونیاک آزاد و آسپارتات"
+   ],
+   "correct_option": 4,
+   "explanation": "یکی از NH4 و دیگری از آسپارتات وارد می‌شود.",
+   "tags": [
+    "نیتروژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "cd0afd420314f27a25cb10502a3ab1633c6d721b",
+  "question": {
+   "id": "HARP32-C28-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 28,
+   "topic": "چرخه اوره",
+   "difficulty": 3,
+   "question": "نوزادی هیپرآمونمی و اوروتیک اسیدوری دارد و سیترولین کم است. کدام آنزیم ناقص است؟",
+   "options": [
+    "آرژینینوسوکسینات سنتاز",
+    "آرژیناز کبدی",
+    "کارباموئیل فسفات سنتاز یک",
+    "اورنیتین ترانس‌کارباموئیلاز"
+   ],
+   "correct_option": 4,
+   "explanation": "کارباموئیل فسفات اضافی به ساخت پیریمیدین می‌رود.",
+   "tags": [
+    "چرخه اوره"
+   ]
+  }
+ },
+ {
+  "old_hash": "e354387761778f949c00d4fc3a2843d848b6fcac",
+  "question": {
+   "id": "GPT-biochemistry-gap100-009",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 29,
+   "topic": "کاتابولیسم اسیدآمینه",
+   "difficulty": 3,
+   "question": "ادرار بیماری در هوا تیره می‌شود و مفاصلش درگیر است. چه ماده‌ای انباشته شده؟",
+   "options": [
+    "فنیل‌پیروویک اسید",
+    "هموجنتیسیک اسید",
+    "هموسیستئین",
+    "متیل‌مالونیک اسید"
+   ],
+   "correct_option": 2,
+   "explanation": "در آلکاپتونوری هموجنتیسات اکسید و پلیمر می‌شود.",
+   "tags": [
+    "کاتابولیسم اسیدآمینه"
+   ]
+  }
+ },
+ {
+  "old_hash": "fffe1fa7ab4f889c0bf4cff26189acb07e84ca69",
+  "question": {
+   "id": "GPT-biochemistry-gap101-003",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 29,
+   "topic": "کتوژنیک",
+   "difficulty": 3,
+   "question": "کدام جفت اسیدآمینه فقط کتوژنیک‌اند؟",
+   "options": [
+    "لیزین و تریپتوفان",
+    "تیروزین و فنیل‌آلانین",
+    "لوسین و لیزین",
+    "لوسین و ایزولوسین"
+   ],
+   "correct_option": 3,
+   "explanation": "کربن این دو گلوکز خالص نمی‌سازد.",
+   "tags": [
+    "کتوژنیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "9fc4db0b8b8404b14ec424dd08530e8885ad74f6",
+  "question": {
+   "id": "HARP32-C29-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 29,
+   "topic": "خطای متابولیک",
+   "difficulty": 3,
+   "question": "نوزادی در غربالگری فنیل‌آلانین بالا دارد. کدام نسبت معمول فنیل‌کتونوری کلاسیک است؟",
+   "options": [
+    "هر دو اسیدآمینه پایین‌تر از طبیعی",
+    "فنیل‌آلانین بالا و تیروزین پایین",
+    "فنیل‌آلانین پایین و تیروزین بالا",
+    "فنیل‌آلانین بالا و تیروزین بسیار بالا"
+   ],
+   "correct_option": 2,
+   "explanation": "مسیر تبدیل فنیل‌آلانین به تیروزین بسته است.",
+   "tags": [
+    "خطای متابولیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "6bda8973ab8b2d99533b07ecfd0e04407e887427",
+  "question": {
+   "id": "GPT-biochemistry-gap100-010",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 30,
+   "topic": "مشتقات اسیدآمینه",
+   "difficulty": 3,
+   "question": "همراه با نیتریک اکسید، نیتریک اکسید سنتاز از آرژینین چه می‌سازد؟",
+   "options": [
+    "کراتین",
+    "اوره",
+    "اورنیتین",
+    "سیترولین"
+   ],
+   "correct_option": 4,
+   "explanation": "گروه گوانیدینی اکسید می‌شود و سیترولین باقی می‌ماند.",
+   "tags": [
+    "مشتقات اسیدآمینه"
+   ]
+  }
+ },
+ {
+  "old_hash": "9329127fea1c8f959ea8866b0ed4de4c4916ab78",
+  "question": {
+   "id": "HARP32-C30-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 30,
+   "topic": "مشتقات",
+   "difficulty": 3,
+   "question": "تومور کارسینوئید بزرگ می‌تواند پلاگر بدهد. چرا؟",
+   "options": [
+    "گلوتامات زیادی به گابا می‌رود",
+    "تیروزین زیادی به دوپامین می‌رود",
+    "تریپتوفان زیادی به سروتونین می‌رود",
+    "هیستیدین زیادی به هیستامین می‌رود"
+   ],
+   "correct_option": 3,
+   "explanation": "تریپتوفان کمتری برای ساخت نیاسین می‌ماند.",
+   "tags": [
+    "مشتقات"
+   ]
+  }
+ },
+ {
+  "old_hash": "93da0e6c4af86aedc12c0eaf13ec3d4f555c5a1f",
+  "question": {
+   "id": "GPT-biochemistry-gap102-006",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 31,
+   "topic": "زردی",
+   "difficulty": 3,
+   "question": "زردی با بیلی‌روبین غیرمستقیم بالا و ادرار بدون بیلی‌روبین است. چرا در ادرار نیست؟",
+   "options": [
+    "محلول در آب است و بازجذب کامل می‌شود",
+    "در مثانه به اوروبیلین تبدیل می‌شود",
+    "به آلبومین متصل است و فیلتر نمی‌شود",
+    "در کلیه بی‌درنگ مزدوج می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "شکل غیرمزدوج نامحلول و متصل به آلبومین است.",
+   "tags": [
+    "زردی"
+   ]
+  }
+ },
+ {
+  "old_hash": "7e5d8922e64543d15bbb2394183134808433127a",
+  "question": {
+   "id": "GPT-biochemistry-gap104-008",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 31,
+   "topic": "رنگدانه صفراوی",
+   "difficulty": 3,
+   "question": "در نوزاد زرد، دارویی بیلی‌روبین را از آلبومین جدا می‌کند. خطر اصلی چیست؟",
+   "options": [
+    "کم‌خونی فقر آهن",
+    "کرنیکتروس",
+    "نارسایی کلیه",
+    "سنگ صفراوی"
+   ],
+   "correct_option": 2,
+   "explanation": "بیلی‌روبین آزاد لیپوفیل از سد خونی مغزی می‌گذرد.",
+   "tags": [
+    "رنگدانه صفراوی"
+   ]
+  }
+ },
+ {
+  "old_hash": "92be1c2cc6ca76e9e49d1574e83f66b379eb5363",
+  "question": {
+   "id": "HARP32-C31-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 31,
+   "topic": "هِم",
+   "difficulty": 3,
+   "question": "کدام محصولات از عمل هِم اکسیژناز بر هِم آزاد می‌شوند؟",
+   "options": [
+    "بیلی‌وردین، CO و آهن",
+    "بیلی‌روبین، CO2 و آهن",
+    "بیلی‌وردین، CO2 و مس",
+    "اوروبیلین، CO و آهن"
+   ],
+   "correct_option": 1,
+   "explanation": "بیلی‌وردین سپس به بیلی‌روبین احیا می‌شود.",
+   "tags": [
+    "هِم"
+   ]
+  }
+ },
+ {
+  "old_hash": "fba5df4169f6fad401b7d0173e564a85fcc45885",
+  "question": {
+   "id": "HARP32-C31-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 31,
+   "topic": "پورفیرین",
+   "difficulty": 3,
+   "question": "داروی القاکننده‌ی P450 در فرد مبتلا به پورفیری حاد متناوب حمله می‌دهد. چرا؟",
+   "options": [
+    "فروکلاتاز با دارو برگشت‌ناپذیر مهار می‌شود",
+    "مصرف هِم مهار ALA سنتاز را برمی‌دارد",
+    "هِم اکسیژناز کبد به‌کلی خاموش می‌شود",
+    "افزایش هِم ALA سنتاز را تحریک می‌کند"
+   ],
+   "correct_option": 2,
+   "explanation": "افت هِم آزاد، ALA سنتاز و انباشت PBG را بیشتر می‌کند.",
+   "tags": [
+    "پورفیرین"
+   ]
+  }
+ },
+ {
+  "old_hash": "5cd8a7c89b73001ea548c10bb87586036970f9b4",
+  "question": {
+   "id": "GPT-biochemistry-gap99-010",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 32,
+   "topic": "نوکلئوتیدها",
+   "difficulty": 3,
+   "question": "توکسین وبا cAMP سلول روده را بالا نگه می‌دارد. سازوکار مستقیم کدام است؟",
+   "options": [
+    "از کار انداختن GTPase پروتئین Gs",
+    "از کار انداختن GTPase پروتئین Gi",
+    "فعال کردن فسفودی‌استراز سلولی",
+    "مهار مستقیم آدنیلیل سیکلاز"
+   ],
+   "correct_option": 1,
+   "explanation": "ADP ریبوزیلاسیون Gs آن را روشن نگه می‌دارد.",
+   "tags": [
+    "نوکلئوتیدها"
+   ]
+  }
+ },
+ {
+  "old_hash": "246b3a23f2f2a01860ef6550d83c9de9b40f66bb",
+  "question": {
+   "id": "HARP32-C32-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 32,
+   "topic": "نوکلئوتید",
+   "difficulty": 3,
+   "question": "دآمیناسیون خودبه‌خودی سیتوزین در DNA قابل تشخیص است. چرا تیمین به‌جای اوراسیل مزیت دارد؟",
+   "options": [
+    "تیمین هرگز دچار آسیب نمی‌شود",
+    "اوراسیل با گوانین پیوند قوی‌تری دارد",
+    "تیمین سه پیوند هیدروژنی می‌سازد",
+    "اوراسیل پدیدآمده بیگانه شناخته می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "حذف اوراسیل توسط گلیکوزیلاز ممکن است.",
+   "tags": [
+    "نوکلئوتید"
+   ]
+  }
+ },
+ {
+  "old_hash": "1e0bb76ed6a5798754aa286c7454a5b6fda894c4",
+  "question": {
+   "id": "GPT-biochemistry-gap101-009",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 33,
+   "topic": "دارو",
+   "difficulty": 3,
+   "question": "هیدروکسی‌اوره در کم‌خونی داسی‌شکل چه اثر بالینی مفیدی دارد؟",
+   "options": [
+    "کاهش هموگلوبین F",
+    "افزایش هموگلوبین A2 تنها",
+    "افزایش هموگلوبین S",
+    "افزایش هموگلوبین F"
+   ],
+   "correct_option": 4,
+   "explanation": "HbF پلیمر شدن HbS را کم می‌کند.",
+   "tags": [
+    "دارو"
+   ]
+  }
+ },
+ {
+  "old_hash": "045f8fea6d3d44742eb9925f4eb2ef89b64b430f",
+  "question": {
+   "id": "HARP32-C33-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 33,
+   "topic": "پورین",
+   "difficulty": 3,
+   "question": "چرا با آلوپورینول باید دوز مرکاپتوپورین را کم کرد؟",
+   "options": [
+    "جذب روده‌ای آن کاملاً متوقف می‌شود",
+    "فعال شدن آن با HGPRT مهار می‌شود",
+    "دفع کلیوی آن به‌شدت افزایش می‌یابد",
+    "تجزیه‌ی آن با گزانتین اکسیداز مهار می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "داروی فعال بیشتر می‌ماند و سمیت مغز استخوان می‌دهد.",
+   "tags": [
+    "پورین"
+   ]
+  }
+ },
+ {
+  "old_hash": "c62ff2cc6489b860d08771172745b1548da6c83d",
+  "question": {
+   "id": "GPT-biochemistry-gap103-002",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 34,
+   "topic": "ساختار DNA",
+   "difficulty": 3,
+   "question": "دو DNA هم‌طول را داریم: اولی ۳۰ درصد آدنین و دومی ۱۸ درصد آدنین دارد. کدام Tm بالاتری دارد؟",
+   "options": [
+    "اولی، چون GC آن ۶۰ درصد است",
+    "دومی، چون GC آن ۶۴ درصد است",
+    "دومی، چون AT آن ۶۴ درصد است",
+    "هر دو برابر، چون طول یکسان دارند"
+   ],
+   "correct_option": 2,
+   "explanation": "درصد GC برابر ۱۰۰ منهای دو برابر آدنین است.",
+   "tags": [
+    "ساختار DNA"
+   ]
+  }
+ },
+ {
+  "old_hash": "246f47f6501be94a5caa0ef46bbbc0ec320eed1a",
+  "question": {
+   "id": "HARP32-C34-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 34,
+   "topic": "DNA",
+   "difficulty": 3,
+   "question": "DNA دو رشته‌ای ۲۲ درصد گوانین دارد. درصد تیمین آن چقدر است؟",
+   "options": [
+    "۲۸ درصد",
+    "۴۴ درصد",
+    "۲۲ درصد",
+    "۵۶ درصد"
+   ],
+   "correct_option": 1,
+   "explanation": "G و C هر یک ۲۲ درصد و باقی میان A و T نصف می‌شود.",
+   "tags": [
+    "DNA"
+   ]
+  }
+ },
+ {
+  "old_hash": "9ce525b815296e99da02b3238f135ef444c6550a",
+  "question": {
+   "id": "GPT-biochemistry-gap102-008",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 35,
+   "topic": "ترمیم DNA",
+   "difficulty": 3,
+   "question": "کودکی با حساسیت شدید به نور، کدام ضایعه‌ی DNA را ترمیم نمی‌کند؟",
+   "options": [
+    "باز اوراسیل منفرد",
+    "دایمر پیریمیدین",
+    "شکست دو رشته‌ای",
+    "جفت ناجور پس از همانندسازی"
+   ],
+   "correct_option": 2,
+   "explanation": "UV دایمر حجیم می‌سازد که با برش نوکلئوتید حذف می‌شود.",
+   "tags": [
+    "ترمیم DNA"
+   ]
+  }
+ },
+ {
+  "old_hash": "bb53da810c6512c8a7704367a63f04563b7f121d",
+  "question": {
+   "id": "HARP32-C35-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 35,
+   "topic": "همانندسازی",
+   "difficulty": 3,
+   "question": "مهار توپوایزومراز II باکتری در حین همانندسازی چه مشکلی می‌سازد؟",
+   "options": [
+    "ابرپیچش مثبت جلوی چنگال جمع می‌شود",
+    "دو رشته جلوی چنگال باز نمی‌مانند",
+    "پرایمر RNA هیچ‌گاه ساخته نمی‌شود",
+    "قطعات اوکازاکی از هم جدا نمی‌شوند"
+   ],
+   "correct_option": 1,
+   "explanation": "ژیراز تنش ناشی از هلیکاز را برطرف می‌کند.",
+   "tags": [
+    "همانندسازی"
+   ]
+  }
+ },
+ {
+  "old_hash": "d3f149da04dbbdbe3a807f8aaa9448c883e5e2af",
+  "question": {
+   "id": "HARP32-C35-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 35,
+   "topic": "ترمیم",
+   "difficulty": 3,
+   "question": "سرطان کولون ارثی غیرپولیپی با ناپایداری ریزماهواره، ناشی از نقص کدام ترمیم است؟",
+   "options": [
+    "اتصال انتهای غیرهمولوگ",
+    "برش نوکلئوتید",
+    "ترمیم عدم تطابق",
+    "برش باز"
+   ],
+   "correct_option": 3,
+   "explanation": "سندرم لینچ جهش ژن‌های MMR است.",
+   "tags": [
+    "ترمیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "9652e83fbb4993106c15026c99bd1ab7286aaa28",
+  "question": {
+   "id": "HARP32-C36-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 36,
+   "topic": "رونویسی",
+   "difficulty": 3,
+   "question": "آلفا-آمانیتین قارچ سمی کدام فرایند را بیش از همه مختل می‌کند؟",
+   "options": [
+    "ساخت پیش‌ساز mRNA",
+    "همانندسازی DNA هسته",
+    "ساخت tRNA سلولی",
+    "ساخت rRNA بزرگ"
+   ],
+   "correct_option": 1,
+   "explanation": "RNA پلیمراز II بسیار حساس است.",
+   "tags": [
+    "رونویسی"
+   ]
+  }
+ },
+ {
+  "old_hash": "d1ecba30ec66dd8c662ae945483b8af4ccdb7846",
+  "question": {
+   "id": "HARP32-C36-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 36,
+   "topic": "RNA",
+   "difficulty": 3,
+   "question": "کدون و آنتی‌کدون با قاعده‌ی لرزشی جفت می‌شوند. این انعطاف کجاست؟",
+   "options": [
+    "باز سوم کدون",
+    "باز دوم کدون",
+    "باز اول کدون",
+    "هر سه باز کدون"
+   ],
+   "correct_option": 1,
+   "explanation": "جفت‌شدن سست در جایگاه سوم یک tRNA را به چند کدون می‌رساند.",
+   "tags": [
+    "RNA"
+   ]
+  }
+ },
+ {
+  "old_hash": "46bf2d3194426f06858994e5395baa1da0378739",
+  "question": {
+   "id": "GPT-biochemistry-gap102-007",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 37,
+   "topic": "ترجمه",
+   "difficulty": 3,
+   "question": "کدام تغییر تک‌بازی کدون تریپتوفان UGG، جهش بی‌معنی می‌سازد؟",
+   "options": [
+    "تبدیل UGG به CGG",
+    "تبدیل UGG به UUG",
+    "تبدیل UGG به UGA",
+    "تبدیل UGG به UGU"
+   ],
+   "correct_option": 3,
+   "explanation": "UGA کدون پایان است.",
+   "tags": [
+    "ترجمه"
+   ]
+  }
+ },
+ {
+  "old_hash": "d18c84198a9a37ead19240cdeb1ec8dc38a1ab1c",
+  "question": {
+   "id": "GPT-biochemistry-gap104-010",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 37,
+   "topic": "سنتز پروتئین",
+   "difficulty": 3,
+   "question": "چرا پورومایسین زنجیره‌ی ناقص را از ریبوزوم رها می‌کند؟",
+   "options": [
+    "آنزیم پپتیدیل ترانسفراز را تخریب می‌کند",
+    "شبیه آمینواسیل tRNA است و پپتید را می‌گیرد",
+    "اتصال دو زیرواحد ریبوزوم را می‌بندد",
+    "شبیه mRNA است و جای کدون را می‌گیرد"
+   ],
+   "correct_option": 2,
+   "explanation": "زنجیره به آن منتقل می‌شود و چون محکم نیست رها می‌شود.",
+   "tags": [
+    "سنتز پروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "11ab1424e04df8f3e78314ed0d0284c4305c8e12",
+  "question": {
+   "id": "HARP32-C37-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 37,
+   "topic": "ترجمه",
+   "difficulty": 3,
+   "question": "جهش، کدون آغاز AUG ژنی را به ACG تغییر داده است. محتمل‌ترین پیامد چیست؟",
+   "options": [
+    "ترجمه در همان محل زود پایان می‌یابد",
+    "آغاز ترجمه در آن محل بسیار کم می‌شود",
+    "پیرایش همه‌ی اینترون‌ها متوقف می‌شود",
+    "رونویسی ژن از آن محل آغاز نمی‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "AUG برای tRNA آغازگر متیونین لازم است.",
+   "tags": [
+    "ترجمه"
+   ]
+  }
+ },
+ {
+  "old_hash": "8ec020cc35ff53b7dbc2e86b9cd77ca668ba6966",
+  "question": {
+   "id": "HARP32-C37-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 37,
+   "topic": "رمز ژنتیک",
+   "difficulty": 3,
+   "question": "کدام عبارت ویژگی تباهیدگی رمز ژنتیک را از ابهام آن جدا می‌کند؟",
+   "options": [
+    "چند کدون برای یک اسیدآمینه، نه برعکس",
+    "تفاوت کامل رمز میان همه‌ی جانداران",
+    "هم‌پوشانی کدون‌های پیاپی در خواندن",
+    "یک کدون برای چند اسیدآمینه، نه برعکس"
+   ],
+   "correct_option": 1,
+   "explanation": "رمز تباهیده است ولی هر کدون معنای مشخصی دارد.",
+   "tags": [
+    "رمز ژنتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "c82f43e37309bf861d22a37056498722003751b7",
+  "question": {
+   "id": "HARP32-C38-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 38,
+   "topic": "تنظیم ژن",
+   "difficulty": 3,
+   "question": "باکتری در محیطی با لاکتوز و گلوکز فراوان است. وضعیت اپران لک چیست؟",
+   "options": [
+    "مهارکننده جدا ولی رونویسی اندک",
+    "مهارکننده متصل و رونویسی کاملاً صفر",
+    "مهارکننده متصل و CAP کاملاً فعال",
+    "مهارکننده جدا و رونویسی حداکثر"
+   ],
+   "correct_option": 1,
+   "explanation": "گلوکز cAMP را کم می‌کند و CAP به رونویسی کمک نمی‌کند.",
+   "tags": [
+    "تنظیم ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "42237f804d9b97efb27547ad772cc92cfab2372d",
+  "question": {
+   "id": "GPT-biochemistry-gap103-003",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 39,
+   "topic": "PCR",
+   "difficulty": 3,
+   "question": "مزیت استفاده از Taq در چرخه‌های PCR چیست و محدودیتش کدام است؟",
+   "options": [
+    "مقاوم به گرما ولی بی ویرایش ۳ به ۵",
+    "مقاوم به گرما و بی نیاز از پرایمر",
+    "مقاوم به گرما ولی سازنده در جهت ۳ به ۵",
+    "حساس به گرما ولی دارای ویرایش دقیق"
+   ],
+   "correct_option": 1,
+   "explanation": "Taq فعالیت اگزونوکلئازی تصحیح‌کننده ندارد.",
+   "tags": [
+    "PCR"
+   ]
+  }
+ },
+ {
+  "old_hash": "4837ee9ea1d489cc6c4ddad6fe5bb97d0fc30bbf",
+  "question": {
+   "id": "HARP32-C39-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 39,
+   "topic": "فناوری",
+   "difficulty": 3,
+   "question": "آنزیمی توالی GAATTC را بین G و A می‌برد. انتهای حاصل چگونه است؟",
+   "options": [
+    "کور بدون هیچ رشته‌ی آویزان",
+    "چسبنده با برآمدگی ۳ پریم AATT",
+    "چسبنده با برآمدگی ۵ پریم AATT",
+    "چسبنده با برآمدگی ۵ پریم GA"
+   ],
+   "correct_option": 3,
+   "explanation": "برش متقارن EcoRI چهار باز تک‌رشته می‌گذارد.",
+   "tags": [
+    "فناوری"
+   ]
+  }
+ },
+ {
+  "old_hash": "9eb4b207786ee48f0e8a6366e331e7273d25c793",
+  "question": {
+   "id": "GPT-biochemistry-gap103-004",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 40,
+   "topic": "انتقال غشایی",
+   "difficulty": 3,
+   "question": "اوآبائین را به سطح قاعده‌ای-جانبی سلول روده می‌افزایند. چرا SGLT1 از کار می‌افتد؟",
+   "options": [
+    "سدیم درون سلول جمع و شیب ناپدید می‌شود",
+    "سدیم درون سلول کم و شیب بسیار تند می‌شود",
+    "گلوکز نمی‌تواند از GLUT2 خارج شود",
+    "ATP مستقیماً روی SGLT1 هیدرولیز نمی‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "هم‌انتقالی گلوکز انتقال فعال ثانویه است.",
+   "tags": [
+    "انتقال غشایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ad7fca6f4c622b3def4018c5d10ccaa1003a72e0",
+  "question": {
+   "id": "HARP32-C40-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 40,
+   "topic": "غشا",
+   "difficulty": 3,
+   "question": "کدام ویژگی سرعت انتشار ساده‌ی یک ماده از غشا را بیشتر می‌کند؟",
+   "options": [
+    "کوچکی و حلالیت بالا در چربی",
+    "قطبیت بالا و اندازه‌ی بزرگ",
+    "بار الکتریکی و پوشش آبی زیاد",
+    "وابستگی به ناقل قابل اشباع"
+   ],
+   "correct_option": 1,
+   "explanation": "اکسیژن کوچک و ناقطبی است.",
+   "tags": [
+    "غشا"
+   ]
+  }
+ },
+ {
+  "old_hash": "ebf0725e30ea796b4b1020fe6772506ecfce2be0",
+  "question": {
+   "id": "GPT-biochemistry-gap99-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 41,
+   "topic": "دستگاه درون‌ریز",
+   "difficulty": 3,
+   "question": "نخستین و تنظیمی‌ترین مرحله‌ی ساخت استروئید از کلسترول کدام است؟",
+   "options": [
+    "استریفیه شدن با آسیل‌کوآ",
+    "هیدروکسیلاسیون کربن ۷ به ۷-هیدروکسی",
+    "احیای HMG-کوآ به موالونات",
+    "برش زنجیره‌ی جانبی به پرگننولون"
+   ],
+   "correct_option": 4,
+   "explanation": "در میتوکندری و با StAR تنظیم می‌شود.",
+   "tags": [
+    "دستگاه درون‌ریز"
+   ]
+  }
+ },
+ {
+  "old_hash": "fdb1b1366624f742de2844f8d716768e397654eb",
+  "question": {
+   "id": "HARP32-C42-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 42,
+   "topic": "پیام‌رسانی",
+   "difficulty": 3,
+   "question": "پس از فعال شدن PLC، IP3 و دی‌آسیل‌گلیسرول به ترتیب چه می‌کنند؟",
+   "options": [
+    "فعال‌سازی PKA و آزادسازی کلسیم",
+    "آزادسازی کلسیم و فعال‌سازی PKC",
+    "برداشت کلسیم و مهار PKC",
+    "فعال‌سازی PKG و تولید cAMP"
+   ],
+   "correct_option": 2,
+   "explanation": "IP3 کانال شبکه‌ی آندوپلاسمی را باز می‌کند.",
+   "tags": [
+    "پیام‌رسانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b7ad0809d09bb94544b117752e972606fb878b57",
+  "question": {
+   "id": "HARP32-C43-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 43,
+   "topic": "هضم",
+   "difficulty": 3,
+   "question": "چرا آمیلاز بزاقی در معده پس از مدتی متوقف می‌شود و هضم نشاسته کجا ادامه می‌یابد؟",
+   "options": [
+    "قلیای معده؛ با آمیلاز لوزالمعده",
+    "اسید معده؛ با پپسین دوازدهه",
+    "نبود آب؛ با لاکتاز کولون",
+    "اسید معده؛ با آمیلاز لوزالمعده"
+   ],
+   "correct_option": 4,
+   "explanation": "pH پایین آنزیم را غیرفعال می‌کند.",
+   "tags": [
+    "هضم"
+   ]
+  }
+ },
+ {
+  "old_hash": "95caf1ec2c56432992e616be10e5ee83eb62dad6",
+  "question": {
+   "id": "GPT-biochemistry-gap102-009",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 44,
+   "topic": "ویتامین",
+   "difficulty": 3,
+   "question": "کمبود B12 و کمبود فولات هر دو کم‌خونی مگالوبلاستیک می‌دهند. کدام یافته B12 را جدا می‌کند؟",
+   "options": [
+    "حجم متوسط گلبول بالا",
+    "متیل‌مالونیک اسید بالا",
+    "هموسیستئین بالا",
+    "نوتروفیل پرقطعه"
+   ],
+   "correct_option": 2,
+   "explanation": "هموسیستئین در هر دو بالا است.",
+   "tags": [
+    "ویتامین"
+   ]
+  }
+ },
+ {
+  "old_hash": "9a296aeb7b563be05a91b7b9f10dd8e6f808ced8",
+  "question": {
+   "id": "HARP32-C44-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 44,
+   "topic": "ویتامین",
+   "difficulty": 3,
+   "question": "خونریزی لثه در اسکوروی بیشتر از نقص کدام واکنش است؟",
+   "options": [
+    "کربوکسیلاسیون گلوتامات فاکتورها",
+    "اکسیداسیون لیزین با مس",
+    "هیدروکسیلاسیون پرولین و لیزین",
+    "آمیناسیون گلوتامین بافتی"
+   ],
+   "correct_option": 3,
+   "explanation": "ویتامین C آهن هیدروکسیلازها را احیا نگه می‌دارد.",
+   "tags": [
+    "ویتامین"
+   ]
+  }
+ },
+ {
+  "old_hash": "1c26164225ecf4a5828636ffb988a7f40bd626c6",
+  "question": {
+   "id": "HARP32-C44-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 44,
+   "topic": "ویتامین",
+   "difficulty": 3,
+   "question": "بیمار الکلی گیج است. چرا باید تیامین پیش از گلوکز داده شود؟",
+   "options": [
+    "تیامین قند خون را بی‌درنگ بالا می‌برد",
+    "گلوکز مصرف TPP را بالا و آسیب را بیشتر می‌کند",
+    "گلوکز تیامین را به بیوتین تبدیل می‌کند",
+    "گلوکز جذب تیامین وریدی را می‌بندد"
+   ],
+   "correct_option": 2,
+   "explanation": "پیرووات دهیدروژناز و آلفاکتوگلوتارات دهیدروژناز به TPP وابسته‌اند.",
+   "tags": [
+    "ویتامین"
+   ]
+  }
+ },
+ {
+  "old_hash": "f1a3e2592ebc14f99065a01414726ac648693b0d",
+  "question": {
+   "id": "HARP32-C44-402",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 44,
+   "topic": "ویتامین",
+   "difficulty": 3,
+   "question": "کودکی با راشیتیسم، ۲۵-هیدروکسی D طبیعی و کلسیتریول بسیار کم دارد. نقص کجاست؟",
+   "options": [
+    "گیرنده‌ی ویتامین D",
+    "۱-آلفا هیدروکسیلاز کلیه",
+    "۲۵-هیدروکسیلاز کبد",
+    "جذب چربی در روده"
+   ],
+   "correct_option": 2,
+   "explanation": "تبدیل به شکل فعال در کلیه انجام نمی‌شود.",
+   "tags": [
+    "ویتامین"
+   ]
+  }
+ },
+ {
+  "old_hash": "9d86a8b4d3aeae36ad41ba0c913512da0720fde1",
+  "question": {
+   "id": "GPT-biochemistry-gap103-005",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 45,
+   "topic": "آنتی‌اکسیدان",
+   "difficulty": 3,
+   "question": "گلوتاتیون پراکسیداز در حذف پراکسید، گلوتاتیون را به چه تبدیل می‌کند؟",
+   "options": [
+    "اسیدآمینه‌های آزاد سازنده",
+    "دیمر اکسیدشده‌ی GSSG",
+    "مرکاپتوریک اسید ادراری",
+    "مونومر احیاشده‌ی GSH"
+   ],
+   "correct_option": 2,
+   "explanation": "دو GSH الکترون می‌دهند و پیوند دی‌سولفیدی می‌سازند.",
+   "tags": [
+    "آنتی‌اکسیدان"
+   ]
+  }
+ },
+ {
+  "old_hash": "fb37761cde3792c46d9d87fed2c08ba75cedb5af",
+  "question": {
+   "id": "HARP32-C45-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 45,
+   "topic": "آنتی‌اکسیدان",
+   "difficulty": 3,
+   "question": "کمبود سلنیوم فعالیت کدام آنزیم را کم می‌کند و سلنیوم در چه شکلی است؟",
+   "options": [
+    "کاتالاز؛ سلنومتیونین کوآنزیمی",
+    "سوپراکسید دیسموتاز؛ یون سلنیت",
+    "گلوتاتیون ردوکتاز؛ سلنوسیستئین",
+    "گلوتاتیون پراکسیداز؛ سلنوسیستئین"
+   ],
+   "correct_option": 4,
+   "explanation": "سلنوسیستئین در جایگاه فعال آنزیم قرار دارد.",
+   "tags": [
+    "آنتی‌اکسیدان"
+   ]
+  }
+ },
+ {
+  "old_hash": "cefee6f69a54b686d899753e977f0c28e807aa59",
+  "question": {
+   "id": "HARP32-C46-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 46,
+   "topic": "گلیکوپروتئین",
+   "difficulty": 3,
+   "question": "اتصال N-گلیکان معمولاً در چه توالی و کجا آغاز می‌شود؟",
+   "options": [
+    "Thr-X-Gly در هسته‌ی سلول",
+    "Ser-X-Asn در دستگاه گلژی",
+    "Asn-Pro-Ser در سیتوزول",
+    "Asn-X-Ser/Thr در شبکه‌ی آندوپلاسمی"
+   ],
+   "correct_option": 4,
+   "explanation": "الیگوساکارید از دولیکول منتقل می‌شود.",
+   "tags": [
+    "گلیکوپروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "a183a225854f7c106e5f6790ae7e450857b2d8c3",
+  "question": {
+   "id": "GPT-biochemistry-gap103-006",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 47,
+   "topic": "زنوبیوتیک",
+   "difficulty": 3,
+   "question": "چرا الکلی مزمن با دوز معمول‌تر استامینوفن هم دچار آسیب کبدی می‌شود؟",
+   "options": [
+    "متابولیت سمی در خون ساخته نمی‌شود",
+    "CYP2E1 کمتر و گلوتاتیون بیشتر است",
+    "گلوکورونیداسیون آن بسیار بیشتر است",
+    "CYP2E1 بیشتر و گلوتاتیون کمتر است"
+   ],
+   "correct_option": 4,
+   "explanation": "NAPQI بیشتر ساخته و کمتر خنثی می‌شود.",
+   "tags": [
+    "زنوبیوتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "61d8e59bea5bf59967f6be4ba16a3433fc11a150",
+  "question": {
+   "id": "GPT-biochemistry-gap99-002",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 47,
+   "topic": "زنوبیوتیک‌ها",
+   "difficulty": 3,
+   "question": "نوزاد با درمان کلرامفنیکل دچار کلاپس می‌شود. کدام ظرفیت سم‌زدایی نارس است؟",
+   "options": [
+    "گلوکورونیداسیون",
+    "متیلاسیون",
+    "استیلاسیون",
+    "سولفاتاسیون"
+   ],
+   "correct_option": 1,
+   "explanation": "UGT در نوزاد کم است.",
+   "tags": [
+    "زنوبیوتیک‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "62034c58f1c30e97937cbe66bae761d4eeb0e3ab",
+  "question": {
+   "id": "HARP32-C48-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 48,
+   "topic": "بالینی",
+   "difficulty": 3,
+   "question": "بیمار مبتلا به کم‌خونی همولیتیک HbA1c پایین دارد ولی قندهایش بالا است. چرا؟",
+   "options": [
+    "گلوکز وارد گلبول قرمز همولیزشده نمی‌شود",
+    "عمر کوتاه گلبول فرصت گلیکه شدن را کم می‌کند",
+    "عمر بلند گلبول گلیکه شدن را کم می‌کند",
+    "گلیکه شدن هموگلوبین آنزیمی و مهار شده است"
+   ],
+   "correct_option": 2,
+   "explanation": "گلبول‌های جوان مدت کمتری در معرض قند بوده‌اند.",
+   "tags": [
+    "بالینی"
+   ]
+  }
+ },
+ {
+  "old_hash": "751ed4e177b27dcdea9d455f658b87516f2ae199",
+  "question": {
+   "id": "GPT-biochemistry-gap103-007",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 49,
+   "topic": "دسته‌بندی پروتئین",
+   "difficulty": 3,
+   "question": "پروتئینی مقیم شبکه‌ی آندوپلاسمی، KDEL خود را از دست داده است. سرنوشت محتمل چیست؟",
+   "options": [
+    "ماندن دائمی در شبکه",
+    "ترشح از سلول",
+    "ورود به میتوکندری",
+    "ورود به هسته"
+   ],
+   "correct_option": 2,
+   "explanation": "بدون KDEL از گلژی بازگردانده نمی‌شود.",
+   "tags": [
+    "دسته‌بندی پروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "31db6044f8e01f3562211a11836dfcbed420f44e",
+  "question": {
+   "id": "GPT-biochemistry-gap99-003",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 49,
+   "topic": "دسته‌بندی پروتئین",
+   "difficulty": 3,
+   "question": "در بیماری سلول I، آنزیم‌های لیزوزومی در خون بالا هستند. چرا؟",
+   "options": [
+    "گیرنده‌ی KDEL ساخته نمی‌شود",
+    "برچسب مانوز ۶ فسفات ساخته نمی‌شود",
+    "ساخت آنزیم‌ها چند برابر می‌شود",
+    "همه‌ی لیزوزوم‌ها زود پاره می‌شوند"
+   ],
+   "correct_option": 2,
+   "explanation": "بدون فسفوترانسفراز، آنزیم‌ها ترشح می‌شوند.",
+   "tags": [
+    "دسته‌بندی پروتئین"
+   ]
+  }
+ },
+ {
+  "old_hash": "99c06f2a7bea79e72cca9807739533c9bcea751b",
+  "question": {
+   "id": "GPT-biochemistry-gap102-010",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 50,
+   "topic": "ماتریکس",
+   "difficulty": 3,
+   "question": "فردی به‌جای نقص ویتامین C دچار کمبود مس است. کدام مرحله‌ی کلاژن‌سازی مختل است؟",
+   "options": [
+    "گلیکوزیله شدن هیدروکسی‌لیزین",
+    "تشکیل مارپیچ سه‌تایی",
+    "اتصال عرضی با لیزیل اکسیداز",
+    "هیدروکسیلاسیون پرولین‌ها"
+   ],
+   "correct_option": 3,
+   "explanation": "لیزیل اکسیداز به مس وابسته است.",
+   "tags": [
+    "ماتریکس"
+   ]
+  }
+ },
+ {
+  "old_hash": "0d71f6a5fb6dc38954a5db43dd2181a22d3649f4",
+  "question": {
+   "id": "HARP32-C50-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 50,
+   "topic": "ماتریکس",
+   "difficulty": 3,
+   "question": "در سندرم مارفان، علاوه بر ضعف ساختاری، کدام پیام اضافه‌فعال می‌شود؟",
+   "options": [
+    "اینترفرون گاما",
+    "انسولین",
+    "TGF-بتا",
+    "Wnt"
+   ],
+   "correct_option": 3,
+   "explanation": "فیبریلین معیوب TGF-بتا را مهار نمی‌کند.",
+   "tags": [
+    "ماتریکس"
+   ]
+  }
+ },
+ {
+  "old_hash": "00e5f38a89cfe2c5f4e812631e93e5f2eecd876f",
+  "question": {
+   "id": "HARP32-C51-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 51,
+   "topic": "عضله",
+   "difficulty": 3,
+   "question": "چرا دیستروفی بکر معمولاً خفیف‌تر از دوشن است؟",
+   "options": [
+    "تیتین جایگزین کامل دیستروفین می‌شود",
+    "دیستروفین کوتاه ولی تا حدی کارا ساخته می‌شود",
+    "دیستروفین هیچ‌گاه ساخته نمی‌شود",
+    "جهش همیشه قاب خواندن را می‌شکند"
+   ],
+   "correct_option": 2,
+   "explanation": "حذف درون‌قابی پروتئین نیمه‌کارا می‌دهد.",
+   "tags": [
+    "عضله"
+   ]
+  }
+ },
+ {
+  "old_hash": "817e8431b2af2bc191dd34f9a658358a4aea5ec1",
+  "question": {
+   "id": "HARP32-C52-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 52,
+   "topic": "پلاسما",
+   "difficulty": 3,
+   "question": "چرا IgA ترشحی در برابر آنزیم‌های گوارشی مقاوم‌تر است؟",
+   "options": [
+    "زنجیره‌ی J آن را هضم‌ناپذیر می‌کند",
+    "ساختار پنتامری بزرگی دارد",
+    "هیچ پیوند پپتیدی در آن نیست",
+    "قطعه‌ی ترشحی آن را می‌پوشاند"
+   ],
+   "correct_option": 4,
+   "explanation": "قطعه‌ی ترشحی از گیرنده‌ی اپیتلیال باقی می‌ماند.",
+   "tags": [
+    "پلاسما"
+   ]
+  }
+ },
+ {
+  "old_hash": "df1bbc19391e812dee2c49d6008b91527f14e2fb",
+  "question": {
+   "id": "HARP32-C52-401",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 52,
+   "topic": "پلاسما",
+   "difficulty": 3,
+   "question": "در سندرم نفروتیک ادم رخ می‌دهد. سازوکار مرتبط با پروتئین پلاسما چیست؟",
+   "options": [
+    "افزایش آلبومین و جذب آب بافتی",
+    "افزایش فشار انکوتیک با دفع آلبومین",
+    "کاهش فشار انکوتیک با دفع آلبومین",
+    "کاهش فیبرینوژن و توقف لنف"
+   ],
+   "correct_option": 3,
+   "explanation": "مایع کمتر به درون مویرگ برمی‌گردد.",
+   "tags": [
+    "پلاسما"
+   ]
+  }
+ },
+ {
+  "old_hash": "17fba41cae5934342a04e4faadb36da40462c8f4",
+  "question": {
+   "id": "HARP32-C53-201",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 53,
+   "topic": "گلبول قرمز",
+   "difficulty": 3,
+   "question": "کمبود پیرووات کیناز چرا همولیز می‌دهد؟",
+   "options": [
+    "کاهش BPG هموگلوبین را رسوب می‌دهد",
+    "توقف چرخه‌ی کربس غشا را می‌شکند",
+    "کمبود NADPH گلوتاتیون را احیا نمی‌کند",
+    "کمبود ATP پمپ‌های غشا را از کار می‌اندازد"
+   ],
+   "correct_option": 4,
+   "explanation": "گلبول قرمز فقط از گلیکولیز ATP می‌گیرد.",
+   "tags": [
+    "گلبول قرمز"
+   ]
+  }
+ },
+ {
+  "old_hash": "283199878ef33341d311cc0d8771da5f56bd88e1",
+  "question": {
+   "id": "GPT-biochemistry-gap103-009",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 54,
+   "topic": "گلبول سفید",
+   "difficulty": 3,
+   "question": "میلوپراکسیداز برای ساخت ماده‌ی میکروب‌کش خود چه سوبستراهایی می‌خواهد؟",
+   "options": [
+    "سوپراکسید و آرژینین",
+    "NO و سوپراکسید",
+    "اکسیژن و NADPH",
+    "H2O2 و یون کلرید"
+   ],
+   "correct_option": 4,
+   "explanation": "محصول آن هیپوکلرو اسید است.",
+   "tags": [
+    "گلبول سفید"
+   ]
+  }
+ },
+ {
+  "old_hash": "7cd1ffc93b20acc3a958a3d012af25305b26fa6c",
+  "question": {
+   "id": "GPT-biochemistry-gap99-004",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 54,
+   "topic": "انفجار تنفسی",
+   "difficulty": 3,
+   "question": "کودکی با عفونت مکرر استافیلوکوکی، آزمون DHR غیرطبیعی دارد. کدام محصول ساخته نمی‌شود؟",
+   "options": [
+    "نیتریک اکسید",
+    "لیزوزیم",
+    "سوپراکسید",
+    "هیپوکلریت تنها"
+   ],
+   "correct_option": 3,
+   "explanation": "NADPH اکسیداز انفجار تنفسی را آغاز می‌کند.",
+   "tags": [
+    "انفجار تنفسی"
+   ]
+  }
+ },
+ {
+  "old_hash": "92a20386b2f720531a50c24a97fd537ff476420e",
+  "question": {
+   "id": "HARP32-C55-001",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 55,
+   "topic": "انعقاد",
+   "difficulty": 3,
+   "question": "در آغاز وارفارین، چرا خطر نکروز پوستی و لخته وجود دارد؟",
+   "options": [
+    "پلاکت‌ها بی‌درنگ زیاد می‌شوند",
+    "ویتامین K بیشتر فعال می‌شود",
+    "پروتئین C زودتر از فاکتور II کم می‌شود",
+    "فاکتور II زودتر از پروتئین C کم می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "نیمه‌عمر کوتاه پروتئین C تعادل را موقتاً به انعقاد می‌برد.",
+   "tags": [
+    "انعقاد"
+   ]
+  }
+ },
+ {
+  "old_hash": "5e447c527f3e1e2e135ea234f231c6e9fb9d426e",
+  "question": {
+   "id": "GPT-biochemistry-gap99-005",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 56,
+   "topic": "سرطان",
+   "difficulty": 3,
+   "question": "در سندرم لی‌فراومنی، تومور معمولاً چه وضعیتی برای TP53 دارد؟",
+   "options": [
+    "از دست رفتن هر دو آلل",
+    "فعال شدن یک آلل",
+    "تکثیر نسخه‌های طبیعی",
+    "خاموشی آلل‌های MDM2"
+   ],
+   "correct_option": 1,
+   "explanation": "سرکوبگر تومور با مدل دو ضربه عمل می‌کند.",
+   "tags": [
+    "سرطان"
+   ]
+  }
+ },
+ {
+  "old_hash": "1f80b40f30902fdd4970a7dd00a6cc138013ff32",
+  "question": {
+   "id": "GPT-biochemistry-gap103-010",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 57,
+   "topic": "پیری",
+   "difficulty": 3,
+   "question": "چرا داروی مهارکننده‌ی تلومراز اثرش بر سلول سرطانی دیر ظاهر می‌شود؟",
+   "options": [
+    "DNA هسته بی‌درنگ قطعه‌قطعه می‌شود",
+    "همانندسازی بی‌درنگ متوقف می‌شود",
+    "تلومرها باید طی چند تقسیم کوتاه شوند",
+    "تلومراز در سرطان غیرفعال است"
+   ],
+   "correct_option": 3,
+   "explanation": "هر تقسیم فقط اندکی از تلومر می‌کاهد.",
+   "tags": [
+    "پیری"
+   ]
+  }
+ },
+ {
+  "old_hash": "7dd621797fc137a0db1baf850537ed553007c3ef",
+  "question": {
+   "id": "GPT-biochemistry-gap99-006",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 57,
+   "topic": "پیری",
+   "difficulty": 3,
+   "question": "سلول سوماتیک طبیعی پس از تقسیم‌های متعدد وارد پیری می‌شود. چه چیزی آن را راه می‌اندازد؟",
+   "options": [
+    "دو برابر شدن سانترومرها",
+    "پاسخ آسیب DNA به تلومر کوتاه",
+    "حذف کامل ریبوزوم‌ها",
+    "افزایش فعالیت تلومراز سلول"
+   ],
+   "correct_option": 2,
+   "explanation": "تلومر بسیار کوتاه p53 و توقف چرخه را فعال می‌کند.",
+   "tags": [
+    "پیری"
+   ]
+  }
+ },
+ {
+  "old_hash": "5751225709534c92169acc2e8b897eebf30e645a",
+  "question": {
+   "id": "GPT-biochemistry-gap99-007",
+   "subject": "biochemistry",
+   "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+   "chapter_no": 58,
+   "topic": "مطالعه موردی",
+   "difficulty": 3,
+   "question": "کودکی پس از ناشتایی هیپوگلیسمی دارد؛ با گلوکاگون لاکتات بالا می‌رود ولی قند نه. کدام کمبود؟",
+   "options": [
+    "گلیکوژن سنتاز کبد",
+    "گلیکوژن فسفریلاز کبد",
+    "آنزیم شاخه‌شکن کبد",
+    "گلوکز ۶ فسفاتاز"
+   ],
+   "correct_option": 4,
+   "explanation": "گلوکز ۶ فسفات به گلیکولیز می‌رود و لاکتات می‌سازد.",
+   "tags": [
+    "مطالعه موردی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ef84a2e55c368adecf331e4b42f8c58cf638c7db",
+  "question": {
+   "id": "GPT-bacteriology-gap100-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 11,
+   "topic": "تاژک",
+   "difficulty": 3,
+   "question": "باکتری‌ای در محیط کشت به سوی ماده‌ی غذایی شنا می‌کند. تاژک آن انرژی را از چه می‌گیرد؟",
+   "options": [
+    "شیب پروتونی غشا",
+    "اکسیداسیون پپتیدوگلیکان",
+    "هیدرولیز ATP در رشته",
+    "هیدرولیز GTP میکروتوبول"
+   ],
+   "correct_option": 1,
+   "explanation": "موتور تاژک باکتری با جریان پروتون می‌چرخد.",
+   "tags": [
+    "تاژک"
+   ]
+  }
+ },
+ {
+  "old_hash": "eb73feb1ade76e74b8cc745c938e606062d12fa2",
+  "question": {
+   "id": "GPT-bacteriology-gap103-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 11,
+   "topic": "ساختار باکتری",
+   "difficulty": 3,
+   "question": "لیزوزیم روی باکتری گرم مثبت در محلول ایزوتونیک، چه محصولی می‌سازد و چرا سالم می‌ماند؟",
+   "options": [
+    "پروتوپلاست؛ فشار اسمزی متعادل است",
+    "اسفروپلاست؛ غشای خارجی باقی است",
+    "کپسول؛ قندها پلیمر می‌شوند",
+    "اسپور؛ دیواره دوباره ساخته می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "حذف دیواره در محیط ایزوتونیک لیز نمی‌دهد.",
+   "tags": [
+    "ساختار باکتری"
+   ]
+  }
+ },
+ {
+  "old_hash": "b69d027fa328cc6141d3ec525a763bc4ab8e7e0d",
+  "question": {
+   "id": "MUR10-C11-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 11,
+   "topic": "دیواره‌ی سلولی",
+   "difficulty": 3,
+   "question": "چرا پنی‌سیلین بر مایکوپلاسما بی‌اثر است؟",
+   "options": [
+    "پپتیدوگلیکان ندارد",
+    "غشای خارجی ضخیم دارد",
+    "بتالاکتاماز ترشح می‌کند",
+    "PBP آن جهش یافته است"
+   ],
+   "correct_option": 1,
+   "explanation": "هدف دارو ساخت دیواره است.",
+   "tags": [
+    "دیواره‌ی سلولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "bda9ccdc878f7d62e8ddeac21c98e33c9b654c9c",
+  "question": {
+   "id": "MUR10-C11-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 11,
+   "topic": "گرم منفی",
+   "difficulty": 3,
+   "question": "بیماری با سپسیس گرم منفی دچار شوک می‌شود. کدام بخش لیپوپلی‌ساکارید مسئول اصلی است؟",
+   "options": [
+    "آنتی‌ژن O",
+    "لیپوپروتئین براون",
+    "هسته‌ی پلی‌ساکاریدی",
+    "لیپید A"
+   ],
+   "correct_option": 4,
+   "explanation": "لیپید A به TLR4 می‌پیوندد.",
+   "tags": [
+    "گرم منفی"
+   ]
+  }
+ },
+ {
+  "old_hash": "3f7226f2e9ae7f5bc6e5cd87c4aec54409d6691f",
+  "question": {
+   "id": "MUR10-C11-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 11,
+   "topic": "اسپور",
+   "difficulty": 3,
+   "question": "اسپور هنگام جوانه‌زنی مقاومت گرمایی خود را از دست می‌دهد. کدام تغییر همراه آن است؟",
+   "options": [
+    "آزاد شدن دی‌پیکولینات و جذب آب",
+    "ساخت غشای خارجی تازه",
+    "توقف کامل متابولیسم سلول",
+    "ساخت دی‌پیکولینات و از دست دادن آب"
+   ],
+   "correct_option": 1,
+   "explanation": "خروج کلسیم دی‌پیکولینات و آبگیری هسته مقاومت را کم می‌کند.",
+   "tags": [
+    "اسپور"
+   ]
+  }
+ },
+ {
+  "old_hash": "1583d43767267481df359945259012f26820b84b",
+  "question": {
+   "id": "MUR10-C11-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 11,
+   "topic": "ساختار",
+   "difficulty": 3,
+   "question": "برای اطمینان از کشتن اسپور در اتوکلاو، کدام شرایط معمول لازم است؟",
+   "options": [
+    "۶۰ درجه، ۳۰ دقیقه، گرمای خشک",
+    "۱۲۱ درجه، ۱۵ دقیقه، بخار پرفشار",
+    "۱۰۰ درجه، ۵ دقیقه، آب جوش",
+    "۷۲ درجه، ۱۵ ثانیه، گرمای مرطوب"
+   ],
+   "correct_option": 2,
+   "explanation": "بخار اشباع تحت فشار اسپورها را نابود می‌کند.",
+   "tags": [
+    "ساختار"
+   ]
+  }
+ },
+ {
+  "old_hash": "648b77b72b9a27b5f0b9c14f207d36988a99f714",
+  "question": {
+   "id": "GPT-bacteriology-gap100-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 12,
+   "topic": "پلاسمید",
+   "difficulty": 3,
+   "question": "انتقال مقاومت میان دو سویه با افزودن DNAز ادامه دارد ولی با فیلتر جداکننده قطع می‌شود. سازوکار کدام است؟",
+   "options": [
+    "کونژوگاسیون",
+    "جهش خودبه‌خودی",
+    "ترانسفورماسیون",
+    "ترانسداکشن"
+   ],
+   "correct_option": 1,
+   "explanation": "نیاز به تماس سلولی ویژه‌ی کونژوگاسیون است.",
+   "tags": [
+    "پلاسمید"
+   ]
+  }
+ },
+ {
+  "old_hash": "2f5995fac4c98aaf0591d307385a2b1b5954445e",
+  "question": {
+   "id": "GPT-bacteriology-gap103-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 12,
+   "topic": "ژنتیک",
+   "difficulty": 3,
+   "question": "کدام سم‌ها نمونه‌ی محصول ژن فاژی‌اند؟",
+   "options": [
+    "اندوتوکسین و لیپید A",
+    "استرپتولیزین O و S",
+    "کزاز و بوتولیسم A تنها",
+    "دیفتری و وبا"
+   ],
+   "correct_option": 4,
+   "explanation": "ژن این توکسین‌ها با فاژ لیزوژن وارد می‌شود.",
+   "tags": [
+    "ژنتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "8ab79fece26a2b5552807fa9cf60cb244b8856f2",
+  "question": {
+   "id": "MUR10-C12-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 12,
+   "topic": "انتقال ژن",
+   "difficulty": 3,
+   "question": "در ترانسداکشن عمومی، DNA منتقل‌شده چگونه درون فاژ قرار گرفته است؟",
+   "options": [
+    "بسته‌بندی اشتباه قطعه‌ی تصادفی میزبان",
+    "ورود آزاد DNA از محیط",
+    "عبور از پیلی جنسی",
+    "برش ناقص پروفاژ از جای ثابت"
+   ],
+   "correct_option": 1,
+   "explanation": "در نوع اختصاصی، برش نادرست پروفاژ رخ می‌دهد.",
+   "tags": [
+    "انتقال ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "8aaa80024640a5465e7684a3ff7c4ae94426b998",
+  "question": {
+   "id": "MUR10-C12-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 12,
+   "topic": "رشد",
+   "difficulty": 3,
+   "question": "چرا باکتری‌های در حال سکون پایدار (persister) با بتالاکتام کشته نمی‌شوند؟",
+   "options": [
+    "PBP خود را حذف می‌کنند",
+    "دارو را به هسته می‌برند",
+    "دیواره‌ی تازه کمی می‌سازند",
+    "همیشه بتالاکتاماز تولید می‌کنند"
+   ],
+   "correct_option": 3,
+   "explanation": "اثر بتالاکتام به ساخت فعال دیواره وابسته است.",
+   "tags": [
+    "رشد"
+   ]
+  }
+ },
+ {
+  "old_hash": "446b36eed6b6f747d31caabe5d7133254f4d611c",
+  "question": {
+   "id": "MUR10-C12-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 12,
+   "topic": "تنظیم ژن",
+   "difficulty": 3,
+   "question": "جهشی در اپراتور لک مانع اتصال مهارکننده می‌شود. نتیجه چیست؟",
+   "options": [
+    "بیان دائمی ژن‌ها در همان DNA",
+    "بیان دائمی ژن‌ها در همه‌ی DNAها",
+    "وابستگی بیشتر به آلولاکتوز",
+    "خاموشی دائمی ژن‌ها در همان DNA"
+   ],
+   "correct_option": 1,
+   "explanation": "جهش اپراتور سیس‌اثر و سازنده است.",
+   "tags": [
+    "تنظیم ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "4fd3fba797604c5b636824a292f66e0b47fa96e0",
+  "question": {
+   "id": "MUR10-C12-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 12,
+   "topic": "ژنتیک",
+   "difficulty": 3,
+   "question": "در آزمایش، DNAز افزودن، انتقال صفت کپسولدار را متوقف می‌کند. سازوکار کدام است؟",
+   "options": [
+    "ترانسفورماسیون",
+    "تبدیل فاژی",
+    "ترانسداکشن",
+    "کونژوگاسیون"
+   ],
+   "correct_option": 1,
+   "explanation": "DNA آزاد در برابر DNAز حساس است.",
+   "tags": [
+    "ژنتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "fdc5e2247efbf568c0403a8e08018cd13f57a412",
+  "question": {
+   "id": "GPT-bacteriology-gap100-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 13,
+   "topic": "اندوتوکسین",
+   "difficulty": 3,
+   "question": "کدام گیرنده و پیامد، آغاز شوک اندوتوکسینی است؟",
+   "options": [
+    "TLR4 و ترشح TNF از ماکروفاژ",
+    "MHC II و تکثیر گسترده‌ی T",
+    "TLR2 و ترشح IL-4 از لنفوسیت",
+    "گیرنده‌ی Fc و دگرانولاسیون ماست‌سل"
+   ],
+   "correct_option": 1,
+   "explanation": "LPS با CD14 به TLR4 پیام می‌دهد.",
+   "tags": [
+    "اندوتوکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "f1ceb6afd6415be64e4aeac8e507977a4e47f742",
+  "question": {
+   "id": "GPT-bacteriology-gap103-004",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 13,
+   "topic": "سوپرآنتی‌ژن",
+   "difficulty": 3,
+   "question": "چرا سوپرآنتی‌ژن تعداد بسیار زیادی لنفوسیت T را فعال می‌کند؟",
+   "options": [
+    "بدون پردازش، Vβ و MHC II را پل می‌زند",
+    "مستقیماً TLR4 را روی T فعال می‌کند",
+    "پس از پردازش، در شیار MHC II می‌نشیند",
+    "همه‌ی سلول‌های B را یک‌جا پلی‌کلونال می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "اتصال خارج از شیار ویژگی پپتیدی را دور می‌زند.",
+   "tags": [
+    "سوپرآنتی‌ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "019905e575f584a1043520e56711a4f1b7472525",
+  "question": {
+   "id": "MUR10-C13-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 13,
+   "topic": "توکسین",
+   "difficulty": 3,
+   "question": "جهشی زیرواحد A سم A-B را غیرفعال کرده است. این مولکول چه کاربردی محتمل دارد؟",
+   "options": [
+    "محرک رشد اسپور در محیط",
+    "سم قوی‌تر با اتصال و اثر بیشتر",
+    "آنتی‌بیوتیک علیه دیواره‌ی باکتری",
+    "واکسن با اتصال سالم و بدون سمیت"
+   ],
+   "correct_option": 4,
+   "explanation": "B همچنان آنتی‌ژن و اتصال را حفظ می‌کند.",
+   "tags": [
+    "توکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "0620ac85121765e050b3c9f6d4f3ce3496ead237",
+  "question": {
+   "id": "MUR10-C13-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 13,
+   "topic": "بیوفیلم",
+   "difficulty": 3,
+   "question": "عفونت مربوط به دریچه‌ی مصنوعی با بیوفیلم مقاوم است. دلیل مهم آن چیست؟",
+   "options": [
+    "نفوذ کم دارو و سلول‌های کندرشد",
+    "جهش ژنی در تمام سلول‌ها",
+    "نبود کامل ماتریکس خارج سلولی",
+    "رشد سریع‌تر همه‌ی سلول‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "ماتریکس و سلول‌های پایدار حساسیت را کم می‌کنند.",
+   "tags": [
+    "بیوفیلم"
+   ]
+  }
+ },
+ {
+  "old_hash": "ce41c9f3cb8919d05c11a17efa1387c1d23e7713",
+  "question": {
+   "id": "MUR10-C13-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 13,
+   "topic": "فرار ایمنی",
+   "difficulty": 3,
+   "question": "IgA پروتئاز کدام بخش آنتی‌بادی را می‌برد و چه نتیجه‌ای دارد؟",
+   "options": [
+    "ناحیه‌ی لولا؛ Fc از Fab جدا می‌شود",
+    "قطعه‌ی ترشحی؛ IgG ساخته می‌شود",
+    "زنجیره‌ی J؛ دیمر بزرگ‌تر می‌شود",
+    "جایگاه اتصال آنتی‌ژن؛ Fc فعال‌تر می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "برش لولا توان دفع باکتری را کم می‌کند.",
+   "tags": [
+    "فرار ایمنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "f83ebf2d4fb05a8cfca45bd164399a439b7bfef2",
+  "question": {
+   "id": "MUR10-C13-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 13,
+   "topic": "بیماری‌زایی",
+   "difficulty": 3,
+   "question": "کدام یافته درباره‌ی اندوتوکسین در مقایسه با اگزوتوکسین درست است؟",
+   "options": [
+    "گرما‌پایدار و دشوار برای ساخت توکسوئید",
+    "مخصوص گرم مثبت‌ها و بی لیپید",
+    "پروتئینی ترشحی با اثر بسیار اختصاصی",
+    "گرما‌ناپایدار و مناسب ساخت توکسوئید"
+   ],
+   "correct_option": 1,
+   "explanation": "ماهیت آن لیپوپلی‌ساکاریدی است.",
+   "tags": [
+    "بیماری‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "a85fa4af158a4a4b3a7a830217aa893b25b48657",
+  "question": {
+   "id": "GPT-bacteriology-gap104-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 14,
+   "topic": "نقش باکتری‌ها",
+   "difficulty": 3,
+   "question": "چرا برای تشخیص سیفلیس به سرولوژی و میکروسکوپ زمینه‌تاریک تکیه می‌شود؟",
+   "options": [
+    "عامل آن با رنگ گرم خوب دیده می‌شود",
+    "عامل آن اسپور می‌سازد و نمی‌روید",
+    "عامل آن در محیط مصنوعی کشت نمی‌شود",
+    "عامل آن فقط بی‌هوازی اختیاری است"
+   ],
+   "correct_option": 3,
+   "explanation": "ترپونما پالیدوم کشت معمول ندارد.",
+   "tags": [
+    "نقش باکتری‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "d6af0a6b1df5f732b42116bd8673071d390d63ee",
+  "question": {
+   "id": "GPT-bacteriology-gap99-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 14,
+   "topic": "فلور طبیعی",
+   "difficulty": 3,
+   "question": "استافیلوکوک کوآگولاز منفی از دو نوبت خون بیمار با کاتتر رشد کرده است. عامل اصلی بقای آن چیست؟",
+   "options": [
+    "حرکت با تاژک قوی",
+    "تشکیل اسپور مقاوم",
+    "تولید بیوفیلم روی سطح",
+    "تولید توکسین شوک سمی"
+   ],
+   "correct_option": 3,
+   "explanation": "اپیدرمیدیس با اسلایم به مواد خارجی می‌چسبد.",
+   "tags": [
+    "فلور طبیعی"
+   ]
+  }
+ },
+ {
+  "old_hash": "bc0e616a05005168fe3539aa5d033e711d5b8510",
+  "question": {
+   "id": "GPT-bacteriology-gap99-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 14,
+   "topic": "کلونیزاسیون",
+   "difficulty": 3,
+   "question": "باکتری در کشت خون دیده می‌شود ولی بیمار علامتی ندارد. اصطلاح دقیق کدام است؟",
+   "options": [
+    "توکسمی",
+    "سپتی‌سمی",
+    "کلونیزاسیون مخاطی",
+    "باکتریمی گذرا"
+   ],
+   "correct_option": 4,
+   "explanation": "حضور در خون باکتریمی است، حتی بدون بیماری.",
+   "tags": [
+    "کلونیزاسیون"
+   ]
+  }
+ },
+ {
+  "old_hash": "ecd702debec37fce4be9865b45d87348629764f8",
+  "question": {
+   "id": "MUR10-C14-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 14,
+   "topic": "فلور طبیعی",
+   "difficulty": 3,
+   "question": "در آبسه‌ی شکمی پس از سوراخ شدن کولون، کدام باکتری بی‌هوازی شایع‌تر است؟",
+   "options": [
+    "کلستریدیوم تتانی",
+    "پروپیونی‌باکتریوم اکنس",
+    "باکتروئیدس فراژیلیس",
+    "اکتینومایسس اسرائیلی"
+   ],
+   "correct_option": 3,
+   "explanation": "بیشتر فلور کولون بی‌هوازی است.",
+   "tags": [
+    "فلور طبیعی"
+   ]
+  }
+ },
+ {
+  "old_hash": "11162d1c2de57f4a929ea1d5a052dcfb2c9886d1",
+  "question": {
+   "id": "MUR10-C14-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 14,
+   "topic": "مفاهیم",
+   "difficulty": 3,
+   "question": "در بیمار نوتروپنیک، سودوموناس عفونت شدید می‌دهد. چرا آن را فرصت‌طلب می‌دانند؟",
+   "options": [
+    "فقط درون سلول میزبان زنده می‌ماند",
+    "در هر میزبان سالم بیماری می‌دهد",
+    "عمدتاً با نقص دفاع بیماری می‌دهد",
+    "هرگز در محیط آزاد زندگی نمی‌کند"
+   ],
+   "correct_option": 3,
+   "explanation": "دفاع سالم معمولاً آن را مهار می‌کند.",
+   "tags": [
+    "مفاهیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "a1ca05c89196261daa020afcb6c43e7c694e8b01",
+  "question": {
+   "id": "MUR10-C14-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 14,
+   "topic": "فلور طبیعی",
+   "difficulty": 3,
+   "question": "پس از کلیندامایسین، اسهال شدید و غشای کاذب دیده می‌شود. کدام درمان منطقی‌تر است؟",
+   "options": [
+    "داروی ضدحرکت روده‌ای تنها",
+    "ادامه‌ی دارو و وانکومایسین وریدی",
+    "قطع دارو و وانکومایسین خوراکی",
+    "پنی‌سیلین خوراکی تنها"
+   ],
+   "correct_option": 3,
+   "explanation": "وانکومایسین وریدی به مجرای روده خوب نمی‌رسد.",
+   "tags": [
+    "فلور طبیعی"
+   ]
+  }
+ },
+ {
+  "old_hash": "14f60e0389b863d0a48d3db626020608fa3b3a4c",
+  "question": {
+   "id": "GPT-bacteriology-gap103-005",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 15,
+   "topic": "آنتی‌بیوگرام",
+   "difficulty": 3,
+   "question": "MIC دارویی ۲ و MBC آن ۶۴ میکروگرم است. تفسیر درست چیست؟",
+   "options": [
+    "اثر آن در برابر این سویه کاملاً کشنده است",
+    "باکتری کاملاً به دارو بی‌اثر است",
+    "اثر آن در برابر این سویه عمدتاً بازدارنده است",
+    "دارو در ۲ همه‌ی باکتری‌ها را می‌کشد"
+   ],
+   "correct_option": 3,
+   "explanation": "نسبت بالای MBC به MIC نشانه‌ی بازدارندگی یا تحمل است.",
+   "tags": [
+    "آنتی‌بیوگرام"
+   ]
+  }
+ },
+ {
+  "old_hash": "19b2d9e6542d05da134061af44ae3af2895635cc",
+  "question": {
+   "id": "GPT-bacteriology-gap99-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 15,
+   "topic": "PCR",
+   "difficulty": 3,
+   "question": "نتیجه‌ی مثبت PCR پس از درمان موفق، چرا ممکن است گمراه‌کننده باشد؟",
+   "options": [
+    "DNA باکتری مرده هم تکثیر می‌شود",
+    "آنتی‌بیوتیک همه‌ی DNA را محو می‌کند",
+    "PCR فقط پروتئین را تشخیص می‌دهد",
+    "تنها باکتری زنده تکثیر می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "وجود ژن به معنای زنده بودن نیست.",
+   "tags": [
+    "PCR"
+   ]
+  }
+ },
+ {
+  "old_hash": "4ddb48e52eefc1be1990794f431fbc51f12bcfb1",
+  "question": {
+   "id": "GPT-bacteriology-gap99-004",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 15,
+   "topic": "سرولوژی",
+   "difficulty": 3,
+   "question": "تیتر یک آنتی‌بادی از ۱:۳۲ به ۱:۲۵۶ در دو هفته رسیده است. تفسیر چیست؟",
+   "options": [
+    "ایمنی قدیمی بدون تغییر",
+    "کاهش ایمنی هومورال",
+    "افزایش دوبرابر و نتیجه‌ی بی‌معنی",
+    "افزایش هشت‌برابر و عفونت اخیر"
+   ],
+   "correct_option": 4,
+   "explanation": "افزایش دست‌کم چهاربرابر معنی‌دار است.",
+   "tags": [
+    "سرولوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "a510d62cb8c9e3245c9a3f31773988dbe598af19",
+  "question": {
+   "id": "MUR10-C15-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 15,
+   "topic": "رنگ گرم",
+   "difficulty": 3,
+   "question": "اگر الکل بیش از حد در رنگ گرم بماند، خطای محتمل چیست؟",
+   "options": [
+    "گرم منفی بنفش دیده می‌شود",
+    "اسپور سبز دیده می‌شود",
+    "گرم مثبت قرمز دیده می‌شود",
+    "هر دو بی‌رنگ دائمی می‌مانند"
+   ],
+   "correct_option": 3,
+   "explanation": "رنگ‌بری زیاد کریستال ویوله را از دیواره‌ی ضخیم هم می‌برد.",
+   "tags": [
+    "رنگ گرم"
+   ]
+  }
+ },
+ {
+  "old_hash": "3af98579dba85d43213c2bd6759168bd6d04ac13",
+  "question": {
+   "id": "MUR10-C15-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 15,
+   "topic": "محیط کشت",
+   "difficulty": 3,
+   "question": "کلنی صورتی و دیگری بی‌رنگ روی مک‌کانکی دیده می‌شود. عامل آن‌ها به ترتیب کدام است؟",
+   "options": [
+    "پروتئوس و شیگلا",
+    "شیگلا و کلبسیلا",
+    "اشریشیا کلی و سالمونلا",
+    "سالمونلا و اشریشیا کلی"
+   ],
+   "correct_option": 3,
+   "explanation": "کلنی صورتی تخمیرکننده‌ی لاکتوز است.",
+   "tags": [
+    "محیط کشت"
+   ]
+  }
+ },
+ {
+  "old_hash": "83cd9f7c4c3d4239c262d6afc417e7d2dcfe04e2",
+  "question": {
+   "id": "MUR10-C15-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 15,
+   "topic": "نمونه‌گیری",
+   "difficulty": 3,
+   "question": "برای کشت خون در اندوکاردیت مشکوک و پایدار، کدام روش دقیق‌تر است؟",
+   "options": [
+    "یک نمونه از کاتتر هنگام ترخیص",
+    "چند نمونه پس از قطع تب و درمان",
+    "چند نمونه از محل‌های جدا پیش از درمان",
+    "یک نمونه‌ی کوچک پس از آنتی‌بیوتیک"
+   ],
+   "correct_option": 3,
+   "explanation": "حجم کافی و چند نوبت حساسیت و تفسیر را بهتر می‌کند.",
+   "tags": [
+    "نمونه‌گیری"
+   ]
+  }
+ },
+ {
+  "old_hash": "32d6ab02b159682c7761b7a97222c2f1cfb37b9b",
+  "question": {
+   "id": "GPT-bacteriology-gap100-004",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 16,
+   "topic": "مهارکننده دیواره",
+   "difficulty": 3,
+   "question": "چرا کلاوولانیک اسید به آموکسی‌سیلین افزوده می‌شود؟",
+   "options": [
+    "افزایش میل دارو به PBP2a",
+    "مهار سنتز پروتئین 30S",
+    "مهار پمپ خروج دارو",
+    "مهار خودکشی بتالاکتاماز"
+   ],
+   "correct_option": 4,
+   "explanation": "این ماده بتالاکتاماز را برگشت‌ناپذیر می‌بندد.",
+   "tags": [
+    "مهارکننده دیواره"
+   ]
+  }
+ },
+ {
+  "old_hash": "a102996cca6c7b29829a8c0fd5ac1e64316fb585",
+  "question": {
+   "id": "GPT-bacteriology-gap104-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 16,
+   "topic": "ضدباکتری",
+   "difficulty": 3,
+   "question": "چرا افزودن کلاوولانیک اسید MRSA را درمان‌پذیر نمی‌کند؟",
+   "options": [
+    "مقاومت از PBP جدید است، نه آنزیم",
+    "دیواره‌ی MRSA فاقد پپتیدوگلیکان است",
+    "کلاوولانیک اسید وارد دیواره نمی‌شود",
+    "مقاومت فقط از بتالاکتاماز است"
+   ],
+   "correct_option": 1,
+   "explanation": "PBP2a میل کمی به بتالاکتام‌ها دارد.",
+   "tags": [
+    "ضدباکتری"
+   ]
+  }
+ },
+ {
+  "old_hash": "b8e70f6fd4ce9ff70f4efcae4d471b135bb7cba1",
+  "question": {
+   "id": "MUR10-C16-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 16,
+   "topic": "بتالاکتام",
+   "difficulty": 3,
+   "question": "واکنش مورد مهار پنی‌سیلین در ساخت دیواره کدام است؟",
+   "options": [
+    "ترانس‌گلیکوزیلاسیون",
+    "ساخت D-Ala-D-Ala",
+    "حمل پیش‌ساز با باکتوپرنول",
+    "ترانس‌پپتیداسیون"
+   ],
+   "correct_option": 4,
+   "explanation": "PBPها اتصال عرضی زنجیره‌ها را می‌سازند.",
+   "tags": [
+    "بتالاکتام"
+   ]
+  }
+ },
+ {
+  "old_hash": "f5ce73fd36443b1c068705a078615916f4f1384e",
+  "question": {
+   "id": "MUR10-C16-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 16,
+   "topic": "کینولون",
+   "difficulty": 3,
+   "question": "هدف اصلی فلوروکینولون‌ها در گرم منفی و گرم مثبت به ترتیب چیست؟",
+   "options": [
+    "توپوایزومراز IV و ژیراز",
+    "ژیراز و توپوایزومراز IV",
+    "ژیراز و زیرواحد 50S",
+    "RNA پلیمراز و ژیراز"
+   ],
+   "correct_option": 2,
+   "explanation": "این تفاوت در مقاومت هم مهم است.",
+   "tags": [
+    "کینولون"
+   ]
+  }
+ },
+ {
+  "old_hash": "cecbcf07f369d47894bf60ea46ec615368b3c4df",
+  "question": {
+   "id": "MUR10-C16-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 16,
+   "topic": "مقاومت",
+   "difficulty": 3,
+   "question": "در انتروکوک VanA، چرا وانکومایسین نمی‌تواند عمل کند؟",
+   "options": [
+    "دارو با بتالاکتاماز تجزیه می‌شود",
+    "دارو از ریبوزوم خارج می‌شود",
+    "PBP تازه‌ای دارو را جذب می‌کند",
+    "میل اتصال به D-Ala-D-Lac بسیار کم است"
+   ],
+   "correct_option": 4,
+   "explanation": "تغییر انتهای پیش‌ساز پیوند هیدروژنی را می‌کاهد.",
+   "tags": [
+    "مقاومت"
+   ]
+  }
+ },
+ {
+  "old_hash": "50fb98d4ad43ae2d4f264b181dd4160dc44b6124",
+  "question": {
+   "id": "MUR10-C16-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 16,
+   "topic": "آنتی‌بیوتیک",
+   "difficulty": 3,
+   "question": "آمینوگلیکوزیدها چرا بر بی‌هوازی‌ها بی‌اثرند؟",
+   "options": [
+    "بی‌هوازی‌ها همه بتالاکتاماز دارند",
+    "اکسیژن دارو را درون سلول فعال می‌کند",
+    "بی‌هوازی‌ها ریبوزوم 30S ندارند",
+    "ورود آن‌ها به انتقال وابسته به اکسیژن نیاز دارد"
+   ],
+   "correct_option": 4,
+   "explanation": "عبور از غشا به نیروی محرکه‌ی اکسیداتیو وابسته است.",
+   "tags": [
+    "آنتی‌بیوتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "872972b9a4da677181a924708c635344f172449c",
+  "question": {
+   "id": "GPT-bacteriology-gap100-005",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "مسمومیت غذایی",
+   "difficulty": 3,
+   "question": "چند ساعت پس از شیرینی خامه‌ای استفراغ آغاز می‌شود. چرا گرم کردن غذا پیشگیر نیست؟",
+   "options": [
+    "باکتری اسپور مقاوم می‌سازد",
+    "انتروتوکسین مقاوم به گرما است",
+    "بیماری با تکثیر روده‌ای رخ می‌دهد",
+    "توکسین با گرما فعال‌تر می‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "توکسین از پیش ساخته است.",
+   "tags": [
+    "مسمومیت غذایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "6f38ccc2db6f63e7d7d381f698a19e3af826ba51",
+  "question": {
+   "id": "GPT-bacteriology-gap101-007",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "ساپروفیتیکوس",
+   "difficulty": 3,
+   "question": "ادرار زن جوان استافیلوکوک کوآگولاز منفی و مقاوم به نووبیوسین دارد. عامل محتمل؟",
+   "options": [
+    "اپیدرمیدیس",
+    "همولیتیکوس",
+    "ساپروفیتیکوس",
+    "اورئوس"
+   ],
+   "correct_option": 3,
+   "explanation": "این گونه علت شایع سیستیت در زنان جوان است.",
+   "tags": [
+    "ساپروفیتیکوس"
+   ]
+  }
+ },
+ {
+  "old_hash": "7472e51ac8f9b8e184acfa725c7bd8b2f0e3128a",
+  "question": {
+   "id": "GPT-bacteriology-gap102-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "کوآگولاز",
+   "difficulty": 3,
+   "question": "کلامپینگ فاکتور با کدام ماده واکنش می‌دهد و در کدام آزمون دیده می‌شود؟",
+   "options": [
+    "فیبرینوژن؛ کوآگولاز اسلایدی",
+    "پروترومبین؛ کوآگولاز لوله‌ای",
+    "IgG؛ کاتالاز اسلایدی",
+    "فیبرین؛ آزمون همولیز"
+   ],
+   "correct_option": 1,
+   "explanation": "استافیلوکوآگولاز آزاد در آزمون لوله‌ای سنجیده می‌شود.",
+   "tags": [
+    "کوآگولاز"
+   ]
+  }
+ },
+ {
+  "old_hash": "0a5f513a63563c2cb12850d973abbc8754b09bad",
+  "question": {
+   "id": "MUR10-C17-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "کوآگولاز",
+   "difficulty": 3,
+   "question": "در کوآگولاز لوله‌ای، سازوکار تشکیل لخته چیست؟",
+   "options": [
+    "تجزیه‌ی فیبرین توسط استافیلوکیناز",
+    "فعال شدن پروترومبین توسط کوآگولاز",
+    "تولید اکسیژن از پراکسید",
+    "اتصال Fc به پروتئین A"
+   ],
+   "correct_option": 2,
+   "explanation": "مجموعه‌ی استافیلوترومبین فیبرینوژن را به فیبرین تبدیل می‌کند.",
+   "tags": [
+    "کوآگولاز"
+   ]
+  }
+ },
+ {
+  "old_hash": "6fdc80cbf412dbf73b793562a14c943337a39cad",
+  "question": {
+   "id": "MUR10-C17-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "مقاومت",
+   "difficulty": 3,
+   "question": "ژن mecA روی کدام عنصر ژنتیکی حمل می‌شود؟",
+   "options": [
+    "پروفاژ بتا",
+    "کاست SCCmec",
+    "ترانسپوزون Tn1546",
+    "پلاسمید F"
+   ],
+   "correct_option": 2,
+   "explanation": "Tn1546 حامل vanA است.",
+   "tags": [
+    "مقاومت"
+   ]
+  }
+ },
+ {
+  "old_hash": "ed63db1c115939de48ab985c4806eca5cdef3cd7",
+  "question": {
+   "id": "MUR10-C17-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "توکسین",
+   "difficulty": 3,
+   "question": "خانمی با تامپون دچار تب، راش و افت فشار است و کشت خون منفی است. چرا منفی؟",
+   "options": [
+    "باکتری درون گلبول قرمز پنهان است",
+    "باکتری کاملاً بی‌هوازی است",
+    "توکسین باکتری را در خون می‌کشد",
+    "بیماری از توکسین است، نه تهاجم خون"
+   ],
+   "correct_option": 4,
+   "explanation": "TSST-1 از محل کلونیزه شده اثر سیستمیک می‌گذارد.",
+   "tags": [
+    "توکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "0bf678fab148ac5cfba14571e7a77b69a1f1cd92",
+  "question": {
+   "id": "MUR10-C17-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "استافیلوکوک",
+   "difficulty": 3,
+   "question": "پروتئین A با اتصال به Fc چه چیزی را مختل می‌کند؟",
+   "options": [
+    "اپسونیزاسیون توسط IgG",
+    "مسیر جایگزین کمپلمان",
+    "شناسایی آنتی‌ژن توسط Fab",
+    "ساخت IgA مخاطی"
+   ],
+   "correct_option": 1,
+   "explanation": "Fc وارونه می‌شود و فاگوسیت گیرنده نمی‌بیند.",
+   "tags": [
+    "استافیلوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "6a913eec6d3dfaa0c665896bb2b53338000038b0",
+  "question": {
+   "id": "MUR10-C17-402",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 17,
+   "topic": "استافیلوکوک",
+   "difficulty": 3,
+   "question": "کوکسی گرم مثبت در افزودن H2O2 حباب می‌دهد. کدام نتیجه درست است؟",
+   "options": [
+    "اورئوس قطعی است",
+    "انتروکوک محتمل‌تر است",
+    "استرپتوکوک محتمل‌تر است",
+    "استافیلوکوک محتمل‌تر است"
+   ],
+   "correct_option": 4,
+   "explanation": "استرپتوکوک و انتروکوک کاتالاز منفی‌اند.",
+   "tags": [
+    "استافیلوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "f98cc049bdf69a1fb82ec301a87ef0bf9186e716",
+  "question": {
+   "id": "GPT-bacteriology-gap100-006",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "انتروکوک",
+   "difficulty": 3,
+   "question": "کوکسی گرم مثبت PYR مثبت و روی بایل‌اسکولین رشد می‌کند و در نمک ۶٫۵ درصد هم. کدام است؟",
+   "options": [
+    "انتروکوک",
+    "استرپتوکوک پنومونیه",
+    "استرپتوکوک گالولیتیکوس",
+    "استرپتوکوک آگالاکتیه"
+   ],
+   "correct_option": 1,
+   "explanation": "گالولیتیکوس در نمک بالا رشد نمی‌کند.",
+   "tags": [
+    "انتروکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "6a9c14e761dba78a522ee2c2923cf9e131b5e75b",
+  "question": {
+   "id": "GPT-bacteriology-gap101-005",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "مقاومت ذاتی",
+   "difficulty": 3,
+   "question": "مننژیت در سالمند با سفتریاکسون پوشش داده شده. کدام عامل پوشش داده نمی‌شود؟",
+   "options": [
+    "مننگوکوک",
+    "لیستریا",
+    "هموفیلوس",
+    "پنوموکوک"
+   ],
+   "correct_option": 2,
+   "explanation": "لیستریا و انتروکوک ذاتاً مقاوم به سفالوسپورین‌اند.",
+   "tags": [
+    "مقاومت ذاتی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b1e33d7e65cf933c9f90396df42f2a0a37512745",
+  "question": {
+   "id": "GPT-bacteriology-gap101-008",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "پنوموکوک",
+   "difficulty": 3,
+   "question": "کوکسی آلفاهمولیتیک، حساس به اپتوچین و حل‌شونده در صفرا است. کدام است؟",
+   "options": [
+    "استرپ موتانس",
+    "انتروکوک",
+    "استرپ پیوژنز",
+    "پنوموکوک"
+   ],
+   "correct_option": 4,
+   "explanation": "ویریدانس مقاوم به اپتوچین است.",
+   "tags": [
+    "پنوموکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "727bdc6eac6d0bfecd8da2731d0e526ef5e7b4f7",
+  "question": {
+   "id": "GPT-bacteriology-gap102-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "ایمنی استرپتوکوک",
+   "difficulty": 3,
+   "question": "چرا پس از فارنژیت استرپتوکوکی، عفونت مجدد با سروتیپ دیگر ممکن است؟",
+   "options": [
+    "استرپتوکوک آنتی‌ژن ندارد",
+    "ایمنی پروتئین M اختصاصی تیپ است",
+    "ایمنی کربوهیدرات C اختصاصی تیپ است",
+    "آنتی‌بادی M محافظت‌کننده نیست"
+   ],
+   "correct_option": 2,
+   "explanation": "تنوع پروتئین M زیاد است.",
+   "tags": [
+    "ایمنی استرپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "a1ebddd12de9ade05bcae6789ef46264dbc596bf",
+  "question": {
+   "id": "GPT-bacteriology-gap104-004",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "استرپتوکوک",
+   "difficulty": 3,
+   "question": "تقلید مولکولی در تب روماتیسمی بیشتر به کدام آسیب منجر می‌شود؟",
+   "options": [
+    "رسوب کمپلکس در گلومرول",
+    "التهاب دریچه‌ی میترال",
+    "آبسه‌ی چرکی میوکارد",
+    "تهاجم مستقیم به دریچه"
+   ],
+   "correct_option": 2,
+   "explanation": "آنتی‌بادی ضد M با بافت قلب واکنش متقاطع دارد.",
+   "tags": [
+    "استرپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "e63365ddfe2660f3e03d9e9e86b18161d57eeacb",
+  "question": {
+   "id": "MUR10-C18-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "همولیز",
+   "difficulty": 3,
+   "question": "همولیز کامل استرپتوکوک پیوژنز بر سطح آگار به علت کدام همولیزین است؟",
+   "options": [
+    "استرپتولیزین O",
+    "هیالورونیداز",
+    "استرپتوکیناز",
+    "استرپتولیزین S"
+   ],
+   "correct_option": 4,
+   "explanation": "S در برابر اکسیژن پایدار است و O حساس است.",
+   "tags": [
+    "همولیز"
+   ]
+  }
+ },
+ {
+  "old_hash": "574b742614954ded1fd818b904a3934ef0603562",
+  "question": {
+   "id": "MUR10-C18-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "عوارض",
+   "difficulty": 3,
+   "question": "گلومرولونفریت پس از استرپتوکوک با تب روماتیسمی چه تفاوتی دارد؟",
+   "options": [
+    "تنها پس از فارنژیت رخ می‌دهد",
+    "بر اثر تقلید دریچه‌ای رخ می‌دهد",
+    "با پنی‌سیلین درمانی همیشه پیشگیری می‌شود",
+    "می‌تواند پس از زردزخم هم رخ دهد"
+   ],
+   "correct_option": 4,
+   "explanation": "تب روماتیسمی پس از عفونت حلق رخ می‌دهد.",
+   "tags": [
+    "عوارض"
+   ]
+  }
+ },
+ {
+  "old_hash": "c54ef1c895192c2049eae7e99127cadc92328bf8",
+  "question": {
+   "id": "MUR10-C18-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "پنوموکوک",
+   "difficulty": 3,
+   "question": "چرا واکسن کنژوگه‌ی پنوموکوک در شیرخوار بهتر از پلی‌ساکاریدی است؟",
+   "options": [
+    "کپسول را با آنزیم تخریب می‌کند",
+    "پروتئین M را خنثی می‌کند",
+    "کمک لنفوسیت T و حافظه ایجاد می‌کند",
+    "مستقیم سلول‌های B را بدون T فعال می‌کند"
+   ],
+   "correct_option": 3,
+   "explanation": "پروتئین حامل پاسخ وابسته به T می‌دهد.",
+   "tags": [
+    "پنوموکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "116c69eca1ee1a0f6472ea5543adafbc70202ee3",
+  "question": {
+   "id": "MUR10-C18-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 18,
+   "topic": "استرپتوکوک",
+   "difficulty": 3,
+   "question": "کوکسی بتاهمولیتیک مقاوم به باسیتراسین و CAMP مثبت است. عامل محتمل؟",
+   "options": [
+    "پنومونیه",
+    "آگالاکتیه",
+    "فکالیس",
+    "پیوژنز"
+   ],
+   "correct_option": 2,
+   "explanation": "استرپ گروه B با آزمون CAMP مشخص می‌شود.",
+   "tags": [
+    "استرپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "9250e779ece253ac3371d50860ceed71566fce6b",
+  "question": {
+   "id": "GPT-bacteriology-gap102-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 19,
+   "topic": "سیاه‌زخم",
+   "difficulty": 3,
+   "question": "کپسول باسیلوس آنتراسیس روی کدام عنصر رمز می‌شود و چه نقشی دارد؟",
+   "options": [
+    "پلاسمید pXO1؛ ساخت اسپور",
+    "کروموزوم؛ تولید فاکتور کشنده",
+    "پلاسمید pXO2؛ مهار فاگوسیتوز",
+    "پروفاژ؛ اتصال به گیرنده"
+   ],
+   "correct_option": 3,
+   "explanation": "pXO1 ژن توکسین‌ها را دارد.",
+   "tags": [
+    "سیاه‌زخم"
+   ]
+  }
+ },
+ {
+  "old_hash": "550f8bd889f0ed00640efabc65bace9722118a82",
+  "question": {
+   "id": "MUR10-C19-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 19,
+   "topic": "سیاه‌زخم",
+   "difficulty": 3,
+   "question": "کدام ویژگی کپسول سیاه‌زخم آن را از بیشتر کپسول‌های باکتریایی متمایز می‌کند؟",
+   "options": [
+    "لیپوپلی‌ساکاریدی است",
+    "پلیمر D-گلوتامیک اسید است",
+    "پلیمر سیالیک اسید است",
+    "پلیمر N-استیل گلوکزآمین است"
+   ],
+   "correct_option": 2,
+   "explanation": "بیشتر کپسول‌ها پلی‌ساکاریدی‌اند.",
+   "tags": [
+    "سیاه‌زخم"
+   ]
+  }
+ },
+ {
+  "old_hash": "17c0351ecd83cef19f41383d396b42faac602d1b",
+  "question": {
+   "id": "MUR10-C19-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 19,
+   "topic": "مسمومیت غذایی",
+   "difficulty": 3,
+   "question": "نوع اسهالی مسمومیت باسیلوس سرئوس چگونه با نوع استفراغی فرق دارد؟",
+   "options": [
+    "توکسین از پیش ساخته و بسیار سریع است",
+    "با برنج مانده و مقاوم به گرما است",
+    "توکسین در روده و با کمون طولانی‌تر ساخته می‌شود",
+    "فقط با تهاجم خونی رخ می‌دهد"
+   ],
+   "correct_option": 3,
+   "explanation": "نوع استفراغی از توکسین سرئولید است.",
+   "tags": [
+    "مسمومیت غذایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "23dc812c2662a6d62622a8d3ac43c0e8fc4232a5",
+  "question": {
+   "id": "MUR10-C19-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 19,
+   "topic": "توکسین",
+   "difficulty": 3,
+   "question": "فاکتور ادم سیاه‌زخم برای فعالیت در سلول به کدام پروتئین‌ها نیاز دارد؟",
+   "options": [
+    "پروتئین M و کلسیم",
+    "آنتی‌ژن محافظ و کالمودولین",
+    "فاکتور کشنده و پروتئین G",
+    "پیلی و اکتین"
+   ],
+   "correct_option": 2,
+   "explanation": "PA ورود را ممکن و کالمودولین آنزیم را فعال می‌کند.",
+   "tags": [
+    "توکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "1d57de3e84ee1234b12509426ddc4a73b8043469",
+  "question": {
+   "id": "MUR10-C19-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 19,
+   "topic": "باسیلوس",
+   "difficulty": 3,
+   "question": "پزشک زخم بی‌درد با دلمه‌ی سیاه و ادم می‌بیند. کدام یافته‌ی آزمایشگاهی سازگار است؟",
+   "options": [
+    "باسیل گرم منفی خمیده",
+    "باسیل گرم مثبت زنجیره‌ای بی‌حرکت",
+    "باسیل گرم مثبت متحرک بتاهمولیتیک",
+    "کوکسی گرم مثبت خوشه‌ای"
+   ],
+   "correct_option": 2,
+   "explanation": "آنتراسیس بی‌حرکت و غیرهمولیتیک است.",
+   "tags": [
+    "باسیلوس"
+   ]
+  }
+ },
+ {
+  "old_hash": "2a0357727c92de15adc41abae863f28e052ae936",
+  "question": {
+   "id": "GPT-bacteriology-gap101-004",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "لیستریا",
+   "difficulty": 3,
+   "question": "کدام پروتئین لیستریا پلیمریزه شدن اکتین میزبان را راه می‌اندازد؟",
+   "options": [
+    "ActA",
+    "فسفولیپاز C",
+    "لیستریولیزین O",
+    "اینترنالین"
+   ],
+   "correct_option": 1,
+   "explanation": "ActA دنباله‌ی اکتینی می‌سازد.",
+   "tags": [
+    "لیستریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "1a07515eda037229183aee66851d8951ef770b09",
+  "question": {
+   "id": "GPT-bacteriology-gap102-010",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "کورینه‌باکتریوم",
+   "difficulty": 3,
+   "question": "سویه‌ی دیفتری بدون فاژ بتا چه توانی دارد؟",
+   "options": [
+    "ساخت توکسین قوی‌تر",
+    "استقرار بدون ساخت توکسین",
+    "ایجاد اسپور مقاوم",
+    "ساخت توکسین بدون استقرار"
+   ],
+   "correct_option": 2,
+   "explanation": "ژن tox روی فاژ است.",
+   "tags": [
+    "کورینه‌باکتریوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "8ac4262112c1132a8893aaa56580736aef30b24a",
+  "question": {
+   "id": "GPT-bacteriology-gap104-006",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "لیستریا",
+   "difficulty": 3,
+   "question": "زن باردار تب خفیف دارد و پنیر غیرپاستوریزه خورده است. خطر اصلی کدام است؟",
+   "options": [
+    "دیفتری مادرزادی",
+    "کزاز نوزادی",
+    "عفونت جنین و سقط",
+    "سیاه‌زخم جنین"
+   ],
+   "correct_option": 3,
+   "explanation": "لیستریا از جفت می‌گذرد.",
+   "tags": [
+    "لیستریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "0334b6a15682acd0b2db3bdf31c04481c4f1ae5d",
+  "question": {
+   "id": "MUR10-C20-001",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "لیستریا",
+   "difficulty": 3,
+   "question": "غنی‌سازی سرد در آزمایشگاه برای کدام باکتری و چرا مفید است؟",
+   "options": [
+    "لیستریا؛ در سرما تکثیر می‌شود",
+    "استافیلوکوک؛ توکسین می‌سازد",
+    "کورینه‌باکتریوم؛ فاژ آزاد می‌شود",
+    "کلستریدیوم؛ اسپور در سرما می‌روید"
+   ],
+   "correct_option": 1,
+   "explanation": "رقبا در دمای پایین کمتر رشد می‌کنند.",
+   "tags": [
+    "لیستریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "9217274f5b3a0631ace5094ee4324c24906f4d54",
+  "question": {
+   "id": "MUR10-C20-002",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "دیفتری",
+   "difficulty": 3,
+   "question": "کدام سم همان سازوکار سم دیفتری را دارد؟",
+   "options": [
+    "توکسین سیاه‌سرفه",
+    "توکسین وبا",
+    "اگزوتوکسین A سودوموناس",
+    "توکسین شیگا"
+   ],
+   "correct_option": 3,
+   "explanation": "هر دو EF-2 را ADP-ریبوزیله می‌کنند.",
+   "tags": [
+    "دیفتری"
+   ]
+  }
+ },
+ {
+  "old_hash": "0f3914eee942c99544623c0d0222fed20e360989",
+  "question": {
+   "id": "MUR10-C20-003",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "لیستریا",
+   "difficulty": 3,
+   "question": "چرا در مننژیت لیستریایی گاهی جنتامایسین به آمپی‌سیلین افزوده می‌شود؟",
+   "options": [
+    "افزایش نفوذ سفالوسپورین",
+    "اثر هم‌افزا در کشتن باکتری",
+    "خنثی کردن توکسین",
+    "مهار بتالاکتاماز باکتری"
+   ],
+   "correct_option": 2,
+   "explanation": "ترکیب کشندگی را بالا می‌برد.",
+   "tags": [
+    "لیستریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "cc36f2d2958114ee6d0e85e5d63e24dfde775b19",
+  "question": {
+   "id": "MUR10-C20-401",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 20,
+   "topic": "لیستریا",
+   "difficulty": 3,
+   "question": "چرا ایمنی سلولی بیش از آنتی‌بادی در دفع لیستریا اهمیت دارد؟",
+   "options": [
+    "کپسول ضخیم و مقاوم به آنتی‌بادی دارد",
+    "آنتی‌ژن پروتئینی هیچ ندارد",
+    "از سلول به سلول بدون خروج می‌رود",
+    "فقط در خون آزاد تکثیر می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "پنهان ماندن درون سلول آن را از آنتی‌بادی دور می‌کند.",
+   "tags": [
+    "لیستریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "9fb8d10c8ace72e6d30d01fc0dc56dc3674e2bbf",
+  "question": {
+   "id": "GPT-bacteriology-gap100-007",
+   "subject": "bacteriology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 21,
+   "topic": "آزمون توبرکولین",
+   "difficulty": 3,
+   "question": "آزمون توبرکولین پس از چه زمانی و بر اساس چه خوانده می‌شود؟",
+   "options": [
+    "۱۵ تا ۳۰ دقیقه؛ کهیر پوست",
+    "۶ تا ۸ ساعت؛ قرمزی پوست",
+    "۴۸ تا ۷۲ ساعت؛ سفتی پوست",
+    "۷ تا ۱۰ روز؛ زخم پوست"
+   ],
+   "correct_option": 3,
+   "explanation": "واکنش تأخیری با لنفوسیت T است.",
+   "tags": [
+    "آزمون توبرکولین"
+   ]
+  }
+ }
+]

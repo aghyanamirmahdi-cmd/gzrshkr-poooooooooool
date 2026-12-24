@@ -227,16 +227,17 @@ def daily_limit() -> int:
 
 # متغیرهای قابل استفاده در هر قالب
 PARAMS = {"HOMEWORK": ("NAME", "TITLE", "DATE", "TIME"), "INACTIVE": ("NAME", "DAYS", "DATE"),
-          "WARNING": ("NAME", "DAYS", "WHEN", "BANDAYS", "DATE")}
+          "WARNING": ("NAME", "DAYS", "WHEN", "BANDAYS", "DATE"), "PARENT": ("NAME", "DAYS", "DATE")}
 _DEFAULT_PARAMS = {"HOMEWORK": ("NAME", "TITLE"), "INACTIVE": ("NAME", "DAYS"),
-                   "WARNING": ("NAME", "DAYS", "WHEN", "BANDAYS")}
-KINDS = {"HOMEWORK": "تکلیف", "INACTIVE": "بی‌مطالعه", "WARNING": "اخطار محرومیت"}
+                   "WARNING": ("NAME", "DAYS", "WHEN", "BANDAYS"), "PARENT": ("NAME", "DAYS")}
+KINDS = {"HOMEWORK": "تکلیف", "INACTIVE": "بی‌مطالعه", "WARNING": "اخطار محرومیت", "PARENT": "والدین"}
 # متن پیشنهادی برای ثبت در پنل sms.ir (متغیرها همان پیش‌فرض‌های بالا هستند)
 SUGGESTED = {
     "HOMEWORK": "#NAME# عزیز\nیادآوری تکلیف: #TITLE#\nالان وقت انجامش است.\nربات مطالعه",
     "INACTIVE": "#NAME# عزیز\n#DAYS# روز است مطالعه‌ای ثبت نکرده‌ای.\nامروز حتی با یک ساعت شروع کن.\nربات مطالعه",
     "WARNING": "#NAME# عزیز، اخطار محرومیت\n#DAYS# روز است گزارشی ثبت نکرده‌ای.\n"
                "اگر تا پایان #WHEN# ثبت نکنی، #BANDAYS# روز محروم می‌شوی.\nربات مطالعه",
+    "PARENT": "ولی گرامی\n#NAME# #DAYS# روز است مطالعه‌ای ثبت نکرده است.\nربات مطالعه",
 }
 
 
@@ -293,6 +294,21 @@ def _post(phone: str, kind: str, params: dict):
         return False, "خطای ارتباط"
     core.set_setting("sms_count", f"{core.today_str()}:{_sent_today() + 1}")
     return True, "ارسال شد"
+
+
+def parent_sms_on() -> bool:
+    return core.get_setting("sms_parent_on", "1") == "1"
+
+
+def parent_days() -> list:
+    """در چند روزِ پشت‌سرهم بدون مطالعه برای والدین پیامک برود؛ هر عدد یک پیامک (حداکثر ۳ نوبت)."""
+    raw = core.get_setting("sms_parent_days", "") or "3,6"
+    vals = sorted({int(x) for x in re.findall(r"\d+", raw) if 1 <= int(x) <= 60})[:3]
+    return vals or [3, 6]
+
+
+def parent_month_cap() -> int:
+    return core.safe_int(core.get_setting("sms_parent_month", "3"), 3)
 
 
 def send_sms(uid: int, kind: str, params: dict) -> bool:
@@ -506,6 +522,8 @@ def _admin_panel(chat_id: int):
             f"پیامک تکلیف: {ok(homework_sms_on())} — قالب: {tpl('HOMEWORK')}\n"
             f"پیامک بی‌مطالعه: {ok(inactive_enabled())} — قالب: {tpl('INACTIVE')}\n"
             f"اخطار محرومیت: {ok(warning_on())} ({'امشب' if warn_before() == 1 else 'فردا شب'}) — قالب: {tpl('WARNING')}\n\n"
+            f"پیامک والدین: {ok(parent_sms_on())} — قالب: {tpl('PARENT')}\n"
+            f"  بعد از {'، '.join(map(str, parent_days()))} روز بی‌مطالعه؛ سقف ۳۰ روزه برای هر والد: {parent_month_cap()}\n\n"
             f"زمان‌بندی: {schedule_text()}، ساعت {send_time()}{repeats}\n"
             f"حداقل مطالعه: {f'{min_hours():g} ساعت' if min_hours() else 'هر گزارشی کافی است'}\n"
             f"روزهای بدون ارسال: {off}\n\n"
@@ -523,6 +541,8 @@ def _admin_panel(chat_id: int):
         [("پیامک بی‌مطالعه روشن/خاموش", "sms:a:toggle")],
         [("اخطار محرومیت روشن/خاموش", "sms:a:wtoggle")],
         [("⚠️ زمان اخطار: امشب / فردا شب", "sms:a:wwhen")],
+        [("👨‍👩‍👧 پیامک والدین روشن/خاموش", "sms:a:ptoggle")],
+        [("👨‍👩‍👧 روزهای ارسال", "sms:a:pdays"), ("👨‍👩‍👧 سقف ۳۰ روزه", "sms:a:pmonth")],
         [("🌙 شب‌ها", "sms:a:schedule"), ("🕘 ساعت", "sms:a:time")],
         [("🔁 حداکثر تکرار", "sms:a:repeats"), ("📚 حداقل مطالعه", "sms:a:minh")],
         [("📅 روزهای بدون ارسال", "sms:a:days")],
@@ -535,7 +555,7 @@ def _days_kb():
                 [("↩️ برگشت به پنل", "sms:a:panel")])
 
 
-_TPL_ACTION = {"HOMEWORK": "tplh", "INACTIVE": "tpli", "WARNING": "tplw"}
+_TPL_ACTION = {"HOMEWORK": "tplh", "INACTIVE": "tpli", "WARNING": "tplw", "PARENT": "tplp"}
 
 
 def _show_templates(chat_id: int):
@@ -568,6 +588,11 @@ _ASK = {
                          "مثال: 123456 NAME DAYS"),
     "tplw": ("sms_tplw", "کد قالب اخطار محرومیت را بفرست. اگر متن پیشنهادی را ثبت کرده‌ای، فقط عدد کافی است.\n"
                          "متغیرها: NAME DAYS WHEN BANDAYS DATE"),
+    "tplp": ("sms_tplp", "کد قالب والدین را بفرست. اگر متن پیشنهادی را ثبت کرده‌ای، فقط عدد کافی است.\n"
+                         "متغیرها: NAME DAYS DATE"),
+    "pdays": ("sms_pdays", "بعد از چند روز بی‌مطالعه به والدین پیامک برود؟ (حداکثر ۳ عدد، مثال: 3 6)\n"
+                           "هر عدد یک پیامک است؛ بعد از آخرین عدد تا درس خواندن دوباره پیامکی نمی‌رود."),
+    "pmonth": ("sms_pmonth", "هر والد در ۳۰ روز حداکثر چند پیامک بگیرد؟ (۱ تا ۳۰)"),
     "test": ("sms_testnum", "شماره‌ی تست را بفرست (مثال: 09123456789). همه‌ی قالب‌های تنظیم‌شده به آن ارسال "
                             "می‌شوند و از اعتبار پنل کم می‌شود."),
     "limit": ("sms_limit", "حداکثر چند پیامک در روز ارسال شود؟ (۱ تا ۱۰۰۰۰)"),
@@ -576,14 +601,20 @@ _ASK = {
     "repeats": ("sms_repeats", "پشت سر هم حداکثر چند یادآور برود؟ (0 = نامحدود)\nفقط برای حالت «هر چند شب»."),
     "minh": ("sms_minh", "کمتر از چند ساعت مطالعه «نخوانده» حساب شود؟ (0 = هر گزارشی کافی است)"),
 }
-_NUMERIC = {"sms_limit": ("sms_daily_limit", 1, 10000), "sms_repeats": ("sms_max_repeats", 0, 100)}
+_NUMERIC = {"sms_pmonth": ("sms_parent_month", 1, 30), "sms_limit": ("sms_daily_limit", 1, 10000), "sms_repeats": ("sms_max_repeats", 0, 100)}
 
 
 def _parse_setting(state: str, raw: str):
     """(کلید، مقدار) یا None اگر ورودی نامعتبر بود."""
     text = raw.translate(_DIGITS).strip()
-    if state in ("sms_tplh", "sms_tpli", "sms_tplw"):
-        kind = {"sms_tplh": "HOMEWORK", "sms_tpli": "INACTIVE", "sms_tplw": "WARNING"}[state]
+    if state == "sms_pdays":
+        nums = sorted({int(n) for n in re.findall(r"\d+", text)})
+        if not 1 <= len(nums) <= 3 or re.sub(r"[\d\s,،]", "", text) or not all(1 <= n <= 60 for n in nums):
+            return None
+        return "sms_parent_days", ",".join(map(str, nums))
+    if state in ("sms_tplh", "sms_tpli", "sms_tplw", "sms_tplp"):
+        kind = {"sms_tplh": "HOMEWORK", "sms_tpli": "INACTIVE", "sms_tplw": "WARNING",
+                "sms_tplp": "PARENT"}[state]
         return ("sms_tpl_" + kind.lower(), text) if parse_template(kind, text) else None
     if state == "sms_schedule":
         nums = re.findall(r"\d+", text)
@@ -747,6 +778,9 @@ def _handle_callback(call):
             _show_templates(chat_id)
         elif what == "wtoggle":
             core.set_setting("sms_warning_on", "0" if warning_on() else "1")
+            _admin_panel(chat_id)
+        elif what == "ptoggle":
+            core.set_setting("sms_parent_on", "0" if parent_sms_on() else "1")
             _admin_panel(chat_id)
         elif what == "wwhen":
             core.set_setting("sms_warn_before", "2" if warn_before() == 1 else "1")

@@ -1,0 +1,1060 @@
+[
+ {
+  "old_hash": "cd8260a8131f981ac7088166f0befb8008f25271",
+  "question": {
+   "id": "GPT-embryology-gap102-005",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 14,
+   "topic": "سورفاکتانت",
+   "difficulty": 3,
+   "question": "جنینی در هفته بیست‌وششم متولد شده و ریه او تازه سلول‌های سازنده سورفاکتانت دارد. این سلول‌ها در کدام دوره ظاهر شده‌اند؟",
+   "options": [
+    "مجرایی ابتدایی",
+    "کاذب غده‌ای اول",
+    "آلوئولی دیررسی",
+    "کیسه‌ای انتهایی"
+   ],
+   "correct_option": 4,
+   "explanation": "پنوموسیت نوع دو در دوره کیسه‌های انتهایی تمایز می‌یابد.",
+   "tags": [
+    "سورفاکتانت"
+   ]
+  }
+ },
+ {
+  "old_hash": "a76df58556c5d109c6d5ea4966ca374bc70b08cd",
+  "question": {
+   "id": "GPT-embryology-gap104-007",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 14,
+   "topic": "تنفس",
+   "difficulty": 3,
+   "question": "برای نوزادی در خطر زایمان زودرس کورتیکواستروئید تجویز می‌شود. تولید طبیعی ماده هدف تقریباً از کی آغاز شده است؟",
+   "options": [
+    "هفته ۱۰ تا ۱۲",
+    "هفته ۱۶ تا ۱۸",
+    "هفته ۳۶ تا ۳۸",
+    "هفته ۲۴ تا ۲۶"
+   ],
+   "correct_option": 4,
+   "explanation": "ساخت سورفاکتانت حدود هفته‌های ۲۴ تا ۲۶ آغاز می‌شود.",
+   "tags": [
+    "تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "b990dd78d5d980470281fedfaf8c3255b9868fd6",
+  "question": {
+   "id": "GPT-embryology-gap99-007",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 14,
+   "topic": "فیستول نای و مری",
+   "difficulty": 3,
+   "question": "مادری مایع آمنیون زیاد داشته و نوزاد کف فراوان دهان و سیانوز هنگام شیر خوردن دارد. تشخیص محتمل کدام است؟",
+   "options": [
+    "آترزی مری",
+    "آژنزی ریه",
+    "تنگی نای",
+    "فتق ناف"
+   ],
+   "correct_option": 1,
+   "explanation": "آترزی مری مانع بلع مایع آمنیون می‌شود.",
+   "tags": [
+    "فیستول نای و مری"
+   ]
+  }
+ },
+ {
+  "old_hash": "c03de8c9f0077fbcc959067436d1330f7fad47c3",
+  "question": {
+   "id": "LANG15-C14-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 14,
+   "topic": "تنفس",
+   "difficulty": 3,
+   "question": "دیواره‌ای که نای را از مری جدا می‌کند کامل نشده است. جوانه تنفسی در اصل از کدام بخش برآمده است؟",
+   "options": [
+    "روده میانی",
+    "کیسه زرده",
+    "روده قدامی",
+    "روده خلفی"
+   ],
+   "correct_option": 3,
+   "explanation": "جوانه تنفسی از دیواره شکمی روده قدامی می‌روید.",
+   "tags": [
+    "تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "9ce02808547c9fc7931ef5ba785037aea60a67db",
+  "question": {
+   "id": "LANG15-C14-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 14,
+   "topic": "تنفس",
+   "difficulty": 3,
+   "question": "در نوزاد بسیار نارس، آلوئول‌ها در بازدم روی هم می‌خوابند. کمبود ماده مسئول چه اثری بر آلوئول دارد؟",
+   "options": [
+    "افزایش کمپلیانس",
+    "کاهش مقاومت رگی",
+    "افزایش کشش سطحی",
+    "کاهش کشش سطحی"
+   ],
+   "correct_option": 3,
+   "explanation": "نبود سورفاکتانت کشش سطحی را بالا می‌برد.",
+   "tags": [
+    "تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "c042f43f846b38cada03dfaad861be47dd31b9ba",
+  "question": {
+   "id": "GPT-embryology-gap100-008",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "کبد",
+   "difficulty": 3,
+   "question": "در هفته چهارم، جوانه‌ای از انتهای دیستال روده قدامی به سپتوم عرضی می‌روید. کدام اندام از آن پدید می‌آید؟",
+   "options": [
+    "طحال",
+    "قلب",
+    "کلیه",
+    "کبد"
+   ],
+   "correct_option": 4,
+   "explanation": "جوانه کبدی از دیستال روده قدامی منشأ می‌گیرد.",
+   "tags": [
+    "کبد"
+   ]
+  }
+ },
+ {
+  "old_hash": "7694ce1b7e84f20b3cb1ebd17c47989b7e0f7ade",
+  "question": {
+   "id": "GPT-embryology-gap101-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "رباط گرد کبد",
+   "difficulty": 3,
+   "question": "هنگام جراحی شکم، طنابی فیبری از ناف تا کبد دیده می‌شود. این طناب در جنین چه نقشی داشت؟",
+   "options": [
+    "بردن خون کم‌اکسیژن",
+    "تخلیه ادرار از کلیه",
+    "آوردن خون پراکسیژن",
+    "دور زدن بافت کبدی"
+   ],
+   "correct_option": 3,
+   "explanation": "رباط گرد کبد بازمانده ورید نافی چپ است.",
+   "tags": [
+    "رباط گرد کبد"
+   ]
+  }
+ },
+ {
+  "old_hash": "ffc34b0a20cb700fa6eaae5c32da0282e8e152cc",
+  "question": {
+   "id": "GPT-embryology-gap101-004",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "پانکراس",
+   "difficulty": 3,
+   "question": "در توموگرافی، تومور در زائده قلابی پانکراس دیده می‌شود. این بخش از کدام جوانه جنینی آمده است؟",
+   "options": [
+    "دیورتیکول معده خلفی",
+    "جوانه کبدی فوقانی",
+    "جوانه شکمی پانکراس",
+    "جوانه پشتی پانکراس"
+   ],
+   "correct_option": 3,
+   "explanation": "زائده قلابی از جوانه پانکراسی شکمی است.",
+   "tags": [
+    "پانکراس"
+   ]
+  }
+ },
+ {
+  "old_hash": "aef964a98446601f27ade7ada4914cb2fb109b67",
+  "question": {
+   "id": "GPT-embryology-gap101-005",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "چرخش روده",
+   "difficulty": 3,
+   "question": "در کودکی با چرخش ناقص روده، سکوم زیر کبد مانده است. مجموع چرخش طبیعی حلقه روده میانی چقدر است؟",
+   "options": [
+    "۱۸۰ درجه ساعتگردی",
+    "۲۷۰ درجه پادساعتگرد",
+    "۱۸۰ درجه پادساعتگرد",
+    "۲۷۰ درجه ساعتگردی"
+   ],
+   "correct_option": 2,
+   "explanation": "حلقه میانی ۲۷۰ درجه خلاف عقربه ساعت می‌چرخد.",
+   "tags": [
+    "چرخش روده"
+   ]
+  }
+ },
+ {
+  "old_hash": "641f3c735597e494e588a5317d120b99d8b9c620",
+  "question": {
+   "id": "GPT-embryology-gap101-007",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "طحال",
+   "difficulty": 3,
+   "question": "ماده‌ای سمی تنها اندودرم لوله گوارش و مشتقاتش را تخریب می‌کند. کدام اندام سالم می‌ماند؟",
+   "options": [
+    "کبد",
+    "طحال",
+    "معده",
+    "ریه"
+   ],
+   "correct_option": 2,
+   "explanation": "طحال از مزودرم است.",
+   "tags": [
+    "طحال"
+   ]
+  }
+ },
+ {
+  "old_hash": "795fdb6c24c1e7329f482222ee3b7d96d0a2c85d",
+  "question": {
+   "id": "GPT-embryology-gap104-008",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "گوارش",
+   "difficulty": 3,
+   "question": "در سونوگرافی هفته هشتم، حلقه‌های روده درون بند ناف دیده می‌شوند. بازگشت طبیعی آن‌ها معمولاً کی است؟",
+   "options": [
+    "حدود هفته سی‌ام",
+    "حدود هفته ششم",
+    "حدود هفته دهم",
+    "حدود هفته بیستم"
+   ],
+   "correct_option": 3,
+   "explanation": "فتق فیزیولوژیک از هفته ۶ تا ۱۰ طول می‌کشد.",
+   "tags": [
+    "گوارش"
+   ]
+  }
+ },
+ {
+  "old_hash": "b2ace8c08a92ac411a0be121de7f4520f7c0b601",
+  "question": {
+   "id": "LANG15-C15-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "روده",
+   "difficulty": 3,
+   "question": "کودکی خونریزی بدون درد از مقعد دارد و در ایلئوم کیسه‌ای با مخاط معده دیده می‌شود. منشأ آن چیست؟",
+   "options": [
+    "کیسه پانکراسی",
+    "مجرای ویتلین",
+    "مجرای وریدی",
+    "مجرای اوراکوس"
+   ],
+   "correct_option": 2,
+   "explanation": "دیورتیکول مکل بازمانده مجرای ویتلین است.",
+   "tags": [
+    "روده"
+   ]
+  }
+ },
+ {
+  "old_hash": "f0885cfa2049cb2584133d2990baa6ee9f851085",
+  "question": {
+   "id": "LANG15-C15-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "گوارش",
+   "difficulty": 3,
+   "question": "نوزادی استفراغ صفراوی دارد و حلقه‌ای از بافت پانکراس دور دوازدهه است. خطای رویانی کدام است؟",
+   "options": [
+    "چرخش نابجای جوانه پشتی",
+    "رشد بیش از حد جوانه کبدی",
+    "چرخش نابجای جوانه شکمی",
+    "بازسازی ناقص مجرای صفرا"
+   ],
+   "correct_option": 3,
+   "explanation": "جوانه شکمی دوشاخه دور دوازدهه حلقه می‌سازد.",
+   "tags": [
+    "گوارش"
+   ]
+  }
+ },
+ {
+  "old_hash": "f182bc2a8d42a32dd454ba5ff4025926b02320d1",
+  "question": {
+   "id": "LANG15-C15-302",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 15,
+   "topic": "گوارش",
+   "difficulty": 3,
+   "question": "نوزادی مکونیوم دفع نکرده و بیوپسی رکتوم فاقد گانگلیون است. کدام مهاجرت ناقص بوده است؟",
+   "options": [
+    "سلول‌های مزانشیمی",
+    "سلول‌های ستیغ عصبی",
+    "سلول‌های سومیت سینه",
+    "سلول‌های اندودرم سر"
+   ],
+   "correct_option": 2,
+   "explanation": "هیرشپرونگ از نرسیدن سلول‌های ستیغ عصبی است.",
+   "tags": [
+    "گوارش"
+   ]
+  }
+ },
+ {
+  "old_hash": "8bc35fef8b94259f64602ef862f967ed03c8b284",
+  "question": {
+   "id": "GPT-embryology-gap100-009",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "پیشابراه",
+   "difficulty": 3,
+   "question": "نوزاد پسری مجرای ادرار را در سطح شکمی آلت دارد. بسته‌نشدن کدام ساختار علت است؟",
+   "options": [
+    "برآمدگی تناسلی",
+    "چین‌های پیشابراه",
+    "مجرای آلانتوئیس",
+    "غشای کلوآکی دمی"
+   ],
+   "correct_option": 2,
+   "explanation": "هیپوسپادیاس از جوش نخوردن چین‌های پیشابراه است.",
+   "tags": [
+    "پیشابراه"
+   ]
+  }
+ },
+ {
+  "old_hash": "879580c48deb47e9c5865afa28b3c7b306ef156e",
+  "question": {
+   "id": "GPT-embryology-gap101-006",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "حالب",
+   "difficulty": 3,
+   "question": "در رویانی، مجرای حالب ساخته نشده و کلیه دائمی تشکیل نمی‌شود. جوانه حالب باید از کجا بروید؟",
+   "options": [
+    "مجرای مزونفریک",
+    "بلاستم متانفریک",
+    "مجرای مولرین زن",
+    "مجرای پرونفریک"
+   ],
+   "correct_option": 1,
+   "explanation": "جوانه حالب از مجرای ولفین برمی‌خیزد.",
+   "tags": [
+    "حالب"
+   ]
+  }
+ },
+ {
+  "old_hash": "7226651537d9226f34f2b2000a3bfaacd8a4cb10",
+  "question": {
+   "id": "GPT-embryology-gap102-006",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "نزول بیضه",
+   "difficulty": 3,
+   "question": "مرد جوانی سابقه بیضه نزول‌نکرده دارد. خطر کدام مشکل در او حتی پس از جراحی بیشتر می‌ماند؟",
+   "options": [
+    "کیست‌های کلیه",
+    "بدخیمی بیضه",
+    "بدخیمی مثانه",
+    "تنگی میزنای"
+   ],
+   "correct_option": 2,
+   "explanation": "کریپتورکیدیسم خطر تومور سلول زایا را بالا می‌برد.",
+   "tags": [
+    "نزول بیضه"
+   ]
+  }
+ },
+ {
+  "old_hash": "248ce5f0f79da8163fa1f4468b3ce236b0b20ef1",
+  "question": {
+   "id": "GPT-embryology-gap104-009",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "ادراری‌تناسلی",
+   "difficulty": 3,
+   "question": "در سونوگرافی، دو کلیه از قطب تحتانی به هم پیوسته و پایین مانده‌اند. کدام رگ صعود آن‌ها را متوقف کرده است؟",
+   "options": [
+    "شریان ایلیاک مشترک چپ",
+    "شریان مزانتریک تحتانی",
+    "شریان مزانتریک فوقانی",
+    "تنه اصلی شریان سلیاکی"
+   ],
+   "correct_option": 2,
+   "explanation": "ایسموس کلیه نعل اسبی زیر شریان مزانتریک تحتانی گیر می‌کند.",
+   "tags": [
+    "ادراری‌تناسلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "8b72417dc42d86a41b21600c3006f38bb2897b8a",
+  "question": {
+   "id": "LANG15-C16-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "تناسلی",
+   "difficulty": 3,
+   "question": "زنی فاقد رحم و لوله‌های رحمی است ولی تخمدان طبیعی دارد. کدام ساختار رویانی رشد نکرده است؟",
+   "options": [
+    "مجرای پارامزونفریک",
+    "مجرای مزونفریک چپ",
+    "طناب‌های جنسی قشری",
+    "سینوس ادراری تناسلی"
+   ],
+   "correct_option": 1,
+   "explanation": "مجاری مولرین لوله و رحم را می‌سازند.",
+   "tags": [
+    "تناسلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b0ef52fbff124003e94944055cee2c78e6f9ff20",
+  "question": {
+   "id": "LANG15-C16-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "کلیه",
+   "difficulty": 3,
+   "question": "سه نسل کلیه در رویان پشت سر هم ظاهر می‌شوند. کدام یک از تعامل جوانه حالب و بلاستم پدید می‌آید؟",
+   "options": [
+    "مزونفریک",
+    "پرونفروس",
+    "مزونفروس",
+    "متانفروس"
+   ],
+   "correct_option": 4,
+   "explanation": "کلیه دائمی متانفروس است.",
+   "tags": [
+    "کلیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "c4a48fd9d5c1781ffe3dd97964c5a8e18d0437da",
+  "question": {
+   "id": "LANG15-C16-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 16,
+   "topic": "تناسلی",
+   "difficulty": 3,
+   "question": "فردی با کاریوتایپ XY و حذف یک ژن روی کروموزوم Y ظاهر زنانه دارد. کدام ژن حذف شده است؟",
+   "options": [
+    "ژن WT1",
+    "ژن SRY",
+    "ژن HOXD",
+    "ژن PAX2"
+   ],
+   "correct_option": 2,
+   "explanation": "SRY تمایز بیضه را آغاز می‌کند.",
+   "tags": [
+    "تناسلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "805ff5a27cdb37fe580f17ebc2a2c06bd48b749e",
+  "question": {
+   "id": "GPT-embryology-gap101-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "کیست گردنی",
+   "difficulty": 3,
+   "question": "نوجوانی توده‌ای کیستیک در لبه قدامی عضله جناغی‌چنبری دارد. بقای کدام ساختار علت است؟",
+   "options": [
+    "سینوس گردنی",
+    "بن‌بست گلویی",
+    "کیسه راتکه‌ای",
+    "مجرای تیروئید"
+   ],
+   "correct_option": 1,
+   "explanation": "کیست برانکیال از بقای سینوس گردنی است.",
+   "tags": [
+    "کیست گردنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "0bd6c0c7fe11d797efe9b841045cf0a60dc41718",
+  "question": {
+   "id": "GPT-embryology-gap101-010",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "قوس حلقی",
+   "difficulty": 3,
+   "question": "نوزادی عضلات صورتی ندارد ولی جویدن طبیعی است. عصب قوس آسیب‌دیده کدام است؟",
+   "options": [
+    "عصب صورتی",
+    "عصب واگ سر",
+    "عصب سه‌قلو",
+    "عصب زیرزبان"
+   ],
+   "correct_option": 1,
+   "explanation": "قوس دوم با عصب صورتی همراه است.",
+   "tags": [
+    "قوس حلقی"
+   ]
+  }
+ },
+ {
+  "old_hash": "af2c45ea38b260e074871d4443bb45aeaef5afa8",
+  "question": {
+   "id": "GPT-embryology-gap102-007",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "کام",
+   "difficulty": 3,
+   "question": "کودکی شکافی در جلوی سوراخ ثنایایی دارد. بخشی که باید این ناحیه را می‌ساخت از کجا پدید می‌آید؟",
+   "options": [
+    "قطعه بین فکی",
+    "قوس حلقی دوم",
+    "زوائد کامی فکی",
+    "زائده فک زیرین"
+   ],
+   "correct_option": 1,
+   "explanation": "کام اولیه از قطعه بین فکی است.",
+   "tags": [
+    "کام"
+   ]
+  }
+ },
+ {
+  "old_hash": "b98d189bb94b6f52329633cbc35ca2fa977d4976",
+  "question": {
+   "id": "GPT-embryology-gap102-008",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "تیروئید",
+   "difficulty": 3,
+   "question": "زنی توده‌ای در خط وسط ریشه زبان دارد و در گردنش تیروئید دیده نمی‌شود. توده محتمل کدام است؟",
+   "options": [
+    "لوزه زبانی بزرگ",
+    "تیروئید نابجا",
+    "غده تیموس نابجا",
+    "کیست برانکیال"
+   ],
+   "correct_option": 2,
+   "explanation": "شایع‌ترین محل تیروئید نابجا قاعده زبان است.",
+   "tags": [
+    "تیروئید"
+   ]
+  }
+ },
+ {
+  "old_hash": "ebfa4c7a1861ba91beed62430f94318cf8c99a6f",
+  "question": {
+   "id": "LANG15-C17-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "حلق",
+   "difficulty": 3,
+   "question": "در جراحی، غده پاراتیروئید تحتانی همراه تیموس پایین رفته است. منشأ هر دو کدام بن‌بست حلقی است؟",
+   "options": [
+    "چهارم",
+    "اول",
+    "دوم",
+    "سوم"
+   ],
+   "correct_option": 4,
+   "explanation": "بن‌بست سوم پاراتیروئید تحتانی و تیموس را می‌سازد.",
+   "tags": [
+    "حلق"
+   ]
+  }
+ },
+ {
+  "old_hash": "d3f5fd7f8f92df4973ee9804d32c898a489f2c03",
+  "question": {
+   "id": "LANG15-C17-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "صورت",
+   "difficulty": 3,
+   "question": "نوزادی شکاف یک‌طرفه لب بالا دارد. کدام دو برآمدگی به هم نرسیده‌اند؟",
+   "options": [
+    "فکی فوقانی و بینی داخلی",
+    "پیشانی و بینی خارجی سر",
+    "فکی فوقانی و بینی خارجی",
+    "دو برآمدگی فکی تحتانی"
+   ],
+   "correct_option": 1,
+   "explanation": "لب بالا از اتصال برآمدگی فکی و بینی میانی است.",
+   "tags": [
+    "صورت"
+   ]
+  }
+ },
+ {
+  "old_hash": "866445639d87db3b54c39972b3e469bb4aace900",
+  "question": {
+   "id": "LANG15-C17-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 17,
+   "topic": "صورت",
+   "difficulty": 3,
+   "question": "تیروئید از نقطه‌ای که بعدها سوراخ کور نام می‌گیرد پایین می‌آید. محل آغاز آن کدام است؟",
+   "options": [
+    "سقف دهان اولیه",
+    "جدار مری گردن",
+    "کف حلق ابتدایی",
+    "پوست جلوی گردن"
+   ],
+   "correct_option": 3,
+   "explanation": "تیروئید از اندودرم کف حلق می‌روید.",
+   "tags": [
+    "صورت"
+   ]
+  }
+ },
+ {
+  "old_hash": "79aa440f48d6da4cae10b9a7d451bb72cdb3439f",
+  "question": {
+   "id": "GPT-embryology-gap100-010",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 18,
+   "topic": "لوله عصبی",
+   "difficulty": 3,
+   "question": "زنی با سابقه جنین آنانسفال قصد بارداری دارد. کدام مکمل را باید پیش از لقاح آغاز کند؟",
+   "options": [
+    "اسید فولیک",
+    "مکمل کلسیم",
+    "ویتامین B6",
+    "ویتامین K2"
+   ],
+   "correct_option": 1,
+   "explanation": "اسید فولیک خطر نقص لوله عصبی را کم می‌کند.",
+   "tags": [
+    "لوله عصبی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c8765f68572d776bd0acb11c7ed05300e6099f40",
+  "question": {
+   "id": "GPT-embryology-gap102-009",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 18,
+   "topic": "هیدروسفالی",
+   "difficulty": 3,
+   "question": "نوزادی بطن‌های جانبی و سوم گشاد ولی بطن چهارم طبیعی دارد. محل محتمل انسداد کجاست؟",
+   "options": [
+    "سوراخ ماژندی",
+    "کانال نخاعی",
+    "قنات سیلویوس",
+    "سوراخ مونرو"
+   ],
+   "correct_option": 3,
+   "explanation": "تنگی قنات مغزی بطن‌های بالادست را گشاد می‌کند.",
+   "tags": [
+    "هیدروسفالی"
+   ]
+  }
+ },
+ {
+  "old_hash": "69a3e9c9282470ef49677f721aaa8554134e1ce4",
+  "question": {
+   "id": "GPT-embryology-gap104-010",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 18,
+   "topic": "دستگاه عصبی",
+   "difficulty": 3,
+   "question": "در پوست کمر کودکی دسته‌ای مو روی نقص مهره دیده می‌شود و نخاع طبیعی است. تشخیص کدام است؟",
+   "options": [
+    "اسپینا بیفیدا پنهان",
+    "میلومننگوسل کمری باز",
+    "مننگوسل ناحیه کمری",
+    "اسپینا بیفیدا کیستیک"
+   ],
+   "correct_option": 1,
+   "explanation": "در نوع پنهان فقط قوس مهره ناقص است.",
+   "tags": [
+    "دستگاه عصبی"
+   ]
+  }
+ },
+ {
+  "old_hash": "486edbecf0404ffd4cab2742890479f19a0898c5",
+  "question": {
+   "id": "LANG15-C18-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 18,
+   "topic": "لوله عصبی",
+   "difficulty": 3,
+   "question": "جنینی فاقد سقف جمجمه و بخش بزرگی از مغز قدامی است. کدام بسته‌نشدن رخ داده است؟",
+   "options": [
+    "نوروپور خلفی",
+    "سوراخ بیضی قلب",
+    "نوروپور قدامی",
+    "غشای حلقی دهان"
+   ],
+   "correct_option": 3,
+   "explanation": "باز ماندن نوروپور قدامی آنانسفالی می‌دهد.",
+   "tags": [
+    "لوله عصبی"
+   ]
+  }
+ },
+ {
+  "old_hash": "0987fd96b8e5850d37ee42be1384b224341035c7",
+  "question": {
+   "id": "LANG15-C18-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 18,
+   "topic": "لوله عصبی",
+   "difficulty": 3,
+   "question": "ضایعه‌ای رویانی صفحه قاعده‌ای نخاع را تخریب می‌کند. کدام عملکرد بیشتر از دست می‌رود؟",
+   "options": [
+    "دریافت حرارت",
+    "ترشح میلین",
+    "دفاع ایمنی",
+    "فرمان حرکتی"
+   ],
+   "correct_option": 4,
+   "explanation": "صفحه قاعده‌ای نورون‌های حرکتی می‌سازد.",
+   "tags": [
+    "لوله عصبی"
+   ]
+  }
+ },
+ {
+  "old_hash": "7e51f320d0e515f5a3413b83c0285272ae356f6a",
+  "question": {
+   "id": "LANG15-C18-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 18,
+   "topic": "عصبی",
+   "difficulty": 3,
+   "question": "خونریزی نوزاد نارس بطن‌های جانبی را پر کرده است. این بطن‌ها حفره کدام وزیکول مغزی‌اند؟",
+   "options": [
+    "تلانسفال",
+    "دیانسفال",
+    "متانسفال",
+    "مزانسفال"
+   ],
+   "correct_option": 1,
+   "explanation": "بطن‌های جانبی حفره تلانسفال‌اند.",
+   "tags": [
+    "عصبی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ec6302667dda3b364009a020cc726ca3e57ac8c1",
+  "question": {
+   "id": "GPT-embryology-gap103-007",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 19,
+   "topic": "گوش",
+   "difficulty": 3,
+   "question": "کودکی ناشنوایی انتقالی و نقص استخوان رکابی دارد. کدام قوس حلقی بیشتر آسیب دیده است؟",
+   "options": [
+    "قوس سوم",
+    "قوس دوم",
+    "قوس ششم",
+    "قوس اول"
+   ],
+   "correct_option": 2,
+   "explanation": "رکابی عمدتاً از قوس دوم است.",
+   "tags": [
+    "گوش"
+   ]
+  }
+ },
+ {
+  "old_hash": "6de0e578e91b553da74dd394f72eb65193bf5c55",
+  "question": {
+   "id": "GPT-embryology-gap99-008",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 19,
+   "topic": "گوش خارجی",
+   "difficulty": 3,
+   "question": "نوزادی مجرای گوش خارجی بسته دارد. کدام ساختار رویانی درست تکامل نیافته است؟",
+   "options": [
+    "بن‌بست حلقی دوم",
+    "پلاکود گوشی مغز",
+    "شکاف حلقی اول",
+    "شکاف حلقی دوم"
+   ],
+   "correct_option": 3,
+   "explanation": "مجرای گوش خارجی از شکاف حلقی اول است.",
+   "tags": [
+    "گوش خارجی"
+   ]
+  }
+ },
+ {
+  "old_hash": "1fc7cf6f0840039bd80a0ff328474c2237671f19",
+  "question": {
+   "id": "LANG15-C19-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 19,
+   "topic": "گوش",
+   "difficulty": 3,
+   "question": "ناشنوایی حسی مادرزادی با نبود حلزون همراه است. تکامل کدام ساختار از ابتدا مختل بوده است؟",
+   "options": [
+    "قوس حلق اول",
+    "پلاکود عدسی",
+    "پلاکود بینی",
+    "پلاکود گوشی"
+   ],
+   "correct_option": 4,
+   "explanation": "گوش داخلی از پلاکود اتیک است.",
+   "tags": [
+    "گوش"
+   ]
+  }
+ },
+ {
+  "old_hash": "5c6afaceb317b6eb009d005de6eaee7255880ea1",
+  "question": {
+   "id": "LANG15-C19-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 19,
+   "topic": "گوش",
+   "difficulty": 3,
+   "question": "در سندرم تریچر کالینز، استخوانچه چکشی ناقص است. این استخوانچه از کدام قوس می‌آید؟",
+   "options": [
+    "قوس دوم",
+    "قوس سوم",
+    "قوس چهارم",
+    "قوس اول"
+   ],
+   "correct_option": 4,
+   "explanation": "چکشی و سندانی از قوس اول‌اند.",
+   "tags": [
+    "گوش"
+   ]
+  }
+ },
+ {
+  "old_hash": "afb52cb26ecfdd1c2aeff09eb637a157affc1361",
+  "question": {
+   "id": "GPT-embryology-gap103-008",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 20,
+   "topic": "چشم",
+   "difficulty": 3,
+   "question": "نوزادی در قسمت تحتانی‌داخلی عنبیه و شبکیه نقص سوراخ‌مانند دارد. نام این ناهنجاری چیست؟",
+   "options": [
+    "کلوبوم",
+    "کاتاراکت",
+    "گلوکوم",
+    "آنیریدی"
+   ],
+   "correct_option": 1,
+   "explanation": "کلوبوم از بسته‌نشدن شیار مشیمیه‌ای است.",
+   "tags": [
+    "چشم"
+   ]
+  }
+ },
+ {
+  "old_hash": "e8eae011aa33dc3bb16c5e7c9e8c2b6afdc28368",
+  "question": {
+   "id": "GPT-embryology-gap99-009",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 20,
+   "topic": "کلوبوم",
+   "difficulty": 3,
+   "question": "عنبیه کودکی شکل سوراخ کلید دارد. بسته‌نشدن کدام ساختار در هفته هفتم علت است؟",
+   "options": [
+    "شیار مشیمیه‌ای",
+    "ساقه عدسی چشم",
+    "کانال شلم چشمی",
+    "حفره عدسی اولیه"
+   ],
+   "correct_option": 1,
+   "explanation": "شیار کوروئید باید در هفته هفتم بسته شود.",
+   "tags": [
+    "کلوبوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "7ac6f54d46c894aac93c550757827c4a365baefe",
+  "question": {
+   "id": "LANG15-C20-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 20,
+   "topic": "چشم",
+   "difficulty": 3,
+   "question": "جنینی بدون وزیکول عدسی است ولی جام بینایی شکل گرفته است. بافتی که باید عدسی می‌ساخت کدام است؟",
+   "options": [
+    "ستیغ عصبی سری",
+    "اکتودرم سطحی",
+    "نورواکتودرم سر",
+    "مزودرم محوری"
+   ],
+   "correct_option": 2,
+   "explanation": "عدسی از پلاکود اکتودرم سطحی است.",
+   "tags": [
+    "چشم"
+   ]
+  }
+ },
+ {
+  "old_hash": "486756cd43bc05c8f8de26d47b4aa8585cba8dd7",
+  "question": {
+   "id": "LANG15-C20-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 20,
+   "topic": "چشم",
+   "difficulty": 3,
+   "question": "جهشی رشد بیرون‌زدگی دیانسفال و فرورفتن آن را مختل می‌کند. کدام ساختار بیش از همه آسیب می‌بیند؟",
+   "options": [
+    "قرنیه",
+    "صلبیه",
+    "عدسی",
+    "شبکیه"
+   ],
+   "correct_option": 4,
+   "explanation": "شبکیه از جام بینایی منشأ دیانسفالی دارد.",
+   "tags": [
+    "چشم"
+   ]
+  }
+ },
+ {
+  "old_hash": "335214904d5c0434fab7c365920c4658e52e5598",
+  "question": {
+   "id": "GPT-embryology-gap103-009",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 21,
+   "topic": "پوست",
+   "difficulty": 3,
+   "question": "پوست نوزادی با لایه سفید چرب پوشیده شده است. ترکیب اصلی این لایه کدام است؟",
+   "options": [
+    "عرق غلیظ و ادرار جنین",
+    "خون مادر و فیبرین جفت",
+    "چربی سباسه و سلول مرده",
+    "موکوس ریه و صفرای مانده"
+   ],
+   "correct_option": 3,
+   "explanation": "ورنیکس از ترشح غدد سباسه و سلول‌های ریخته است.",
+   "tags": [
+    "پوست"
+   ]
+  }
+ },
+ {
+  "old_hash": "4d0404e4547057dd93b1a0a563f1a011a659ca3e",
+  "question": {
+   "id": "GPT-embryology-gap99-010",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 21,
+   "topic": "غدد پوست",
+   "difficulty": 3,
+   "question": "در خط شیری جنین، جوانه‌ای اضافی باقی مانده است. غده حاصل از این خط در اصل تغییریافته کدام است؟",
+   "options": [
+    "غده بزاق",
+    "غده عرق",
+    "غده اشک",
+    "غده چربی"
+   ],
+   "correct_option": 2,
+   "explanation": "غده پستانی نوعی غده عرق تغییریافته است.",
+   "tags": [
+    "غدد پوست"
+   ]
+  }
+ },
+ {
+  "old_hash": "c0090547a8637d262d908a93e656899540b31b2d",
+  "question": {
+   "id": "LANG15-C21-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 21,
+   "topic": "پوست",
+   "difficulty": 3,
+   "question": "در پیبالدیسم، لکه‌های بی‌رنگ پوست دیده می‌شود. سلول‌هایی که مهاجرت نکرده‌اند از کدام منشأ هستند؟",
+   "options": [
+    "اندودرم حلق",
+    "لوله عصبی",
+    "درماتوم سر",
+    "ستیغ عصبی"
+   ],
+   "correct_option": 4,
+   "explanation": "ملانوسیت‌ها از ستیغ عصبی‌اند.",
+   "tags": [
+    "پوست"
+   ]
+  }
+ },
+ {
+  "old_hash": "aa4e87bc874a399557f7feba1440ef10fb6c7305",
+  "question": {
+   "id": "LANG15-C21-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 21,
+   "topic": "پوست",
+   "difficulty": 3,
+   "question": "در جنینی، درماتومیوتوم سومیت‌ها تخریب شده است. لایه درم پشت از کدام لایه زایا پدید می‌آید؟",
+   "options": [
+    "اندودرم",
+    "آمنیون",
+    "اکتودرم",
+    "مزودرم"
+   ],
+   "correct_option": 4,
+   "explanation": "درم پشت از درماتوم مزودرمی است.",
+   "tags": [
+    "پوست"
+   ]
+  }
+ }
+]

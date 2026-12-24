@@ -1,0 +1,692 @@
+[
+ {
+  "old_hash": "7639d77b666d26e4ff0031f484f5498835e3eb91",
+  "question": {
+   "id": "GPT-embryology-gap104-006",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "جفت",
+   "difficulty": 3,
+   "question": "در سونوگرافی، پرزهای کوریونی فقط در قطب رویانی باقی و پرشاخه شده‌اند. این ناحیه کدام بخش جفت را می‌سازد؟",
+   "options": [
+    "دسیدوای قاعده",
+    "کوریون صاف‌شده",
+    "کوریون پرزدار",
+    "دسیدوای کپسول"
+   ],
+   "correct_option": 3,
+   "explanation": "کوریون فرونداسوم بخش جنینی جفت است.",
+   "tags": [
+    "جفت"
+   ]
+  }
+ },
+ {
+  "old_hash": "528872f5dabcc54760077ecb1244d4e7bbd920b0",
+  "question": {
+   "id": "LANG15-C08-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "جفت",
+   "difficulty": 3,
+   "question": "پس از زایمان، در سطح مادری جفت کوتیلدون‌ها دیده می‌شوند. بافت مادری این سطح از کدام است؟",
+   "options": [
+    "دسیدوای دورجنینی",
+    "دسیدوای قاعده‌ای",
+    "کوریون شاخه‌دار",
+    "دسیدوای کپسولی"
+   ],
+   "correct_option": 2,
+   "explanation": "دسیدوای بازالیس بخش مادری جفت است.",
+   "tags": [
+    "جفت"
+   ]
+  }
+ },
+ {
+  "old_hash": "9da9baff3b4beaccb0b1fae743dbb670b9d5643f",
+  "question": {
+   "id": "LANG15-C08-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "جفت",
+   "difficulty": 3,
+   "question": "هنگام معاینه بند ناف نوزادی سالم، سه رگ دیده می‌شود. کدام رگ‌ها خون پراکسیژن را به جنین می‌رسانند؟",
+   "options": [
+    "تنها شریان نافی",
+    "دو شریان نافی",
+    "هر دو ورید نافی",
+    "تنها ورید نافی"
+   ],
+   "correct_option": 4,
+   "explanation": "بند ناف دو شریان و یک ورید دارد و ورید خون اکسیژن‌دار می‌آورد.",
+   "tags": [
+    "جفت"
+   ]
+  }
+ },
+ {
+  "old_hash": "d560f8cdd681ca40790a3760332e4885b7c13a2c",
+  "question": {
+   "id": "LANG15-C08-302",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "جفت",
+   "difficulty": 3,
+   "question": "در ماه پنجم، حجم مایع دور جنین بسیار کم است. ناتوانی جنین در کدام کار علت محتمل‌تر است؟",
+   "options": [
+    "مکیدن شست",
+    "دفع ادرار",
+    "حرکت اندام",
+    "بلع مایع"
+   ],
+   "correct_option": 2,
+   "explanation": "ادرار جنین منبع اصلی مایع آمنیون در نیمه دوم بارداری است.",
+   "tags": [
+    "جفت"
+   ]
+  }
+ },
+ {
+  "old_hash": "ee2577c46ea39605382551a5e2ea25c951387b5f",
+  "question": {
+   "id": "GPT-embryology-gap103-004",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 9,
+   "topic": "غربالگری",
+   "difficulty": 3,
+   "question": "زوجی پرخطر می‌خواهند پیش از پایان سه‌ماهه اول کاریوتایپ جنین را بدانند. روش مناسب کدام است؟",
+   "options": [
+    "نمونه‌گیری خون بند ناف",
+    "نمونه‌گیری مایع آمنیونی",
+    "نمونه‌گیری پرز کوریونی",
+    "غربالگری سه‌گانه مادر"
+   ],
+   "correct_option": 3,
+   "explanation": "CVS در هفته ۱۰ تا ۱۳ انجام می‌شود.",
+   "tags": [
+    "غربالگری"
+   ]
+  }
+ },
+ {
+  "old_hash": "fe708fb88f2a2c5d485912a1384dfd263241a25a",
+  "question": {
+   "id": "GPT-embryology-gap99-004",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 9,
+   "topic": "تراتوژن",
+   "difficulty": 3,
+   "question": "زنی در هفته پنجم بارداری تالیدومید مصرف کرده است. کدام پیامد در نوزاد بیشتر مورد انتظار است؟",
+   "options": [
+    "کوتاهی شدید اندام",
+    "تنگی دریچه پیلور",
+    "بسته‌نشدن لوله عصبی",
+    "زردی ماندگار دندان"
+   ],
+   "correct_option": 1,
+   "explanation": "تالیدومید ملیا و آملیا ایجاد می‌کند.",
+   "tags": [
+    "تراتوژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "431f9b4f61cb2bdf2dc2bbe9536eb8fcfe7f73e7",
+  "question": {
+   "id": "LANG15-C09-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 9,
+   "topic": "تشخیص",
+   "difficulty": 3,
+   "question": "در هفته شانزدهم، سطح آلفافتوپروتئین سرم مادر بالا است. برای سنجش مستقیم آن در مایع، کدام روش لازم است؟",
+   "options": [
+    "فتوسکوپی",
+    "آمنیوسنتز",
+    "کوردوسنتز",
+    "پرزبرداری"
+   ],
+   "correct_option": 2,
+   "explanation": "آمنیوسنتز مایع آمنیون را برای سنجش AFP فراهم می‌کند.",
+   "tags": [
+    "تشخیص"
+   ]
+  }
+ },
+ {
+  "old_hash": "1fcec13e67c7d40c5df273ec6299f2f5732dee87",
+  "question": {
+   "id": "LANG15-C09-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 9,
+   "topic": "تراتوژن",
+   "difficulty": 3,
+   "question": "زنی در روز دهم پس از لقاح ماده‌ای سمی دریافت کرده است. محتمل‌ترین نتیجه در این دوره کدام است؟",
+   "options": [
+    "کوچکی تکی دندان‌ها",
+    "سقط یا بهبود کامل",
+    "اختلال عملکرد مغز",
+    "نقص عمده اندام‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "در دو هفته اول اثر همه یا هیچ دیده می‌شود.",
+   "tags": [
+    "تراتوژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "7671119363e25fd93c1a8adb30062d335f1ffd81",
+  "question": {
+   "id": "GPT-embryology-gap103-005",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 10,
+   "topic": "اسکلروتوم",
+   "difficulty": 3,
+   "question": "هر مهره از نیمه دمی یک اسکلروتوم و نیمه سری بعدی ساخته می‌شود. نتیجه این آرایش برای عضلات چیست؟",
+   "options": [
+    "منشأ گرفتن از دنده",
+    "جدا ماندن از مهره",
+    "پل زدن روی دو مهره",
+    "چسبیدن به یک مهره"
+   ],
+   "correct_option": 3,
+   "explanation": "قطعه‌بندی مجدد باعث می‌شود عضلات از فضای بین مهره‌ای عبور کنند.",
+   "tags": [
+    "اسکلروتوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "905a67e0d18f022b124a87983b17550501efee7f",
+  "question": {
+   "id": "GPT-embryology-gap99-005",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 10,
+   "topic": "ستون مهره",
+   "difficulty": 3,
+   "question": "زنی با گزگز دست، دنده‌ای اضافی متصل به مهره گردنی دارد. این دنده معمولاً به کدام مهره وصل است؟",
+   "options": [
+    "پنجم گردنی",
+    "چهارم گردنی",
+    "سوم گردنی",
+    "هفتم گردنی"
+   ],
+   "correct_option": 4,
+   "explanation": "دنده گردنی از زائده دنده‌ای C7 است.",
+   "tags": [
+    "ستون مهره"
+   ]
+  }
+ },
+ {
+  "old_hash": "79c5809d3a3c7bd8a34e2366948996df3489aa42",
+  "question": {
+   "id": "LANG15-C10-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 10,
+   "topic": "سومیت",
+   "difficulty": 3,
+   "question": "در جنینی، مهاجرت سلول‌ها به دور نوتوکورد مختل شده و جسم مهره‌ها ساخته نمی‌شود. منشأ این سلول‌ها چیست؟",
+   "options": [
+    "اسکلروتوم",
+    "آلانتوئیس",
+    "پره‌کوردال",
+    "صفحه جانبی"
+   ],
+   "correct_option": 1,
+   "explanation": "اسکلروتوم دور نوتوکورد مهره‌ها را می‌سازد.",
+   "tags": [
+    "سومیت"
+   ]
+  }
+ },
+ {
+  "old_hash": "05881a932e145e79e072657c610f673af1e61c3f",
+  "question": {
+   "id": "LANG15-C10-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 10,
+   "topic": "اسکلت",
+   "difficulty": 3,
+   "question": "در کلیدوکرانیال دیسپلازی، بسته‌شدن فونتانل‌ها دیر است. استخوان‌های پهن سقف جمجمه چگونه ساخته می‌شوند؟",
+   "options": [
+    "استخوان‌سازی درون غشا",
+    "تغییر شکل غضروف مفصل",
+    "معدنی‌شدن خود نوتوکورد",
+    "استخوان‌سازی درون غضروف"
+   ],
+   "correct_option": 1,
+   "explanation": "استخوان‌های پهن کالواریا درون‌غشایی ساخته می‌شوند.",
+   "tags": [
+    "اسکلت"
+   ]
+  }
+ },
+ {
+  "old_hash": "70cd81731d0030edc1884d8a33670e186af0f7f4",
+  "question": {
+   "id": "GPT-embryology-gap103-006",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 11,
+   "topic": "دیافراگم",
+   "difficulty": 3,
+   "question": "آسیب نخاع زیر سطح C6 تنفس دیافراگمی را حفظ می‌کند. منشأ رویانی این عصب‌دهی کدام قطعات است؟",
+   "options": [
+    "هفتم تا دهم سینه‌ای",
+    "سوم تا پنجم گردنی",
+    "ششم تا هشتم گردنی",
+    "یکم تا چهارم سینه‌ای"
+   ],
+   "correct_option": 2,
+   "explanation": "عصب فرنیک از C3 تا C5 است.",
+   "tags": [
+    "دیافراگم"
+   ]
+  }
+ },
+ {
+  "old_hash": "5ddfdd0ff0019359cc9cb52ffd5010c6e55d5278",
+  "question": {
+   "id": "GPT-embryology-gap99-006",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 11,
+   "topic": "دیواره عضلانی",
+   "difficulty": 3,
+   "question": "پسری سین‌داکتیلی دست دارد و قفسه سینه یک طرف صاف است. کدام عضله به احتمال زیاد ناقص است؟",
+   "options": [
+    "زیرترقوه‌ای",
+    "پشتی بزرگ",
+    "سینه‌ای کوچک",
+    "سینه‌ای بزرگ"
+   ],
+   "correct_option": 4,
+   "explanation": "سندرم پولند با نبود بخشی از عضله سینه‌ای بزرگ همراه است.",
+   "tags": [
+    "دیواره عضلانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "89c00a286fc01927e3f76fa6313aec958eaaef0a",
+  "question": {
+   "id": "LANG15-C11-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 11,
+   "topic": "عضله",
+   "difficulty": 3,
+   "question": "در آزمایشی، سومیت‌های مجاور جوانه اندام بلدرچین به رویان جوجه پیوند می‌شوند. کدام بافت اندام بلدرچینی می‌شود؟",
+   "options": [
+    "سلول‌های عضلانی",
+    "غضروف و استخوان",
+    "اپیدرم و ناخن",
+    "تاندون و رباط"
+   ],
+   "correct_option": 1,
+   "explanation": "عضله اندام از سومیت و اسکلت آن از مزودرم صفحه جانبی است.",
+   "tags": [
+    "عضله"
+   ]
+  }
+ },
+ {
+  "old_hash": "e2734f50a8a1c41332eb07bea025d678c25c20a2",
+  "question": {
+   "id": "LANG15-C11-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 11,
+   "topic": "عضله",
+   "difficulty": 3,
+   "question": "آسیب عصب هیپوگلوس بیشتر عضلات زبان را فلج می‌کند. میوبلاست این عضلات از کجا آمده است؟",
+   "options": [
+    "سومیت‌های پس‌سری",
+    "قوس حلقی نخست",
+    "سومیت‌های گردنی",
+    "قوس حلقی سوم"
+   ],
+   "correct_option": 1,
+   "explanation": "عضلات زبان از سومیت‌های اکسیپیتال می‌آیند.",
+   "tags": [
+    "عضله"
+   ]
+  }
+ },
+ {
+  "old_hash": "884b96ffb48422cd8ebf5d9d7a47b99fc84b14f2",
+  "question": {
+   "id": "GPT-embryology-gap100-006",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 12,
+   "topic": "ناهنجاری اندام",
+   "difficulty": 3,
+   "question": "نوزادی انگشت سوم و چهارم به‌هم‌چسبیده دارد. این ناهنجاری چه نام دارد و سازوکار آن چیست؟",
+   "options": [
+    "پلی‌داکتیلی؛ تکثیر اضافی",
+    "سین‌داکتیلی؛ نقص آپوپتوز",
+    "سین‌داکتیلی؛ تکثیر اضافی",
+    "پلی‌داکتیلی؛ نقص آپوپتوز"
+   ],
+   "correct_option": 2,
+   "explanation": "باقی ماندن بافت بین انگشتی سین‌داکتیلی می‌دهد.",
+   "tags": [
+    "ناهنجاری اندام"
+   ]
+  }
+ },
+ {
+  "old_hash": "31d80f756aa5c4a708b6ecb85b93faa52881dd26",
+  "question": {
+   "id": "GPT-embryology-gap102-004",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 12,
+   "topic": "چرخش اندام",
+   "difficulty": 3,
+   "question": "در هفته هفتم، اندام‌ها می‌چرخند و زانو رو به جلو قرار می‌گیرد. چرخش اندام تحتانی چگونه است؟",
+   "options": [
+    "۹۰ درجه به خارج",
+    "۱۸۰ درجه به داخل",
+    "۹۰ درجه به داخل",
+    "۱۸۰ درجه به خارج"
+   ],
+   "correct_option": 3,
+   "explanation": "اندام تحتانی ۹۰ درجه داخلی و فوقانی ۹۰ درجه خارجی می‌چرخد.",
+   "tags": [
+    "چرخش اندام"
+   ]
+  }
+ },
+ {
+  "old_hash": "5192347115cc462d221386e6c282c1d3bef676f5",
+  "question": {
+   "id": "GPT-embryology-gap104-005",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 12,
+   "topic": "اندام‌ها",
+   "difficulty": 3,
+   "question": "در آکندروپلازی، استخوان‌های بلند کوتاه ولی سقف جمجمه نسبتاً طبیعی است. کدام فرایند مختل است؟",
+   "options": [
+    "بازسازی بافت غضروف",
+    "استخوان‌سازی غضروفی",
+    "استخوان‌سازی غشایی",
+    "معدنی‌سازی ماتریکس"
+   ],
+   "correct_option": 2,
+   "explanation": "آکندروپلازی تکثیر غضروف صفحه رشد را مختل می‌کند.",
+   "tags": [
+    "اندام‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "0a6c7005df7de7a1d500099db6603fa8ce136c8e",
+  "question": {
+   "id": "LANG15-C12-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 12,
+   "topic": "اندام",
+   "difficulty": 3,
+   "question": "برداشتن برآمدگی اکتودرمی نوک جوانه اندام در اوایل رشد، کدام نقص را می‌دهد؟",
+   "options": [
+    "قطع بخش‌های دوردست",
+    "قرینگی آینه‌ای دست",
+    "دو برابر شدن شست",
+    "چسبیدن پرده انگشتی"
+   ],
+   "correct_option": 1,
+   "explanation": "ستیغ اکتودرمی رأسی رشد پروگزیمودیستال را حفظ می‌کند.",
+   "tags": [
+    "اندام"
+   ]
+  }
+ },
+ {
+  "old_hash": "24a7f611165971a080a0151c7f0634db3e069886",
+  "question": {
+   "id": "LANG15-C12-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 12,
+   "topic": "اندام",
+   "difficulty": 3,
+   "question": "ماده‌ای مهارکننده کاسپازها به رویان داده می‌شود. کدام تغییر در دست مورد انتظار است؟",
+   "options": [
+    "پیدایش یک انگشت اضافه",
+    "نبود کامل جوانه اندام",
+    "کوتاه شدن بازو و ساعدها",
+    "ماندن پرده بین انگشتان"
+   ],
+   "correct_option": 4,
+   "explanation": "حذف بافت بین انگشتی با آپوپتوز است.",
+   "tags": [
+    "اندام"
+   ]
+  }
+ },
+ {
+  "old_hash": "c2cc356f029984930d11ffdd2e83e29facc09096",
+  "question": {
+   "id": "LANG15-C12-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 12,
+   "topic": "اندام",
+   "difficulty": 3,
+   "question": "پیوند بافت خلفی جوانه اندام به لبه قدامی، انگشتان آینه‌ای می‌سازد. مولکول مسئول کدام است؟",
+   "options": [
+    "پروتئین WNT7a",
+    "پروتئین FGF",
+    "پروتئین BMP4",
+    "پروتئین SHH"
+   ],
+   "correct_option": 4,
+   "explanation": "منطقه قطبی‌کننده با SHH محور قدامی‌خلفی را تعیین می‌کند.",
+   "tags": [
+    "اندام"
+   ]
+  }
+ },
+ {
+  "old_hash": "c5bc82fcf0fc528c1be99f8f1a99d9a88c922a32",
+  "question": {
+   "id": "GPT-embryology-gap100-007",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "دیواره دهلیزی",
+   "difficulty": 3,
+   "question": "پیش از بسته شدن سوراخ اول دهلیزی، منافذی ناشی از مرگ سلولی به هم می‌پیوندند. این در کدام تیغه است؟",
+   "options": [
+    "سپتوم آئورتی",
+    "سپتوم ثانویه",
+    "سپتوم اولیه",
+    "سپتوم عرضی"
+   ],
+   "correct_option": 3,
+   "explanation": "سوراخ دوم در سپتوم اولیه پدید می‌آید.",
+   "tags": [
+    "دیواره دهلیزی"
+   ]
+  }
+ },
+ {
+  "old_hash": "cff1eba2242b1f73ed284a104523da93aca315e6",
+  "question": {
+   "id": "GPT-embryology-gap101-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "قوس آئورتی",
+   "difficulty": 3,
+   "question": "نوزاد نارسی مجرای شریانی باز دارد. این مجرا بازمانده کدام قوس آئورتی است؟",
+   "options": [
+    "ششم سمت چپ",
+    "چهارم سمت چپ",
+    "سوم سمت چپ",
+    "ششم سمت راست"
+   ],
+   "correct_option": 1,
+   "explanation": "بخش دیستال قوس ششم چپ مجرای شریانی است.",
+   "tags": [
+    "قوس آئورتی"
+   ]
+  }
+ },
+ {
+  "old_hash": "df9edab7f93187f79d7df6db64e3f6107b5849e5",
+  "question": {
+   "id": "GPT-embryology-gap101-009",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "سینوس کرونر",
+   "difficulty": 3,
+   "question": "در کاتتریزاسیون، رگی که خون وریدی قلب را به دهلیز راست می‌ریزد بررسی می‌شود. منشأ جنینی آن چیست؟",
+   "options": [
+    "شاخ چپ سینوس وریدی",
+    "ورید کاردینال خلفی",
+    "ورید کاردینال قدامی",
+    "شاخ راست سینوس وریدی"
+   ],
+   "correct_option": 1,
+   "explanation": "سینوس کرونر از شاخ چپ سینوس وریدی است.",
+   "tags": [
+    "سینوس کرونر"
+   ]
+  }
+ },
+ {
+  "old_hash": "cd3378e856bb8e18ea5d102ce055e61b0206c56f",
+  "question": {
+   "id": "GPT-embryology-gap102-010",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "بطن‌ها",
+   "difficulty": 3,
+   "question": "شیرخواری سوفل خشن و نقص بین‌بطنی زیر دریچه آئورت دارد. کدام بخش دیواره بسته نشده است؟",
+   "options": [
+    "بخش رأسی",
+    "بخش عضلانی",
+    "بخش غشایی",
+    "بخش ورودی"
+   ],
+   "correct_option": 3,
+   "explanation": "شایع‌ترین VSD در بخش غشایی است.",
+   "tags": [
+    "بطن‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "96e6dc7d59ddd907c34f9ddf178ec0368115e0dd",
+  "question": {
+   "id": "LANG15-C13-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "قلب",
+   "difficulty": 3,
+   "question": "پس از تولد، افت پروستاگلاندین رگی جنینی را می‌بندد. باقی‌مانده فیبری آن در بزرگسال چیست؟",
+   "options": [
+    "رباط وریدی",
+    "رباط پهن رحم",
+    "رباط گرد کبد",
+    "رباط شریانی"
+   ],
+   "correct_option": 4,
+   "explanation": "مجرای شریانی به لیگامنتوم آرتریوزوم تبدیل می‌شود.",
+   "tags": [
+    "قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "3c32665e1d2cfc00629c5b6afa6837984a0b2ff1",
+  "question": {
+   "id": "LANG15-C13-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "تترالوژی",
+   "difficulty": 3,
+   "question": "کودکی تنگی ریوی، آئورت سوارشده و نقص بطنی دارد. خطای اولیه رویانی کدام است؟",
+   "options": [
+    "نبود پیچش سپتوم خروجی قلبی",
+    "جابه‌جایی قدامی سپتوم خروجی",
+    "کم‌رشدی بالشتک‌های اندوکارد",
+    "جذب بیش از حد سپتوم اولیه"
+   ],
+   "correct_option": 2,
+   "explanation": "تترالوژی فالو از جابه‌جایی قدامی سپتوم کونوترونکال است.",
+   "tags": [
+    "تترالوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "11d59859ebb25d745c1efecc9056744edb627634",
+  "question": {
+   "id": "LANG15-C13-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "قلب",
+   "difficulty": 3,
+   "question": "اگر سوراخ بیضی پیش از تولد زود بسته شود، جریان خون کدام حفره قلب جنین بیشتر کم می‌شود؟",
+   "options": [
+    "دهلیز راست",
+    "تنه ریوی",
+    "دهلیز چپ",
+    "بطن راست"
+   ],
+   "correct_option": 3,
+   "explanation": "سوراخ بیضی خون را از دهلیز راست به چپ می‌برد.",
+   "tags": [
+    "قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "f2b745acaa31a3ac6c4564ecd74671c0d22f8de7",
+  "question": {
+   "id": "LANG15-C13-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 13,
+   "topic": "قلب",
+   "difficulty": 3,
+   "question": "در سونوگرافی هفته ششم، ضربان دیده می‌شود. چرا این دستگاه زودتر از بقیه فعال می‌شود؟",
+   "options": [
+    "شروع دفع ادرار از کلیه",
+    "نیاز روده به هضم شیر",
+    "آغاز تنفس ریوی جنینی",
+    "ناکافی شدن انتشار ساده"
+   ],
+   "correct_option": 4,
+   "explanation": "با رشد رویان انتشار برای تغذیه کافی نیست.",
+   "tags": [
+    "قلب"
+   ]
+  }
+ }
+]

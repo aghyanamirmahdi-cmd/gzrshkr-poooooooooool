@@ -1,0 +1,2302 @@
+[
+ {
+  "old_hash": "0aaa9c06e728246cf61ba87e6549ff5ebf7cbab7",
+  "question": {
+   "id": "MUR10-C63-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "زیرجلدی",
+   "difficulty": 3,
+   "question": "باغبانی پس از خلیدن خار رز دچار ندول‌هایی در مسیر لنف ساعد شده است. عامل چگونه وارد بدن شده است؟",
+   "options": [
+    "بلع هاگ همراه سبزی ناشسته",
+    "تلقیح قارچ خاک به زیر پوست",
+    "انتقال مخمر با گزش حشرات",
+    "استنشاق کونیدی از هوای باغ"
+   ],
+   "correct_option": 2,
+   "explanation": "خار و خرده‌چوب قارچ موجود در خاک و گیاه را به زیر پوست می‌برند.",
+   "tags": [
+    "زیرجلدی"
+   ]
+  }
+ },
+ {
+  "old_hash": "dbb2408c087beb9dd10c5ce0f7a64420f07ae4e8",
+  "question": {
+   "id": "GPT-mycology-gap101-008",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "هیستوپلاسما",
+   "difficulty": 3,
+   "question": "در رنگ‌آمیزی، هاله‌ای روشن دور مخمرهای درون ماکروفاژ دیده و هیستوپلاسما گزارش می‌شود. این هاله چیست؟",
+   "options": [
+    "پوشش آنتی‌بادی خود میزبان",
+    "کپسول ضخیم پلی‌ساکاریدی",
+    "لایهٔ لیپیدی دیوارهٔ آن",
+    "اثر جمع‌شدگی هنگام تثبیت"
+   ],
+   "correct_option": 4,
+   "explanation": "هیستوپلاسما کپسولاتوم برخلاف نامش کپسول ندارد و هاله آرتیفکت است.",
+   "tags": [
+    "هیستوپلاسما"
+   ]
+  }
+ },
+ {
+  "old_hash": "01641ea7b4a565cfea7c54402872b9d108199bd6",
+  "question": {
+   "id": "GPT-mycology-gap102-005",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "بلاستومایکوز",
+   "difficulty": 3,
+   "question": "بیماری پس از کار کنار رودخانه، ضایعهٔ زگیلی پوست و استئومیلیت دارد. محتمل‌ترین عامل کدام است؟",
+   "options": [
+    "هیستوپلاسما",
+    "کریپتوکوکوس",
+    "کوکسیدیوئیدس",
+    "بلاستومایسس"
+   ],
+   "correct_option": 4,
+   "explanation": "درگیری خارج‌ریوی بلاستومایکوز بیشتر در پوست و استخوان است.",
+   "tags": [
+    "بلاستومایکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "0b5c8e3feb56c573a6b8c8bff79619b13c431910",
+  "question": {
+   "id": "GPT-mycology-gap102-006",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "تالارومایسس",
+   "difficulty": 3,
+   "question": "در بیمار ایدزی از جنوب شرق آسیا، مخمرهای درون‌سلولی با دیوارهٔ عرضی مرکزی دیده می‌شود. عامل کدام است؟",
+   "options": [
+    "کریپتوکوکوس گتی‌ای",
+    "تالارومایسس مارنفئی",
+    "اسپوروتریکس شنکئی",
+    "هیستوپلاسما دوبوئزی"
+   ],
+   "correct_option": 2,
+   "explanation": "تالارومایسس با تقسیم دوتایی تکثیر می‌شود، نه جوانه‌زدن.",
+   "tags": [
+    "تالارومایسس"
+   ]
+  }
+ },
+ {
+  "old_hash": "313f01c1501f69a90c943cf5899b8e10fdeb5d2d",
+  "question": {
+   "id": "GPT-mycology-gap103-010",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "کوکسیدیوئیدس",
+   "difficulty": 3,
+   "question": "در بافت ریه، ساختار کروی بزرگی پاره شده است. گسترش عفونت درون همان میزبان با چه رخ می‌دهد؟",
+   "options": [
+    "جوانه‌های مخمر مادر",
+    "کلامیدوکونیدی‌های نو",
+    "اندوسپورهای آزادشده",
+    "آرتروکونیدی‌های تازه"
+   ],
+   "correct_option": 3,
+   "explanation": "هر اندوسپور کوکسیدیوئیدس می‌تواند اسفرول تازه‌ای بسازد.",
+   "tags": [
+    "کوکسیدیوئیدس"
+   ]
+  }
+ },
+ {
+  "old_hash": "88ea87311ebb2fadd2aa6eef69f3ff48dbcf496e",
+  "question": {
+   "id": "GPT-mycology-gap99-009",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "کوکسیدیوئیدس",
+   "difficulty": 3,
+   "question": "کارمند آزمایشگاه درِ پلیت کپک کوکسیدیوئیدس را باز می‌کند. خطر اصلی از کدام جزء است؟",
+   "options": [
+    "اسفرول‌های بالغ روی سطح کشت",
+    "اندوسپورهای چسبیده به محیط",
+    "آرتروکونیدی‌های معلق در هوا",
+    "سموم فرّار ترشح‌شده از کلنی"
+   ],
+   "correct_option": 3,
+   "explanation": "آرتروکونیدی‌ها سبک‌اند و با استنشاق عفونت ایجاد می‌کنند.",
+   "tags": [
+    "کوکسیدیوئیدس"
+   ]
+  }
+ },
+ {
+  "old_hash": "5f6a15fed478ea17f12a44817718fe03a26f5667",
+  "question": {
+   "id": "GPT-mycology-gap99-010",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "هیستوپلاسما",
+   "difficulty": 3,
+   "question": "چند نفر پس از تخریب انباری متروک دچار تب و ارتشاح ریوی شده‌اند. محتمل‌ترین منبع کدام است؟",
+   "options": [
+    "آب راکد زیرزمین ساختمان",
+    "خار و تراشهٔ چوب‌های کهنه",
+    "خاک آلوده به فضلهٔ خفاش",
+    "پوست و موی دام‌های بیمار"
+   ],
+   "correct_option": 3,
+   "explanation": "فضلهٔ خفاش و پرنده رشد هیستوپلاسما را در خاک تقویت می‌کند.",
+   "tags": [
+    "هیستوپلاسما"
+   ]
+  }
+ },
+ {
+  "old_hash": "17af1e73b1a6439edc008cf14f4c212af7b49298",
+  "question": {
+   "id": "MUR10-C64-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "هیستوپلاسما",
+   "difficulty": 3,
+   "question": "غارنوردی تب دارد و در ماکروفاژهای مغز استخوانش مخمرهای ریز دیده می‌شود. شکل محیطی عامل چیست؟",
+   "options": [
+    "کپک با اسپورانژیوم کیسه‌ای",
+    "کپک با ماکروکونیدی خاردار",
+    "مخمر با کپسول پلی‌ساکاریدی",
+    "کپک با آرتروکونیدی منظم"
+   ],
+   "correct_option": 2,
+   "explanation": "هیستوپلاسما در محیط کپکی با ماکروکونیدی‌های برجسته‌دار است.",
+   "tags": [
+    "هیستوپلاسما"
+   ]
+  }
+ },
+ {
+  "old_hash": "b4689ee3775b879a4890949b0cccb29611812d99",
+  "question": {
+   "id": "MUR10-C64-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "بلاستومایسس",
+   "difficulty": 3,
+   "question": "در ترشح ریه، مخمر درشت دیواره‌ضخیمی دیده می‌شود. کدام ویژگی جوانه آن را بلاستومایسس معرفی می‌کند؟",
+   "options": [
+    "زنجیرهٔ جوانه‌های کشیده",
+    "تک‌جوانه با گردن باریک",
+    "چند جوانه دور تا دور آن",
+    "تک‌جوانه با قاعدهٔ پهن"
+   ],
+   "correct_option": 4,
+   "explanation": "قاعدهٔ پهن اتصال جوانه مشخصهٔ بلاستومایسس است.",
+   "tags": [
+    "بلاستومایسس"
+   ]
+  }
+ },
+ {
+  "old_hash": "8ee848e38a05ed821a8ba664f077f52cc3ea41a9",
+  "question": {
+   "id": "MUR10-C64-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "کوکسیدیوئیدس",
+   "difficulty": 3,
+   "question": "در بیوپسی ریهٔ کشاورزی از منطقهٔ خشک، کدام نما کوکسیدیوئیدومایکوز را اثبات می‌کند؟",
+   "options": [
+    "اسفرول حاوی اندوسپور",
+    "هیف پهن بدون دیواره",
+    "مخمر درون ماکروفاژها",
+    "مخمر دارای چند جوانه"
+   ],
+   "correct_option": 1,
+   "explanation": "شکل بافتی کوکسیدیوئیدس اسفرول پر از اندوسپور است.",
+   "tags": [
+    "کوکسیدیوئیدس"
+   ]
+  }
+ },
+ {
+  "old_hash": "d4eef58c427b6a6eb1f879dd81630deaa9423895",
+  "question": {
+   "id": "MUR10-C64-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "دوشکلی",
+   "difficulty": 3,
+   "question": "کدام ویژگی، راه کسب هیستوپلاسموز و بلاستومایکوز را از کاندیدیازیس معمول جدا می‌کند؟",
+   "options": [
+    "تلقیح مخمر با نیش حشرات",
+    "تکثیر فلور خود بیمار",
+    "استنشاق کونیدی از محیط",
+    "انتقال مستقیم از بیمار"
+   ],
+   "correct_option": 3,
+   "explanation": "مایکوزهای اندمیک از محیط استنشاق می‌شوند؛ کاندیدا بیشتر درون‌زاد است.",
+   "tags": [
+    "دوشکلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "14dd331abccd6e9637547fac95c47fe8790602d1",
+  "question": {
+   "id": "MUR10-C64-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 64,
+   "topic": "دوشکلی",
+   "difficulty": 3,
+   "question": "در ضایعهٔ دهان کارگری از برزیل، سلول مخمری بزرگ با جوانه‌های متعدد پیرامونی دیده شده است. عامل چیست؟",
+   "options": [
+    "پاراکوکسیدیوئیدس",
+    "کریپتوکوکوس گتی",
+    "اسپوروتریکس شنکئی",
+    "هیستوپلاسما دوبوئی"
+   ],
+   "correct_option": 1,
+   "explanation": "نمای سکان کشتی مشخصهٔ پاراکوکسیدیوئیدس است.",
+   "tags": [
+    "دوشکلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "4e1b22f63d811d5e5d2450e040713da1e893548a",
+  "question": {
+   "id": "GPT-mycology-gap100-009",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "کریپتوکوک",
+   "difficulty": 3,
+   "question": "بیماری با CD4 برابر ۴۰ دچار سردرد تدریجی و تب شده و فشار مایع مغزی بالاست. محتمل‌ترین تشخیص چیست؟",
+   "options": [
+    "مننژیت پنوموکوکی",
+    "آبسهٔ آسپرژیلوسی",
+    "آنسفالیت هرپسی‌ای",
+    "مننژیت کریپتوکوکی"
+   ],
+   "correct_option": 4,
+   "explanation": "سیر تحت‌حاد و فشار بالا در ایدز پیشرفته به نفع کریپتوکوک است.",
+   "tags": [
+    "کریپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "f76b69aa7b842686cdf128cf324cca7b76067860",
+  "question": {
+   "id": "GPT-mycology-gap100-010",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "کاندیدمی",
+   "difficulty": 3,
+   "question": "کدام بیمار بستری بیشترین زمینه را برای ورود کاندیدا به خون و بروز کاندیدمی دارد؟",
+   "options": [
+    "سوند بینی برای مدتی کوتاه",
+    "کاتتر مرکزی و تغذیهٔ وریدی",
+    "رژیم کم‌نمک و داروی فشار",
+    "گچ اندام همراه داروی ضددرد"
+   ],
+   "correct_option": 2,
+   "explanation": "کاتتر مرکزی و تغذیهٔ وریدی راه مستقیم ورود و رشد مخمرند.",
+   "tags": [
+    "کاندیدمی"
+   ]
+  }
+ },
+ {
+  "old_hash": "d0b31f8a56d4dd7f73a5b0fb0c3c08432514bd58",
+  "question": {
+   "id": "GPT-mycology-gap101-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "اوره‌آز",
+   "difficulty": 3,
+   "question": "از مایع مغزی مخمری جدا شده که اوره‌آز مثبت است. کدام یافتهٔ دیگر هویت آن را تأیید می‌کند؟",
+   "options": [
+    "رشد دوشکلی وابسته به دما",
+    "ساخت کلامیدوکونیدی درشت",
+    "تشکیل لولهٔ زایا در سرم",
+    "فعالیت آنزیم فنل‌اکسیداز"
+   ],
+   "correct_option": 4,
+   "explanation": "کریپتوکوکوس اوره‌آز و فنل‌اکسیداز (لاکاز) دارد.",
+   "tags": [
+    "اوره‌آز"
+   ]
+  }
+ },
+ {
+  "old_hash": "ad3c2035b90ccaafaf27ee4ec9a3170a8320a2e1",
+  "question": {
+   "id": "GPT-mycology-gap101-006",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "موکور",
+   "difficulty": 3,
+   "question": "بیمار دیالیزی با اضافه‌بار آلومینیوم دارو می‌گیرد و دچار موکورمایکوز می‌شود. کدام دارو مسئول است؟",
+   "options": [
+    "هپارین سدیم",
+    "دفروکسامین",
+    "کلسیتریول",
+    "اریتروپویتین"
+   ],
+   "correct_option": 2,
+   "explanation": "موکورال‌ها از کمپلکس دفروکسامین و آهن، آهن برداشت می‌کنند.",
+   "tags": [
+    "موکور"
+   ]
+  }
+ },
+ {
+  "old_hash": "2592ffc405f37048d2583b6b3c4a0329c9dfc636",
+  "question": {
+   "id": "GPT-mycology-gap102-007",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "موکور",
+   "difficulty": 3,
+   "question": "در بیمار کتواسیدوزی، اسکار سیاه کام دیده می‌شود. سازوکار اصلی ایجاد این بافت سیاه چیست؟",
+   "options": [
+    "تهاجم هیف به رگ و انفارکتوس",
+    "فشار تودهٔ کپسولی بر بافت کام",
+    "رسوب ملانین قارچ در مخاط کام",
+    "ترشح آفلاتوکسین و مرگ سلولی"
+   ],
+   "correct_option": 1,
+   "explanation": "تهاجم عروقی باعث ترومبوز و نکروز ایسکمیک می‌شود.",
+   "tags": [
+    "موکور"
+   ]
+  }
+ },
+ {
+  "old_hash": "19701d28b09941f41fa3b24fca81de399d8c5b0d",
+  "question": {
+   "id": "GPT-mycology-gap103-008",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "کریپتوکوک",
+   "difficulty": 3,
+   "question": "مخمر مایع مغزی روی محیط دانهٔ نیجر کلنی قهوه‌ای می‌سازد. این رنگ از چه ناشی می‌شود؟",
+   "options": [
+    "احیای نمک تلوریم محیط",
+    "تجزیهٔ اوره توسط اوره‌آز",
+    "تخمیر قند و تولید اسید",
+    "ساخت ملانین توسط لاکاز"
+   ],
+   "correct_option": 4,
+   "explanation": "لاکاز ترکیبات فنلی دانه را به ملانین تبدیل می‌کند.",
+   "tags": [
+    "کریپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "a4ebafa9c0c117048c83a13200186bdfd20e6f10",
+  "question": {
+   "id": "GPT-mycology-gap104-009",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "آسپرژیلوس",
+   "difficulty": 3,
+   "question": "در بیمار نوتروپنیک طولانی‌مدت، ندول ریوی با هالهٔ اطراف دیده می‌شود. شایع‌ترین گونهٔ عامل کدام است؟",
+   "options": [
+    "آسپرژیلوس فومیگاتوس",
+    "آسپرژیلوس اوکراسئوس",
+    "آسپرژیلوس ورسیکالر",
+    "آسپرژیلوس نیدولانس"
+   ],
+   "correct_option": 1,
+   "explanation": "آسپرژیلوس فومیگاتوس شایع‌ترین عامل شکل مهاجم است.",
+   "tags": [
+    "آسپرژیلوس"
+   ]
+  }
+ },
+ {
+  "old_hash": "5e568fe78f0028e5ad0d91a9a531416c21ead2a7",
+  "question": {
+   "id": "GPT-mycology-gap104-010",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "پنوموسیستیس",
+   "difficulty": 3,
+   "question": "بیمار مبتلا به ایدز با پنومونی پنوموسیستیس و عملکرد کلیهٔ طبیعی آمده است. درمان خط اول چیست؟",
+   "options": [
+    "ووریکونازول همراه تربینافین",
+    "کاسپوفانژین همراه فلوکونازول",
+    "آمفوتریسین لیپوزومی وریدی",
+    "تری‌متوپریم-سولفامتوکسازول"
+   ],
+   "correct_option": 4,
+   "explanation": "کوتریموکسازول داروی انتخابی درمان و پیشگیری است.",
+   "tags": [
+    "پنوموسیستیس"
+   ]
+  }
+ },
+ {
+  "old_hash": "3d88e928704cd633b739bf1f94f9224b5da0fd16",
+  "question": {
+   "id": "MUR10-C65-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "موکورمایکوزیس",
+   "difficulty": 3,
+   "question": "کدام بیماری زمینه‌ای با اسیدی‌شدن خون و آزادشدن آهن، راه موکورمایکوز مغزی-بینی را هموار می‌کند؟",
+   "options": [
+    "کم‌خونی شدید فقر آهن",
+    "آسم تحت درمان استنشاقی",
+    "کم‌کاری تیروئید مزمن",
+    "دیابت دچار کتواسیدوز"
+   ],
+   "correct_option": 4,
+   "explanation": "کتواسیدوز آهن آزاد را بالا می‌برد و کار فاگوسیت‌ها را مختل می‌کند.",
+   "tags": [
+    "موکورمایکوزیس"
+   ]
+  }
+ },
+ {
+  "old_hash": "6a1793e6b848de485dd58cc26ccdc3ae37c13556",
+  "question": {
+   "id": "MUR10-C65-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "آسپرژیلوس",
+   "difficulty": 3,
+   "question": "در بیوپسی ریهٔ نوتروپنیک، کدام توصیف هیف به نفع آسپرژیلوس و علیه موکورال‌هاست؟",
+   "options": [
+    "پهن و نواری با چین‌خوردگی",
+    "بی‌دیواره با انشعاب قائم",
+    "دیواره‌دار با انشعاب حاد",
+    "کاذب همراه مخمر جوانه‌دار"
+   ],
+   "correct_option": 3,
+   "explanation": "آسپرژیلوس هیف باریک دیواره‌دار با زاویهٔ حدود ۴۵ درجه دارد.",
+   "tags": [
+    "آسپرژیلوس"
+   ]
+  }
+ },
+ {
+  "old_hash": "a37ae509dd1759b924742dd97146510e366ab852",
+  "question": {
+   "id": "MUR10-C65-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "پنوموسیستیس",
+   "difficulty": 3,
+   "question": "پزشک می‌خواهد پیشگیری اولیه از پنومونی پنوموسیستیس را در فرد HIV مثبت آغاز کند. آستانهٔ CD4 چیست؟",
+   "options": [
+    "کمتر از ۲۰۰ در میکرولیتر",
+    "کمتر از ۵۰۰ در میکرولیتر",
+    "کمتر از ۶۵۰ در میکرولیتر",
+    "کمتر از ۸۰۰ در میکرولیتر"
+   ],
+   "correct_option": 1,
+   "explanation": "زیر ۲۰۰ خطر به‌شدت بالا می‌رود.",
+   "tags": [
+    "پنوموسیستیس"
+   ]
+  }
+ },
+ {
+  "old_hash": "b42d9b4a05e85ed43d27fc6e0e017066c4b5e31c",
+  "question": {
+   "id": "MUR10-C65-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "کریپتوکوک",
+   "difficulty": 3,
+   "question": "آزمون لاتکس مایع مغزی برای کریپتوکوک مثبت شده است. آنتی‌بادی آزمون به چه چیزی متصل شده است؟",
+   "options": [
+    "پروتئین‌های هستهٔ مخمر",
+    "بتاگلوکان دیوارهٔ سلولی",
+    "پلی‌ساکارید کپسول مخمر",
+    "گالاکتومانان دیوارهٔ کپک"
+   ],
+   "correct_option": 3,
+   "explanation": "آنتی‌ژن کریپتوکوک همان پلی‌ساکارید کپسولی (گلوکورونوکسیلومانان) است.",
+   "tags": [
+    "کریپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "846aabbd3821d7e898f82a2ad71151bdf912c2bd",
+  "question": {
+   "id": "MUR10-C65-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "فرصت‌طلب",
+   "difficulty": 3,
+   "question": "در نکروز سینوس بیمار دیابتی، هیف‌هایی پهن، نامنظم و تقریباً بی‌دیواره دیده می‌شود. عامل چیست؟",
+   "options": [
+    "گونه‌های جنس فوزاریوم",
+    "قارچ‌های راستهٔ موکورال",
+    "گونه‌های جنس آسپرژیلوس",
+    "گونه‌های جنس سدوسپوریوم"
+   ],
+   "correct_option": 2,
+   "explanation": "هیف پهن کم‌دیواره با زاویهٔ قائم مشخصهٔ موکورال‌هاست.",
+   "tags": [
+    "فرصت‌طلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "35841bdc4388ea8e931620ca7aacd365a7f7e1db",
+  "question": {
+   "id": "MUR10-C65-303",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 65,
+   "topic": "پنوموسیستیس",
+   "difficulty": 3,
+   "question": "چرا آمفوتریسین B و آزول‌ها در درمان پنوموسیستیس جیروفسی کارایی چندانی ندارند؟",
+   "options": [
+    "درون گلبول قرمز پنهان می‌ماند",
+    "کپسول ضخیم مانع نفوذ دارو است",
+    "دیوارهٔ آن بتاگلوکان ندارد",
+    "غشای آن ارگوسترول اندکی دارد"
+   ],
+   "correct_option": 4,
+   "explanation": "پنوموسیستیس در غشا بیشتر کلسترول دارد و هدف این داروها کم است.",
+   "tags": [
+    "پنوموسیستیس"
+   ]
+  }
+ },
+ {
+  "old_hash": "b5af2aeb04c11d06decdef52edc985678c0fa226",
+  "question": {
+   "id": "GPT-mycology-gap103-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "فوزاریوم",
+   "difficulty": 3,
+   "question": "در بیمار نوتروپنیک با کپکی دارای هیف دیواره‌دار حاد، کدام یافته فوزاریوز را محتمل‌تر از آسپرژیلوز می‌کند؟",
+   "options": [
+    "افزایش بتاگلوکان در سرم",
+    "دیده‌شدن هیف دیواره‌دار",
+    "وجود ندول در هر دو ریه",
+    "مثبت‌شدن پیاپی کشت خون"
+   ],
+   "correct_option": 4,
+   "explanation": "فوزاریوم در خون کونیدی می‌سازد و کشت خون اغلب مثبت می‌شود.",
+   "tags": [
+    "فوزاریوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "65692afece90a9db1708b361303bb9eef38ab7bb",
+  "question": {
+   "id": "GPT-mycology-gap99-005",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "عفونت نامعمول",
+   "difficulty": 3,
+   "question": "شیرخوار نارسی دچار تنگی‌نفس و پنومونی بینابینی با هیپوکسی شده است. محتمل‌ترین عامل قارچی چیست؟",
+   "options": [
+    "مالاسزیا گلوبوزا",
+    "پروتوتکا ویکرهامی",
+    "پنوموسیستیس جیروفسی",
+    "رینوسپوریدیوم سیبری"
+   ],
+   "correct_option": 3,
+   "explanation": "پنوموسیستیس در نارسی و نقص ایمنی پنومونی بینابینی می‌دهد.",
+   "tags": [
+    "عفونت نامعمول"
+   ]
+  }
+ },
+ {
+  "old_hash": "e442738a8e82026607edd4e4ab6131c011a5120c",
+  "question": {
+   "id": "GPT-mycology-gap99-006",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "فوزاریوم",
+   "difficulty": 3,
+   "question": "از قرنیهٔ آسیب‌دیده کپکی رشد کرده است. کدام نمای میکروسکوپی فوزاریوم را مطرح می‌کند؟",
+   "options": [
+    "اسپورانژیوم کروی پرهاگ",
+    "کونیدی‌های گرد زنجیره‌ای",
+    "مخمرهای بیضی کپسول‌دار",
+    "ماکروکونیدی داسی چندخانه"
+   ],
+   "correct_option": 4,
+   "explanation": "ماکروکونیدی داسی‌شکل و دیواره‌دار مشخصهٔ فوزاریوم است.",
+   "tags": [
+    "فوزاریوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "20d105dfb09d97f3f54387a81a5bbc33b1408cdf",
+  "question": {
+   "id": "MUR10-C66-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "پیتیوزیس",
+   "difficulty": 3,
+   "question": "دیوارهٔ عامل پیتیوزیس سلولز دارد و غشایش ارگوسترول ندارد. این عامل در کدام دسته جای می‌گیرد؟",
+   "options": [
+    "آسکومیست‌های مخمرمانند",
+    "اوومیست‌های شبه‌قارچی",
+    "جلبک‌های بی‌کلروفیل",
+    "زیگومیست‌های حقیقی‌تر"
+   ],
+   "correct_option": 2,
+   "explanation": "پیتیوم اوومیست است و داروهای مؤثر بر ارگوسترول روی آن ضعیف‌اند.",
+   "tags": [
+    "پیتیوزیس"
+   ]
+  }
+ },
+ {
+  "old_hash": "6d1e621b4fd20a837b1e833ae81162e68dc05f1f",
+  "question": {
+   "id": "MUR10-C66-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "رینوسپوریدیوز",
+   "difficulty": 3,
+   "question": "فردی پس از شنا در برکه‌ای راکد، تودهٔ توت‌مانند خون‌ریزی‌دهنده‌ای دارد. رینوسپوریدیوز کجا شایع‌تر است؟",
+   "options": [
+    "بافت کبد و مجاری آن",
+    "مخاط بینی و ملتحمه",
+    "پارانشیم ریه و جنب",
+    "پردهٔ مننژ قاعدهٔ مغز"
+   ],
+   "correct_option": 2,
+   "explanation": "رینوسپوریدیوم پولیپ مخاطی، بیشتر در بینی، ایجاد می‌کند.",
+   "tags": [
+    "رینوسپوریدیوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "42c8802119966ecce3853c36672ef0af468e70ef",
+  "question": {
+   "id": "MUR10-C66-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "پروتوتکوز",
+   "difficulty": 3,
+   "question": "از بورسیت آرنج موجودی مخمرمانند با اسپورانژیوم‌های قطعه‌قطعه جدا شده است. ماهیت آن چیست؟",
+   "options": [
+    "باکتری رشته‌ای هوازی",
+    "جلبکی فاقد کلروفیل",
+    "قارچی دوشکلی حقیقی",
+    "تک‌یاخته‌ای مژک‌دار"
+   ],
+   "correct_option": 2,
+   "explanation": "پروتوتکا جلبک بدون کلروفیل است.",
+   "tags": [
+    "پروتوتکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "fd0c40611a9c3c9c223e4ec2d50b7998e38c0b14",
+  "question": {
+   "id": "MUR10-C66-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 66,
+   "topic": "کراتیت",
+   "difficulty": 3,
+   "question": "کشاورزی پس از برخورد برگ برنج به چشم، زخم قرنیه با لبهٔ پرمانند دارد. محتمل‌ترین عامل چیست؟",
+   "options": [
+    "کریپتوکوکوس گتی",
+    "مالاسزیا فورفور",
+    "فوزاریوم سولانی",
+    "هیستوپلاسما کپسول"
+   ],
+   "correct_option": 3,
+   "explanation": "کراتیت قارچی پس از تروما گیاهی اغلب با فوزاریوم است.",
+   "tags": [
+    "کراتیت"
+   ]
+  }
+ },
+ {
+  "old_hash": "88dccf783140eea54674956d31a24f781115d1c1",
+  "question": {
+   "id": "GPT-parasitology-gap100-009",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "چرخه زندگی",
+   "difficulty": 3,
+   "question": "در اسهال آبکی تازه، شکلی متحرک از تک‌یاخته دیده می‌شود که تغذیه و تکثیر می‌کند. نام آن چیست؟",
+   "options": [
+    "اووسیست مقاوم",
+    "کیست بالغ ریز",
+    "اسپوروسیست بالغ",
+    "تروفوزوئیت فعال"
+   ],
+   "correct_option": 4,
+   "explanation": "تروفوزوئیت شکل فعال تغذیه‌کننده است.",
+   "tags": [
+    "چرخه زندگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "f647251467e6838b8e20d3a1589f288bc8151a97",
+  "question": {
+   "id": "GPT-parasitology-gap103-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "چرخه زندگی",
+   "difficulty": 3,
+   "question": "در چرخهٔ اکینوکوکوس، انسان کیست هیداتید دارد. انسان چه مرحله‌ای را در خود نگه می‌دارد؟",
+   "options": [
+    "تخم بدون هیچ رشد بعدی",
+    "بالغ و تولیدمثل جنسی",
+    "لاروی و تکثیر غیرجنسی",
+    "بالغ بدون تولید تخم"
+   ],
+   "correct_option": 3,
+   "explanation": "میزبان واسط مرحلهٔ لاروی یا غیرجنسی را دارد.",
+   "tags": [
+    "چرخه زندگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "f2feab2bf52c32ea13a66bb11f5880c9908b03d2",
+  "question": {
+   "id": "GPT-parasitology-gap104-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "پشهٔ آلوده خون می‌خورد و انگل مالاریا دقایقی بعد به کبد می‌رسد. کدام شکل تزریق شده است؟",
+   "options": [
+    "گامتوسیت‌ها",
+    "اووکینت‌ها",
+    "اسپوروزوئیت",
+    "مروزوئیت‌ها"
+   ],
+   "correct_option": 3,
+   "explanation": "اسپوروزوئیت از غدد بزاقی پشه وارد خون می‌شود.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "d65c6ff43bd7b975024145b43bfa2fc9f9b6097f",
+  "question": {
+   "id": "GPT-parasitology-gap99-005",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "کرم‌ها",
+   "difficulty": 3,
+   "question": "کرمی جداشده از روده هم دهان و هم مخرج دارد. این ویژگی آن را در کدام گروه قرار می‌دهد؟",
+   "options": [
+    "نماتودها",
+    "ترماتودها",
+    "مونوژن‌ها",
+    "سستودها"
+   ],
+   "correct_option": 1,
+   "explanation": "فقط نماتودها لولهٔ گوارش کامل دارند.",
+   "tags": [
+    "کرم‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "5f65069620d4136cdf3ca3445cb1d5b105bf699e",
+  "question": {
+   "id": "MUR10-C67-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "طبقه‌بندی",
+   "difficulty": 3,
+   "question": "کدام گروه انگلی همهٔ اعمال حیاتی و تکثیر را درون یک سلول منفرد انجام می‌دهد؟",
+   "options": [
+    "کرم‌های گرد",
+    "تک‌یاخته‌ها",
+    "کرم‌های نواری",
+    "کرم‌های برگی"
+   ],
+   "correct_option": 2,
+   "explanation": "تک‌یاخته‌ها تک‌سلولی و بقیه پریاخته‌اند.",
+   "tags": [
+    "طبقه‌بندی"
+   ]
+  }
+ },
+ {
+  "old_hash": "2a3973a82a3838a302ce8939913b8e536397a9ea",
+  "question": {
+   "id": "MUR10-C67-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "چرخه‌ی زندگی",
+   "difficulty": 3,
+   "question": "در مالاریا تولیدمثل جنسی انگل در بدن پشه رخ می‌دهد. بنابراین پشهٔ آنوفل چه نقشی دارد؟",
+   "options": [
+    "میزبان واسط",
+    "میزبان نهایی",
+    "ناقل مکانیکی",
+    "میزبان مخزن"
+   ],
+   "correct_option": 2,
+   "explanation": "جایگاه مرحلهٔ جنسی میزبان نهایی است.",
+   "tags": [
+    "چرخه‌ی زندگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "629fb8e492c93dc24811be1a4f76d7331265883e",
+  "question": {
+   "id": "MUR10-C67-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "تک‌یاخته‌ها",
+   "difficulty": 3,
+   "question": "فرد بدون علامتی در آشپزخانه کار می‌کند. دفع کدام شکل تک‌یاخته بیشترین خطر انتقال غذایی دارد؟",
+   "options": [
+    "کیست مقاوم",
+    "تروفوزوئیت",
+    "تاکی‌زوئیت",
+    "اسپوروزوئیت"
+   ],
+   "correct_option": 1,
+   "explanation": "کیست در محیط و اسید معده زنده می‌ماند.",
+   "tags": [
+    "تک‌یاخته‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "c89577d2cb4b6e2794174d9b50149b8283a48a59",
+  "question": {
+   "id": "MUR10-C67-301",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "طبقه‌بندی",
+   "difficulty": 3,
+   "question": "کرمی پهن، بنددار و فاقد لولهٔ گوارش از روده دفع شده است. به کدام گروه تعلق دارد؟",
+   "options": [
+    "کرم‌های نواری",
+    "کرم‌های بافتی",
+    "کرم‌های گرد",
+    "کرم‌های برگی"
+   ],
+   "correct_option": 1,
+   "explanation": "سستودها بنددارند و غذا را از سطح بدن جذب می‌کنند.",
+   "tags": [
+    "طبقه‌بندی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c2e4d5e0aa3abec2e65e275bcbeddac027508adf",
+  "question": {
+   "id": "MUR10-C67-302",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 67,
+   "topic": "تعریف",
+   "difficulty": 3,
+   "question": "گوسفند کیست هیداتید دارد و سگ با خوردن احشای آن آلوده می‌شود. گوسفند چه میزبانی است؟",
+   "options": [
+    "میزبان ناقل",
+    "میزبان واسط",
+    "میزبان اتفاقی",
+    "میزبان نهایی"
+   ],
+   "correct_option": 2,
+   "explanation": "مرحلهٔ لاروی در گوسفند رشد می‌کند.",
+   "tags": [
+    "تعریف"
+   ]
+  }
+ },
+ {
+  "old_hash": "d2c27a05d97c5ca8769f28bd9d1e5723d30a2a39",
+  "question": {
+   "id": "GPT-parasitology-gap102-010",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "کرم‌ها",
+   "difficulty": 3,
+   "question": "در دفاع ضدکرمی، سلولی با گیرندهٔ Fc به کرمِ پوشیده از IgE می‌چسبد و گرانول می‌ریزد. کدام است؟",
+   "options": [
+    "ائوزینوفیل‌ها",
+    "نوتروفیل‌ها",
+    "ماکروفاژها",
+    "لنفوسیت‌های B"
+   ],
+   "correct_option": 1,
+   "explanation": "ائوزینوفیل با پروتئین بازی اصلی به کرم آسیب می‌زند.",
+   "tags": [
+    "کرم‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "87e2fc7602147eb9846c7ee72f68d7b0c5b3b36f",
+  "question": {
+   "id": "GPT-parasitology-gap103-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "هیپرعفونت",
+   "difficulty": 3,
+   "question": "قرار است برای بیمار اهل منطقهٔ اندمیک کورتون پرمقدار شروع شود. غربالگری کدام کرم ضروری است؟",
+   "options": [
+    "تنیا ساژیناتا",
+    "استرونژیلوئیدس",
+    "تریکوسترونژیلوس",
+    "هیمنولپیس نانا"
+   ],
+   "correct_option": 2,
+   "explanation": "خودآلودگی استرونژیلوئیدس با سرکوب ایمنی به هیپرعفونت می‌انجامد.",
+   "tags": [
+    "هیپرعفونت"
+   ]
+  }
+ },
+ {
+  "old_hash": "099407e0fcd8e808d44f4a59bf3a04e747299386",
+  "question": {
+   "id": "GPT-parasitology-gap104-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "ایمنی انگل",
+   "difficulty": 3,
+   "question": "افزایش IL-4 و IL-5 در بیمار کرمی، IgE و ائوزینوفیل را بالا می‌برد. این پاسخ از کدام نوع است؟",
+   "options": [
+    "پاسخ Th2",
+    "پاسخ Th17",
+    "پاسخ Th1",
+    "پاسخ Treg"
+   ],
+   "correct_option": 1,
+   "explanation": "سایتوکاین‌های Th2 پاسخ غالب ضدکرمی‌اند.",
+   "tags": [
+    "ایمنی انگل"
+   ]
+  }
+ },
+ {
+  "old_hash": "276d3d381094ce6be4c2915bb2c10297e3588531",
+  "question": {
+   "id": "GPT-parasitology-gap99-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "تغییر آنتی‌ژن",
+   "difficulty": 3,
+   "question": "لرز و تب بیمار مالاریایی هر دو روز یک‌بار تکرار می‌شود. هم‌زمان با هر حمله چه رخ می‌دهد؟",
+   "options": [
+    "ورود اسپوروزوئیت‌ها به سلول کبد",
+    "بیدارشدن هیپنوزوئیت‌ها در کبد",
+    "پارگی گلبول‌ها و رهایی مروزوئیت",
+    "بلوغ گامتوسیت‌ها درون رگ محیطی"
+   ],
+   "correct_option": 3,
+   "explanation": "رهایی هم‌زمان مروزوئیت‌ها سایتوکاین‌های تب‌زا را آزاد می‌کند.",
+   "tags": [
+    "تغییر آنتی‌ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "d8e66ba622f8f77b90e252da95d5e5e6541870d2",
+  "question": {
+   "id": "GPT-parasitology-gap99-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "آسیب انگلی",
+   "difficulty": 3,
+   "question": "مردی از منطقهٔ اندمیک دچار تورم مزمن و سفت پا و کیسهٔ بیضه است. محتمل‌ترین کرم کدام است؟",
+   "options": [
+    "اونکوسرکا ولولوس",
+    "استرونژیلوئیدس",
+    "ووچرریا بانکروفتی",
+    "تریکوریس تریکیورا"
+   ],
+   "correct_option": 3,
+   "explanation": "بالغ ووچرریا رگ لنفی را مسدود می‌کند.",
+   "tags": [
+    "آسیب انگلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "df001f022423caad0702cf4acea4b24ca9c4af8f",
+  "question": {
+   "id": "MUR10-C68-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "ائوزینوفیلی",
+   "difficulty": 3,
+   "question": "کدام بیمار با عفونت انگلی، به احتمال بیشتر ائوزینوفیلی واضح در خون محیطی دارد؟",
+   "options": [
+    "تریکوموناس در مخاط واژن",
+    "ژیاردیا در روده باریک",
+    "مهاجرت لارو درون بافت",
+    "مالاریا در گلبول قرمز"
+   ],
+   "correct_option": 3,
+   "explanation": "تماس بافتی کرم‌ها ائوزینوفیلی ایجاد می‌کند.",
+   "tags": [
+    "ائوزینوفیلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ca19773195d728488a4965fd52cec5d18c26f853",
+  "question": {
+   "id": "MUR10-C68-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "فرار ایمنی",
+   "difficulty": 3,
+   "question": "بیمار مبتلا به خواب آفریقایی موج‌های مکرر انگل در خون دارد. علت این الگوی موجی چیست؟",
+   "options": [
+    "خروج دوره‌ای انگل از گلبول‌ها",
+    "بیدارشدن کیست‌های خفته در عضله",
+    "تعویض پیاپی گلیکوپروتئین سطحی",
+    "پوشاندن خود با آنتی‌ژن‌های HLA"
+   ],
+   "correct_option": 3,
+   "explanation": "تغییر VSG هر بار از آنتی‌بادی قبلی می‌گریزد.",
+   "tags": [
+    "فرار ایمنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "4670cb8a9e9e914015a7d143e4f9f2d8bf9f502d",
+  "question": {
+   "id": "MUR10-C68-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "بیماری‌زایی",
+   "difficulty": 3,
+   "question": "کارگر مزرعه‌ای با کرم قلابدار، کم‌خونی میکروسیتیک دارد. سازوکار اصلی آن چیست؟",
+   "options": [
+    "رقابت کرم برای ویتامین B12",
+    "انسداد صفرا و سوءجذب چربی‌ها",
+    "تخریب ایمنی گلبول‌ها در طحال",
+    "مکیدن خون و نشت از محل گزش"
+   ],
+   "correct_option": 4,
+   "explanation": "خون‌ریزی مزمن مخاطی ذخیرهٔ آهن را تخلیه می‌کند.",
+   "tags": [
+    "بیماری‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "7e4f5fa0f9ffabb52d340726ce51a097d0e2c1cb",
+  "question": {
+   "id": "MUR10-C68-301",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 68,
+   "topic": "دفاع",
+   "difficulty": 3,
+   "question": "ماست‌سل‌های روده با اتصال آنتی‌ژن کرم دگرانوله می‌شوند. کدام آنتی‌بادی روی آن‌ها نشسته است؟",
+   "options": [
+    "کلاس IgE",
+    "کلاس IgM",
+    "کلاس IgD",
+    "کلاس IgA"
+   ],
+   "correct_option": 1,
+   "explanation": "IgE به گیرندهٔ پرتمایل ماست‌سل متصل می‌شود.",
+   "tags": [
+    "دفاع"
+   ]
+  }
+ },
+ {
+  "old_hash": "6bffd5733ed30fbbf379cf8901ec47efffcfa078",
+  "question": {
+   "id": "GPT-parasitology-gap100-007",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "توکسوکارا",
+   "difficulty": 3,
+   "question": "کودک دارای سابقهٔ خاک‌خواری، تب، بزرگی کبد و ائوزینوفیلی شدید دارد. عامل محتمل چیست؟",
+   "options": [
+    "تریکوریس تریکیورا",
+    "استرونژیلوئیدس",
+    "هیمنولپیس نانا",
+    "توکسوکارا کانیس"
+   ],
+   "correct_option": 4,
+   "explanation": "لارو توکسوکارا در احشا مهاجرت می‌کند ولی بالغ نمی‌شود.",
+   "tags": [
+    "توکسوکارا"
+   ]
+  }
+ },
+ {
+  "old_hash": "49d994d116b82f6e049b1f22ea4da3668837f2d2",
+  "question": {
+   "id": "GPT-parasitology-gap103-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "اپیدمیولوژی",
+   "difficulty": 3,
+   "question": "ساکنان روستایی با آب کلرزده دچار ژیاردیازیس شده‌اند. توجیه اصلی این اتفاق چیست؟",
+   "options": [
+    "تخم انگل پوستهٔ کیتینی ضخیم دارد",
+    "انگل در لارو پشه‌ها پنهان می‌ماند",
+    "کیست در برابر کلر معمول مقاوم است",
+    "تروفوزوئیت در آب اسپور می‌سازد"
+   ],
+   "correct_option": 3,
+   "explanation": "کیست ژیاردیا به غلظت معمول کلر مقاوم است و فیلتراسیون لازم است.",
+   "tags": [
+    "اپیدمیولوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "3dfaed3bc55452f72394fb1fca22fbf1fe635029",
+  "question": {
+   "id": "GPT-parasitology-gap104-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "مسافری دچار تب کوارتن با دو روز فاصلهٔ بی‌تب بین حمله‌هاست. عامل محتمل کدام است؟",
+   "options": [
+    "پلاسمودیوم فالسیپاروم",
+    "پلاسمودیوم ویواکس",
+    "پلاسمودیوم نولزی",
+    "پلاسمودیوم مالاریه"
+   ],
+   "correct_option": 4,
+   "explanation": "چرخهٔ گلبولی P. malariae حدود ۷۲ ساعت است.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "a9ce2f57f9dc9427e6c0d2f510e9d0349b9790b0",
+  "question": {
+   "id": "GPT-parasitology-gap99-006",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "بابزیا",
+   "difficulty": 3,
+   "question": "فرد بدون طحالی پس از گردش در جنگل، انگل حلقوی درون گلبول دارد. ناقل محتمل چیست؟",
+   "options": [
+    "کنهٔ ایکسودس",
+    "مگس تسه‌تسه",
+    "ساس تریاتوما",
+    "پشهٔ خاکی"
+   ],
+   "correct_option": 1,
+   "explanation": "بابزیا با کنهٔ ایکسودس منتقل می‌شود.",
+   "tags": [
+    "بابزیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "49faeff0df1f925d5af9725f7ba750e1da4f1f1e",
+  "question": {
+   "id": "MUR10-C69-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "انتقال",
+   "difficulty": 3,
+   "question": "کشاورزی پس از راه‌رفتن پابرهنه در خاک مرطوب، خارش کف پا دارد. شکل آلوده‌کننده چگونه وارد شده است؟",
+   "options": [
+    "لارو رابدیتیفرم از دهان",
+    "لارو فیلاریفرم از پوست",
+    "تخم جنین‌دار از دهان",
+    "سرکر دوشاخه از آب شیرین"
+   ],
+   "correct_option": 2,
+   "explanation": "لارو فیلاریفرم کرم قلابدار پوست را سوراخ می‌کند.",
+   "tags": [
+    "انتقال"
+   ]
+  }
+ },
+ {
+  "old_hash": "2b0f48637867ea4ecf28e7f12b8c24643fdce9a1",
+  "question": {
+   "id": "MUR10-C69-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "ناقل‌ها",
+   "difficulty": 3,
+   "question": "برای قطع چرخهٔ انتقال مالاریا در یک روستا، کنترل کدام حشره بیشترین اهمیت را دارد؟",
+   "options": [
+    "مادهٔ پشهٔ آنوفل",
+    "مادهٔ پشهٔ کولکس",
+    "مادهٔ پشهٔ خاکی",
+    "مادهٔ پشهٔ آئدس"
+   ],
+   "correct_option": 1,
+   "explanation": "فقط آنوفل ماده پلاسمودیوم انسانی را منتقل می‌کند.",
+   "tags": [
+    "ناقل‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "93bed418a61fa2937e2234de9b3c48ed107f42a7",
+  "question": {
+   "id": "MUR10-C69-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "مخزن",
+   "difficulty": 3,
+   "question": "در روستایی از ایران سالک مرطوب شایع شده است. اقدام کنترلی باید کدام مخزن اصلی را هدف بگیرد؟",
+   "options": [
+    "بیماران انسانی",
+    "جوندگان صحرایی",
+    "سگ‌های ولگرد",
+    "گربه‌های اهلی"
+   ],
+   "correct_option": 2,
+   "explanation": "در شکل روستایی، موش‌های صحرایی مانند رومبومیس مخزن‌اند.",
+   "tags": [
+    "مخزن"
+   ]
+  }
+ },
+ {
+  "old_hash": "fd9277f5b5def38e6d698aeed7347100ae209f3d",
+  "question": {
+   "id": "MUR10-C69-301",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "انتقال",
+   "difficulty": 3,
+   "question": "پشه‌بند با منافذ درشت مانع گزش حشره‌ای ریز نشده و فرد سالک گرفته است. ناقل چیست؟",
+   "options": [
+    "کولیکویدس",
+    "سیمولیوم",
+    "تریاتوما",
+    "فلبوتوموس"
+   ],
+   "correct_option": 4,
+   "explanation": "پشه خاکی فلبوتوموس ناقل لیشمانیا در دنیای قدیم است.",
+   "tags": [
+    "انتقال"
+   ]
+  }
+ },
+ {
+  "old_hash": "1cef6d907d9408bb8f5a37b901c865a4f7ba2549",
+  "question": {
+   "id": "MUR10-C69-302",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 69,
+   "topic": "مخزن",
+   "difficulty": 3,
+   "question": "مسافر آفریقا پس از گزشی دردناک، تورم غدد گردن و خواب‌آلودگی دارد. ناقل کدام است؟",
+   "options": [
+    "مگس چریسوپس",
+    "پشهٔ آنوفل",
+    "مگس تسه‌تسه",
+    "ساس تریاتوما"
+   ],
+   "correct_option": 3,
+   "explanation": "گلوسینا ناقل تریپانوزوما بروسئی است.",
+   "tags": [
+    "مخزن"
+   ]
+  }
+ },
+ {
+  "old_hash": "629f75d9c5b3a3018ce61004d8437c42ce7357d1",
+  "question": {
+   "id": "GPT-parasitology-gap100-010",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "پزشک در تب مشکوک به مالاریا با پارازیتمی پایین، گسترش ضخیم می‌خواهد. مزیت آن چیست؟",
+   "options": [
+    "رشد انگل و آزمون مقاومت دارویی",
+    "حفظ شکل گلبول و تعیین بهتر گونه",
+    "بررسی خون بیشتر و حساسیت بالاتر",
+    "یافتن آنتی‌بادی‌های عفونت پیشین"
+   ],
+   "correct_option": 3,
+   "explanation": "در گسترش ضخیم حجم بیشتری خون بررسی می‌شود.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "9e4f383bc3747e4de3bf42c1c631d3b11dad6a01",
+  "question": {
+   "id": "GPT-parasitology-gap103-004",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "تشخیص انگل",
+   "difficulty": 3,
+   "question": "دامداری تودهٔ کیستی کبد دارد و احتمال هیداتید مطرح است. مناسب‌ترین رویکرد تشخیصی چیست؟",
+   "options": [
+    "بررسی تخم کرم در مدفوع",
+    "نمونه‌برداری سوزنی کور",
+    "لام خون محیطی در نیمه‌شب",
+    "سونوگرافی همراه سرولوژی"
+   ],
+   "correct_option": 4,
+   "explanation": "نمونه‌برداری کور خطر نشت و آنافیلاکسی دارد.",
+   "tags": [
+    "تشخیص انگل"
+   ]
+  }
+ },
+ {
+  "old_hash": "207f228227add415c757bcb45ace172b6d65cede",
+  "question": {
+   "id": "GPT-parasitology-gap104-004",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "تشخیص انگل",
+   "difficulty": 3,
+   "question": "آزمایشگاه روی اسمیر تثبیت‌شدهٔ مدفوع رنگ تری‌کروم به کار می‌برد. هدف اصلی چیست؟",
+   "options": [
+    "نمایش جزئیات هستهٔ تک‌یاخته",
+    "شمارش دقیق تخم کرم‌های روده",
+    "یافتن میکروفیلرهای غلاف‌دار",
+    "بررسی قلاب‌های کیست هیداتید"
+   ],
+   "correct_option": 1,
+   "explanation": "تری‌کروم ساختار داخلی تروفوزوئیت و کیست را نشان می‌دهد.",
+   "tags": [
+    "تشخیص انگل"
+   ]
+  }
+ },
+ {
+  "old_hash": "f8ba14330477a1d73d274bc7849d599ab09694cf",
+  "question": {
+   "id": "GPT-parasitology-gap99-007",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "آمیب",
+   "difficulty": 3,
+   "question": "در مدفوع خونی دو گونهٔ هم‌شکل آنتامبا مطرح است. کدام یافته به نفع هیستولیتیکاست؟",
+   "options": [
+    "حرکت آهسته با کمک تاژک‌ها",
+    "کیست بالغ دارای چهار هسته",
+    "کاریوزوم مرکزی درون هسته",
+    "گلبول قرمز درون سیتوپلاسم"
+   ],
+   "correct_option": 4,
+   "explanation": "بلع گلبول قرمز نشانهٔ تهاجم است؛ سایر ویژگی‌ها با دیسپار مشترک‌اند.",
+   "tags": [
+    "آمیب"
+   ]
+  }
+ },
+ {
+  "old_hash": "1c20a0aca60a1e43cd144246d00deee223c9f47b",
+  "question": {
+   "id": "MUR10-C70-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "مدفوع",
+   "difficulty": 3,
+   "question": "کودکی خارش شبانهٔ مقعد دارد و آزمایش مدفوعش منفی است. اقدام تشخیصی مناسب چیست؟",
+   "options": [
+    "کشت مدفوع در محیط اختصاصی",
+    "لام خون محیطی نیمه‌شبانه",
+    "نوار چسب صبحگاهی دور مقعد",
+    "سرولوژی خون برای آنتی‌بادی"
+   ],
+   "correct_option": 3,
+   "explanation": "مادهٔ اکسیور شب تخم را اطراف مقعد می‌گذارد.",
+   "tags": [
+    "مدفوع"
+   ]
+  }
+ },
+ {
+  "old_hash": "dcc9229d863673d04c92026eba947df9100375c2",
+  "question": {
+   "id": "MUR10-C70-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "خون",
+   "difficulty": 3,
+   "question": "گسترش ضخیم مالاریا مثبت شده است. برای انتخاب درمان بر پایهٔ گونه، قدم بعدی چیست؟",
+   "options": [
+    "تکرار گسترش ضخیم خون",
+    "کشت خون در محیط هوازی",
+    "بررسی گسترش نازک خون",
+    "سنجش آنتی‌بادی در سرم"
+   ],
+   "correct_option": 3,
+   "explanation": "در گسترش نازک شکل انگل و گلبول حفظ می‌شود.",
+   "tags": [
+    "خون"
+   ]
+  }
+ },
+ {
+  "old_hash": "545533d698b42d2051490c7088e071aa4015b503",
+  "question": {
+   "id": "MUR10-C70-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "رنگ‌آمیزی",
+   "difficulty": 3,
+   "question": "بیمار ایدزی اسهال آبکی دارد و آزمایش معمول مدفوع منفی است. برای کریپتوسپوریدیوم چه رنگی لازم است؟",
+   "options": [
+    "گرم همراه سافرانین",
+    "گیمسای گسترش خون",
+    "مرکب چین رقیق‌شده",
+    "اسیدفست تغییریافته"
+   ],
+   "correct_option": 4,
+   "explanation": "اووسیست‌ها اسیدفست و قرمزرنگ‌اند.",
+   "tags": [
+    "رنگ‌آمیزی"
+   ]
+  }
+ },
+ {
+  "old_hash": "7ad762095f1acf9f1093c9dea2d1382e10bd23d9",
+  "question": {
+   "id": "MUR10-C70-301",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "تشخیص",
+   "difficulty": 3,
+   "question": "برای یافتن میکروفیلر ووچرریا با تناوب شبانه، خون محیطی بهتر است چه زمانی گرفته شود؟",
+   "options": [
+    "بین ۶ تا ۹ صبحگاهی",
+    "بین ۱۱ تا ۱۳ ظهرگاه",
+    "بین ۱۶ تا ۱۹ عصرگاه",
+    "بین ۲۲ تا ۲ بامداد"
+   ],
+   "correct_option": 4,
+   "explanation": "تراکم میکروفیلر در خون محیطی نیمه‌شب بیشترین است.",
+   "tags": [
+    "تشخیص"
+   ]
+  }
+ },
+ {
+  "old_hash": "c9e5a90e65c551cede01325d2655fabeb4cabc2b",
+  "question": {
+   "id": "MUR10-C70-302",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 70,
+   "topic": "تشخیص",
+   "difficulty": 3,
+   "question": "بیماری اسهال چرب دارد و یک نمونهٔ مدفوعش از نظر ژیاردیا منفی است. گام مناسب بعدی چیست؟",
+   "options": [
+    "نوار چسب اطراف ناحیهٔ مقعد",
+    "کشت خون همراه آزمون حساسیت",
+    "چند نمونه مدفوع یا آنتی‌ژن",
+    "گسترش خون همراه رنگ گیمسا"
+   ],
+   "correct_option": 3,
+   "explanation": "دفع کیست متناوب است و چند نمونه یا آنتی‌ژن حساسیت را بالا می‌برد.",
+   "tags": [
+    "تشخیص"
+   ]
+  }
+ },
+ {
+  "old_hash": "1a0c999d9b7908c1aed1db9458cc7d984e5d58de",
+  "question": {
+   "id": "GPT-parasitology-gap101-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "پریماکین",
+   "difficulty": 3,
+   "question": "پیش از ریشه‌کنی ویواکس با پریماکین، کمبود کدام آنزیم باید رد شود تا همولیز رخ ندهد؟",
+   "options": [
+    "پیرووات کیناز گلبول قرمز",
+    "متهموگلوبین ردوکتاز گلبولی",
+    "گلوکز ۶-فسفات دهیدروژناز",
+    "استیل‌کولین‌استراز غشایی"
+   ],
+   "correct_option": 3,
+   "explanation": "در کمبود G6PD، پریماکین همولیز شدید می‌دهد.",
+   "tags": [
+    "پریماکین"
+   ]
+  }
+ },
+ {
+  "old_hash": "a47ebc178f3171f5896d29f3ec3d68cc05c4c467",
+  "question": {
+   "id": "GPT-parasitology-gap103-005",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "داروی ضدانگل",
+   "difficulty": 3,
+   "question": "پس از تجویز پرازیکوانتل، کرم دچار انقباض شدید و آسیب پوشش می‌شود. رویداد آغازگر چیست؟",
+   "options": [
+    "هجوم یون کلسیم به سلول‌ها",
+    "خروج یون کلر از سلول‌ها",
+    "مهار برداشت قند از روده",
+    "توقف ساخت فولات درون انگل"
+   ],
+   "correct_option": 1,
+   "explanation": "پرازیکوانتل نفوذپذیری به کلسیم را بالا می‌برد.",
+   "tags": [
+    "داروی ضدانگل"
+   ]
+  }
+ },
+ {
+  "old_hash": "41c6fbe89888f53c7e66d453ecc5cd6a18907077",
+  "question": {
+   "id": "GPT-parasitology-gap104-005",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "داروهای انگل",
+   "difficulty": 3,
+   "question": "چند عضو خانواده‌ای به اکسیور مبتلا شده‌اند. کدام رژیم دارویی مناسب است؟",
+   "options": [
+    "آلبندازول با تکرار دوهفته‌ای",
+    "پرازیکوانتل در یک نوبت منفرد",
+    "ایورمکتین هر ماه تا شش نوبت",
+    "مترونیدازول روزانه تا ده روز"
+   ],
+   "correct_option": 1,
+   "explanation": "دارو بر تخم اثر کمی دارد، پس تکرار و درمان خانواده لازم است.",
+   "tags": [
+    "داروهای انگل"
+   ]
+  }
+ },
+ {
+  "old_hash": "8b21c1987e58afd6bb3da08f4307ff0453cdcd72",
+  "question": {
+   "id": "GPT-parasitology-gap99-008",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "مترونیدازول",
+   "difficulty": 3,
+   "question": "بیمار آبسهٔ آمیبی کبد با مترونیدازول بهبود یافته است. چرا پارومومایسین هم داده می‌شود؟",
+   "options": [
+    "حذف کیست‌های مانده در روده",
+    "پیشگیری از عفونت ثانویه",
+    "پیشگیری از مقاومت به دارو",
+    "از بین بردن تروفوزوئیت کبد"
+   ],
+   "correct_option": 1,
+   "explanation": "مترونیدازول بر انگل داخل مجرای روده اثر کافی ندارد.",
+   "tags": [
+    "مترونیدازول"
+   ]
+  }
+ },
+ {
+  "old_hash": "14354de53bb663760f7e3d1daf89b607c16341f6",
+  "question": {
+   "id": "MUR10-C71-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "پرازیکوانتل",
+   "difficulty": 3,
+   "question": "بیماری پس از شنا در رود آفریقا هماچوری دارد و تخم خاردار در ادرارش هست. درمان انتخابی چیست؟",
+   "options": [
+    "پرازیکوانتل",
+    "آلبندازول",
+    "ایورمکتین",
+    "مترونیدازول"
+   ],
+   "correct_option": 1,
+   "explanation": "پرازیکوانتل داروی انتخابی همهٔ گونه‌های شیستوزوماست.",
+   "tags": [
+    "پرازیکوانتل"
+   ]
+  }
+ },
+ {
+  "old_hash": "4666d16277f130a03a06ee2744b75fae254eb711",
+  "question": {
+   "id": "MUR10-C71-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "بیمار ویواکس با کلروکین خوب شده ولی باید از عود کبدی پیشگیری شود. چه دارویی افزوده می‌شود؟",
+   "options": [
+    "آرتسونات",
+    "پریماکین",
+    "پروگوانیل",
+    "مفلوکین"
+   ],
+   "correct_option": 2,
+   "explanation": "پریماکین هیپنوزوئیت‌ها را از بین می‌برد.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "8c93ef847eb42f9341369285c1e29669b48c02be",
+  "question": {
+   "id": "MUR10-C71-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "بنزیمیدازول",
+   "difficulty": 3,
+   "question": "آلبندازول جذب گلوکز کرم را مختل و ذخیرهٔ انرژی آن را تمام می‌کند. هدف مولکولی اولیه چیست؟",
+   "options": [
+    "بتاتوبولین و ساخت میکروتوبول",
+    "آنزیم دی‌هیدروفولات ردوکتاز",
+    "کانال کلر وابسته به گلوتامات",
+    "گیرندهٔ نیکوتینی عضلهٔ کرم"
+   ],
+   "correct_option": 1,
+   "explanation": "اتصال به بتاتوبولین مانع پلیمریزاسیون می‌شود.",
+   "tags": [
+    "بنزیمیدازول"
+   ]
+  }
+ },
+ {
+  "old_hash": "564a3aad4ab40a0babb030f2216abc2ab2df573a",
+  "question": {
+   "id": "MUR10-C71-301",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "درمان",
+   "difficulty": 3,
+   "question": "زنی ترشح کف‌آلود و تک‌یاختهٔ متحرک تاژک‌دار دارد. مناسب‌ترین برخورد درمانی چیست؟",
+   "options": [
+    "مبندازول خوراکی فقط برای بیمار",
+    "مترونیدازول برای بیمار و شریک او",
+    "کلوتریمازول موضعی فقط برای بیمار",
+    "پرازیکوانتل خوراکی برای هر دو نفر"
+   ],
+   "correct_option": 2,
+   "explanation": "درمان هم‌زمان شریک جنسی از عفونت مجدد جلوگیری می‌کند.",
+   "tags": [
+    "درمان"
+   ]
+  }
+ },
+ {
+  "old_hash": "348dfd977470b7a3d61f1bd7a94aabfbc390a28e",
+  "question": {
+   "id": "MUR10-C71-302",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 71,
+   "topic": "درمان",
+   "difficulty": 3,
+   "question": "در بیمار پیوندی لارو استرونژیلوئیدس در خلط یافت شده است. داروی انتخابی کدام است؟",
+   "options": [
+    "پریماکین",
+    "نیکلوزامید",
+    "پرازیکوانتل",
+    "ایورمکتین"
+   ],
+   "correct_option": 4,
+   "explanation": "ایورمکتین مؤثرترین دارو است.",
+   "tags": [
+    "درمان"
+   ]
+  }
+ },
+ {
+  "old_hash": "8669450b7a577f949cd84f8b79f780ad37697653",
+  "question": {
+   "id": "GPT-parasitology-gap100-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "تریکوموناس",
+   "difficulty": 3,
+   "question": "کدام ویژگی تریکوموناس واژینالیس توضیح می‌دهد چرا عمدتاً از تماس جنسی منتقل می‌شود؟",
+   "options": [
+    "کیست ندارد و بیرون بدن کم‌دوام است",
+    "تخم ریز دارد و در هوا پخش می‌شود",
+    "کیست مقاوم دارد و در آب زنده است",
+    "درون سلول است و با خون منتقل می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "تروفوزوئیت تنها شکل انگل است و تماس مستقیم لازم دارد.",
+   "tags": [
+    "تریکوموناس"
+   ]
+  }
+ },
+ {
+  "old_hash": "5f619ec709da881ccdae10c17fa312d22ee24cbd",
+  "question": {
+   "id": "GPT-parasitology-gap100-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "کلر و کیست",
+   "difficulty": 3,
+   "question": "طغیان اسهال در شهری با آب کلرزده رخ داده و اووسیست‌های ریز اسیدفست دیده شده است. عامل چیست؟",
+   "options": [
+    "تریپانوزوما کروزی",
+    "کریپتوسپوریدیوم",
+    "لیشمانیا تروپیکا",
+    "تریکوموناس واژن"
+   ],
+   "correct_option": 2,
+   "explanation": "اووسیست کریپتوسپوریدیوم به کلر بسیار مقاوم است.",
+   "tags": [
+    "کلر و کیست"
+   ]
+  }
+ },
+ {
+  "old_hash": "5f99bb885ad8ee343f04d3b23f550bc7e4f79529",
+  "question": {
+   "id": "GPT-parasitology-gap101-010",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "کیست آمیب",
+   "difficulty": 3,
+   "question": "در رنگ‌آمیزی مدفوع، کیست کروی آنتامبا دیده می‌شود. کدام تعداد هسته کیست بالغ هیستولیتیکاست؟",
+   "options": [
+    "۸ هسته",
+    "۶ هسته",
+    "۴ هسته",
+    "۲ هسته"
+   ],
+   "correct_option": 3,
+   "explanation": "کیست بالغ چهار هسته دارد؛ کیست کولی تا هشت.",
+   "tags": [
+    "کیست آمیب"
+   ]
+  }
+ },
+ {
+  "old_hash": "53cf88110e6b4231ececb575b4b17385c708858d",
+  "question": {
+   "id": "GPT-parasitology-gap102-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "ژیاردیا",
+   "difficulty": 3,
+   "question": "کدام تک‌یاخته با ساختاری فنجانی در سطح شکمی، به انتروسیت می‌چسبد و درون بافت نفوذ نمی‌کند؟",
+   "options": [
+    "بالانتیدیوم کولی",
+    "آنتامبا هیستولیتیکا",
+    "تریکوموناس هومینیس",
+    "ژیاردیا دئودنالیس"
+   ],
+   "correct_option": 4,
+   "explanation": "دیسک مکندهٔ شکمی ویژهٔ ژیاردیاست.",
+   "tags": [
+    "ژیاردیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "ad820c2693c94627bbe90107814e43732c8459c3",
+  "question": {
+   "id": "GPT-parasitology-gap103-009",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "آمیب",
+   "difficulty": 3,
+   "question": "تروفوزوئیتی با حرکت سریع و جهت‌دار در مدفوع خونی دیده می‌شود. کدام نمای هسته به آنتامبا هیستولیتیکا می‌خورد؟",
+   "options": [
+    "دو هستهٔ قرینه با جسم میانی",
+    "کاریوزوم مرکزی و کروماتین منظم",
+    "کاریوزوم کناری و کروماتین درشت",
+    "هستهٔ بزرگ لوبیایی و ریزهسته"
+   ],
+   "correct_option": 2,
+   "explanation": "هستهٔ هیستولیتیکا کاریوزوم کوچک مرکزی و کروماتین محیطی ظریف دارد.",
+   "tags": [
+    "آمیب"
+   ]
+  }
+ },
+ {
+  "old_hash": "386c2520f3c07e5a14cf38e30c23dd9cde61f94f",
+  "question": {
+   "id": "GPT-parasitology-gap104-006",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "تک‌یاخته روده",
+   "difficulty": 3,
+   "question": "کودکی با ژیاردیازیس طولانی کاهش وزن دارد. چسبیدن گسترده به مخاط چه پیامدی می‌سازد؟",
+   "options": [
+    "انسداد صفرا و زردی شدید",
+    "زخم فلاسکی و خون در مدفوع",
+    "آسیب پرزها و سوءجذب چربی",
+    "نفوذ به خون و آبسهٔ کبدی"
+   ],
+   "correct_option": 3,
+   "explanation": "کوتاه‌شدن پرزها سطح جذب را کم می‌کند.",
+   "tags": [
+    "تک‌یاخته روده"
+   ]
+  }
+ },
+ {
+  "old_hash": "416735ab51df98bbfe52e130f24a2d59117b26cb",
+  "question": {
+   "id": "MUR10-C72-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "ژیاردیا",
+   "difficulty": 3,
+   "question": "کوهنوردی پس از نوشیدن آب چشمه بیمار شده است. کدام شکایت بیشتر به ژیاردیازیس می‌خورد؟",
+   "options": [
+    "مدفوع خونی همراه تب بالا",
+    "مدفوع چرب و بدبو با نفخ",
+    "یبوست طولانی همراه زردی",
+    "اسهال آب‌برنجی و شوک سریع"
+   ],
+   "correct_option": 2,
+   "explanation": "ژیاردیا تهاجمی نیست و سوءجذب ایجاد می‌کند.",
+   "tags": [
+    "ژیاردیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "41b650f09e684bb1a6bfb8910b971fb4df05cc8d",
+  "question": {
+   "id": "MUR10-C72-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "آمیب",
+   "difficulty": 3,
+   "question": "آزمایشگاه در مدفوع تازهٔ بیمار اسهالی چند یافته دارد. کدام‌یک قوی‌تر از بقیه بر بیماری تهاجمی آمیبی دلالت می‌کند؟",
+   "options": [
+    "تروفوزوئیت حاوی گلبول قرمز",
+    "تروفوزوئیت حاوی باکتری ریز",
+    "کیست کروی دارای چهار هسته",
+    "کیست نارس با جسم کروماتوئید"
+   ],
+   "correct_option": 1,
+   "explanation": "گلبول‌خواری نشانهٔ تهاجم است.",
+   "tags": [
+    "آمیب"
+   ]
+  }
+ },
+ {
+  "old_hash": "95caf49770e198ed0b49c62570bf6ab09533e1f9",
+  "question": {
+   "id": "MUR10-C72-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "تریکوموناس",
+   "difficulty": 3,
+   "question": "کدام جمله تفاوت درست تریکوموناس واژینالیس با ژیاردیا را بیان می‌کند؟",
+   "options": [
+    "تریکوموناس دیسک چسبنده دارد",
+    "تریکوموناس مرحلهٔ کیستی ندارد",
+    "تریکوموناس دو هستهٔ قرینه دارد",
+    "تریکوموناس تاژک حرکتی ندارد"
+   ],
+   "correct_option": 2,
+   "explanation": "ژیاردیا کیست دارد ولی تریکوموناس فقط تروفوزوئیت دارد.",
+   "tags": [
+    "تریکوموناس"
+   ]
+  }
+ },
+ {
+  "old_hash": "73b9f4b3bfd5821091de4bf81ee9094e9a2e44df",
+  "question": {
+   "id": "MUR10-C72-004",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "کریپتوسپوریدیوم",
+   "difficulty": 3,
+   "question": "کدام میزبان بیش از بقیه در خطر اسهال آبکی مزمن و تهدیدکننده از کریپتوسپوریدیوم است؟",
+   "options": [
+    "بیمار ایدز با CD4 بسیار پایین",
+    "بیمار آسمی با علائم متناوب",
+    "بیمار دچار کمبود آنزیم G6PD",
+    "بیمار دیابتی با قند کنترل‌شده"
+   ],
+   "correct_option": 1,
+   "explanation": "پاک‌سازی انگل به ایمنی سلولی وابسته است.",
+   "tags": [
+    "کریپتوسپوریدیوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "96a47f3ead830806a9ed1ecb1364484c33ba6baa",
+  "question": {
+   "id": "MUR10-C72-301",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "ژیاردیا",
+   "difficulty": 3,
+   "question": "برای نمونه‌گیری مستقیم از ژیاردیا، مایع کدام بخش لولهٔ گوارش مناسب‌تر است؟",
+   "options": [
+    "سکوم و کولون صعودی",
+    "دوازدهه و ژژونوم",
+    "معده و انتهای مری",
+    "رکتوم و سیگموئید"
+   ],
+   "correct_option": 2,
+   "explanation": "تروفوزوئیت در بخش ابتدایی رودهٔ باریک مستقر می‌شود.",
+   "tags": [
+    "ژیاردیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "fb8d9d5f3c09cc13303f114722feb790d5d5d9f1",
+  "question": {
+   "id": "MUR10-C72-302",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 72,
+   "topic": "آمیب",
+   "difficulty": 3,
+   "question": "تروفوزوئیت آمیب از دیوارهٔ کولون وارد ورید باب می‌شود. نخستین محل شایع آبسهٔ خارج‌روده‌ای کجاست؟",
+   "options": [
+    "لوب راست کبد",
+    "قطب بالای طحال",
+    "قشر لوب پیشانی",
+    "قاعده ریه چپ"
+   ],
+   "correct_option": 1,
+   "explanation": "خون ورید باب ابتدا به کبد، بیشتر لوب راست، می‌رود.",
+   "tags": [
+    "آمیب"
+   ]
+  }
+ },
+ {
+  "old_hash": "31ed47ae5b2adc08a798f46a8c681ef4b9869727",
+  "question": {
+   "id": "GPT-parasitology-gap100-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "کالاآزار",
+   "difficulty": 3,
+   "question": "کودکی در اردبیل تب طولانی، طحال بزرگ و پان‌سیتوپنی دارد. گونهٔ محتمل لیشمانیا کدام است؟",
+   "options": [
+    "لیشمانیا تروپیکا",
+    "لیشمانیا آمازونسیس",
+    "لیشمانیا مکزیکانا",
+    "لیشمانیا اینفانتوم"
+   ],
+   "correct_option": 4,
+   "explanation": "در ایران و مدیترانه، کالاآزار بیشتر از L. infantum است.",
+   "tags": [
+    "کالاآزار"
+   ]
+  }
+ },
+ {
+  "old_hash": "957c9bf2e23d0e45f7cf58b7f519e9379eb3a339",
+  "question": {
+   "id": "GPT-parasitology-gap100-004",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "فقدان آنتی‌ژن دافی روی گلبول قرمز، ورود مروزوئیت کدام گونه را بیشتر محدود می‌کند؟",
+   "options": [
+    "پلاسمودیوم اوال",
+    "پلاسمودیوم مالاریه",
+    "پلاسمودیوم ویواکس",
+    "پلاسمودیوم نولزی"
+   ],
+   "correct_option": 3,
+   "explanation": "ویواکس برای ورود عمدتاً به گیرندهٔ دافی نیاز دارد.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "bf15bdd1e02302edcb77fc7d3f28e168c0e5215e",
+  "question": {
+   "id": "GPT-parasitology-gap101-001",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "عود مالاریا",
+   "difficulty": 3,
+   "question": "فردی دهه‌ها پس از ترک منطقهٔ اندمیک، با انتقال خون دیگری را به مالاریا مبتلا می‌کند. گونهٔ محتمل چیست؟",
+   "options": [
+    "پلاسمودیوم فالسیپاروم",
+    "پلاسمودیوم مالاریه",
+    "پلاسمودیوم اوال",
+    "پلاسمودیوم ویواکس"
+   ],
+   "correct_option": 2,
+   "explanation": "مالاریه می‌تواند سال‌ها با پارازیتمی کم در خون بماند.",
+   "tags": [
+    "عود مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "418c74b1122f535bdfa429eeb06358109e4e0f3d",
+  "question": {
+   "id": "GPT-parasitology-gap101-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "گلبول پیر",
+   "difficulty": 3,
+   "question": "در گسترش خون، انگل نواری‌شکل درون گلبول‌هایی با اندازهٔ طبیعی یا کوچک دیده می‌شود. این گونه کدام سلول را ترجیح می‌دهد؟",
+   "options": [
+    "سلول‌های پیش‌ساز",
+    "گلبول‌های همهٔ سنین",
+    "گلبول‌های قرمز پیر",
+    "رتیکولوسیت‌های جوان"
+   ],
+   "correct_option": 3,
+   "explanation": "نمای نواری مشخصهٔ مالاریه است که گلبول پیر را ترجیح می‌دهد.",
+   "tags": [
+    "گلبول پیر"
+   ]
+  }
+ },
+ {
+  "old_hash": "0d685d0bc525f27b425ef7bcb3916d06cacbf9ee",
+  "question": {
+   "id": "GPT-parasitology-gap101-009",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "لیشمانیا",
+   "difficulty": 3,
+   "question": "پشه خاکی آماستیگوت را با خون می‌بلعد. انگل در رودهٔ آن به کدام شکل درمی‌آید؟",
+   "options": [
+    "پارامستیگوت",
+    "اپی‌ماستیگوت",
+    "کوآنوماستیگوت",
+    "پروماستیگوت"
+   ],
+   "correct_option": 4,
+   "explanation": "در ناقل، لیشمانیا شکل تاژک‌دار پروماستیگوت دارد.",
+   "tags": [
+    "لیشمانیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "5d890b5e9f9bdf136b6f10849a4001333c19a7e1",
+  "question": {
+   "id": "GPT-parasitology-gap102-002",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "تب سیاه",
+   "difficulty": 3,
+   "question": "برای کنترل کالاآزار نوع مدیترانه‌ای در یک منطقه، کدام حیوان مخزن باید پایش شود؟",
+   "options": [
+    "گربه‌سانان",
+    "سگ‌سانان",
+    "جوندگان",
+    "پرندگان"
+   ],
+   "correct_option": 2,
+   "explanation": "سگ و سایر سگ‌سانان مخزن اصلی L. infantum هستند.",
+   "tags": [
+    "تب سیاه"
+   ]
+  }
+ },
+ {
+  "old_hash": "4c565e6dd826a6b5772c1e3bd1ad8bbcd1083bf5",
+  "question": {
+   "id": "GPT-parasitology-gap102-003",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "بیماری خواب",
+   "difficulty": 3,
+   "question": "در خون بیمار مبتلا به خواب آفریقایی، انگل تاژک‌دار با غشای موجی دیده می‌شود. نام این شکل چیست؟",
+   "options": [
+    "اپی‌ماستیگوت",
+    "پروماستیگوت",
+    "کوآنوماستیگوت",
+    "تریپوماستیگوت"
+   ],
+   "correct_option": 4,
+   "explanation": "تریپوماستیگوت شکل خونی T. brucei است.",
+   "tags": [
+    "بیماری خواب"
+   ]
+  }
+ },
+ {
+  "old_hash": "a1578c5bb5c0a7f9e8924312d9c83cee1b73176b",
+  "question": {
+   "id": "GPT-parasitology-gap102-004",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "در گلبول‌های بزرگ‌شده، نقطه‌های صورتی شوفنر دیده می‌شود. تشخیص افتراقی اصلی شامل کدام است؟",
+   "options": [
+    "ویواکس و اوال",
+    "فقط فالسیپاروم",
+    "فقط مالاریه",
+    "نولزی و بابزیا"
+   ],
+   "correct_option": 1,
+   "explanation": "لکه‌های شوفنر در ویواکس و اوال دیده می‌شود.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "a05a1646c7a2044fa677b2e45647e07e814977fc",
+  "question": {
+   "id": "GPT-parasitology-gap103-010",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "مالاریا",
+   "difficulty": 3,
+   "question": "بیماری ماه‌ها پس از درمان خونی موفق مالاریای ویواکس، بدون سفر تازه دوباره تب می‌کند. منشأ چیست؟",
+   "options": [
+    "تکثیر اسپوروزوئیت در رگ",
+    "فعال‌شدن هیپنوزوئیت کبد",
+    "باقی‌ماندن گامتوسیت خون",
+    "پنهان‌شدن مروزوئیت طحال"
+   ],
+   "correct_option": 2,
+   "explanation": "هیپنوزوئیت خفتهٔ کبد عامل عود است.",
+   "tags": [
+    "مالاریا"
+   ]
+  }
+ },
+ {
+  "old_hash": "012899ac28a01caf9ec97e0e75de6dd150166c7b",
+  "question": {
+   "id": "GPT-parasitology-gap104-007",
+   "subject": "parasitology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 73,
+   "topic": "تک‌یاخته بافتی",
+   "difficulty": 3,
+   "question": "در آسپیراسیون مغز استخوان مردی با تب طولانی، اجسام لیشمن درون ماکروفاژ دیده شده است. لیشمانیا دونووانی چه می‌سازد؟",
+   "options": [
+    "بیماری کالاآزار",
+    "بیماری شاگاس",
+    "بیماری سالک خشک",
+    "بیماری اسپوندیا"
+   ],
+   "correct_option": 1,
+   "explanation": "دونووانی عامل لیشمانیوز احشایی است.",
+   "tags": [
+    "تک‌یاخته بافتی"
+   ]
+  }
+ }
+]

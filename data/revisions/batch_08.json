@@ -1,0 +1,2302 @@
+[
+ {
+  "old_hash": "68538c010d20748b164f73259578705d5fd9de07",
+  "question": {
+   "id": "GPT-virology-gap101-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 54,
+   "topic": "گیرنده کمکی",
+   "difficulty": 3,
+   "question": "فردی با وجود تماس مکرر با HIV آلوده نشده و هموزیگوت دلتا۳۲ است. کدام ویروس همچنان می‌تواند سلول او را آلوده کند؟",
+   "options": [
+    "هیچ سویه‌ای از ویروس HIV نوع ۱",
+    "سویهٔ متمایل به گیرندهٔ CCR5",
+    "سویهٔ نیازمند هر دو گیرندهٔ R5",
+    "سویهٔ متمایل به گیرندهٔ CXCR4"
+   ],
+   "correct_option": 4,
+   "explanation": "حذف دلتا۳۲ CCR5 را از بین می‌برد ولی سویه‌های X4 از CXCR4 استفاده می‌کنند.",
+   "tags": [
+    "گیرنده کمکی"
+   ]
+  }
+ },
+ {
+  "old_hash": "739d21871f19d1250e5187ece499925784a11387",
+  "question": {
+   "id": "GPT-virology-gap102-006",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 54,
+   "topic": "HIV",
+   "difficulty": 3,
+   "question": "پیش از تجویز ماراویروک، آزمون تروپیسم ویروس لازم است. علت کدام است؟",
+   "options": [
+    "دارو فقط گیرندهٔ CCR5 را می‌بندد",
+    "دارو فقط گیرندهٔ CXCR4 را می‌بندد",
+    "دارو فقط پروتئین gp41 را می‌بندد",
+    "دارو فقط آنزیم اینتگراز را می‌بندد"
+   ],
+   "correct_option": 1,
+   "explanation": "ماراویروک آنتاگونیست CCR5 است و بر سویه‌های X4 اثر ندارد.",
+   "tags": [
+    "HIV"
+   ]
+  }
+ },
+ {
+  "old_hash": "e6b6295a88620c8af62dfdb114a0f61bfefcd196",
+  "question": {
+   "id": "MUR10-C54-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 54,
+   "topic": "HIV",
+   "difficulty": 3,
+   "question": "آنتی‌بادی مسدودکنندهٔ کدام مولکول، اتصال اولیهٔ gp120 به لنفوسیت T کمکی را مهار می‌کند؟",
+   "options": [
+    "مولکول سطحی CD8",
+    "مولکول سطحی CD4",
+    "مولکول سطحی CD21",
+    "مولکول سطحی CD19"
+   ],
+   "correct_option": 2,
+   "explanation": "gp120 ابتدا به CD4 و سپس به گیرندهٔ کمکی متصل می‌شود.",
+   "tags": [
+    "HIV"
+   ]
+  }
+ },
+ {
+  "old_hash": "20323536c78eb5a8798041ab3f285c7553936189",
+  "question": {
+   "id": "MUR10-C54-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 54,
+   "topic": "HTLV-1",
+   "difficulty": 3,
+   "question": "بیماری از منطقهٔ اندمیک با هیپرکلسمی و لنفوسیت‌های «گل‌شکل» مراجعه کرده است. ویروس مسئول کدام است؟",
+   "options": [
+    "ویروس HIV-1 انسانی",
+    "ویروس اپشتین-بار دهان",
+    "ویروس هرپس تیپ هشت",
+    "ویروس HTLV-1 انسانی"
+   ],
+   "correct_option": 4,
+   "explanation": "لوسمی-لنفوم T بزرگسالان با HTLV-1 همراه است.",
+   "tags": [
+    "HTLV-1"
+   ]
+  }
+ },
+ {
+  "old_hash": "7db0c7bb9268631beec5b305ed023c8065e71642",
+  "question": {
+   "id": "MUR10-C54-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 54,
+   "topic": "HIV",
+   "difficulty": 3,
+   "question": "داروی رالتگراویر داده شده است. کدام فرایند در سلول آلوده به HIV متوقف می‌شود؟",
+   "options": [
+    "ورود DNA ویروس به کروموزوم",
+    "ادغام غشای ویروس با سلول T",
+    "برش پلی‌پروتئین درون ویریون",
+    "ساخت DNA ویروس از روی RNA"
+   ],
+   "correct_option": 1,
+   "explanation": "رالتگراویر مهارکنندهٔ اینتگراز است.",
+   "tags": [
+    "HIV"
+   ]
+  }
+ },
+ {
+  "old_hash": "c0c62da08a4fa096e4736996f4471aecf2b2c442",
+  "question": {
+   "id": "GPT-virology-gap100-010",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت A",
+   "difficulty": 3,
+   "question": "چند نفر پس از خوردن صدف خام دچار زردی حاد شده‌اند و بیماری مزمن نشده است. عامل محتمل کدام است؟",
+   "options": [
+    "ویروس هپاتیت A",
+    "ویروس هپاتیت C",
+    "ویروس هپاتیت D",
+    "ویروس هپاتیت B"
+   ],
+   "correct_option": 1,
+   "explanation": "هپاتیت A از راه مدفوعی-دهانی منتقل و مزمن نمی‌شود.",
+   "tags": [
+    "هپاتیت A"
+   ]
+  }
+ },
+ {
+  "old_hash": "cc69d20d821e98e32a21342265ea01e2a5c9a44b",
+  "question": {
+   "id": "GPT-virology-gap101-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت B",
+   "difficulty": 3,
+   "question": "HBsAg بیماری در آزمایش امروز مثبت است. برای تعریف عفونت مزمن باید حداقل چه مدت مثبت بماند؟",
+   "options": [
+    "بیش از دو ماه",
+    "بیش از سه ماه",
+    "بیش از یک ماه",
+    "بیش از شش ماه"
+   ],
+   "correct_option": 4,
+   "explanation": "پایداری HBsAg بیش از شش ماه نشانهٔ عفونت مزمن است.",
+   "tags": [
+    "هپاتیت B"
+   ]
+  }
+ },
+ {
+  "old_hash": "b4336ca2fded3fa61a80241c689772d9b2f12a6b",
+  "question": {
+   "id": "GPT-virology-gap101-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "بارداری",
+   "difficulty": 3,
+   "question": "زن باردار در سه‌ماههٔ سوم دچار نارسایی برق‌آسای کبد پس از نوشیدن آب آلوده شده است. عامل محتمل کدام است؟",
+   "options": [
+    "ویروس هپاتیت E",
+    "ویروس هپاتیت C",
+    "ویروس هپاتیت D",
+    "ویروس هپاتیت B"
+   ],
+   "correct_option": 1,
+   "explanation": "هپاتیت E در اواخر بارداری مرگ‌ومیر بالایی دارد.",
+   "tags": [
+    "بارداری"
+   ]
+  }
+ },
+ {
+  "old_hash": "09a3cc1566b33ea34c0b77d62d55c59138a9c40e",
+  "question": {
+   "id": "GPT-virology-gap101-010",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "عفونت‌زایی HBV",
+   "difficulty": 3,
+   "question": "ناقل HBV دارای DNA ویروسی بالاست. کدام نشانگر سرمی با این وضعیت سازگارتر است؟",
+   "options": [
+    "مثبت بودن IgG HAV",
+    "مثبت بودن Anti-HBe",
+    "مثبت بودن HBeAg",
+    "مثبت بودن Anti-HBs"
+   ],
+   "correct_option": 3,
+   "explanation": "HBeAg نشانهٔ تکثیر فعال و عفونت‌زایی بالاست.",
+   "tags": [
+    "عفونت‌زایی HBV"
+   ]
+  }
+ },
+ {
+  "old_hash": "997f72dd93dea7ddbec1cd0bf5b01ff8cc701a96",
+  "question": {
+   "id": "GPT-virology-gap102-010",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت C",
+   "difficulty": 3,
+   "question": "فردی پس از درمان موفق هپاتیت C دوباره آلوده می‌شود. کدام ویژگی ویروس ایمنی محافظ را دشوار می‌کند؟",
+   "options": [
+    "نهفتگی ویروس در گانگلیون عصبی",
+    "تغییرپذیری بالای پروتئین پوشش",
+    "ساخت cccDNA پایدار درون هسته",
+    "ادغام کامل ژنوم در کروموزوم‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "پلیمراز بدون تصحیح HCV تنوع زیاد و گونه‌واره می‌سازد.",
+   "tags": [
+    "هپاتیت C"
+   ]
+  }
+ },
+ {
+  "old_hash": "a083a2eeceacd943a97a63daf6974d09e4f7bfc3",
+  "question": {
+   "id": "GPT-virology-gap104-010",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت",
+   "difficulty": 3,
+   "question": "ویروس هپاتیت B با وجود ژنوم DNA، آنزیم رونویسی معکوس دارد. دلیل آن کدام است؟",
+   "options": [
+    "ژنوم در سیتوزول رونویسی نمی‌شود",
+    "ژنوم از واسط RNA تکثیر می‌شود",
+    "ژنوم ابتدا به پروتئین برمی‌گردد",
+    "ژنوم از جنس RNA تک‌رشته است"
+   ],
+   "correct_option": 2,
+   "explanation": "DNA جدید HBV از روی RNA پیش‌ژنومی ساخته می‌شود.",
+   "tags": [
+    "هپاتیت"
+   ]
+  }
+ },
+ {
+  "old_hash": "acac761351b7ca09e9b64521c2c10b26680432e1",
+  "question": {
+   "id": "MUR10-C55-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت B",
+   "difficulty": 3,
+   "question": "فردی HBsAg و Anti-HBc منفی و Anti-HBs مثبت دارد. تفسیر درست کدام است؟",
+   "options": [
+    "ایمنی پس از بیماری",
+    "ایمنی ناشی از واکسن",
+    "عفونت حاد و در جریان",
+    "عفونت مزمن و فعال"
+   ],
+   "correct_option": 2,
+   "explanation": "نبود Anti-HBc نشان می‌دهد ایمنی از واکسن است نه عفونت طبیعی.",
+   "tags": [
+    "هپاتیت B"
+   ]
+  }
+ },
+ {
+  "old_hash": "b551c83c62045c8217d5c4e3c33d68f3ff6ff031",
+  "question": {
+   "id": "MUR10-C55-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت D",
+   "difficulty": 3,
+   "question": "ویروس هپاتیت D چرا بدون HBV نمی‌تواند ذرهٔ عفونی بسازد؟",
+   "options": [
+    "به کپسید HBcAg نیاز دارد",
+    "به پروتئاز HBV نیاز دارد",
+    "به پلیمراز HBV نیاز دارد",
+    "به پوشش HBsAg نیاز دارد"
+   ],
+   "correct_option": 4,
+   "explanation": "HDV برای پوشش و ورود به HBsAg وابسته است.",
+   "tags": [
+    "هپاتیت D"
+   ]
+  }
+ },
+ {
+  "old_hash": "490292ca1ab37983ebd15c8bf2ac83a2c1fbf9c8",
+  "question": {
+   "id": "MUR10-C55-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "دوره پنجره",
+   "difficulty": 3,
+   "question": "بیماری با زردی، HBsAg منفی و Anti-HBs منفی دارد ولی مشکوک به هپاتیت B حاد است. کدام نشانگر کمک می‌کند؟",
+   "options": [
+    "IgG ضد آنتی‌ژن سطحی",
+    "آنتی‌بادی ضد آنتی‌ژن e",
+    "IgM ضد آنتی‌ژن هسته",
+    "IgG ضد ویروس هپاتیت A"
+   ],
+   "correct_option": 3,
+   "explanation": "در دورهٔ پنجره IgM Anti-HBc تنها نشانگر مثبت است.",
+   "tags": [
+    "دوره پنجره"
+   ]
+  }
+ },
+ {
+  "old_hash": "d6c98a36a7390ab3e220a99908176537dde96f6d",
+  "question": {
+   "id": "MUR10-C55-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت",
+   "difficulty": 3,
+   "question": "کدام ویروس هپاتیت از راه cccDNA هسته‌ای در هپاتوسیت پایدار می‌ماند؟",
+   "options": [
+    "ویروس هپاتیت B",
+    "ویروس هپاتیت A",
+    "ویروس هپاتیت E",
+    "ویروس هپاتیت C"
+   ],
+   "correct_option": 1,
+   "explanation": "cccDNA مخزن پایدار HBV است و ریشه‌کنی را دشوار می‌کند.",
+   "tags": [
+    "هپاتیت"
+   ]
+  }
+ },
+ {
+  "old_hash": "f8f7ee679bcf444c660f6158ad4787770c2014d5",
+  "question": {
+   "id": "MUR10-C55-402",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 55,
+   "topic": "هپاتیت C",
+   "difficulty": 3,
+   "question": "داروی ضدویروس مستقیم مهارکنندهٔ NS5A و NS5B در بیشتر بیماران، کدام عفونت را ریشه‌کن می‌کند؟",
+   "options": [
+    "هپاتیت مزمن D",
+    "هپاتیت حاد A",
+    "هپاتیت مزمن B",
+    "هپاتیت مزمن C"
+   ],
+   "correct_option": 4,
+   "explanation": "HCV مخزن هسته‌ای پایدار ندارد و با DAA درمان قطعی می‌شود.",
+   "tags": [
+    "هپاتیت C"
+   ]
+  }
+ },
+ {
+  "old_hash": "efb17918dcf49dfccd4b3c4842b22ef926a5d66c",
+  "question": {
+   "id": "GPT-virology-gap102-007",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 56,
+   "topic": "پریون",
+   "difficulty": 3,
+   "question": "ابزار جراحی پس از عمل بیمار مشکوک به CJD باید آلودگی‌زدایی شود. کدام روش به‌تنهایی ناکافی است؟",
+   "options": [
+    "اتوکلاو همراه با سود",
+    "غوطه‌وری در فرمالین",
+    "غوطه‌وری در سود غلیظ",
+    "غوطه‌وری در وایتکس غلیظ"
+   ],
+   "correct_option": 2,
+   "explanation": "پریون به فرمالین بسیار مقاوم است.",
+   "tags": [
+    "پریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "4d8a0a4616f00d1efb43b67b566f203a0a83c349",
+  "question": {
+   "id": "GPT-virology-gap102-008",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 56,
+   "topic": "ساختار پریون",
+   "difficulty": 3,
+   "question": "PrP بیماری‌زا توالی آمینواسیدی مشابه طبیعی دارد. چه چیزی آن را مقاوم به پروتئاز می‌کند؟",
+   "options": [
+    "افزایش صفحات بتا",
+    "افزودن ریبونوکلئیک",
+    "حذف پیوند پپتیدی",
+    "افزایش مارپیچ آلفا"
+   ],
+   "correct_option": 1,
+   "explanation": "تغییر تاشدگی از مارپیچ آلفا به صفحهٔ بتا سبب تجمع و مقاومت می‌شود.",
+   "tags": [
+    "ساختار پریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "9aa96aadb98676571c0880dcfdb64137e18367fe",
+  "question": {
+   "id": "GPT-virology-gap104-008",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 56,
+   "topic": "پریون",
+   "difficulty": 3,
+   "question": "بیماری با دمانس سریع و میوکلونوس فوت کرده است. کدام سازوکار، گسترش عامل در مغز را توضیح می‌دهد؟",
+   "options": [
+    "ادغام DNA عامل در کروموزوم نورون‌ها",
+    "تکثیر ژنوم RNA درون سلول‌های عصبی",
+    "ساخت پوشش و جوانه‌زدن از غشای سلول",
+    "تبدیل PrP طبیعی با الگوی بدتاخورده"
+   ],
+   "correct_option": 4,
+   "explanation": "PrPSc پروتئین طبیعی را به شکل خود درمی‌آورد.",
+   "tags": [
+    "پریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "ee61828c917bd3ed560e0176f4e10af4f7b21652",
+  "question": {
+   "id": "MUR10-C56-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 56,
+   "topic": "پریون",
+   "difficulty": 3,
+   "question": "عامل بیماری‌ای با نوکلئازها و پرتو فرابنفش غیرفعال نمی‌شود ولی مواد دناتوره‌کنندهٔ پروتئین اثر دارند. این چیست؟",
+   "options": [
+    "ویرویید دارای RNA حلقوی",
+    "ویروس آهسته دارای DNA",
+    "پریون فاقد اسید نوکلئیک",
+    "باکتری بدون دیوارهٔ سلولی"
+   ],
+   "correct_option": 3,
+   "explanation": "مقاومت به نوکلئاز و UV نشانهٔ نبود ژنوم است.",
+   "tags": [
+    "پریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "771c6dd18b7c1c6f3417e50367539a9d3c67af1e",
+  "question": {
+   "id": "MUR10-C56-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 56,
+   "topic": "پاسخ میزبان",
+   "difficulty": 3,
+   "question": "در بافت مغز بیمار پریونی کدام یافته مورد انتظار است؟",
+   "options": [
+    "واکوئول‌زایی بدون التهاب",
+    "انکلوزیون‌های نگری فراوان",
+    "آبسه‌های پر از نوتروفیل",
+    "ارتشاح شدید لنفوسیت‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "تغییرات اسفنجی و گلیوز بدون واکنش التهابی دیده می‌شود.",
+   "tags": [
+    "پاسخ میزبان"
+   ]
+  }
+ },
+ {
+  "old_hash": "dc1fcb4538bd670970abf51f967f4e6707434064",
+  "question": {
+   "id": "MUR10-C56-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 56,
+   "topic": "پریون",
+   "difficulty": 3,
+   "question": "پرسنل پاتولوژی سطح آلوده به بافت مغز پریونی را با الکل تمیز کرده‌اند. نتیجه کدام است؟",
+   "options": [
+    "پریون به اسید نوکلئیک می‌شکند",
+    "پریون به‌طور کامل نابود می‌شود",
+    "پریون به شکل طبیعی برمی‌گردد",
+    "پریون همچنان عفونی می‌ماند"
+   ],
+   "correct_option": 4,
+   "explanation": "الکل پریون را غیرفعال نمی‌کند و حتی آن را تثبیت می‌کند.",
+   "tags": [
+    "پریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "5b707e966a9a68c0bbe5d6cfbb015d338617df10",
+  "question": {
+   "id": "GPT-mycology-gap100-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "تولیدمثل",
+   "difficulty": 3,
+   "question": "در کشت قارچ، اسپورهایی بدون آمیزش در انتهای هیف تخصص‌یافته ساخته شده‌اند. این‌ها چه هستند؟",
+   "options": [
+    "کونیدی‌های غیرجنسی",
+    "آسکوسپورهای جنسی",
+    "زیگوسپورهای جنسی",
+    "بازیدیوسپورهای جنسی"
+   ],
+   "correct_option": 1,
+   "explanation": "کونیدی اسپور غیرجنسی حاصل میتوز است.",
+   "tags": [
+    "تولیدمثل"
+   ]
+  }
+ },
+ {
+  "old_hash": "17da90fa164aa170cc10dee3728491fc8120074a",
+  "question": {
+   "id": "GPT-mycology-gap100-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "طبقه‌بندی",
+   "difficulty": 3,
+   "question": "در بافت، هیف پهن و روبان‌مانند با دیوارهٔ عرضی بسیار کم و انشعاب زاویه‌قائم دیده می‌شود. عامل کدام است؟",
+   "options": [
+    "قارچ راستهٔ موکورال‌ها",
+    "قارچ جنس فوزاریوم‌ها",
+    "قارچ درماتوفیت‌های جلدی",
+    "قارچ جنس آسپرژیلوس‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "هیف سنوسیتیک و پهن ویژهٔ موکورال‌هاست.",
+   "tags": [
+    "طبقه‌بندی"
+   ]
+  }
+ },
+ {
+  "old_hash": "77db8e3d9e68fd0b6f4c5920ca85010187e7614b",
+  "question": {
+   "id": "GPT-mycology-gap102-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "غشا",
+   "difficulty": 3,
+   "question": "سویه‌ای از قارچ مسیر ساخت ارگوسترول را تغییر داده و استرول دیگری در غشا دارد. مقاومت به کدام گروه محتمل است؟",
+   "options": [
+    "پلی‌ان مانند آمفوتریسین B",
+    "آلیل‌آمین مانند تربینافین",
+    "پیریمیدین مانند فلوسیتوزین",
+    "اکینوکاندین مانند آنیدولا"
+   ],
+   "correct_option": 1,
+   "explanation": "پلی‌ان‌ها به ارگوسترول متصل می‌شوند و با کاهش آن اثرشان کم می‌شود.",
+   "tags": [
+    "غشا"
+   ]
+  }
+ },
+ {
+  "old_hash": "2cb4fcb36bef3cce31aac2c0f7a6e15ac6d5ffaf",
+  "question": {
+   "id": "GPT-mycology-gap103-006",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "دیواره قارچ",
+   "difficulty": 3,
+   "question": "داروی نیکومایسین ساخت کیتین را مهار می‌کند. پیش‌ساز مونومری کیتین کدام است؟",
+   "options": [
+    "گالاکتوز و مانوزها",
+    "ان‌استیل مورامیک اسید",
+    "ان‌استیل گلوکزآمین",
+    "گلوکز با پیوند بتایی"
+   ],
+   "correct_option": 3,
+   "explanation": "کیتین پلیمر β-1,4 از N-استیل‌گلوکزآمین است.",
+   "tags": [
+    "دیواره قارچ"
+   ]
+  }
+ },
+ {
+  "old_hash": "a65b14307b41430d93723e7dc0c3f3805f6b3c89",
+  "question": {
+   "id": "GPT-mycology-gap104-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "ساختار قارچ",
+   "difficulty": 3,
+   "question": "کاهش شدید ارگوسترول غشا با آزول چه پیامدی برای سلول قارچ دارد؟",
+   "options": [
+    "اختلال ساخت کیتین و دوک تقسیم",
+    "توقف همانندسازی DNA در هسته‌ها",
+    "اختلال نفوذپذیری و کار آنزیم‌ها",
+    "توقف ترجمه در ریبوزوم‌های قارچی"
+   ],
+   "correct_option": 3,
+   "explanation": "ارگوسترول سیالیت و عملکرد پروتئین‌های غشا را تنظیم می‌کند.",
+   "tags": [
+    "ساختار قارچ"
+   ]
+  }
+ },
+ {
+  "old_hash": "4ccbc3c4b0b61b32ae1ccd66841c745ce887c8c8",
+  "question": {
+   "id": "MUR10-C57-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "غشای سلولی",
+   "difficulty": 3,
+   "question": "چرا داروهای ضدقارچ هدف‌گیرندهٔ غشا می‌توانند نسبتاً انتخابی عمل کنند؟",
+   "options": [
+    "قارچ کلسترول دارد نه ارگوسترول",
+    "قارچ فاقد ریبوزوم و هسته است",
+    "قارچ فاقد غشای پلاسمایی است",
+    "قارچ ارگوسترول دارد نه کلسترول"
+   ],
+   "correct_option": 4,
+   "explanation": "تفاوت استرول غشا پایهٔ سمیت انتخابی است.",
+   "tags": [
+    "غشای سلولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "e141e6773a502ec5f0c8bbaea6ea1b9cb324e53d",
+  "question": {
+   "id": "MUR10-C57-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "دیواره‌ی سلولی",
+   "difficulty": 3,
+   "question": "بتالاکتام‌ها بر قارچ اثری ندارند. کدام توصیف دیوارهٔ قارچ علت را بهتر نشان می‌دهد؟",
+   "options": [
+    "از لیپوپلی‌ساکارید ساخته شده",
+    "از کیتین و گلوکان ساخته شده",
+    "از پپتیدوگلیکان ساخته شده",
+    "از سلولز و لیگنین ساخته شده"
+   ],
+   "correct_option": 2,
+   "explanation": "قارچ پپتیدوگلیکان و PBP ندارد.",
+   "tags": [
+    "دیواره‌ی سلولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c4198d800bbef3472266ee98dcd617ba205d5249",
+  "question": {
+   "id": "MUR10-C57-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "دوشکلی",
+   "difficulty": 3,
+   "question": "کشت خلط در ۲۵ درجه کپک و نمونهٔ بافتی در ۳۷ درجه مخمر نشان می‌دهد. این ویژگی چه نام دارد؟",
+   "options": [
+    "دوشکلی وابسته به نور",
+    "تولیدمثل جنسی دوجنسی",
+    "تغییر آنتی‌ژنی سطحی",
+    "دوشکلی وابسته به دما"
+   ],
+   "correct_option": 4,
+   "explanation": "قارچ‌های دوشکلی در محیط کپک و در بدن مخمر یا اسفرول‌اند.",
+   "tags": [
+    "دوشکلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "9ffaefabb92d0045065a9ec46846b1bec9d55d23",
+  "question": {
+   "id": "MUR10-C57-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "طبقه‌بندی",
+   "difficulty": 3,
+   "question": "زیر میکروسکوپ، سلول گردی دیده می‌شود که برآمدگی کوچکی از آن جدا می‌شود. این فرایند چیست؟",
+   "options": [
+    "تشکیل هاگ داخلی",
+    "جوانه‌زدن مخمر",
+    "آمیزش دو هیف مجزا",
+    "تقسیم دوتایی قارچ"
+   ],
+   "correct_option": 2,
+   "explanation": "جوانه‌زدن روش معمول تکثیر مخمرهاست.",
+   "tags": [
+    "طبقه‌بندی"
+   ]
+  }
+ },
+ {
+  "old_hash": "42fd13d300e87bc4601f628fd75e1d30e1b362df",
+  "question": {
+   "id": "MUR10-C57-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "ساختار",
+   "difficulty": 3,
+   "question": "تودهٔ درهم‌تنیده‌ای از رشته‌های لوله‌ای قارچ در محیط کشت چه نام دارد؟",
+   "options": [
+    "میسلیوم قارچ",
+    "بلاستوکونید",
+    "اسفرول بالغ",
+    "کلامیدوکونید"
+   ],
+   "correct_option": 1,
+   "explanation": "مجموعهٔ هیف‌ها میسلیوم است.",
+   "tags": [
+    "ساختار"
+   ]
+  }
+ },
+ {
+  "old_hash": "9c4cf8a98331ca39278f73061a44c8a20b11a9b6",
+  "question": {
+   "id": "MUR10-C57-303",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 57,
+   "topic": "دوشکلی",
+   "difficulty": 3,
+   "question": "قارچی تک‌سلولی است و کلنی خامه‌ای شبیه باکتری می‌سازد. در کدام دسته جای می‌گیرد؟",
+   "options": [
+    "درماتوفیت‌ها",
+    "گروه مخمرها",
+    "گروه کپک‌ها",
+    "موکورال‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "مخمرها تک‌سلولی‌اند و کلنی مرطوب و خامه‌ای دارند.",
+   "tags": [
+    "دوشکلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "0100b348c0498453c72072a2ece1eadf33a91278",
+  "question": {
+   "id": "GPT-mycology-gap101-009",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "آفلاتوکسین",
+   "difficulty": 3,
+   "question": "در کارسینوم کبدی فردی با تماس غذایی آفلاتوکسین B1، کدام تغییر ژنی مطرح‌تر است؟",
+   "options": [
+    "برش ابتدایی در ژن APC",
+    "حذف کامل هر دو ژن RB1",
+    "جهش کدون ۱۲ ژن KRAS",
+    "جهش کدون ۲۴۹ ژن TP53"
+   ],
+   "correct_option": 4,
+   "explanation": "متابولیت اپوکسید آفلاتوکسین جهش G به T در کدون ۲۴۹ می‌دهد.",
+   "tags": [
+    "آفلاتوکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "55f5de5440127a5b7f670277e1ae94c571b9b415",
+  "question": {
+   "id": "GPT-mycology-gap102-008",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "کاندیدا",
+   "difficulty": 3,
+   "question": "مخمر جداشده از خون را در سرم ۳۷ درجه قرار داده‌اند. برای پرهیز از نتیجهٔ کاذب، زمان خواندن کدام است؟",
+   "options": [
+    "حدود ده تا دوازده ساعت",
+    "حدود دو شبانه‌روز کامل",
+    "حدود دو تا سه ساعت",
+    "حدود یک شبانه‌روز کامل"
+   ],
+   "correct_option": 3,
+   "explanation": "پس از سه ساعت گونه‌های دیگر هم ممکن است رشته بسازند.",
+   "tags": [
+    "کاندیدا"
+   ]
+  }
+ },
+ {
+  "old_hash": "e1d5e5494716c7973cbf13a7dfa8d70c7daa523a",
+  "question": {
+   "id": "GPT-mycology-gap103-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "دوشکلی",
+   "difficulty": 3,
+   "question": "سویهٔ جهش‌یافتهٔ کاندیدا آلبیکانس نمی‌تواند هیف بسازد. کدام ویژگی آن بیشتر کاهش می‌یابد؟",
+   "options": [
+    "ساخت ارگوسترول غشا",
+    "رشد در دمای بدن انسان",
+    "تهاجم به بافت میزبان",
+    "جوانه‌زدن روی محیط کشت"
+   ],
+   "correct_option": 3,
+   "explanation": "هیف نفوذ مکانیکی و تشکیل بیوفیلم را تقویت می‌کند.",
+   "tags": [
+    "دوشکلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "91a859fb745bb764ca574fa0823c8729a475c47e",
+  "question": {
+   "id": "GPT-mycology-gap104-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "بیماری‌زایی",
+   "difficulty": 3,
+   "question": "مهار پروتئازهای اسپارتیک ترشحی (SAP) کاندیدا، کدام توانایی را بیشتر کاهش می‌دهد؟",
+   "options": [
+    "تجزیهٔ پروتئین‌های بافتی",
+    "تولید سم آفلاتوکسین کبدی",
+    "تشکیل اسپور از نوع جنسی",
+    "ساخت کپسول پلی‌ساکاریدی"
+   ],
+   "correct_option": 1,
+   "explanation": "پروتئازها سد مخاطی و پروتئین‌های دفاعی را تجزیه می‌کنند.",
+   "tags": [
+    "بیماری‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "1bccc1ab8158f5ddb9f4b38de72cac71f55401ba",
+  "question": {
+   "id": "GPT-mycology-gap99-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "چسبندگی",
+   "difficulty": 3,
+   "question": "اگر ادهزین‌های سطحی کاندیدا مسدود شوند، کدام مرحلهٔ بیماری‌زایی پیش از همه متوقف می‌شود؟",
+   "options": [
+    "انتشار از خون به اندام‌ها",
+    "تشکیل آبسه در کبد و طحال",
+    "ساخت توکسین در بافت عمقی",
+    "اتصال و استقرار بر مخاط"
+   ],
+   "correct_option": 4,
+   "explanation": "اتصال نخستین گام کلونیزاسیون است.",
+   "tags": [
+    "چسبندگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "505b0003f0e70a87d45f5623d5eca213d6fe4764",
+  "question": {
+   "id": "GPT-mycology-gap99-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "ملانین",
+   "difficulty": 3,
+   "question": "سویه‌ای از کریپتوکوکوس فاقد ملانین است و زودتر توسط ماکروفاژ کشته می‌شود. نقش ملانین کدام است؟",
+   "options": [
+    "مهار ساخت اینترلوکین میزبان",
+    "هضم کراتین برای تغذیهٔ قارچ",
+    "خنثی‌سازی رادیکال‌های اکسیدان",
+    "تجزیهٔ آنتی‌بادی‌های متصل شده"
+   ],
+   "correct_option": 3,
+   "explanation": "ملانین قارچ را از آسیب اکسیداتیو محافظت می‌کند.",
+   "tags": [
+    "ملانین"
+   ]
+  }
+ },
+ {
+  "old_hash": "10b62adabd1fc791cfa4c2d87ed9d5e66768c074",
+  "question": {
+   "id": "MUR10-C58-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "کریپتوکوکوس",
+   "difficulty": 3,
+   "question": "مخمری در مایع مغزی‌نخاعی از فاگوسیتوز می‌گریزد و در مرکب چین هالهٔ روشن دارد. عامل گریز کدام است؟",
+   "options": [
+    "کپسول گلوکورونوکسیلومانان",
+    "لولهٔ زایای بلند و چسبنده",
+    "توکسین مهارکنندهٔ ریبوزوم",
+    "دیوارهٔ دارای اسید مایکولیک"
+   ],
+   "correct_option": 1,
+   "explanation": "کپسول پلی‌ساکاریدی کریپتوکوکوس ضدفاگوسیتوز است.",
+   "tags": [
+    "کریپتوکوکوس"
+   ]
+  }
+ },
+ {
+  "old_hash": "441c2ceef59e88fbd487c8742c91eb2c45a5cf11",
+  "question": {
+   "id": "MUR10-C58-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "درماتوفیت‌ها",
+   "difficulty": 3,
+   "question": "چرا عفونت درماتوفیتی معمولاً به لایهٔ شاخی، مو و ناخن محدود می‌ماند؟",
+   "options": [
+    "تغذیه از کلاژن و دمای بالاتر",
+    "وابستگی به اکسیژن کم بافت عمقی",
+    "تغذیه از کراتین و دمای پایین‌تر",
+    "نیاز به هموگلوبین برای رشد بهتر"
+   ],
+   "correct_option": 3,
+   "explanation": "کراتیناز دارند و در ۳۷ درجه و حضور سرم ضعیف رشد می‌کنند.",
+   "tags": [
+    "درماتوفیت‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "fdc1e789a6372c8b622078f5b14d143707cbe37f",
+  "question": {
+   "id": "MUR10-C58-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "مایکوتوکسین",
+   "difficulty": 3,
+   "question": "جمعیتی که ذرت و بادام‌زمینی کپک‌زده می‌خورند، خطر کدام بیماری در آن‌ها بیشتر است؟",
+   "options": [
+    "آدنوکارسینوم ریه‌ها",
+    "کارسینوم سلول کبدی",
+    "کارسینوم سلول کلیوی",
+    "لنفوم سلول B معده"
+   ],
+   "correct_option": 2,
+   "explanation": "آفلاتوکسین سرطان‌زای کبد است، به‌ویژه همراه HBV.",
+   "tags": [
+    "مایکوتوکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "33cc6dd351d500e55ca8dbf560d6d415313eb6d3",
+  "question": {
+   "id": "MUR10-C58-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 58,
+   "topic": "بیماری‌زایی",
+   "difficulty": 3,
+   "question": "در برش بافتی مخاط، کدام یافته بیشتر از حضور صرف کلونیزاسیون، تهاجم کاندیدا را نشان می‌دهد؟",
+   "options": [
+    "مخمر جوانه‌دار روی سطح‌ها",
+    "رشد کلنی در کشت سطحی آن",
+    "هیف و هیف کاذب نفوذکرده",
+    "آنتی‌بادی ضدکاندیدا در سرم"
+   ],
+   "correct_option": 3,
+   "explanation": "نفوذ رشته‌ها به بافت نشانهٔ عفونت فعال است.",
+   "tags": [
+    "بیماری‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "aac9d7d8c7468e2f2aedeeee7bc1d81e279b8014",
+  "question": {
+   "id": "GPT-mycology-gap100-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "عفونت فرصت‌طلب",
+   "difficulty": 3,
+   "question": "شیرخواری راش قرمز در چین‌های کشاله با ضایعات اقماری دارد. کدام عامل محتمل است؟",
+   "options": [
+    "گونهٔ هیستوپلاسما",
+    "گونهٔ کریپتوکوکوس",
+    "گونهٔ اسپوروتریکس",
+    "گونهٔ کاندیدا"
+   ],
+   "correct_option": 4,
+   "explanation": "ضایعات اقماری ویژهٔ کاندیدیاز پوشکی‌اند.",
+   "tags": [
+    "عفونت فرصت‌طلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "7f67739ee438f7baaefc4065fabafb2a5f50ab2f",
+  "question": {
+   "id": "GPT-mycology-gap100-004",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "آلرژی قارچی",
+   "difficulty": 3,
+   "question": "بیمار آسمی با ائوزینوفیلی، IgE بسیار بالا و برونشکتازی مرکزی دارد. سازوکار کدام است؟",
+   "options": [
+    "ازدیادحساسیت به آسپرژیلوس",
+    "تهاجم آسپرژیلوس به عروق ریه",
+    "تشکیل توپ قارچی در حفرهٔ سل",
+    "عفونت مخمری منتشر آلوئول‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "ABPA واکنش ازدیادحساسیت نوع I و III است.",
+   "tags": [
+    "آلرژی قارچی"
+   ]
+  }
+ },
+ {
+  "old_hash": "99cbd69a21ebe9b01e2ea2a671612fb7a76e2b70",
+  "question": {
+   "id": "GPT-mycology-gap103-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "کاندیدا",
+   "difficulty": 3,
+   "question": "زنی پس از یک دوره آنتی‌بیوتیک وسیع‌الطیف دچار ولوواژینیت قارچی شده است. علت کدام است؟",
+   "options": [
+    "حذف باکتری‌های رقیب طبیعی",
+    "کشتن نوتروفیل‌های خون محیطی",
+    "کاهش تعداد لنفوسیت‌های T",
+    "افزایش قدرت آنتی‌بادی مخاط"
+   ],
+   "correct_option": 1,
+   "explanation": "کاهش لاکتوباسیل‌ها به رشد بیش‌ازحد کاندیدا می‌انجامد.",
+   "tags": [
+    "کاندیدا"
+   ]
+  }
+ },
+ {
+  "old_hash": "afa11fa2af0760a677c1132c9b822b90b2970504",
+  "question": {
+   "id": "GPT-mycology-gap104-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "بیماری قارچی",
+   "difficulty": 3,
+   "question": "دیابتی با کتواسیدوز، درد صورت و اسکار سیاه کام دارد. چرا اسیدوز خطر این عفونت را بالا می‌برد؟",
+   "options": [
+    "آهن آزاد سرم کمتر می‌شود",
+    "نوتروفیل خون بیشتر می‌شود",
+    "آهن آزاد سرم بیشتر می‌شود",
+    "ارگوسترول قارچ بیشتر می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "اسیدوز آهن را از ترانسفرین جدا می‌کند و موکورال‌ها از آن بهره می‌برند.",
+   "tags": [
+    "بیماری قارچی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b7e6d300d85db737d4d3490584d575000f093889",
+  "question": {
+   "id": "MUR10-C59-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "دفاع میزبان",
+   "difficulty": 3,
+   "question": "بیمار لوسمی با نوتروپنی طولانی دچار ندول ریه با هالهٔ اطراف و هموپتیزی شده است. عامل محتمل کدام است؟",
+   "options": [
+    "مالاسزیای سطحی",
+    "آسپرژیلوس مهاجم",
+    "اسپوروتریکس جلدی",
+    "درماتوفیت پوستی"
+   ],
+   "correct_option": 2,
+   "explanation": "نشانهٔ هاله در نوتروپنی مطرح‌کنندهٔ آسپرژیلوز مهاجم است.",
+   "tags": [
+    "دفاع میزبان"
+   ]
+  }
+ },
+ {
+  "old_hash": "c23f36a38a08dd628b764a833af8aeda7d6035bb",
+  "question": {
+   "id": "MUR10-C59-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "ایمنی سلولی",
+   "difficulty": 3,
+   "question": "در بیمار با نقص سلول Th17 کدام عفونت قارچی مزمن و عودکننده بیشتر مورد انتظار است؟",
+   "options": [
+    "تینه‌آ نیگرای کف دست‌ها",
+    "کاندیدیاز پوست و مخاط",
+    "کراتیت ضربه‌ای قرنیه",
+    "پیدرای سیاه ساقهٔ موها"
+   ],
+   "correct_option": 2,
+   "explanation": "IL-17 برای دفاع مخاطی در برابر کاندیدا ضروری است.",
+   "tags": [
+    "ایمنی سلولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "43aa25a3a98e6b70605280008540f40232c5c278",
+  "question": {
+   "id": "MUR10-C59-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "منبع عفونت",
+   "difficulty": 3,
+   "question": "بیمار بستری دچار کاندیدمی شده است. محتمل‌ترین منشأ عامل کدام است؟",
+   "options": [
+    "فضلهٔ خفاش و پرنده",
+    "فلور خود بیمار",
+    "خاک غارهای مرطوب",
+    "گزش حشرات ناقل"
+   ],
+   "correct_option": 2,
+   "explanation": "کاندیدا جزو فلور طبیعی گوارش و پوست است.",
+   "tags": [
+    "منبع عفونت"
+   ]
+  }
+ },
+ {
+  "old_hash": "d35388334161e0f4f219ce02fcede6f99c703acc",
+  "question": {
+   "id": "MUR10-C59-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "کاندیدا",
+   "difficulty": 3,
+   "question": "بیمار مصرف‌کنندهٔ کورتون استنشاقی، پلاک‌های سفیدی دارد که با خراشیدن کنده می‌شوند. عامل کدام است؟",
+   "options": [
+    "تریکوفیتون روبروم",
+    "مالاسزیا گلوبوزا",
+    "آسپرژیلوس نایجر",
+    "کاندیدا آلبیکانس"
+   ],
+   "correct_option": 4,
+   "explanation": "برفک دهان بیشتر با کاندیدا آلبیکانس ایجاد می‌شود.",
+   "tags": [
+    "کاندیدا"
+   ]
+  }
+ },
+ {
+  "old_hash": "6d06e251a40b6474094f1e79a4e5e719fa72a611",
+  "question": {
+   "id": "MUR10-C59-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 59,
+   "topic": "مایکوتوکسین",
+   "difficulty": 3,
+   "question": "خانواده‌ای پس از خوردن غلهٔ کپک‌زده بدون عفونت بافتی بیمار شده‌اند. این حالت چه نام دارد؟",
+   "options": [
+    "مایستومای قارچی",
+    "مایکوتوکسیکوز",
+    "درماتوفیتوز",
+    "آلرژی استنشاقی"
+   ],
+   "correct_option": 2,
+   "explanation": "بیماری ناشی از بلع توکسین قارچی مایکوتوکسیکوز است.",
+   "tags": [
+    "مایکوتوکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "cf22d1baab0b831ba266121813f490872d10dea9",
+  "question": {
+   "id": "GPT-mycology-gap100-005",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "کشت کاندیدا",
+   "difficulty": 3,
+   "question": "در یک سواب واژن احتمال آلودگی چندگونه‌ای کاندیدا هست. کدام محیط تشخیص اولیهٔ گونه‌ها را ساده‌تر می‌کند؟",
+   "options": [
+    "لوون‌اشتاین جنسن",
+    "مک‌کانکی آگار",
+    "کروم‌آگار رنگ‌زا",
+    "تایر-مارتین آگار"
+   ],
+   "correct_option": 3,
+   "explanation": "کروم‌آگار گونه‌ها را با رنگ کلنی متمایز می‌کند.",
+   "tags": [
+    "کشت کاندیدا"
+   ]
+  }
+ },
+ {
+  "old_hash": "b79d4efb7e6fb05759c7d8f6abe296d2ec7e9fd0",
+  "question": {
+   "id": "GPT-mycology-gap100-006",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "بتاگلوکان",
+   "difficulty": 3,
+   "question": "بیماری با عفونت قارچی مهاجم، بتا-دی-گلوکان منفی دارد. کدام عامل با این نتیجه سازگارتر است؟",
+   "options": [
+    "کاندیدا آلبیکانس",
+    "قارچ راستهٔ موکورال",
+    "آسپرژیلوس فومیگاتوس",
+    "پنوموسیستیس ریه"
+   ],
+   "correct_option": 2,
+   "explanation": "موکورال‌ها گلوکان بتای ناچیزی در دیواره دارند.",
+   "tags": [
+    "بتاگلوکان"
+   ]
+  }
+ },
+ {
+  "old_hash": "e0b5904f9637e11bf5e2a2bf22f5b22af8648de2",
+  "question": {
+   "id": "GPT-mycology-gap102-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "کریپتوکوک",
+   "difficulty": 3,
+   "question": "بیمار ایدزی سردرد و تب دارد و مرکب چین منفی است. حساس‌ترین آزمون بعدی کدام است؟",
+   "options": [
+    "آنتی‌ژن کریپتوکوک در CSF",
+    "آزمون KOH از مایع نخاعی",
+    "آنتی‌بادی کریپتوکوک در CSF",
+    "رنگ گرم رسوب مایع نخاع"
+   ],
+   "correct_option": 1,
+   "explanation": "آزمون آنتی‌ژن کپسولی بسیار حساس‌تر از مرکب چین است.",
+   "tags": [
+    "کریپتوکوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "cfd476f32b13903152522c9c675d25b1b94c1d09",
+  "question": {
+   "id": "GPT-mycology-gap103-007",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "هیستوپلاسما",
+   "difficulty": 3,
+   "question": "بیمار ایدزی با هپاتواسپلنومگالی و سابقهٔ سفر به منطقهٔ اندمیک دارد. آنتی‌ژن ادراری برای کدام مفیدتر است؟",
+   "options": [
+    "درماتوفیتوز ناخن‌ها",
+    "اسپوروتریکوز جلدی",
+    "پیتریازیس ورسیکالر",
+    "هیستوپلاسموز منتشر"
+   ],
+   "correct_option": 4,
+   "explanation": "دفع آنتی‌ژن پلی‌ساکاریدی در ادرار در بیماری منتشر زیاد است.",
+   "tags": [
+    "هیستوپلاسما"
+   ]
+  }
+ },
+ {
+  "old_hash": "0c5637b1f840edc5a65ea00b550cc3c6c9b52fa3",
+  "question": {
+   "id": "GPT-mycology-gap104-004",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "تشخیص قارچ",
+   "difficulty": 3,
+   "question": "چرا پیش از دیدن تراشهٔ پوست زیر میکروسکوپ، KOH افزوده می‌شود؟",
+   "options": [
+    "قارچ برای کشت زنده می‌ماند",
+    "بافت کراتینی شفاف می‌شود",
+    "هیف‌ها رنگ ویژه می‌گیرند",
+    "دیوارهٔ قارچ حل می‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "KOH سلول‌های میزبان را حل می‌کند ولی دیوارهٔ قارچ می‌ماند.",
+   "tags": [
+    "تشخیص قارچ"
+   ]
+  }
+ },
+ {
+  "old_hash": "8cdade9bce7f21b2deb083091989af462d742d26",
+  "question": {
+   "id": "MUR10-C60-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "میکروسکوپی",
+   "difficulty": 3,
+   "question": "در لام KOH ناخن، قارچ‌ها دیده می‌شوند ولی سلول‌های شاخی محو شده‌اند. چرا قارچ باقی مانده است؟",
+   "options": [
+    "غشای آن کلسترول فراوان دارد",
+    "دیوارهٔ آن به قلیا مقاوم است",
+    "هسته‌اش در قلیا پایدار است",
+    "کپسول آن قلیا را خنثی می‌کند"
+   ],
+   "correct_option": 2,
+   "explanation": "دیوارهٔ کیتین-گلوکانی در برابر KOH دوام می‌آورد.",
+   "tags": [
+    "میکروسکوپی"
+   ]
+  }
+ },
+ {
+  "old_hash": "f97a34d68dd19bf9e4903c76bb9d5a869de39fb8",
+  "question": {
+   "id": "MUR10-C60-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "رنگ‌آمیزی",
+   "difficulty": 3,
+   "question": "در آماده‌سازی مرکب چین، کپسول کریپتوکوک چرا به صورت هالهٔ روشن دیده می‌شود؟",
+   "options": [
+    "کپسول خود فلوئورسانس دارد",
+    "کپسول رنگ را جذب می‌کند",
+    "رنگ به کپسول نفوذ نمی‌کند",
+    "کپسول در قلیا حل می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "رنگ‌آمیزی منفی زمینه را تیره و کپسول را روشن نشان می‌دهد.",
+   "tags": [
+    "رنگ‌آمیزی"
+   ]
+  }
+ },
+ {
+  "old_hash": "3ec5800053524bae28a8e56176998d2201151372",
+  "question": {
+   "id": "MUR10-C60-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "سرولوژی",
+   "difficulty": 3,
+   "question": "بیمار پیوندی تب مقاوم دارد و گالاکتومانان سرم مثبت است. تشخیص محتمل‌تر کدام است؟",
+   "options": [
+    "اسپوروتریکوز منتشر",
+    "کریپتوکوکوز ریوی",
+    "آسپرژیلوز مهاجم",
+    "موکورمایکوز مغزی"
+   ],
+   "correct_option": 3,
+   "explanation": "گالاکتومانان جزء دیوارهٔ آسپرژیلوس است.",
+   "tags": [
+    "سرولوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "efa4ce767e4c09b58501ca2987ed2a37d5c62e69",
+  "question": {
+   "id": "MUR10-C60-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "کشت",
+   "difficulty": 3,
+   "question": "کدام ویژگی محیط سابورو دکستروز رشد قارچ را بر باکتری ترجیح می‌دهد؟",
+   "options": [
+    "pH قلیایی و قند کم",
+    "نمک زیاد و خون گوسفند",
+    "pH اسیدی و قند زیاد",
+    "صفرای زیاد و لاکتوز"
+   ],
+   "correct_option": 3,
+   "explanation": "pH حدود ۵٫۶ رشد بسیاری از باکتری‌ها را محدود می‌کند.",
+   "tags": [
+    "کشت"
+   ]
+  }
+ },
+ {
+  "old_hash": "393152ae8fb58041486cbe80ebc6d68a3110ae8b",
+  "question": {
+   "id": "MUR10-C60-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "تشخیص",
+   "difficulty": 3,
+   "question": "مخمری در سرم پس از دو ساعت زائده‌ای بدون فرورفتگی در قاعده می‌سازد. گونهٔ محتمل کدام است؟",
+   "options": [
+    "کریپتوکوکوس گتی",
+    "کاندیدا آلبیکانس",
+    "کاندیدا تروپیکالیس",
+    "کاندیدا گلابراتا"
+   ],
+   "correct_option": 2,
+   "explanation": "لولهٔ زایای حقیقی ویژهٔ آلبیکانس و دوبلینینسیس است.",
+   "tags": [
+    "تشخیص"
+   ]
+  }
+ },
+ {
+  "old_hash": "1d0525db8846dfdde1f164d8742f0533ba54c10f",
+  "question": {
+   "id": "MUR10-C60-303",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 60,
+   "topic": "تشخیص",
+   "difficulty": 3,
+   "question": "در رنگ PAS، دیوارهٔ قارچ سرخ‌ارغوانی می‌شود. مبنای این واکنش کدام است؟",
+   "options": [
+    "حل‌شدن لیپیدهای غشای سلول",
+    "اتصال رنگ به DNA هستهٔ قارچ",
+    "رسوب نقره روی کیتین غشا",
+    "اکسیدشدن پلی‌ساکارید دیواره"
+   ],
+   "correct_option": 4,
+   "explanation": "پریودیک اسید گروه‌های آلدئیدی می‌سازد که با معرف شیف رنگ می‌شوند.",
+   "tags": [
+    "تشخیص"
+   ]
+  }
+ },
+ {
+  "old_hash": "34f2cb51dded2888d8418bdd68ac589ffc90b9b6",
+  "question": {
+   "id": "GPT-mycology-gap100-007",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "تعامل دارویی",
+   "difficulty": 3,
+   "question": "بیمار دریافت‌کنندهٔ سیکلوسپورین با ووریکونازول دچار سمیت کلیه می‌شود. سازوکار کدام است؟",
+   "options": [
+    "القای متابولیسم CYP3A4",
+    "مهار متابولیسم CYP3A4",
+    "مهار جذب سیکلوسپورین",
+    "اتصال دو دارو در ادرار"
+   ],
+   "correct_option": 2,
+   "explanation": "آزول‌ها سیتوکروم را مهار و سطح سیکلوسپورین را بالا می‌برند.",
+   "tags": [
+    "تعامل دارویی"
+   ]
+  }
+ },
+ {
+  "old_hash": "8945c39df9481def688b26e285224a4efcdab7f5",
+  "question": {
+   "id": "GPT-mycology-gap100-008",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "داروی پوستی",
+   "difficulty": 3,
+   "question": "تربینافین موجب تجمع اسکوالن و کمبود ارگوسترول می‌شود. آنزیم هدف کدام است؟",
+   "options": [
+    "اسکوالن اپوکسیداز",
+    "تیمیدیلات سنتاز",
+    "بتاگلوکان سنتاز",
+    "لانوسترول دمتیلاز"
+   ],
+   "correct_option": 1,
+   "explanation": "مهار اسکوالن اپوکسیداز سبب تجمع سمی اسکوالن می‌شود.",
+   "tags": [
+    "داروی پوستی"
+   ]
+  }
+ },
+ {
+  "old_hash": "0c0f56b93725413259ce727f518f6704ae249c5e",
+  "question": {
+   "id": "GPT-mycology-gap101-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "مقاومت ذاتی",
+   "difficulty": 3,
+   "question": "بیمار دچار کاندیدمی با گونه‌ای است که فلوکونازول بر آن ذاتاً بی‌اثر است. کدام گونه است؟",
+   "options": [
+    "کاندیدا از گونهٔ کروزئی",
+    "کاندیدا از گونهٔ آلبیکانس",
+    "کاندیدا از گونهٔ تروپیکالیس",
+    "کاندیدا از گونهٔ لوزیتانیه"
+   ],
+   "correct_option": 1,
+   "explanation": "کاندیدا کروزئی مقاومت ذاتی به فلوکونازول دارد.",
+   "tags": [
+    "مقاومت ذاتی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c6a9e74ffcb49c7b7e6f2d5050df8252155195fa",
+  "question": {
+   "id": "GPT-mycology-gap101-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "آمفوتریسین",
+   "difficulty": 3,
+   "question": "آسپرژیلوز مهاجم به آمفوتریسین پاسخ نمی‌دهد. کدام گونه بیشتر چنین مقاومتی دارد؟",
+   "options": [
+    "آسپرژیلوس نایجر",
+    "آسپرژیلوس ترئوس",
+    "آسپرژیلوس اوریزه",
+    "آسپرژیلوس فومیگاتوس"
+   ],
+   "correct_option": 2,
+   "explanation": "A. terreus اغلب به آمفوتریسین مقاوم است.",
+   "tags": [
+    "آمفوتریسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "5450e9b37e4335c32381c73a4d59611085e108e2",
+  "question": {
+   "id": "GPT-mycology-gap101-005",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "فلوسیتوزین",
+   "difficulty": 3,
+   "question": "در درمان مننژیت کریپتوکوکی، فلوسیتوزین همراه آمفوتریسین داده می‌شود. چرا تنها داده نمی‌شود؟",
+   "options": [
+    "به مغز و مایع نخاع نمی‌رسد",
+    "بر مخمرها هیچ اثری ندارد",
+    "مقاومت به‌سرعت پدید می‌آید",
+    "از راه دهان هرگز جذب نمی‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "جهش در پرمئاز یا دآمیناز به‌سرعت مقاومت می‌سازد.",
+   "tags": [
+    "فلوسیتوزین"
+   ]
+  }
+ },
+ {
+  "old_hash": "3d65ff5b564a481b313ecf40975e74b044c1ed09",
+  "question": {
+   "id": "GPT-mycology-gap101-007",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "ووریکونازول",
+   "difficulty": 3,
+   "question": "بیمار تحت پروفیلاکسی ووریکونازول دچار عفونت قارچی مهاجم شده است. کدام عامل محتمل‌تر است؟",
+   "options": [
+    "آسپرژیلوس فومیگاتوس",
+    "قارچ راستهٔ موکورال",
+    "کاندیدا آلبیکانس",
+    "فوزاریوم سولانی"
+   ],
+   "correct_option": 2,
+   "explanation": "ووریکونازول بر موکورال‌ها اثر قابل‌اعتماد ندارد.",
+   "tags": [
+    "ووریکونازول"
+   ]
+  }
+ },
+ {
+  "old_hash": "eecf5f2e7ff2f6b8b96344d70a9a3492cbb816c2",
+  "question": {
+   "id": "GPT-mycology-gap102-009",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "گریزئوفولوین",
+   "difficulty": 3,
+   "question": "گریزئوفولوین در کراتین تازه رسوب می‌کند. با کدام سازوکار رشد درماتوفیت را مهار می‌کند؟",
+   "options": [
+    "اختلال در دوک میتوزی",
+    "مهار ترجمه در ریبوزوم‌ها",
+    "سوراخ‌کردن غشای پلاسما",
+    "مهار ساخت گلوکان دیواره"
+   ],
+   "correct_option": 1,
+   "explanation": "گریزئوفولوین با میکروتوبول‌ها تداخل می‌کند.",
+   "tags": [
+    "گریزئوفولوین"
+   ]
+  }
+ },
+ {
+  "old_hash": "2488b20e69c7aef475793fe5a01ad19a6e5e97d4",
+  "question": {
+   "id": "GPT-mycology-gap103-005",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "آمفوتریسین",
+   "difficulty": 3,
+   "question": "بیمار با آمفوتریسین معمولی دچار افزایش کراتینین شده است. تغییر مناسب کدام است؟",
+   "options": [
+    "فرم لیپیدی آمفوتریسین",
+    "افزایش دوز همان دارو",
+    "نیستاتین تزریق وریدی",
+    "شکل خوراکی آمفوتریسین"
+   ],
+   "correct_option": 1,
+   "explanation": "فرمولاسیون لیپیدی سمیت کلیوی کمتری دارد.",
+   "tags": [
+    "آمفوتریسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "4ded8bf6ce061ccd523d4955e80355486775752d",
+  "question": {
+   "id": "GPT-mycology-gap104-005",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "ضدقارچ",
+   "difficulty": 3,
+   "question": "چرا نیستاتین با وجود سازوکار مشابه آمفوتریسین تزریق نمی‌شود؟",
+   "options": [
+    "بر کاندیدا هیچ اثری ندارد",
+    "از روده کاملاً جذب می‌شود",
+    "سمیت سیستمیک آن زیاد است",
+    "به ارگوسترول متصل نمی‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "نیستاتین تزریقی سمی است و فقط موضعی یا خوراکی غیرجذبی به کار می‌رود.",
+   "tags": [
+    "ضدقارچ"
+   ]
+  }
+ },
+ {
+  "old_hash": "0f9e2545c76c640e7bcc68e54dc909d3d448d682",
+  "question": {
+   "id": "MUR10-C61-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "آمفوتریسین B",
+   "difficulty": 3,
+   "question": "دارویی به غشای قارچ متصل می‌شود و با ساخت منافذ، نشت یون پتاسیم می‌دهد. کدام است؟",
+   "options": [
+    "کاسپوفانژین",
+    "فلوسیتوزین",
+    "آمفوتریسین B",
+    "گریزئوفولوین"
+   ],
+   "correct_option": 3,
+   "explanation": "آمفوتریسین به ارگوسترول متصل و منفذ ایجاد می‌کند.",
+   "tags": [
+    "آمفوتریسین B"
+   ]
+  }
+ },
+ {
+  "old_hash": "ff98d7ba1ae9171fb04b069f31779d2f2a96d614",
+  "question": {
+   "id": "MUR10-C61-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "آزول‌ها",
+   "difficulty": 3,
+   "question": "در سویه‌ای مقاوم به فلوکونازول، ژن ERG11 جهش یافته است. این ژن کدام آنزیم را می‌سازد؟",
+   "options": [
+    "تیمیدیلات سنتاز",
+    "بتاگلوکان سنتاز",
+    "۱۴-آلفا دمتیلاز",
+    "اسکوالن اپوکسیداز"
+   ],
+   "correct_option": 3,
+   "explanation": "ERG11 آنزیم لانوسترول ۱۴-آلفا دمتیلاز را کد می‌کند.",
+   "tags": [
+    "آزول‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "1da90e0743824e8e83110334256f73537ff33240",
+  "question": {
+   "id": "MUR10-C61-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "اکینوکاندین‌ها",
+   "difficulty": 3,
+   "question": "کاسپوفانژین برای کدام عفونت انتخاب مناسبی نیست؟",
+   "options": [
+    "کاندیدمی گونهٔ کروزئی",
+    "آسپرژیلوز مقاوم ریه",
+    "کاندیدیاز راجعهٔ مری",
+    "مننژیت کریپتوکوکی"
+   ],
+   "correct_option": 4,
+   "explanation": "کریپتوکوکوس به‌طور ذاتی به اکینوکاندین‌ها پاسخ نمی‌دهد.",
+   "tags": [
+    "اکینوکاندین‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "9d10501de4fd0d02d6070789575e1ce5f0b5daca",
+  "question": {
+   "id": "MUR10-C61-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "داروها",
+   "difficulty": 3,
+   "question": "جهش در ژن FKS1 سبب مقاومت کاندیدا به داروی تزریقی شده است. هدف مختل‌شده کدام است؟",
+   "options": [
+    "ساخت ارگوسترول در غشا",
+    "ساخت کیتین در دیواره‌ها",
+    "همانندسازی ژنوم هسته",
+    "ساخت بتاگلوکان دیواره"
+   ],
+   "correct_option": 4,
+   "explanation": "FKS1 زیرواحد بتاگلوکان سنتاز، هدف اکینوکاندین‌هاست.",
+   "tags": [
+    "داروها"
+   ]
+  }
+ },
+ {
+  "old_hash": "72231b662adc0a8f82b4dbae19435d59f1f798ff",
+  "question": {
+   "id": "MUR10-C61-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "داروها",
+   "difficulty": 3,
+   "question": "سویه‌ای فاقد سیتوزین دآمیناز است. چرا فلوسیتوزین بر آن بی‌اثر است؟",
+   "options": [
+    "به فلوئوروسیتیدین تبدیل نمی‌شود",
+    "وارد غشای سلول قارچ هرگز نمی‌شود",
+    "به ارگوسترول غشا هرگز متصل نمی‌شود",
+    "به ۵-فلوئورواوراسیل تبدیل نمی‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "دارو پیش‌دارویی است که باید دآمینه شود.",
+   "tags": [
+    "داروها"
+   ]
+  }
+ },
+ {
+  "old_hash": "d115ec386bbe90d29da9009b004fb1cd26f6537e",
+  "question": {
+   "id": "MUR10-C61-303",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 61,
+   "topic": "داروها",
+   "difficulty": 3,
+   "question": "در بیمار تحت آمفوتریسین B کدام پایش آزمایشگاهی اهمیت ویژه دارد؟",
+   "options": [
+    "بیلی‌روبین و آمیلاز سرم",
+    "قند ناشتا و تری‌گلیسرید",
+    "شمارش پلاکت و انعقاد",
+    "کراتینین و پتاسیم سرم"
+   ],
+   "correct_option": 4,
+   "explanation": "سمیت کلیوی و هیپوکالمی شایع است.",
+   "tags": [
+    "داروها"
+   ]
+  }
+ },
+ {
+  "old_hash": "8b390378312c64f20d6b01f1023818ba83d3341f",
+  "question": {
+   "id": "GPT-mycology-gap101-004",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "مالاسزیا",
+   "difficulty": 3,
+   "question": "مخمری از پوست در محیط سابورو رشد نمی‌کند ولی با روغن زیتون رشد می‌کند. عامل کدام است؟",
+   "options": [
+    "رودوتورولا",
+    "تریکوسپورون",
+    "کاندیدا",
+    "مالاسزیا"
+   ],
+   "correct_option": 4,
+   "explanation": "بیشتر مالاسزیاها وابسته به لیپیدند.",
+   "tags": [
+    "مالاسزیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "abd15c98b208448a8f6d90482a4f6a9adfb6a9ab",
+  "question": {
+   "id": "GPT-mycology-gap102-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "ورسیکالر",
+   "difficulty": 3,
+   "question": "در تراشهٔ پوست لکه‌های کم‌رنگ تنه، نمای «اسپاگتی و کوفته» دیده می‌شود. اجزای آن کدام‌اند؟",
+   "options": [
+    "هیف کاذب و کلامیدوسپور",
+    "هیف کوتاه و مخمر گرد",
+    "هیف بلند و آرتروکونیدی",
+    "سلول تیرهٔ دیواره‌دار"
+   ],
+   "correct_option": 2,
+   "explanation": "این نما ویژهٔ مالاسزیا است.",
+   "tags": [
+    "ورسیکالر"
+   ]
+  }
+ },
+ {
+  "old_hash": "f48d8d7fce7a1c8ce66f473aa84777c52c53fddd",
+  "question": {
+   "id": "GPT-mycology-gap102-004",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "اکتوتریکس",
+   "difficulty": 3,
+   "question": "تار موی کودک در لام KOH غلافی از آرتروکونیدی در بیرون دارد. این الگو چه نام دارد؟",
+   "options": [
+    "پیدرای سیاه مو",
+    "درگیری اندوتریکس",
+    "درگیری فاووسی مو",
+    "درگیری اکتوتریکس"
+   ],
+   "correct_option": 4,
+   "explanation": "در اکتوتریکس کونیدی‌ها بیرون ساقهٔ مو تجمع می‌کنند.",
+   "tags": [
+    "اکتوتریکس"
+   ]
+  }
+ },
+ {
+  "old_hash": "96cd3b2d77ee07cc1cf610d7aac1abe145e250d9",
+  "question": {
+   "id": "GPT-mycology-gap103-009",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "مالاسزیا",
+   "difficulty": 3,
+   "question": "نوزاد نارس با تغذیهٔ وریدی دچار تب و فونگمی شده است و کشت معمول منفی است. اقدام آزمایشگاهی کدام است؟",
+   "options": [
+    "کشت در محیط بدون اکسیژن",
+    "افزودن لیپید به محیط کشت",
+    "کشت مجدد در دمای ۲۵ درجه",
+    "افزودن نمک به محیط کشت"
+   ],
+   "correct_option": 2,
+   "explanation": "مالاسزیا با امولسیون لیپیدی وریدی مرتبط و لیپیددوست است.",
+   "tags": [
+    "مالاسزیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "2d2374243cb35d33ecc6f17bbdd97c68dc0fa933",
+  "question": {
+   "id": "GPT-mycology-gap104-006",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "درماتوفیت",
+   "difficulty": 3,
+   "question": "ضایعهٔ حلقوی پوست با حاشیهٔ فعال دارد. توانایی عامل در استقرار روی لایهٔ شاخی به چیست؟",
+   "options": [
+    "تجزیه و مصرف کراتین",
+    "تجزیه و مصرف هموگلوبین",
+    "ساخت کپسول ضدفاگوسیت",
+    "تبدیل به مخمر در بدن"
+   ],
+   "correct_option": 1,
+   "explanation": "درماتوفیت‌ها کراتیناز دارند.",
+   "tags": [
+    "درماتوفیت"
+   ]
+  }
+ },
+ {
+  "old_hash": "d92964f56a9ec0a84d7a1c9dd8e508bd643b380b",
+  "question": {
+   "id": "GPT-mycology-gap99-007",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "کچلی سر",
+   "difficulty": 3,
+   "question": "کودکی کچلی سر دارد. چرا درمان موضعی تنها کافی نیست؟",
+   "options": [
+    "عامل آن باکتری همراه قارچ است",
+    "قارچ به همهٔ کرم‌ها مقاوم است",
+    "دارو به فولیکول مو نمی‌رسد",
+    "عفونت در خون منتشر می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "تینه‌آ کاپیتیس به ضدقارچ خوراکی نیاز دارد.",
+   "tags": [
+    "کچلی سر"
+   ]
+  }
+ },
+ {
+  "old_hash": "61ba9c4179853284c5c9a8945b31936fb4644e5c",
+  "question": {
+   "id": "GPT-mycology-gap99-008",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "لامپ وود",
+   "difficulty": 3,
+   "question": "موی آلودهٔ کودکی زیر لامپ وود فلوئورسانس سبز دارد. کدام عامل محتمل‌تر است؟",
+   "options": [
+    "تریکوفیتون تونسورانس",
+    "اپیدرموفیتون فلوکوزوم",
+    "میکروسپوروم کانیس",
+    "تریکوفیتون روبروم"
+   ],
+   "correct_option": 3,
+   "explanation": "برخی میکروسپوروم‌ها فلوئورسانس سبز می‌دهند.",
+   "tags": [
+    "لامپ وود"
+   ]
+  }
+ },
+ {
+  "old_hash": "60d43e43593978f9cfcdd26678347fb81e6c1a13",
+  "question": {
+   "id": "MUR10-C62-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "پیتریازیس ورسیکالر",
+   "difficulty": 3,
+   "question": "جوانی لکه‌های کم‌رنگ و پوسته‌دار تنه دارد که پس از آفتاب مشخص‌تر می‌شوند. عامل کدام است؟",
+   "options": [
+    "گونهٔ تریکوفیتون",
+    "گونهٔ کلادوسپوریوم",
+    "گونهٔ میکروسپوروم",
+    "گونهٔ مالاسزیا"
+   ],
+   "correct_option": 4,
+   "explanation": "پیتریازیس ورسیکالر با مالاسزیا ایجاد می‌شود.",
+   "tags": [
+    "پیتریازیس ورسیکالر"
+   ]
+  }
+ },
+ {
+  "old_hash": "6a47c8b2384503ebb7980a0df8781aebf5ff51bf",
+  "question": {
+   "id": "MUR10-C62-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "درماتوفیت‌ها",
+   "difficulty": 3,
+   "question": "درماتوفیتی پوست و ناخن را درگیر می‌کند ولی به مو حمله نمی‌کند. جنس محتمل کدام است؟",
+   "options": [
+    "تریکوفیتون",
+    "میکروسپوروم",
+    "اپیدرموفیتون",
+    "نانیزیا ژیپسئا"
+   ],
+   "correct_option": 3,
+   "explanation": "اپیدرموفیتون فلوکوزوم مو را آلوده نمی‌کند.",
+   "tags": [
+    "درماتوفیت‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "59f8b085234e43faf591004e18a7bd618e199c45",
+  "question": {
+   "id": "MUR10-C62-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "کچلی سیاه",
+   "difficulty": 3,
+   "question": "لکهٔ صاف قهوه‌ای کف دست شبیه ملانوم است و در لام، هیف رنگی دارد. تشخیص کدام است؟",
+   "options": [
+    "تینه‌آ مانوم",
+    "کرومومایکوز",
+    "پیدرای سیاه",
+    "تینه‌آ نیگرا"
+   ],
+   "correct_option": 4,
+   "explanation": "هورتئه ورنکی عامل تینه‌آ نیگرا است.",
+   "tags": [
+    "کچلی سیاه"
+   ]
+  }
+ },
+ {
+  "old_hash": "57b53d5067e9d419fe724f80c92c3284a6124dcf",
+  "question": {
+   "id": "MUR10-C62-301",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "درماتوفیت",
+   "difficulty": 3,
+   "question": "ورزشکاری با خارش و پوسته‌ریزی بین انگشتان پا مراجعه کرده است. نام بالینی کدام است؟",
+   "options": [
+    "تینه‌آ مانوم",
+    "تینه‌آ کاپیتیس",
+    "تینه‌آ پدیس",
+    "تینه‌آ کروریس"
+   ],
+   "correct_option": 3,
+   "explanation": "تینه‌آ پدیس عفونت درماتوفیتی پاست.",
+   "tags": [
+    "درماتوفیت"
+   ]
+  }
+ },
+ {
+  "old_hash": "54a1644e2e6dea599d619249e4050f89031f57ac",
+  "question": {
+   "id": "MUR10-C62-302",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 62,
+   "topic": "مو",
+   "difficulty": 3,
+   "question": "در کچلی «نقطه سیاه»، موها از سطح پوست می‌شکنند و اسپورها درون ساقه‌اند. عامل شایع کدام است؟",
+   "options": [
+    "تریکوفیتون تونسورانس",
+    "میکروسپوروم کانیس",
+    "اپیدرموفیتون فلوکوزوم",
+    "میکروسپوروم اودوئینی"
+   ],
+   "correct_option": 1,
+   "explanation": "اندوتریکس نقطه‌سیاه بیشتر با T. tonsurans است.",
+   "tags": [
+    "مو"
+   ]
+  }
+ },
+ {
+  "old_hash": "eb47c6a13b3f3f28f49f7dc8769cda63e723d4be",
+  "question": {
+   "id": "GPT-mycology-gap101-010",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "کروموبلاستومایکوز",
+   "difficulty": 3,
+   "question": "ضایعهٔ زگیلی پای کشاورز، اجسام گرد قهوه‌ای با دیوارهٔ عرضی دارد. تشخیص کدام است؟",
+   "options": [
+    "اسپوروتریکوز جلدی",
+    "مایستومای قارچی",
+    "لوبومایکوز پوستی",
+    "کروموبلاستومایکوز"
+   ],
+   "correct_option": 4,
+   "explanation": "اجسام اسکلروتیک (مدلار) ویژهٔ کروموبلاستومایکوز است.",
+   "tags": [
+    "کروموبلاستومایکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "4d14e9785b05218a3e30f10fe29bd1c7a85b0e08",
+  "question": {
+   "id": "GPT-mycology-gap102-010",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "مایستوما",
+   "difficulty": 3,
+   "question": "دانهٔ خارج‌شده از سینوس پای بیمار سیاه است. این یافته بیشتر چه چیزی را مطرح می‌کند؟",
+   "options": [
+    "عامل مایکوباکتریایی کند",
+    "عامل قارچی رنگدانه‌دار",
+    "عامل انگلی تک‌یاخته‌ای",
+    "عامل باکتریایی رشته‌ای"
+   ],
+   "correct_option": 2,
+   "explanation": "دانهٔ سیاه معمولاً از قارچ است (یومایستوما).",
+   "tags": [
+    "مایستوما"
+   ]
+  }
+ },
+ {
+  "old_hash": "ab91323ef009dfca8c07a06cac4b0a4d3301049b",
+  "question": {
+   "id": "GPT-mycology-gap103-004",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "کروموبلاستومایکوز",
+   "difficulty": 3,
+   "question": "کشت ضایعهٔ کروموبلاستومایکوز کلنی سیاه می‌دهد. رنگ آن ناشی از چیست؟",
+   "options": [
+    "کاروتنوئید درون واکوئول",
+    "پیوسیانین ترشح‌شده در محیط",
+    "ملانین موجود در دیواره",
+    "هموگلوبین جذب‌شده از خون"
+   ],
+   "correct_option": 3,
+   "explanation": "عوامل آن قارچ‌های دماتیاسئوس ملانین‌دارند.",
+   "tags": [
+    "کروموبلاستومایکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "1e138d0109fb3fdf44b6ade499b1e3e5f63c80dd",
+  "question": {
+   "id": "GPT-mycology-gap104-007",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "اسپوروتریکس",
+   "difficulty": 3,
+   "question": "در بیوپسی گره پوستی باغبان، اسپوروتریکس شنکی معمولاً به چه شکل دیده می‌شود؟",
+   "options": [
+    "مخمر دارای کپسول ضخیم",
+    "مخمر کشیدهٔ سیگاری",
+    "هیف پهن بدون سپتوم",
+    "اسفرول پر از اندوسپور"
+   ],
+   "correct_option": 2,
+   "explanation": "در بافت مخمر بیضی یا سیگاری‌شکل است.",
+   "tags": [
+    "اسپوروتریکس"
+   ]
+  }
+ },
+ {
+  "old_hash": "6fc10748864732d1447eedc0cbd0bb809ea4d471",
+  "question": {
+   "id": "GPT-mycology-gap104-008",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "اسپوروتریکوز",
+   "difficulty": 3,
+   "question": "باغبانی با اسپوروتریکوز لنفوکوتانه مراجعه کرده است. درمان انتخابی کدام است؟",
+   "options": [
+    "کاسپوفانژین تزریقی",
+    "نیستاتین به شکل موضعی",
+    "ایتراکونازول خوراکی",
+    "گریزئوفولوین خوراکی"
+   ],
+   "correct_option": 3,
+   "explanation": "ایتراکونازول خط اول درمان است.",
+   "tags": [
+    "اسپوروتریکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "91fed023ed0d544e889846f2f4ee7bac9746baa4",
+  "question": {
+   "id": "GPT-mycology-gap99-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "اسپوروتریکوز",
+   "difficulty": 3,
+   "question": "قارچی در ۲۵ درجه کنیدی‌های گلی‌شکل و در ۳۷ درجه مخمر می‌سازد و از خار منتقل می‌شود. کدام است؟",
+   "options": [
+    "اسپوروتریکس شنکی",
+    "بلاستومایسس درم",
+    "فونسه‌آ پدروزوئی",
+    "مادورلا میستوماتیس"
+   ],
+   "correct_option": 1,
+   "explanation": "آرایش گل‌مانند کنیدی ویژهٔ اسپوروتریکس است.",
+   "tags": [
+    "اسپوروتریکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "bb4ccaacbe948392caf99861cd53eceb0a676d88",
+  "question": {
+   "id": "GPT-mycology-gap99-004",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "درمان مایستوما",
+   "difficulty": 3,
+   "question": "پیش از شروع درمان مایستوما، چرا تعیین نوع عامل حیاتی است؟",
+   "options": [
+    "داروی قارچ و باکتری متفاوت است",
+    "فقط نوع قارچی گرانول می‌سازد",
+    "دورهٔ کمون آن دو یکسان نیست",
+    "فقط نوع باکتریایی سینوس می‌دهد"
+   ],
+   "correct_option": 1,
+   "explanation": "اکتینومایستوما آنتی‌بیوتیک و یومایستوما ضدقارچ و جراحی می‌خواهد.",
+   "tags": [
+    "درمان مایستوما"
+   ]
+  }
+ },
+ {
+  "old_hash": "7a57ed1f7a26184a5f25e65e048708209a35929f",
+  "question": {
+   "id": "MUR10-C63-001",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "اسپوروتریکوز",
+   "difficulty": 3,
+   "question": "گل‌کاری پس از خراش، گره‌هایی پشت سر هم در مسیر لنف ساعد دارد. عامل کدام است؟",
+   "options": [
+    "اسپوروتریکس شنکی",
+    "فونسه‌آ پدروزوئی",
+    "مالاسزیا فورفور",
+    "لاکازیا لوبوئی"
+   ],
+   "correct_option": 1,
+   "explanation": "الگوی لنفوکوتانه ویژهٔ اسپوروتریکوز است.",
+   "tags": [
+    "اسپوروتریکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "af7711361f313dc024f6308e66e44cc35a150c61",
+  "question": {
+   "id": "MUR10-C63-002",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "کروموبلاستومایکوز",
+   "difficulty": 3,
+   "question": "در برش ضایعهٔ پوستی، «سکه‌های مسی» دیده می‌شود. این ساختارها چه هستند؟",
+   "options": [
+    "اجسام ستاره‌ای",
+    "اسفرول‌های بالغ",
+    "گرانول‌های گوگردی",
+    "اجسام اسکلروتیک"
+   ],
+   "correct_option": 4,
+   "explanation": "اجسام مدلار قهوه‌ای در کروموبلاستومایکوز دیده می‌شوند.",
+   "tags": [
+    "کروموبلاستومایکوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "5bf7732c5c633b683a2a12db3048e9d117212873",
+  "question": {
+   "id": "MUR10-C63-003",
+   "subject": "mycology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 63,
+   "topic": "مایستوما",
+   "difficulty": 3,
+   "question": "کدام مجموعهٔ سه‌گانه، مایستوما را از دیگر ضایعات مزمن پا متمایز می‌کند؟",
+   "options": [
+    "زردی، تب و طحال بزرگ",
+    "تورم، سینوس و گرانول",
+    "سرفه، تب و خلط خونی",
+    "تب، راش و درد مفصل‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "تودهٔ متورم با مجرای ترشح‌کنندهٔ دانه تشخیصی است.",
+   "tags": [
+    "مایستوما"
+   ]
+  }
+ }
+]

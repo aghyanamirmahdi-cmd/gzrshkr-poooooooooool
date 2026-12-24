@@ -19,6 +19,7 @@ from .service import MARKED_TITLE, MISTAKES_TITLE, REPORT_REASONS
 
 INTERVAL = 20
 MAX_BACKOFF = 300
+ALERT_AFTER = 5           # قطعی کوتاه خبر داده نمی‌شود؛ با فاصله‌ی افزایشی، پنجمین خطا حدود ۱۰ دقیقه بعد است
 RECOVER_EVERY = 1800
 RECOVER_WINDOW = 3 * 86400
 FIRST_RECOVER_WINDOW = 14 * 86400
@@ -197,7 +198,7 @@ def sync_before_report(timeout: float = 15) -> None:
 
 
 def _loop(service):
-    delay, last, recovered, window = INTERVAL, "", 0.0, FIRST_RECOVER_WINDOW
+    delay, fails, recovered, window = INTERVAL, 0, 0.0, FIRST_RECOVER_WINDOW
     while True:
         time.sleep(delay)
         try:
@@ -207,11 +208,11 @@ def _loop(service):
                 recovered, window = now, RECOVER_WINDOW
             else:
                 _run(service)
-            delay, last = INTERVAL, ""
+            delay, fails = INTERVAL, 0
         except Exception as e:
             delay = min(MAX_BACKOFF, delay * 2)
-            if str(e) != last:
-                last = str(e)
+            fails += 1
+            if fails == ALERT_AFTER:      # هر قطعی فقط یک بار
                 errlog.log("results", e)
 
 

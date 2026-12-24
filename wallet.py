@@ -506,6 +506,10 @@ def _begin_topup(chat_id: int, uid: int):
     if not enabled():
         bot.send_message(chat_id, "⛔ فعلاً افزایش موجودی کیف پول غیرفعال است. بعداً سر بزن.")
         return
+    import bot_factory
+    if not bot_factory.pay_visible("card"):
+        bot.send_message(chat_id, "⛔ افزایش موجودی با کارت‌به‌کارت فعلاً در دسترس نیست.")
+        return
     num, _, _ = card_info()
     if not num:
         bot.send_message(chat_id, "⚠️ هنوز شماره کارت واریز توسط ادمین تنظیم نشده. کمی بعد دوباره تلاش کن"
@@ -532,7 +536,12 @@ def _handle_amount(message):
     if amount is None:
         bot.send_message(chat_id, f"❌ یک عدد معتبر به تومان بفرست (حداکثر {_money(MAX_AMOUNT)}).\nمثال: <code>150000</code>\n\nبرای لغو: /cancel")
         return
+    import bot_factory
     num, holder, _ = card_info()
+    if not bot_factory.pay_visible("card"):
+        clear_state(uid)
+        bot.send_message(chat_id, "⛔ افزایش موجودی با کارت‌به‌کارت فعلاً در دسترس نیست.")
+        return
     if not num:
         clear_state(uid)
         bot.send_message(chat_id, "⚠️ شماره کارت واریز تنظیم نشده؛ بعداً دوباره تلاش کن.")

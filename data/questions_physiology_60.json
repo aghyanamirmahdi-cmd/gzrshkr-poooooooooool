@@ -1,1202 +1,1202 @@
 [
- {
-  "id": "G14-C05-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 5,
-  "topic": "پتانسیل عمل",
-  "difficulty": 1,
-  "question": "دپلاریزاسیون سریع نورون عمدتاً ناشی از چیست؟",
-  "options": [
-   "خروج یون سدیم",
-   "ورود یون پتاسیم",
-   "ورود یون سدیم",
-   "خروج یون کلسیم"
-  ],
-  "correct_option": 3,
-  "explanation": "با باز شدن کانال‌های سدیمی وابسته به ولتاژ، سدیم وارد سلول می‌شود.",
-  "tags": [
-   "پتانسیل عمل"
-  ]
- },
- {
-  "id": "G14-C06-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 6,
-  "topic": "انقباض",
-  "difficulty": 2,
-  "question": "اتصال کلسیم به کدام پروتئین انقباض اسکلتی را آغاز می‌کند؟",
-  "options": [
-   "تروپونین C",
-   "تروپومیوزین",
-   "آلفااکتینین",
-   "کالمودولین"
-  ],
-  "correct_option": 1,
-  "explanation": "اتصال کلسیم به تروپونین C تروپومیوزین را جابه‌جا می‌کند و جایگاه‌های فعال اکتین آشکار می‌شوند.",
-  "tags": [
-   "انقباض"
-  ]
- },
- {
-  "id": "G14-C07-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 7,
-  "topic": "سیناپس عصب‌عضله",
-  "difficulty": 1,
-  "question": "ناقل عصبی محل اتصال عصب به عضله اسکلتی چیست؟",
-  "options": [
-   "نوراپی‌نفرین",
-   "گلوتامات",
-   "دوپامین",
-   "استیل‌کولین"
-  ],
-  "correct_option": 4,
-  "explanation": "استیل‌کولین به گیرنده‌ی نیکوتینی صفحه‌ی انتهایی متصل می‌شود.",
-  "tags": [
-   "سیناپس عصب‌عضله"
-  ]
- },
- {
-  "id": "G14-C08-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 8,
-  "topic": "عضله صاف",
-  "difficulty": 2,
-  "question": "در عضله صاف کلسیم ابتدا به کدام متصل می‌شود؟",
-  "options": [
-   "تروپونین C",
-   "کالمودولین",
-   "کالسکوسترین",
-   "دیستروفین"
-  ],
-  "correct_option": 2,
-  "explanation": "مجموعه‌ی کلسیم–کالمودولین، کیناز زنجیره‌ی سبک میوزین را فعال می‌کند.",
-  "tags": [
-   "عضله صاف"
-  ]
- },
- {
-  "id": "G14-C09-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 9,
-  "topic": "عضله قلب",
-  "difficulty": 2,
-  "question": "کفه پتانسیل عمل بطن بیشتر به چه علت است؟",
-  "options": [
-   "ورود سریع سدیم",
-   "ورود آهسته کلسیم",
-   "خروج سریع سدیم",
-   "ورود زیاد پتاسیم"
-  ],
-  "correct_option": 2,
-  "explanation": "جریان ورودی کلسیم از کانال‌های نوع L همراه با کاهش نفوذپذیری به پتاسیم کفه را می‌سازد.",
-  "tags": [
-   "عضله قلب"
-  ]
- },
- {
-  "id": "G14-C10-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 10,
-  "topic": "گره SA",
-  "difficulty": 1,
-  "question": "ضربان‌ساز طبیعی قلب کدام است؟",
-  "options": [
-   "گره دهلیزی",
-   "دسته هیس",
-   "رشته پورکنژ",
-   "گره سینوسی"
-  ],
-  "correct_option": 4,
-  "explanation": "گره سینوسی بیشترین سرعت تخلیه‌ی خودبه‌خودی را دارد.",
-  "tags": [
-   "گره SA"
-  ]
- },
- {
-  "id": "G14-C11-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 11,
-  "topic": "ECG",
-  "difficulty": 1,
-  "question": "موج P در الکتروکاردیوگرام نشانه چیست؟",
-  "options": [
-   "دپلاریزاسیون دهلیز",
-   "رپلاریزاسیون دهلیز",
-   "دپلاریزاسیون بطن",
-   "رپلاریزاسیون بطن"
-  ],
-  "correct_option": 1,
-  "explanation": "موج P پیش از انقباض دهلیزها و ناشی از دپلاریزاسیون آن‌هاست.",
-  "tags": [
-   "ECG"
-  ]
- },
- {
-  "id": "G14-C12-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 12,
-  "topic": "محور قلب",
-  "difficulty": 3,
-  "question": "انحراف محور قلب به چپ در کدام حالت محتمل‌تر است؟",
-  "options": [
-   "هیپرتروفی بطن راست",
-   "تنگی دریچه ریوی",
-   "هیپرتروفی بطن چپ",
-   "بلوک شاخه راست"
-  ],
-  "correct_option": 3,
-  "explanation": "افزایش توده و زمان دپلاریزاسیون بطن چپ بردار میانگین را به چپ می‌برد.",
-  "tags": [
-   "محور قلب"
-  ]
- },
- {
-  "id": "G14-C13-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 13,
-  "topic": "آریتمی",
-  "difficulty": 2,
-  "question": "نبود موج P منظم و فواصل RR نامنظم نشانه چیست؟",
-  "options": [
-   "فیبریلاسیون بطنی",
-   "بلوک درجه اول قلب",
-   "فیبریلاسیون دهلیزی",
-   "تاکی‌کاردی سینوسی"
-  ],
-  "correct_option": 3,
-  "explanation": "در فیبریلاسیون دهلیزی ایمپالس‌ها نامنظم از گره AV می‌گذرند.",
-  "tags": [
-   "آریتمی"
-  ]
- },
- {
-  "id": "G14-C14-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 14,
-  "topic": "همودینامیک",
-  "difficulty": 3,
-  "question": "اگر شعاع رگ دو برابر شود جریان چند برابر می‌شود؟",
-  "options": [
-   "شانزده برابر",
-   "هشت برابر",
-   "چهار برابر",
-   "دو برابر"
-  ],
-  "correct_option": 1,
-  "explanation": "طبق قانون پوازوی جریان با توان چهارم شعاع متناسب است.",
-  "tags": [
-   "همودینامیک"
-  ]
- },
- {
-  "id": "G14-C15-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 15,
-  "topic": "کمپلیانس",
-  "difficulty": 2,
-  "question": "کدام بخش گردش خون بیشترین ذخیره خون را دارد؟",
-  "options": [
-   "سرخرگ‌ها",
-   "مویرگ‌ها",
-   "آرتریول‌ها",
-   "سیاهرگ‌ها"
-  ],
-  "correct_option": 4,
-  "explanation": "کمپلیانس بالای وریدها آن‌ها را به مخزن خون تبدیل می‌کند.",
-  "tags": [
-   "کمپلیانس"
-  ]
- },
- {
-  "id": "G14-C16-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 16,
-  "topic": "تبادل مویرگی",
-  "difficulty": 2,
-  "question": "نیروی اصلی نگه‌دارنده مایع درون مویرگ کدام است؟",
-  "options": [
-   "فشار هیدرواستاتیک",
-   "فشار انکوتیک پلاسما",
-   "فشار منفی بینابینی",
-   "انکوتیک مایع بینابینی"
-  ],
-  "correct_option": 2,
-  "explanation": "پروتئین‌های پلاسما، به‌ویژه آلبومین، فشار اسمزی کلوئیدی ایجاد می‌کنند.",
-  "tags": [
-   "تبادل مویرگی"
-  ]
- },
- {
-  "id": "G14-C17-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 17,
-  "topic": "کنترل موضعی",
-  "difficulty": 2,
-  "question": "کدام ماده گشادکننده عروق از اندوتلیوم آزاد می‌شود؟",
-  "options": [
-   "اندوتلین یک",
-   "نیتریک اکسید",
-   "آنژیوتانسین دو",
-   "وازوپرسین خون"
-  ],
-  "correct_option": 2,
-  "explanation": "نیتریک اکسید از راه cGMP عضله‌ی صاف عروق را شل می‌کند.",
-  "tags": [
-   "کنترل موضعی"
-  ]
- },
- {
-  "id": "G14-C18-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 18,
-  "topic": "بارورسپتور",
-  "difficulty": 2,
-  "question": "افزایش فشار شریانی بازتاب بارورسپتوری چه می‌کند؟",
-  "options": [
-   "افزایش ضربان قلب",
-   "تنگ کردن آرتریول",
-   "افزایش تون سمپاتیک",
-   "کاهش ضربان قلب"
-  ],
-  "correct_option": 4,
-  "explanation": "تحریک بارورسپتورها سمپاتیک را مهار و پاراسمپاتیک را تحریک می‌کند.",
-  "tags": [
-   "بارورسپتور"
-  ]
- },
- {
-  "id": "G14-C19-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 19,
-  "topic": "فشار درازمدت",
-  "difficulty": 3,
-  "question": "مکانیسم اصلی کنترل درازمدت فشار خون کدام است؟",
-  "options": [
-   "دیورز فشاری کلیه",
-   "بازتاب بارورسپتور",
-   "پاسخ کمورسپتورها",
-   "ایسکمی مغز و اعصاب"
-  ],
-  "correct_option": 1,
-  "explanation": "کلیه با تنظیم دفع آب و نمک، حجم مایع و در نتیجه فشار را در درازمدت تنظیم می‌کند.",
-  "tags": [
-   "فشار درازمدت"
-  ]
- },
- {
-  "id": "G14-C20-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 20,
-  "topic": "برون‌ده",
-  "difficulty": 1,
-  "question": "برون‌ده قلبی از حاصل‌ضرب کدام دو به دست می‌آید؟",
-  "options": [
-   "ضربان و فشار متوسط",
-   "حجم خون و مقاومت",
-   "ضربان و حجم ضربه‌ای",
-   "فشار نبض و ضربان"
-  ],
-  "correct_option": 3,
-  "explanation": "برون‌ده قلب برابر تعداد ضربان ضربدر حجم ضربه‌ای است.",
-  "tags": [
-   "برون‌ده"
-  ]
- },
- {
-  "id": "G14-C21-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 21,
-  "topic": "گردش کرونر",
-  "difficulty": 3,
-  "question": "بیشترین جریان کرونر بطن چپ در کدام زمان است؟",
-  "options": [
-   "سیستول بطنی",
-   "انقباض هم‌حجم",
-   "دیاستول بطنی",
-   "اوج تخلیه خون"
-  ],
-  "correct_option": 3,
-  "explanation": "در سیستول عضله عروق داخل‌دیواره‌ای را می‌فشارد.",
-  "tags": [
-   "گردش کرونر"
-  ]
- },
- {
-  "id": "G14-C22-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 22,
-  "topic": "نارسایی قلب",
-  "difficulty": 2,
-  "question": "ادم ریه بیشتر ناشی از نارسایی کدام بخش است؟",
-  "options": [
-   "بطن چپ",
-   "بطن راست",
-   "دهلیز راست",
-   "دریچه ریوی"
-  ],
-  "correct_option": 1,
-  "explanation": "نارسایی چپ خون را در گردش ریوی انباشته و فشار مویرگی ریه را زیاد می‌کند.",
-  "tags": [
-   "نارسایی قلب"
-  ]
- },
- {
-  "id": "G14-C23-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 23,
-  "topic": "صداهای قلب",
-  "difficulty": 1,
-  "question": "صدای اول قلب ناشی از بسته شدن کدام است؟",
-  "options": [
-   "دریچه‌های هلالی شکل",
-   "دریچه آئورت به‌تنهایی",
-   "دریچه ریوی به‌تنهایی",
-   "دریچه‌های دهلیزی‌بطنی"
-  ],
-  "correct_option": 4,
-  "explanation": "S1 با بسته شدن میترال و سه‌لتی در آغاز سیستول شنیده می‌شود.",
-  "tags": [
-   "صداهای قلب"
-  ]
- },
- {
-  "id": "G14-C24-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 24,
-  "topic": "شوک",
-  "difficulty": 3,
-  "question": "در شوک سپتیک اولیه معمولاً کدام دیده می‌شود؟",
-  "options": [
-   "تنگی گسترده عروق",
-   "گشادی گسترده عروق",
-   "افزایش مقاومت محیطی",
-   "کاهش شدید ضربان قلب"
-  ],
-  "correct_option": 2,
-  "explanation": "اتساع عروق مقاومت محیطی را کم می‌کند و برون‌ده در مراحل اولیه می‌تواند بالا باشد.",
-  "tags": [
-   "شوک"
-  ]
- },
- {
-  "id": "G14-C25-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 25,
-  "topic": "مایعات",
-  "difficulty": 1,
-  "question": "بیشترین سهم آب بدن در کدام بخش قرار دارد؟",
-  "options": [
-   "بین سلول‌ها",
-   "داخل سلول",
-   "داخل پلاسما",
-   "مایع مغزی"
-  ],
-  "correct_option": 2,
-  "explanation": "حدود دو سوم آب بدن داخل‌سلولی است.",
-  "tags": [
-   "مایعات"
-  ]
- },
- {
-  "id": "G14-C26-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 26,
-  "topic": "ادرار",
-  "difficulty": 1,
-  "question": "واحد عملکردی کلیه کدام است؟",
-  "options": [
-   "گلومرول",
-   "کالیس",
-   "پیرامید",
-   "نفرون"
-  ],
-  "correct_option": 4,
-  "explanation": "هر نفرون از جسمک کلیوی و لوله‌ها تشکیل شده است.",
-  "tags": [
-   "ادرار"
-  ]
- },
- {
-  "id": "G14-C27-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 27,
-  "topic": "GFR",
-  "difficulty": 3,
-  "question": "انقباض ملایم آرتریول وابران چه اثری بر GFR دارد؟",
-  "options": [
-   "افزایش می‌دهد",
-   "کاهش می‌دهد",
-   "صفر می‌کند",
-   "بی‌اثر است"
-  ],
-  "correct_option": 1,
-  "explanation": "فشار هیدرواستاتیک گلومرول بالا می‌رود؛ انقباض شدید می‌تواند به علت افزایش فشار انکوتیک اثر را وارونه کند.",
-  "tags": [
-   "GFR"
-  ]
- },
- {
-  "id": "G14-C28-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 28,
-  "topic": "بازجذب",
-  "difficulty": 1,
-  "question": "بیشترین بازجذب سدیم و آب در کدام بخش است؟",
-  "options": [
-   "قوس هنله نازک",
-   "لوله دیستال",
-   "لوله پروگزیمال",
-   "مجرای جمع‌کننده"
-  ],
-  "correct_option": 3,
-  "explanation": "حدود ۶۵ درصد فیلترا در لوله‌ی پروگزیمال بازجذب می‌شود.",
-  "tags": [
-   "بازجذب"
-  ]
- },
- {
-  "id": "G14-C29-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 29,
-  "topic": "ADH",
-  "difficulty": 2,
-  "question": "هورمون ADH نفوذپذیری مجرای جمع‌کننده را به چه زیاد می‌کند؟",
-  "options": [
-   "سدیم",
-   "پتاسیم",
-   "آب",
-   "کلسیم"
-  ],
-  "correct_option": 3,
-  "explanation": "ADH کانال آکواپورین ۲ را در غشای لومینال قرار می‌دهد.",
-  "tags": [
-   "ADH"
-  ]
- },
- {
-  "id": "G14-C30-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 30,
-  "topic": "پتاسیم",
-  "difficulty": 2,
-  "question": "هورمون اصلی افزایش‌دهنده دفع کلیوی پتاسیم کدام است؟",
-  "options": [
-   "آلدوسترون",
-   "کلسی‌تونین",
-   "پاراتورمون",
-   "اریتروپویتین"
-  ],
-  "correct_option": 1,
-  "explanation": "آلدوسترون ترشح پتاسیم را در سلول‌های اصلی زیاد می‌کند.",
-  "tags": [
-   "پتاسیم"
-  ]
- },
- {
-  "id": "G14-C31-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 31,
-  "topic": "اسید و باز",
-  "difficulty": 3,
-  "question": "pH پایین با PCO2 بالا بیانگر کدام اختلال است؟",
-  "options": [
-   "اسیدوز متابولیک",
-   "آلکالوز تنفسی",
-   "آلکالوز متابولیک",
-   "اسیدوز تنفسی"
-  ],
-  "correct_option": 4,
-  "explanation": "احتباس CO2 علت اولیه‌ی افت pH است.",
-  "tags": [
-   "اسید و باز"
-  ]
- },
- {
-  "id": "G14-C32-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 32,
-  "topic": "دیورتیک",
-  "difficulty": 3,
-  "question": "محل اثر دیورتیک فوروزماید کدام است؟",
-  "options": [
-   "شاخه نازک نزولی",
-   "شاخه ضخیم صعودی",
-   "لوله پیچیده نزدیک",
-   "مجرای جمع‌کننده"
-  ],
-  "correct_option": 2,
-  "explanation": "فوروزماید ناقل سدیم–پتاسیم–دو کلر را مهار می‌کند.",
-  "tags": [
-   "دیورتیک"
-  ]
- },
- {
-  "id": "G14-C33-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 33,
-  "topic": "اریتروپویتین",
-  "difficulty": 1,
-  "question": "محرک اصلی ترشح اریتروپویتین کدام است؟",
-  "options": [
-   "افزایش گلوکز خون",
-   "کمبود اکسیژن بافت",
-   "افزایش دمای بدن",
-   "کاهش کلسیم سرم"
-  ],
-  "correct_option": 2,
-  "explanation": "هیپوکسی بافت کلیه تولید اریتروپویتین را زیاد می‌کند.",
-  "tags": [
-   "اریتروپویتین"
-  ]
- },
- {
-  "id": "G14-C34-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 34,
-  "topic": "التهاب",
-  "difficulty": 2,
-  "question": "نخستین سلول‌هایی که به محل التهاب حاد می‌رسند کدام‌اند؟",
-  "options": [
-   "لنفوسیت‌ها",
-   "پلاسماسل‌ها",
-   "فیبروبلاست‌ها",
-   "نوتروفیل‌ها"
-  ],
-  "correct_option": 4,
-  "explanation": "ماکروفاژهای بافتی از قبل حاضرند؛ نخستین موج مهاجرت از خون نوتروفیل‌ها هستند.",
-  "tags": [
-   "التهاب"
-  ]
- },
- {
-  "id": "G14-C35-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 35,
-  "topic": "ایمنی",
-  "difficulty": 1,
-  "question": "سلول‌های تولیدکننده آنتی‌بادی کدام‌اند؟",
-  "options": [
-   "پلاسماسل‌ها",
-   "سلول‌های T",
-   "مونوسیت‌ها",
-   "نوتروفیل‌ها"
-  ],
-  "correct_option": 1,
-  "explanation": "لنفوسیت B پس از فعال شدن به پلاسماسل تبدیل می‌شود.",
-  "tags": [
-   "ایمنی"
-  ]
- },
- {
-  "id": "G14-C36-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 36,
-  "topic": "گروه خونی",
-  "difficulty": 1,
-  "question": "دهنده عمومی گلبول قرمز کدام گروه خونی است؟",
-  "options": [
-   "گروه AB مثبت",
-   "گروه A منفی",
-   "گروه O منفی",
-   "گروه B مثبت"
-  ],
-  "correct_option": 3,
-  "explanation": "گلبول O منفی آنتی‌ژن A، B و D ندارد.",
-  "tags": [
-   "گروه خونی"
-  ]
- },
- {
-  "id": "G14-C37-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 37,
-  "topic": "هموستاز",
-  "difficulty": 2,
-  "question": "کدام فاکتور فیبرینوژن را به فیبرین تبدیل می‌کند؟",
-  "options": [
-   "آنزیم پلاسمین",
-   "پروترومبین",
-   "آنزیم ترومبین",
-   "ترومبوپلاستین"
-  ],
-  "correct_option": 3,
-  "explanation": "ترومبین رشته‌های فیبرین را می‌سازد و فاکتور XIII را فعال می‌کند.",
-  "tags": [
-   "هموستاز"
-  ]
- },
- {
-  "id": "G14-C38-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 38,
-  "topic": "حجم ریه",
-  "difficulty": 2,
-  "question": "هوای باقی‌مانده پس از بازدم عمیق چه نام دارد؟",
-  "options": [
-   "حجم باقی‌مانده",
-   "ظرفیت حیاتی",
-   "حجم ذخیره دمی",
-   "حجم جاری تنفسی"
-  ],
-  "correct_option": 1,
-  "explanation": "حجم باقی‌مانده با اسپیرومتری ساده اندازه‌گیری نمی‌شود.",
-  "tags": [
-   "حجم ریه"
-  ]
- },
- {
-  "id": "G14-C39-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 39,
-  "topic": "گردش ریوی",
-  "difficulty": 3,
-  "question": "هیپوکسی آلوئولی بر عروق ریه چه اثری دارد؟",
-  "options": [
-   "گشاد کردن موضعی",
-   "افزایش خون‌رسانی",
-   "بدون تغییر قطر",
-   "تنگ کردن موضعی"
-  ],
-  "correct_option": 4,
-  "explanation": "این پاسخ خون را به نواحی با تهویه‌ی بهتر هدایت می‌کند.",
-  "tags": [
-   "گردش ریوی"
-  ]
- },
- {
-  "id": "G14-C40-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 40,
-  "topic": "انتشار",
-  "difficulty": 2,
-  "question": "افزایش کدام عامل انتشار گاز از غشای ریه را کم می‌کند؟",
-  "options": [
-   "سطح تبادل",
-   "ضخامت غشا",
-   "اختلاف فشار",
-   "ضریب انتشار"
-  ],
-  "correct_option": 2,
-  "explanation": "طبق قانون فیک، انتشار با ضخامت غشا نسبت وارونه دارد.",
-  "tags": [
-   "انتشار"
-  ]
- },
- {
-  "id": "G14-C41-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 41,
-  "topic": "حمل CO2",
-  "difficulty": 2,
-  "question": "بیشترین مقدار CO2 خون به چه شکل حمل می‌شود؟",
-  "options": [
-   "محلول ساده",
-   "بی‌کربنات",
-   "کربامینو",
-   "کربنیک اسید"
-  ],
-  "correct_option": 2,
-  "explanation": "حدود ۷۰ درصد CO2 به صورت بی‌کربنات منتقل می‌شود.",
-  "tags": [
-   "حمل CO2"
-  ]
- },
- {
-  "id": "G14-C42-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 42,
-  "topic": "تنظیم تنفس",
-  "difficulty": 3,
-  "question": "کمورسپتور مرکزی مستقیماً به کدام حساس است؟",
-  "options": [
-   "کمبود اکسیژن",
-   "یون بی‌کربنات",
-   "فشار شریانی",
-   "یون هیدروژن"
-  ],
-  "correct_option": 4,
-  "explanation": "CO2 از سد خونی‌مغزی می‌گذرد و یون H حاصل ناحیه‌ی حساس بصل‌النخاع را تحریک می‌کند.",
-  "tags": [
-   "تنظیم تنفس"
-  ]
- },
- {
-  "id": "G14-C43-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 43,
-  "topic": "هیپوکسی",
-  "difficulty": 3,
-  "question": "در مسمومیت با سیانید کدام نوع هیپوکسی رخ می‌دهد؟",
-  "options": [
-   "هیستوتوکسیک",
-   "هیپوکسمیک",
-   "آنمی‌وابسته",
-   "رکودی خون"
-  ],
-  "correct_option": 1,
-  "explanation": "بافت توان مصرف اکسیژن را ندارد، هرچند اکسیژن‌رسانی کافی است.",
-  "tags": [
-   "هیپوکسی"
-  ]
- },
- {
-  "id": "G14-C46-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 46,
-  "topic": "سیناپس",
-  "difficulty": 1,
-  "question": "میانجی مهاری اصلی مغز کدام است؟",
-  "options": [
-   "گلوتامات",
-   "آسپارتات",
-   "گابا (GABA)",
-   "استیل‌کولین"
-  ],
-  "correct_option": 3,
-  "explanation": "GABA با باز کردن کانال کلر نورون را هیپرپلاریزه می‌کند.",
-  "tags": [
-   "سیناپس"
-  ]
- },
- {
-  "id": "G14-C47-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 47,
-  "topic": "گیرنده حسی",
-  "difficulty": 3,
-  "question": "کدام گیرنده سریع‌تر از بقیه تطابق می‌یابد؟",
-  "options": [
-   "دوک عضلانی",
-   "گیرنده درد",
-   "جسمک پاچینی",
-   "بارورسپتور"
-  ],
-  "correct_option": 3,
-  "explanation": "جسمک پاچینی به تغییر سریع فشار و ارتعاش پاسخ می‌دهد.",
-  "tags": [
-   "گیرنده حسی"
-  ]
- },
- {
-  "id": "G14-C49-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 49,
-  "topic": "درد",
-  "difficulty": 2,
-  "question": "درد تیز و سریع عمدتاً با کدام رشته منتقل می‌شود؟",
-  "options": [
-   "رشته A دلتا",
-   "رشته C بی‌میلین",
-   "رشته A آلفا",
-   "رشته B خودکار"
-  ],
-  "correct_option": 1,
-  "explanation": "درد آهسته و مبهم با رشته‌های C منتقل می‌شود.",
-  "tags": [
-   "درد"
-  ]
- },
- {
-  "id": "G14-C50-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 50,
-  "topic": "بینایی",
-  "difficulty": 1,
-  "question": "اصلاح نزدیک‌بینی با کدام عدسی انجام می‌شود؟",
-  "options": [
-   "عدسی محدب",
-   "عدسی استوانه",
-   "عدسی تخت",
-   "عدسی مقعر"
-  ],
-  "correct_option": 4,
-  "explanation": "عدسی واگرا تصویر را عقب‌تر و روی شبکیه می‌برد.",
-  "tags": [
-   "بینایی"
-  ]
- },
- {
-  "id": "G14-C52-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 52,
-  "topic": "مسیر بینایی",
-  "difficulty": 3,
-  "question": "آسیب کیاسمای بینایی معمولاً چه نقصی می‌دهد؟",
-  "options": [
-   "کوری کامل یک چشم",
-   "همی‌آنوپی دوگیجگاهی",
-   "همی‌آنوپی همنام چپ",
-   "اسکوتوم مرکزی دوطرفه"
-  ],
-  "correct_option": 2,
-  "explanation": "الیاف متقاطع نیمه‌ی بینی هر دو شبکیه آسیب می‌بینند.",
-  "tags": [
-   "مسیر بینایی"
-  ]
- },
- {
-  "id": "G14-C53-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 53,
-  "topic": "شنوایی",
-  "difficulty": 3,
-  "question": "صداهای زیر بیشتر کدام بخش غشای قاعده‌ای را مرتعش می‌کنند؟",
-  "options": [
-   "رأس حلزون",
-   "قاعده حلزون",
-   "میانه حلزون",
-   "دریچه گرد"
-  ],
-  "correct_option": 2,
-  "explanation": "قاعده باریک و سفت است و با فرکانس بالا تشدید می‌کند.",
-  "tags": [
-   "شنوایی"
-  ]
- },
- {
-  "id": "G14-C55-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 55,
-  "topic": "رفلکس",
-  "difficulty": 1,
-  "question": "گیرنده رفلکس کششی عضله کدام است؟",
-  "options": [
-   "اندام گلژی",
-   "جسمک مایسنر",
-   "دیسک مرکل",
-   "دوک عضلانی"
-  ],
-  "correct_option": 4,
-  "explanation": "دوک طول و سرعت تغییر طول عضله را حس می‌کند.",
-  "tags": [
-   "رفلکس"
-  ]
- },
- {
-  "id": "G14-C56-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 56,
-  "topic": "قشر حرکتی",
-  "difficulty": 2,
-  "question": "قشر حرکتی اولیه در کدام شکنج قرار دارد؟",
-  "options": [
-   "شکنج پیش‌مرکزی",
-   "شکنج پس‌مرکزی",
-   "شکنج گیجگاهی",
-   "شکنج سینگولیت"
-  ],
-  "correct_option": 1,
-  "explanation": "ناحیه‌ی ۴ برودمن در شکنج پیش‌مرکزی لوب پیشانی است.",
-  "tags": [
-   "قشر حرکتی"
-  ]
- },
- {
-  "id": "G14-C57-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 57,
-  "topic": "مخچه",
-  "difficulty": 1,
-  "question": "نقش اصلی مخچه در کنترل حرکت چیست؟",
-  "options": [
-   "آغاز درک درد",
-   "تنظیم دمای بدن",
-   "هماهنگی حرکت‌ها",
-   "ترشح هورمون‌ها"
-  ],
-  "correct_option": 3,
-  "explanation": "مخچه حرکت قصدشده را با حرکت واقعی مقایسه و اصلاح می‌کند.",
-  "tags": [
-   "مخچه"
-  ]
- },
- {
-  "id": "G14-C59-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 59,
-  "topic": "هیپوتالاموس",
-  "difficulty": 2,
-  "question": "مرکز اصلی تنظیم دمای بدن کدام است؟",
-  "options": [
-   "هیپوکامپ",
-   "تالاموس",
-   "هیپوتالاموس",
-   "آمیگدال"
-  ],
-  "correct_option": 3,
-  "explanation": "ناحیه‌ی پیش‌بینایی هیپوتالاموس دمای خون را حس می‌کند.",
-  "tags": [
-   "هیپوتالاموس"
-  ]
- },
- {
-  "id": "G14-C61-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 61,
-  "topic": "خودمختار",
-  "difficulty": 3,
-  "question": "کدام عصب‌دهی سمپاتیک میانجی استیل‌کولین دارد؟",
-  "options": [
-   "غدد عرق",
-   "عضله قلب",
-   "عروق کلیه",
-   "مجاری براق"
-  ],
-  "correct_option": 1,
-  "explanation": "بیشتر رشته‌های پس‌گانگلیونی سمپاتیک غدد عرق کولینرژیک‌اند.",
-  "tags": [
-   "خودمختار"
-  ]
- },
- {
-  "id": "G14-C63-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 63,
-  "topic": "گوارش",
-  "difficulty": 1,
-  "question": "شبکه عصبی تنظیم‌کننده اصلی حرکات روده کدام است؟",
-  "options": [
-   "زیرمخاطی",
-   "شبکه بازویی",
-   "شبکه قلبی",
-   "میانتریک"
-  ],
-  "correct_option": 4,
-  "explanation": "شبکه‌ی میانتریک (آئورباخ) بین لایه‌های عضلانی قرار دارد.",
-  "tags": [
-   "گوارش"
-  ]
- },
- {
-  "id": "G14-C66-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 66,
-  "topic": "هضم",
-  "difficulty": 1,
-  "question": "هضم پروتئین‌ها از کدام اندام آغاز می‌شود؟",
-  "options": [
-   "دهان",
-   "معده",
-   "مری",
-   "کولون"
-  ],
-  "correct_option": 2,
-  "explanation": "پپسین در محیط اسیدی معده پروتئین را می‌شکند.",
-  "tags": [
-   "هضم"
-  ]
- },
- {
-  "id": "G14-C68-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 68,
-  "topic": "ATP",
-  "difficulty": 3,
-  "question": "آنزیم سازنده ATP در غشای داخلی میتوکندری چیست؟",
-  "options": [
-   "آدنیلات کیناز",
-   "ATP سنتاز",
-   "هگزوکیناز",
-   "کراتین کیناز"
-  ],
-  "correct_option": 2,
-  "explanation": "شیب پروتون نیروی لازم برای ATP سنتاز را فراهم می‌کند.",
-  "tags": [
-   "ATP"
-  ]
- },
- {
-  "id": "G14-C72-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 72,
-  "topic": "تغذیه",
-  "difficulty": 3,
-  "question": "هورمون مترشحه از چربی که اشتها را کم می‌کند چیست؟",
-  "options": [
-   "گرلین",
-   "اورکسین",
-   "کورتیزول",
-   "لپتین"
-  ],
-  "correct_option": 4,
-  "explanation": "لپتین وضعیت ذخیره‌ی چربی را به هیپوتالاموس گزارش می‌دهد.",
-  "tags": [
-   "تغذیه"
-  ]
- },
- {
-  "id": "G14-C74-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 74,
-  "topic": "تب",
-  "difficulty": 3,
-  "question": "پیروژن‌ها تب را عمدتاً با کدام واسطه ایجاد می‌کنند؟",
-  "options": [
-   "پروستاگلاندین E2",
-   "پروستاسیکلین I2",
-   "ترومبوکسان A2",
-   "لوکوترین B4 خون"
-  ],
-  "correct_option": 1,
-  "explanation": "PGE2 نقطه‌ی تنظیم هیپوتالاموس را بالا می‌برد.",
-  "tags": [
-   "تب"
-  ]
- },
- {
-  "id": "G14-C76-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 76,
-  "topic": "هیپوفیز",
-  "difficulty": 1,
-  "question": "کدام هورمون از هیپوفیز خلفی آزاد می‌شود؟",
-  "options": [
-   "پرولاکتین",
-   "هورمون رشد",
-   "اکسی‌توسین",
-   "کورتیکوتروپین"
-  ],
-  "correct_option": 3,
-  "explanation": "اکسی‌توسین و ADH در هیپوتالاموس ساخته و از هیپوفیز خلفی آزاد می‌شوند.",
-  "tags": [
-   "هیپوفیز"
-  ]
- },
- {
-  "id": "G14-C78-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 78,
-  "topic": "آدرنال",
-  "difficulty": 2,
-  "question": "کورتیزول از کدام ناحیه قشر آدرنال ترشح می‌شود؟",
-  "options": [
-   "ناحیه گلومرولوزا",
-   "مدولای آدرنال",
-   "ناحیه فاسیکولاتا",
-   "کپسول آدرنال"
-  ],
-  "correct_option": 3,
-  "explanation": "گلومرولوزا آلدوسترون و فاسیکولاتا بیشتر کورتیزول می‌سازد.",
-  "tags": [
-   "آدرنال"
-  ]
- },
- {
-  "id": "G14-C79-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 79,
-  "topic": "انسولین",
-  "difficulty": 1,
-  "question": "انسولین از کدام سلول پانکراس ترشح می‌شود؟",
-  "options": [
-   "سلول بتا",
-   "سلول آلفا",
-   "سلول دلتا",
-   "سلول آسینی"
-  ],
-  "correct_option": 1,
-  "explanation": "سلول آلفا گلوکاگون و سلول دلتا سوماتوستاتین ترشح می‌کند.",
-  "tags": [
-   "انسولین"
-  ]
- },
- {
-  "id": "G14-C80-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 80,
-  "topic": "کلسیم",
-  "difficulty": 3,
-  "question": "اثر پاراتورمون بر کلسیم و فسفات خون چیست؟",
-  "options": [
-   "کاهش کلسیم، افزایش فسفات",
-   "افزایش کلسیم، افزایش فسفات",
-   "کاهش کلسیم، کاهش فسفات",
-   "افزایش کلسیم، کاهش فسفات"
-  ],
-  "correct_option": 4,
-  "explanation": "PTH بازجذب کلسیم و دفع فسفات کلیوی را زیاد می‌کند.",
-  "tags": [
-   "کلسیم"
-  ]
- },
- {
-  "id": "G14-C85-101",
-  "subject": "physiology",
-  "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
-  "chapter_no": 85,
-  "topic": "ورزش",
-  "difficulty": 3,
-  "question": "کدام منبع انرژی در ده ثانیه اول دوی سرعت غالب است؟",
-  "options": [
-   "اسیدهای چرب",
-   "فسفوکراتین",
-   "گلیکوژن کبد",
-   "اسیدهای آمینه"
-  ],
-  "correct_option": 2,
-  "explanation": "سیستم فسفاژن (ATP و فسفوکراتین) سریع‌ترین تأمین انرژی برای حدود ۸ تا ۱۰ ثانیه فعالیت بیشینه است.",
-  "tags": [
-   "ورزش"
-  ]
- }
+  {
+    "id": "G14-C05-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 5,
+    "topic": "پتانسیل عمل",
+    "difficulty": 3,
+    "question": "کاهش سدیم خارج‌سلولی به نصف، کدام ویژگی پتانسیل عمل عصب را بیش از همه تغییر می‌دهد؟",
+    "options": [
+      "پتانسیل استراحت بسیار مثبت می‌شود",
+      "آستانه تحریک بسیار منفی‌تر می‌شود",
+      "قله پتانسیل عمل پایین‌تر می‌آید",
+      "مدت تحریک‌ناپذیری بسیار کم می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "قله وابسته به پتانسیل تعادلی سدیم است، ولی استراحت بیشتر تابع پتاسیم است.",
+    "tags": [
+      "پتانسیل عمل"
+    ]
+  },
+  {
+    "id": "G14-C06-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 6,
+    "topic": "انقباض",
+    "difficulty": 3,
+    "question": "جهشی تمایل تروپونین C به کلسیم را کم می‌کند. در یک غلظت معین کلسیم چه رخ می‌دهد؟",
+    "options": [
+      "پل‌های عرضی بیشتر و نیرو بیشتر می‌شود",
+      "انقباض بدون نیاز به ATP ادامه می‌یابد",
+      "پل‌های عرضی کمتر و نیرو کمتر می‌شود",
+      "آزادسازی کلسیم از شبکه متوقف می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "با اتصال کمتر کلسیم، تروپومیوزین جایگاه‌های اکتین را کمتر آشکار می‌کند.",
+    "tags": [
+      "انقباض"
+    ]
+  },
+  {
+    "id": "G14-C07-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 7,
+    "topic": "سیناپس عصب‌عضله",
+    "difficulty": 2,
+    "question": "داروی مهارکننده استیل‌کولین‌استراز در محل اتصال عصب و عضله چه می‌کند؟",
+    "options": [
+      "ساخت کولین درون پایانه عصبی را متوقف می‌کند",
+      "ماندگاری استیل‌کولین در شکاف را زیاد می‌کند",
+      "رهاسازی استیل‌کولین از پایانه را قطع می‌کند",
+      "گیرنده نیکوتینی صفحه انتهایی را می‌بندد"
+    ],
+    "correct_option": 2,
+    "explanation": "با مهار تجزیه، استیل‌کولین مدت بیشتری بر گیرنده اثر می‌کند.",
+    "tags": [
+      "سیناپس عصب‌عضله"
+    ]
+  },
+  {
+    "id": "G14-C08-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 8,
+    "topic": "عضله صاف",
+    "difficulty": 3,
+    "question": "دارویی کالمودولین را مهار می‌کند. کدام مرحله انقباض عضله صاف مستقیماً آسیب می‌بیند؟",
+    "options": [
+      "فعال شدن کیناز زنجیره سبک میوزین",
+      "باز شدن کانال سدیم صفحه انتهایی",
+      "اتصال کلسیم به مولکول تروپونین C",
+      "لغزش کلسیم درون توبول‌های عرضی"
+    ],
+    "correct_option": 1,
+    "explanation": "کمپلکس کلسیم-کالمودولین MLCK را فعال می‌کند.",
+    "tags": [
+      "عضله صاف"
+    ]
+  },
+  {
+    "id": "G14-C09-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 9,
+    "topic": "عضله قلب",
+    "difficulty": 3,
+    "question": "مسدودکننده کانال کلسیم نوع L بر کدام بخش پتانسیل عمل بطن بیشترین اثر را دارد؟",
+    "options": [
+      "فاز ۴ به‌سرعت خودبه‌خود دپلاریزه می‌شود",
+      "فاز صفر به‌طور کامل از میان می‌رود",
+      "فاز ۲ کوتاه‌تر و کم‌ارتفاع‌تر می‌شود",
+      "فاز ۳ و ۴ کاملاً از منحنی حذف می‌شوند"
+    ],
+    "correct_option": 3,
+    "explanation": "کفه حاصل توازن ورود کلسیم و خروج پتاسیم است.",
+    "tags": [
+      "عضله قلب"
+    ]
+  },
+  {
+    "id": "G14-C10-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 10,
+    "topic": "گره SA",
+    "difficulty": 3,
+    "question": "اگر گره سینوسی از کار بیفتد و گره AV سالم باشد، چرا ریتم کندتر می‌شود؟",
+    "options": [
+      "دوره پتانسیل عمل بطن چند برابر می‌شود",
+      "شیب فاز ۴ سلول‌های گره AV بیشتر است",
+      "سلول‌های گره AV خودکاری ذاتی ندارند",
+      "شیب فاز ۴ سلول‌های گره AV کم‌تر است"
+    ],
+    "correct_option": 4,
+    "explanation": "ضربان‌ساز غالب آن است که سریع‌تر به آستانه می‌رسد.",
+    "tags": [
+      "گره SA"
+    ]
+  },
+  {
+    "id": "G14-C11-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 11,
+    "topic": "ECG",
+    "difficulty": 3,
+    "question": "در بلوک کامل دهلیزی‌بطنی، رابطه موج P و QRS چگونه است؟",
+    "options": [
+      "PR کم‌کم بلند و سپس یک کمپلکس QRS حذف می‌شود",
+      "هر موج P با تأخیر ثابتی یک QRS را در پی دارد",
+      "هر دو نامنظم‌اند و موج P کاملاً ناپدید می‌شود",
+      "هر دو منظم‌اند ولی مستقل از هم ثبت می‌شوند"
+    ],
+    "correct_option": 4,
+    "explanation": "دهلیز با گره سینوسی و بطن با کانون فرار مستقل می‌زند.",
+    "tags": [
+      "ECG"
+    ]
+  },
+  {
+    "id": "G14-C12-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 12,
+    "topic": "محور قلب",
+    "difficulty": 3,
+    "question": "QRS در لید I مثبت و در aVF و II منفی است. محور در کدام محدوده قرار دارد؟",
+    "options": [
+      "انحراف شدید شمال‌غرب",
+      "انحراف محور به راست",
+      "انحراف محور به چپ",
+      "محور طبیعی قلب است"
+    ],
+    "correct_option": 3,
+    "explanation": "I مثبت و II منفی نشانه محور منفی‌تر از ۳۰- درجه است.",
+    "tags": [
+      "محور قلب"
+    ]
+  },
+  {
+    "id": "G14-C13-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 13,
+    "topic": "آریتمی",
+    "difficulty": 3,
+    "question": "بیماری فیبریلاسیون دهلیزی دارد. چرا پاسخ بطنی نامنظم است؟",
+    "options": [
+      "شاخه‌های دسته‌ی هیس به‌نوبت کاملاً قطع و وصل می‌شوند",
+      "تکانه‌های آشفته به‌طور متغیر از گره AV می‌گذرند",
+      "کانون بطنی منفردی با دوره‌ای بسیار متغیر شلیک می‌کند",
+      "گره سینوسی با سرعت بسیار متغیر به بطن تکانه می‌دهد"
+    ],
+    "correct_option": 2,
+    "explanation": "دوره تحریک‌ناپذیری گره AV بخشی از تکانه‌ها را نامنظم فیلتر می‌کند.",
+    "tags": [
+      "آریتمی"
+    ]
+  },
+  {
+    "id": "G14-C14-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 14,
+    "topic": "همودینامیک",
+    "difficulty": 3,
+    "question": "در جریان لایه‌ای و فشار ثابت، شعاع رگ ۲۰ درصد زیاد می‌شود. جریان تقریباً چند برابر می‌شود؟",
+    "options": [
+      "حدود ۱٫۲ برابر",
+      "حدود ۱٫۷ برابر",
+      "حدود ۲٫۱ برابر",
+      "حدود ۱٫۴ برابر"
+    ],
+    "correct_option": 3,
+    "explanation": "جریان با توان چهارم شعاع متناسب است: ۱٫۲ به توان ۴ حدود ۲٫۰۷ است.",
+    "tags": [
+      "همودینامیک"
+    ]
+  },
+  {
+    "id": "G14-C15-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 15,
+    "topic": "کمپلیانس",
+    "difficulty": 3,
+    "question": "تحریک سمپاتیک وریدها چگونه برون‌ده قلب را بالا می‌برد؟",
+    "options": [
+      "مقاومت مویرگی زیاد و پیش‌بار بطن کم می‌شود",
+      "حجم کل خون در چند ثانیه چند لیتر زیاد می‌شود",
+      "ظرفیت وریدی زیاد و بازگشت خون کم می‌شود",
+      "ظرفیت وریدی کم و بازگشت خون زیاد می‌شود"
+    ],
+    "correct_option": 4,
+    "explanation": "انقباض وریدها خون ذخیره را به سمت قلب می‌راند.",
+    "tags": [
+      "کمپلیانس"
+    ]
+  },
+  {
+    "id": "G14-C16-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 16,
+    "topic": "تبادل مویرگی",
+    "difficulty": 3,
+    "question": "در سیروز با افت آلبومین، کدام نیرو تغییر می‌کند و نتیجه چیست؟",
+    "options": [
+      "انکوتیک پلاسما کم و خروج مایع زیاد می‌شود",
+      "انکوتیک میان‌بافت صفر و مایع جذب می‌شود",
+      "هیدرواستاتیک مویرگ صفر و مایع جذب می‌شود",
+      "انکوتیک پلاسما زیاد و خروج مایع کم می‌شود"
+    ],
+    "correct_option": 1,
+    "explanation": "آلبومین عامل اصلی فشار انکوتیک پلاسماست.",
+    "tags": [
+      "تبادل مویرگی"
+    ]
+  },
+  {
+    "id": "G14-C17-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 17,
+    "topic": "کنترل موضعی",
+    "difficulty": 3,
+    "question": "با برداشتن اندوتلیوم یک شریان، استیل‌کولین موجب انقباض می‌شود نه گشادی. چرا؟",
+    "options": [
+      "منبع نیتریک اکسید حذف شده و اثر مستقیم می‌ماند",
+      "استیل‌کولین بدون اندوتلیوم هیچ تجزیه نمی‌شود",
+      "گیرنده‌ی عضله‌ی صاف به گیرنده‌ی بتا تبدیل شده است",
+      "نیتریک اکسید اکنون به‌طور مستقیم رگ را تنگ می‌کند"
+    ],
+    "correct_option": 1,
+    "explanation": "گشادی وابسته به NO اندوتلیال است و گیرنده عضله صاف انقباض می‌دهد.",
+    "tags": [
+      "کنترل موضعی"
+    ]
+  },
+  {
+    "id": "G14-C18-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 18,
+    "topic": "بارورسپتور",
+    "difficulty": 3,
+    "question": "فشردن ملایم سینوس کاروتید در فرد سالم چه پاسخی ایجاد می‌کند؟",
+    "options": [
+      "هر دو شاخه خودمختار کاملاً خاموش می‌شوند",
+      "واگ کم‌فعال‌تر و سمپاتیک فعال‌تر می‌شود",
+      "مقاومت محیطی و ضربان هر دو بالا می‌روند",
+      "واگ فعال‌تر و سمپاتیک کم‌فعال‌تر می‌شود"
+    ],
+    "correct_option": 4,
+    "explanation": "کشش دیواره به‌صورت افزایش فشار تعبیر و ضربان و فشار کم می‌شود.",
+    "tags": [
+      "بارورسپتور"
+    ]
+  },
+  {
+    "id": "G14-C19-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 19,
+    "topic": "فشار درازمدت",
+    "difficulty": 3,
+    "question": "مصرف نمک فرد سالم چند برابر می‌شود ولی فشار تغییر کمی دارد. سازوکار اصلی کدام است؟",
+    "options": [
+      "مهار رنین، دفع نمک را آسان‌تر می‌کند",
+      "تنظیم سریع بارورسپتور، نمک را دفع می‌کند",
+      "افزایش آلدوسترون، نمک را بیشتر دفع می‌کند",
+      "تحریک رنین، دفع نمک را آسان‌تر می‌کند"
+    ],
+    "correct_option": 1,
+    "explanation": "سرکوب رنین-آنژیوتانسین منحنی ناتریورز فشاری را پرشیب نگه می‌دارد.",
+    "tags": [
+      "فشار درازمدت"
+    ]
+  },
+  {
+    "id": "G14-C20-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 20,
+    "topic": "برون‌ده",
+    "difficulty": 3,
+    "question": "ضربان فردی از ۷۰ به ۱۸۰ می‌رسد. چرا ممکن است برون‌ده قلب کم شود؟",
+    "options": [
+      "دیاستول کوتاه و پر شدن بطن ناقص می‌شود",
+      "دیاستول طولانی و پر شدن بطن بیش می‌شود",
+      "سیستول حذف و حجم پایان دیاستول زیاد می‌شود",
+      "پس‌بار به صفر می‌رسد و خون برنمی‌گردد"
+    ],
+    "correct_option": 1,
+    "explanation": "در ضربان بسیار بالا افت حجم ضربه‌ای بر افزایش ضربان غلبه می‌کند.",
+    "tags": [
+      "برون‌ده"
+    ]
+  },
+  {
+    "id": "G14-C21-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 21,
+    "topic": "گردش کرونر",
+    "difficulty": 3,
+    "question": "چرا تاکی‌کاردی شدید خون‌رسانی زیراندوکارد بطن چپ را بیش از همه تهدید می‌کند؟",
+    "options": [
+      "زمان سیستول کم و فشردگی آن لایه ناچیز است",
+      "جریان آن لایه فقط در سیستول برقرار است",
+      "نیاز آن لایه به اکسیژن تقریباً صفر می‌شود",
+      "زمان دیاستول کم و فشردگی آن لایه زیاد است"
+    ],
+    "correct_option": 4,
+    "explanation": "رگ‌های زیراندوکارد در سیستول فشرده و وابسته به دیاستول‌اند.",
+    "tags": [
+      "گردش کرونر"
+    ]
+  },
+  {
+    "id": "G14-C22-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 22,
+    "topic": "نارسایی قلب",
+    "difficulty": 2,
+    "question": "در نارسایی خالص بطن چپ، ادم ریه با کدام تغییر آغاز می‌شود؟",
+    "options": [
+      "پایین آمدن حجم خون ریوی بیمار",
+      "بالا رفتن فشار انکوتیک پلاسما",
+      "پایین آمدن فشار دهلیز چپ قلب",
+      "بالا رفتن فشار مویرگ‌های ریوی"
+    ],
+    "correct_option": 4,
+    "explanation": "خون پشت بطن چپ انباشته و فشار مویرگ ریه بالا می‌رود.",
+    "tags": [
+      "نارسایی قلب"
+    ]
+  },
+  {
+    "id": "G14-C23-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 23,
+    "topic": "صداهای قلب",
+    "difficulty": 3,
+    "question": "صدای اول قلب هم‌زمان با کدام رویداد چرخه قلبی است؟",
+    "options": [
+      "آغاز انقباض هم‌حجم بطن",
+      "آغاز پر شدن سریع بطن‌ها",
+      "آغاز شلی هم‌حجم بطن‌ها",
+      "میانه‌ی انقباض دهلیزها"
+    ],
+    "correct_option": 1,
+    "explanation": "بسته شدن دریچه‌های دهلیزی‌بطنی آغاز انقباض هم‌حجم است.",
+    "tags": [
+      "صداهای قلب"
+    ]
+  },
+  {
+    "id": "G14-C24-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 24,
+    "topic": "شوک",
+    "difficulty": 3,
+    "question": "بیماری تب‌دار، کم‌فشار و با دست‌های گرم است. الگوی همودینامیک محتمل کدام است؟",
+    "options": [
+      "فشار دهلیز بالا و برون‌ده بسیار کم",
+      "مقاومت محیطی کم و برون‌ده بالا",
+      "مقاومت محیطی بالا و برون‌ده بالا",
+      "مقاومت محیطی بالا و برون‌ده کم"
+    ],
+    "correct_option": 2,
+    "explanation": "در سپسیس اولیه گشادی فراگیر عروق غالب است.",
+    "tags": [
+      "شوک"
+    ]
+  },
+  {
+    "id": "G14-C25-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 25,
+    "topic": "مایعات",
+    "difficulty": 3,
+    "question": "به فردی ۲ لیتر آب خالص (پس از جذب) می‌رسد. پیش از دفع کلیوی، آب عمدتاً کجا می‌رود؟",
+    "options": [
+      "حدود دو سوم خارج سلول‌ها می‌ماند",
+      "همه آن در فضای میان‌بافتی می‌ماند",
+      "حدود دو سوم وارد سلول‌ها می‌شود",
+      "همه آن درون پلاسمای خون می‌ماند"
+    ],
+    "correct_option": 3,
+    "explanation": "آب آزاد به نسبت حجم بخش‌ها توزیع می‌شود.",
+    "tags": [
+      "مایعات"
+    ]
+  },
+  {
+    "id": "G14-C26-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 26,
+    "topic": "ادرار",
+    "difficulty": 2,
+    "question": "فردی نیمی از نفرون‌های فعال خود را از دست داده است. نفرون‌های باقی‌مانده معمولاً چه می‌کنند؟",
+    "options": [
+      "بازجذب و ترشح را کاملاً متوقف می‌کنند",
+      "هر یک فیلتراسیون بیشتری انجام می‌دهد",
+      "نفرون‌های تازه به‌سرعت جایگزین می‌شوند",
+      "هر یک فیلتراسیون کمتری انجام می‌دهد"
+    ],
+    "correct_option": 2,
+    "explanation": "کلیه نفرون جدید نمی‌سازد و نفرون‌های باقی‌مانده هیپرفیلتراسیون می‌کنند.",
+    "tags": [
+      "ادرار"
+    ]
+  },
+  {
+    "id": "G14-C27-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 27,
+    "topic": "GFR",
+    "difficulty": 3,
+    "question": "انقباض ملایم آرتریول وابران چه اثری بر GFR و جریان خون کلیه دارد؟",
+    "options": [
+      "GFR کم و جریان خون کلیه زیاد می‌شود",
+      "GFR زیاد و جریان خون کلیه کم می‌شود",
+      "GFR و جریان خون کلیه هر دو ثابت می‌مانند",
+      "GFR و جریان خون کلیه هر دو زیاد می‌شوند"
+    ],
+    "correct_option": 2,
+    "explanation": "فشار گلومرول بالا می‌رود ولی مقاومت کل کلیه زیاد می‌شود.",
+    "tags": [
+      "GFR"
+    ]
+  },
+  {
+    "id": "G14-C28-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 28,
+    "topic": "بازجذب",
+    "difficulty": 2,
+    "question": "در کدام ویژگی، بازجذب توبول پروگزیمال را «ایزواسمولار» می‌نامیم؟",
+    "options": [
+      "آب و مواد حل‌شده تقریباً متناسب برمی‌گردند",
+      "آب بسیار کمتر از همه‌ی مواد حل‌شده برمی‌گردد",
+      "فقط آب برمی‌گردد و مواد حل‌شده بر جا می‌مانند",
+      "فقط سدیم برمی‌گردد و آب درون لوله جا می‌ماند"
+    ],
+    "correct_option": 1,
+    "explanation": "نفوذپذیری بالا به آب اسمولاریته مایع را نزدیک پلاسما نگه می‌دارد.",
+    "tags": [
+      "بازجذب"
+    ]
+  },
+  {
+    "id": "G14-C29-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 29,
+    "topic": "ADH",
+    "difficulty": 3,
+    "question": "ADH زیاد است ولی دیورتیک حلقه‌ای انباشت نمک مدولا را کم کرده است. ادرار چگونه می‌شود؟",
+    "options": [
+      "مجرای جمع‌کننده به آب نفوذناپذیر می‌شود",
+      "ادرار همواره غلیظ‌تر از مدولا می‌شود",
+      "توان تغلیظ ادرار آشکارا کم می‌شود",
+      "توان تغلیظ ادرار بسیار زیاد می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "ADH نفوذپذیری می‌دهد، ولی نیروی اسمزی مدولا هم لازم است.",
+    "tags": [
+      "ADH"
+    ]
+  },
+  {
+    "id": "G14-C30-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 30,
+    "topic": "پتاسیم",
+    "difficulty": 3,
+    "question": "آلدوسترون چگونه ترشح پتاسیم را در سلول اصلی آسان می‌کند؟",
+    "options": [
+      "کانال سدیم رأسی و پمپ قاعده‌ای را زیاد می‌کند",
+      "کانال سدیم رأسی و پمپ قاعده‌ای را مهار می‌کند",
+      "پمپ پتاسیم رأسی سلول بینابینی را زیاد می‌کند",
+      "هم‌انتقال Na-K-2Cl قوس هنله را مهار می‌کند"
+    ],
+    "correct_option": 1,
+    "explanation": "ورود سدیم لومن را منفی‌تر و پتاسیم سلول را بیشتر می‌کند.",
+    "tags": [
+      "پتاسیم"
+    ]
+  },
+  {
+    "id": "G14-C31-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 31,
+    "topic": "اسید و باز",
+    "difficulty": 3,
+    "question": "pH برابر ۷٫۲۵، PCO2 برابر ۷۰ و بی‌کربنات ۳۰ است. تفسیر درست کدام است؟",
+    "options": [
+      "آلکالوز تنفسی با جبران کلیوی نسبی",
+      "اسیدوز متابولیک با جبران تنفسی نسبی",
+      "آلکالوز متابولیک با جبران تنفسی نسبی",
+      "اسیدوز تنفسی با جبران کلیوی نسبی"
+    ],
+    "correct_option": 4,
+    "explanation": "PCO2 بالا عامل اسیدمی و بی‌کربنات بالا پاسخ جبرانی است.",
+    "tags": [
+      "اسید و باز"
+    ]
+  },
+  {
+    "id": "G14-C32-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 32,
+    "topic": "دیورتیک",
+    "difficulty": 3,
+    "question": "فوروزماید دفع کلسیم را زیاد می‌کند. دلیل اصلی چیست؟",
+    "options": [
+      "ولتاژ مثبت لومن در شاخه صعودی زیاد می‌شود",
+      "ترشح فعال کلسیم در پروگزیمال آغاز می‌شود",
+      "کانال کلسیم توبول دیستال مستقیم بسته می‌شود",
+      "ولتاژ مثبت لومن در شاخه صعودی کم می‌شود"
+    ],
+    "correct_option": 4,
+    "explanation": "مهار NKCC2 بازگشت پتاسیم و ولتاژ مثبت محرک جذب کلسیم را کم می‌کند.",
+    "tags": [
+      "دیورتیک"
+    ]
+  },
+  {
+    "id": "G14-C33-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 33,
+    "topic": "اریتروپویتین",
+    "difficulty": 3,
+    "question": "فردی با اشباع هموگلوبین طبیعی و PaO2 طبیعی دچار کم‌خونی شدید است. چرا EPO بالا می‌رود؟",
+    "options": [
+      "فشار اکسیژن شریانی بسیار پایین آمده است",
+      "جریان خون کلیه به‌طور کامل قطع شده است",
+      "اشباع هموگلوبین شریانی نزدیک صفر است",
+      "محتوای اکسیژن خون رسیده به کلیه کم است"
+    ],
+    "correct_option": 4,
+    "explanation": "محتوای O2 بیشتر به غلظت هموگلوبین وابسته است.",
+    "tags": [
+      "اریتروپویتین"
+    ]
+  },
+  {
+    "id": "G14-C34-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 34,
+    "topic": "التهاب",
+    "difficulty": 3,
+    "question": "در نقص چسبندگی لکوسیت (فقدان اینتگرین)، کدام یافته مورد انتظار است؟",
+    "options": [
+      "نوتروفیل خون پایین و چرک موضعی اندک",
+      "نوتروفیل خون پایین و چرک موضعی فراوان",
+      "نوتروفیل خون بالا و چرک موضعی اندک",
+      "نوتروفیل خون بالا و چرک موضعی فراوان"
+    ],
+    "correct_option": 3,
+    "explanation": "نوتروفیل‌ها نمی‌توانند محکم به اندوتلیوم بچسبند و خارج شوند.",
+    "tags": [
+      "التهاب"
+    ]
+  },
+  {
+    "id": "G14-C35-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 35,
+    "topic": "ایمنی",
+    "difficulty": 3,
+    "question": "کودکی لنفوسیت T دارد ولی پلاسماسل ندارد. در برابر کدام عامل آسیب‌پذیرتر است؟",
+    "options": [
+      "باکتری‌های کپسول‌دار خارج‌سلولی",
+      "ویروس‌های نهفته درون سلول میزبان",
+      "قارچ‌های درون ماکروفاژ فعال‌شده",
+      "یاخته‌های توموری درون بافت‌ها"
+    ],
+    "correct_option": 1,
+    "explanation": "کپسول‌دارها برای اپسونیزاسیون به آنتی‌بادی نیاز دارند.",
+    "tags": [
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "G14-C36-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 36,
+    "topic": "گروه خونی",
+    "difficulty": 3,
+    "question": "برای فردی با گروه AB منفی در کمبود خون، کدام گلبول فشرده سازگار است؟",
+    "options": [
+      "O مثبت",
+      "O منفی",
+      "AB مثبت",
+      "A مثبت"
+    ],
+    "correct_option": 2,
+    "explanation": "گیرنده Rh منفی بهتر است فقط Rh منفی بگیرد و O آنتی‌ژن A و B ندارد.",
+    "tags": [
+      "گروه خونی"
+    ]
+  },
+  {
+    "id": "G14-C37-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 37,
+    "topic": "هموستاز",
+    "difficulty": 3,
+    "question": "داروی مهارکننده مستقیم ترومبین، علاوه بر تشکیل فیبرین، کدام فرایند را کم می‌کند؟",
+    "options": [
+      "تجزیه لخته توسط آنزیم پلاسمین خون",
+      "ساخت کبدی فاکتورهای وابسته به ویتامین K",
+      "فعال‌شدن پلاکت و فاکتورهای پنج و هشت",
+      "جذب روده‌ای کلسیم لازم برای انعقاد"
+    ],
+    "correct_option": 3,
+    "explanation": "ترومبین بازخورد مثبت انعقاد و فعال‌کننده قوی پلاکت است.",
+    "tags": [
+      "هموستاز"
+    ]
+  },
+  {
+    "id": "G14-C38-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 38,
+    "topic": "حجم ریه",
+    "difficulty": 3,
+    "question": "کدام کمیت را نمی‌توان مستقیماً با اسپیرومتری ساده اندازه گرفت و چرا؟",
+    "options": [
+      "VC؛ چون حجم ذخیره‌ی دمی را در بر دارد",
+      "IC؛ چون حجم جاری را هم در خود دارد",
+      "ERV؛ چون با بازدم عمیق خارج می‌شود",
+      "FRC؛ چون حجم باقی‌مانده را در بر دارد"
+    ],
+    "correct_option": 4,
+    "explanation": "اسپیرومتر حجم هوایی را که هرگز خارج نمی‌شود نمی‌سنجد.",
+    "tags": [
+      "حجم ریه"
+    ]
+  },
+  {
+    "id": "G14-C39-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 39,
+    "topic": "گردش ریوی",
+    "difficulty": 3,
+    "question": "یک لوب ریه مسدود و کم‌اکسیژن شده است. پاسخ عروقی آن و فایده‌اش چیست؟",
+    "options": [
+      "تنگی سراسری و توقف کامل جریان ریه",
+      "تنگی موضعی و هدایت خون به آلوئول بهتر",
+      "گشادی سراسری و افت فشار شریان ریوی",
+      "گشادی موضعی و هدایت خون به آلوئول بدتر"
+    ],
+    "correct_option": 2,
+    "explanation": "برخلاف عروق سیستمیک، عروق ریه در هیپوکسی تنگ می‌شوند.",
+    "tags": [
+      "گردش ریوی"
+    ]
+  },
+  {
+    "id": "G14-C40-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 40,
+    "topic": "انتشار",
+    "difficulty": 3,
+    "question": "در بیماری، ضخامت غشای تنفسی دو برابر و سطح آن نصف می‌شود. ظرفیت انتشار تقریباً چه می‌شود؟",
+    "options": [
+      "به یک‌چهارم مقدار اولیه می‌رسد",
+      "به نصف مقدار اولیه قبلی می‌رسد",
+      "به دو برابر مقدار اولیه می‌رسد",
+      "بدون تغییر محسوسی باقی می‌ماند"
+    ],
+    "correct_option": 1,
+    "explanation": "انتشار با سطح نسبت مستقیم و با ضخامت نسبت وارون دارد: ½×½=¼.",
+    "tags": [
+      "انتشار"
+    ]
+  },
+  {
+    "id": "G14-C41-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 41,
+    "topic": "حمل CO2",
+    "difficulty": 3,
+    "question": "دارویی آنیدراز کربنیک گلبول قرمز را کاملاً مهار می‌کند. کدام تغییر محتمل‌تر است؟",
+    "options": [
+      "ساخت بی‌کربنات در بافت بسیار تندتر می‌شود",
+      "اتصال اکسیژن به آهن هموگلوبین قطع می‌شود",
+      "تبدیل CO2 بافتی به بی‌کربنات کند می‌شود",
+      "انحلال CO2 در پلاسما به‌کلی ناممکن می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "بخش عمده حمل CO2 به واکنش سریع این آنزیم وابسته است.",
+    "tags": [
+      "حمل CO2"
+    ]
+  },
+  {
+    "id": "G14-C42-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 42,
+    "topic": "تنظیم تنفس",
+    "difficulty": 3,
+    "question": "CO2 شریانی بالا می‌رود. کمورسپتور مرکزی چگونه آن را حس می‌کند؟",
+    "options": [
+      "بی‌کربنات خون مستقیماً گیرنده را تحریک می‌کند",
+      "CO2 از سد خونی‌مغزی گذشته و H+ می‌سازد",
+      "کمبود اکسیژن خون گیرنده را تنها فعال می‌کند",
+      "H+ خون از سد خونی‌مغزی آزادانه می‌گذرد"
+    ],
+    "correct_option": 2,
+    "explanation": "سد خونی‌مغزی به CO2 نفوذپذیر است ولی H+ به‌کندی عبور می‌کند.",
+    "tags": [
+      "تنظیم تنفس"
+    ]
+  },
+  {
+    "id": "G14-C43-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 43,
+    "topic": "هیپوکسی",
+    "difficulty": 3,
+    "question": "در مسمومیت با سیانید، اکسیژن خون وریدی مختلط چگونه است و چرا؟",
+    "options": [
+      "بالا، چون ریه چند برابر تهویه را بیشتر می‌کند",
+      "پایین، چون هموگلوبین اکسیژن را نمی‌گیرد",
+      "پایین، چون بافت‌ها اکسیژن را بیشتر می‌مکند",
+      "بالا، چون بافت‌ها اکسیژن را مصرف نمی‌کنند"
+    ],
+    "correct_option": 4,
+    "explanation": "مهار سیتوکروم اکسیداز برداشت اکسیژن را متوقف می‌کند.",
+    "tags": [
+      "هیپوکسی"
+    ]
+  },
+  {
+    "id": "G14-C46-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 46,
+    "topic": "سیناپس",
+    "difficulty": 3,
+    "question": "گیرنده GABA-A فعال می‌شود و پتانسیل تعادلی کلر منفی‌تر از استراحت است. نتیجه چیست؟",
+    "options": [
+      "خروج کلر و نزدیک شدن غشا به آستانه",
+      "خروج کلسیم و آزاد شدن بیشتر میانجی",
+      "ورود سدیم و دپلاریزه شدن سریع غشا",
+      "ورود کلر و دور شدن غشا از آستانه"
+    ],
+    "correct_option": 4,
+    "explanation": "ورود آنیون غشا را هیپرپلاریزه و تحریک‌پذیری را کم می‌کند.",
+    "tags": [
+      "سیناپس"
+    ]
+  },
+  {
+    "id": "G14-C47-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 47,
+    "topic": "گیرنده حسی",
+    "difficulty": 3,
+    "question": "فردی پس از چند دقیقه لباس روی پوست را حس نمی‌کند ولی لرزش را درمی‌یابد. گیرنده اصلی لرزش سریع کدام ویژگی را دارد؟",
+    "options": [
+      "تطابق سریع و پاسخ به تغییر محرک",
+      "بدون تطابق و شلیک یکنواخت دائمی",
+      "تطابق کند و حس درد و دمای بالا",
+      "تطابق کند و پاسخ به محرک ثابت"
+    ],
+    "correct_option": 1,
+    "explanation": "جسمک پاچینی تغییرات سریع را رمز می‌کند.",
+    "tags": [
+      "گیرنده حسی"
+    ]
+  },
+  {
+    "id": "G14-C49-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 49,
+    "topic": "درد",
+    "difficulty": 3,
+    "question": "پس از کوبیدن انگشت، ابتدا دردی تیز و سپس دردی سوزان حس می‌شود. علت تأخیر دومی چیست؟",
+    "options": [
+      "رشته A دلتا بدون میلین و کند است",
+      "رشته C پرمیلین و بسیار تندتر است",
+      "گیرنده دوم فقط در مغز قرار دارد",
+      "رشته C بدون میلین و کندتر است"
+    ],
+    "correct_option": 4,
+    "explanation": "درد کند با رشته‌های C بدون میلین منتقل می‌شود.",
+    "tags": [
+      "درد"
+    ]
+  },
+  {
+    "id": "G14-C50-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 50,
+    "topic": "بینایی",
+    "difficulty": 3,
+    "question": "در فرد نزدیک‌بین، تصویر جسم دور کجا تشکیل می‌شود و اصلاح آن چیست؟",
+    "options": [
+      "پشت شبکیه، با عدسی واگرای مقعر",
+      "جلوی شبکیه، با عدسی واگرای مقعر",
+      "جلوی شبکیه، با عدسی همگرای محدب",
+      "پشت شبکیه، با عدسی همگرای محدب"
+    ],
+    "correct_option": 2,
+    "explanation": "چشم بلند یا قدرت انکسار زیاد تصویر را جلوی شبکیه می‌اندازد.",
+    "tags": [
+      "بینایی"
+    ]
+  },
+  {
+    "id": "G14-C52-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 52,
+    "topic": "مسیر بینایی",
+    "difficulty": 3,
+    "question": "تومور هیپوفیز کیاسمای بینایی را از وسط می‌فشارد. کدام رشته‌ها و کدام میدان‌ها آسیب می‌بینند؟",
+    "options": [
+      "رشته‌های یک چشم و تمام میدان همان چشم",
+      "رشته‌های بینی شبکیه و میدان‌های بینی هر دو",
+      "رشته‌های بینی شبکیه و میدان‌های گیجگاهی",
+      "رشته‌های گیجگاهی شبکیه و میدان‌های بینی"
+    ],
+    "correct_option": 3,
+    "explanation": "رشته‌های بینی تقاطع می‌کنند و میدان گیجگاهی را می‌بینند.",
+    "tags": [
+      "مسیر بینایی"
+    ]
+  },
+  {
+    "id": "G14-C53-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 53,
+    "topic": "شنوایی",
+    "difficulty": 3,
+    "question": "آسیب انتهای رأس حلزون بیشتر کدام توانایی را مختل می‌کند و چرا؟",
+    "options": [
+      "شنیدن زیر؛ غشای پایه آنجا پهن و نرم است",
+      "شنیدن بم؛ غشای پایه آنجا پهن و نرم است",
+      "شنیدن زیر؛ غشای پایه آنجا باریک و سفت است",
+      "شنیدن بم؛ غشای پایه آنجا باریک و سفت است"
+    ],
+    "correct_option": 2,
+    "explanation": "بسامدهای پایین در رأس حلزون بیشینه ارتعاش را دارند.",
+    "tags": [
+      "شنوایی"
+    ]
+  },
+  {
+    "id": "G14-C55-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 55,
+    "topic": "رفلکس",
+    "difficulty": 3,
+    "question": "در رفلکس زانو، کدام زنجیره درست است؟",
+    "options": [
+      "دوک، رشته Ia، نورون حرکتی همان عضله",
+      "گلژی، رشته Ia، نورون حرکتی عضله مقابل",
+      "گلژی، رشته Ib، نورون حرکتی همان عضله",
+      "دوک، رشته C، نورون واسطه و سپس ساقه مغز"
+    ],
+    "correct_option": 1,
+    "explanation": "رفلکس کششی تک‌سیناپسی و از دوک عضلانی است.",
+    "tags": [
+      "رفلکس"
+    ]
+  },
+  {
+    "id": "G14-C56-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 56,
+    "topic": "قشر حرکتی",
+    "difficulty": 3,
+    "question": "سکته‌ای بخش میانی (رو به شکاف طولی) شکنج پیش‌مرکزی راست را درگیر کرده است. ضعف کجا بیشتر است؟",
+    "options": [
+      "صورت و دست سمت چپ بدن",
+      "پا و ساق سمت راست بدن",
+      "پا و ساق سمت چپ بدن",
+      "صورت و دست سمت راست بدن"
+    ],
+    "correct_option": 3,
+    "explanation": "نقشه حرکتی اندام تحتانی در سطح داخلی نیمکره و دگرسو است.",
+    "tags": [
+      "قشر حرکتی"
+    ]
+  },
+  {
+    "id": "G14-C57-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 57,
+    "topic": "مخچه",
+    "difficulty": 3,
+    "question": "بیماری هنگام نزدیک کردن انگشت به بینی لرزش فزاینده دارد و در استراحت نه. محل ضایعه کدام است؟",
+    "options": [
+      "اعصاب حسی محیطی",
+      "قشر پیش‌پیشانی مغز",
+      "مخچه یا مسیرهای آن",
+      "جسم سیاه میان‌مغز"
+    ],
+    "correct_option": 3,
+    "explanation": "لرزش قصدی نشانه اختلال تصحیح حرکت توسط مخچه است.",
+    "tags": [
+      "مخچه"
+    ]
+  },
+  {
+    "id": "G14-C59-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 59,
+    "topic": "هیپوتالاموس",
+    "difficulty": 3,
+    "question": "در آغاز تب، نقطه تنظیم بالا رفته ولی دمای بدن هنوز طبیعی است. چه پاسخی دیده می‌شود؟",
+    "options": [
+      "تعریق و تنگی عروق پوستی",
+      "تعریق و گشادی عروق پوستی",
+      "لرز و تنگی عروق پوستی",
+      "لرز و گشادی عروق پوستی"
+    ],
+    "correct_option": 3,
+    "explanation": "بدن دمای فعلی را سرد می‌بیند و گرما تولید و حفظ می‌کند.",
+    "tags": [
+      "هیپوتالاموس"
+    ]
+  },
+  {
+    "id": "G14-C61-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 61,
+    "topic": "خودمختار",
+    "difficulty": 3,
+    "question": "آتروپین مصرف شده است. چرا تعریق گرمایی کم می‌شود با اینکه غدد عرق عصب سمپاتیک دارند؟",
+    "options": [
+      "غده‌های عرق در اصل عصب پاراسمپاتیک مستقیم و کامل دارند",
+      "پایانه آنجا استیل‌کولین بر گیرنده موسکارینی می‌ریزد",
+      "آتروپین گیرنده نیکوتینی غده‌های عرق را کامل می‌بندد",
+      "پایانه آنجا نوراپی‌نفرین بر گیرنده آلفای پوست می‌ریزد"
+    ],
+    "correct_option": 2,
+    "explanation": "رشته‌های سمپاتیک غدد عرق کولینرژیک‌اند.",
+    "tags": [
+      "خودمختار"
+    ]
+  },
+  {
+    "id": "G14-C63-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 63,
+    "topic": "گوارش",
+    "difficulty": 3,
+    "question": "در قطعه‌ای از روده نورون‌های شبکه میانتریک مادرزادی غایب‌اند. چه رخ می‌دهد؟",
+    "options": [
+      "آن قطعه گشاد می‌ماند و بالادست تنگ می‌شود",
+      "کل روده حرکت دودی تندتر و منظم‌تری پیدا می‌کند",
+      "آن قطعه منقبض می‌ماند و بالادست گشاد می‌شود",
+      "فقط ترشح اسید معده به‌طور کامل قطع می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "در هیرشپرونگ شل شدن قطعه بی‌گانگلیون ناممکن است.",
+    "tags": [
+      "گوارش"
+    ]
+  },
+  {
+    "id": "G14-C66-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 66,
+    "topic": "هضم",
+    "difficulty": 2,
+    "question": "پس از برداشتن کامل معده، هضم پروتئین‌ها اغلب تا حد زیادی حفظ می‌شود. چرا؟",
+    "options": [
+      "آمیلاز بزاق پروتئین‌ها را کامل می‌شکند",
+      "کولون پروتئین سالم را مستقیم جذب می‌کند",
+      "پروتئازهای پانکراس و روده کافی‌اند",
+      "پپسین معده در روده همچنان ساخته می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "آغاز هضم در معده است ولی پانکراس توان اصلی را دارد.",
+    "tags": [
+      "هضم"
+    ]
+  },
+  {
+    "id": "G14-C68-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 68,
+    "topic": "ATP",
+    "difficulty": 3,
+    "question": "دارویی غشای داخلی میتوکندری را به پروتون نفوذپذیر می‌کند. نتیجه چیست؟",
+    "options": [
+      "ساخت ATP کم و مصرف اکسیژن زیاد",
+      "ساخت ATP کم و مصرف اکسیژن صفر",
+      "ساخت ATP زیاد و تولید گرما صفر",
+      "ساخت ATP زیاد و مصرف اکسیژن کم"
+    ],
+    "correct_option": 1,
+    "explanation": "جفت‌شکن شیب پروتون را هدر می‌دهد و زنجیره تندتر کار می‌کند.",
+    "tags": [
+      "ATP"
+    ]
+  },
+  {
+    "id": "G14-C72-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 72,
+    "topic": "تغذیه",
+    "difficulty": 3,
+    "question": "کودکی با جهش گیرنده لپتین چه الگویی نشان می‌دهد؟",
+    "options": [
+      "لپتین خون صفر همراه بی‌اشتهایی شدید",
+      "لپتین خون بالا همراه پرخوری شدید",
+      "لپتین خون بالا همراه بی‌اشتهایی شدید",
+      "لپتین خون پایین همراه لاغری مفرط"
+    ],
+    "correct_option": 2,
+    "explanation": "پیام سیری دریافت نمی‌شود و چربی زیاد لپتین فراوان می‌سازد.",
+    "tags": [
+      "تغذیه"
+    ]
+  },
+  {
+    "id": "G14-C74-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 74,
+    "topic": "تب",
+    "difficulty": 3,
+    "question": "چرا آسپرین تب عفونی را پایین می‌آورد ولی دمای طبیعی را تقریباً تغییر نمی‌دهد؟",
+    "options": [
+      "باکتری مولد پیروژن را مستقیم از میان برمی‌دارد",
+      "تولید گرمای پایه‌ی همه‌ی سلول‌ها را متوقف می‌کند",
+      "گیرنده‌ی دمای پوست را به‌طور کامل بی‌حس می‌کند",
+      "ساخت PGE2 بالابرنده نقطه تنظیم را مهار می‌کند"
+    ],
+    "correct_option": 4,
+    "explanation": "در فرد بی‌تب PGE2 نقش چندانی در نقطه تنظیم ندارد.",
+    "tags": [
+      "تب"
+    ]
+  },
+  {
+    "id": "G14-C76-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 76,
+    "topic": "هیپوفیز",
+    "difficulty": 3,
+    "question": "اکسی‌توسین در کجا ساخته و از کجا آزاد می‌شود؟",
+    "options": [
+      "تخمدان می‌سازد، نوروهیپوفیز فقط آزاد می‌کند",
+      "هیپوتالاموس می‌سازد، نوروهیپوفیز آزاد می‌کند",
+      "آدنوهیپوفیز می‌سازد، هیپوتالاموس آزاد می‌کند",
+      "نوروهیپوفیز می‌سازد، آدنوهیپوفیز آزاد می‌کند"
+    ],
+    "correct_option": 2,
+    "explanation": "هورمون در جسم سلولی هیپوتالاموس ساخته و در پایانه آزاد می‌شود.",
+    "tags": [
+      "هیپوفیز"
+    ]
+  },
+  {
+    "id": "G14-C78-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 78,
+    "topic": "آدرنال",
+    "difficulty": 3,
+    "question": "در نقص ۲۱-هیدروکسیلاز کلاسیک، کدام الگو انتظار می‌رود؟",
+    "options": [
+      "کورتیزول زیاد، ACTH زیاد، آندروژن کم",
+      "کورتیزول زیاد، ACTH کم، آندروژن زیاد",
+      "کورتیزول کم، ACTH زیاد، آندروژن زیاد",
+      "کورتیزول کم، ACTH کم، آندروژن ناچیز"
+    ],
+    "correct_option": 3,
+    "explanation": "نبود بازخورد ACTH را بالا می‌برد و پیش‌سازها به آندروژن می‌روند.",
+    "tags": [
+      "آدرنال"
+    ]
+  },
+  {
+    "id": "G14-C79-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 79,
+    "topic": "انسولین",
+    "difficulty": 3,
+    "question": "تزریق انسولین خارجی را چگونه از تومور ترشح‌کننده انسولین جدا می‌کنیم؟",
+    "options": [
+      "در تزریق، گلوکز خون بالا می‌ماند",
+      "در تزریق، C-پپتید خون پایین است",
+      "در تزریق، C-پپتید خون بالا است",
+      "در تومور، C-پپتید خون صفر است"
+    ],
+    "correct_option": 2,
+    "explanation": "انسولین درون‌زا هم‌مول با C-پپتید ترشح می‌شود.",
+    "tags": [
+      "انسولین"
+    ]
+  },
+  {
+    "id": "G14-C80-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 80,
+    "topic": "کلسیم",
+    "difficulty": 3,
+    "question": "PTH بالا می‌رود. چرا فسفات خون بالا نمی‌رود با اینکه استخوان فسفات آزاد می‌کند؟",
+    "options": [
+      "دفع کلیوی فسفات بیشتر از آزادسازی است",
+      "بازجذب کلیوی فسفات بیشتر از دفع آن است",
+      "استخوان همراه کلسیم فسفاتی آزاد نمی‌کند",
+      "روده فسفات را به‌طور فعال دفع می‌کند"
+    ],
+    "correct_option": 1,
+    "explanation": "PTH بازجذب فسفات در توبول پروگزیمال را مهار می‌کند.",
+    "tags": [
+      "کلسیم"
+    ]
+  },
+  {
+    "id": "G14-C85-101",
+    "subject": "physiology",
+    "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+    "chapter_no": 85,
+    "topic": "ورزش",
+    "difficulty": 3,
+    "question": "دونده‌ای نقص میوفسفوریلاز دارد. کدام فعالیت بیش از همه مشکل‌ساز است؟",
+    "options": [
+      "تنفس عمیق و آهسته در حال نشسته",
+      "پیاده‌روی آرام و بسیار طولانی‌مدت",
+      "استراحت کامل پس از غذای سنگین",
+      "تلاش کوتاه و بسیار شدید بی‌هوازی"
+    ],
+    "correct_option": 4,
+    "explanation": "شکستن گلیکوژن عضله برای ورزش شدید ضروری است.",
+    "tags": [
+      "ورزش"
+    ]
+  }
 ]

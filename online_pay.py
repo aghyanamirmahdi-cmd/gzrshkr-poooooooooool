@@ -105,6 +105,9 @@ def start(chat_id: int, uid: int, u):
     if not bf.sales_enabled():
         bot.send_message(chat_id, "⛔ فعلاً ثبت سفارش ربات غیرفعال است.")
         return
+    if not bf.pay_visible("online"):
+        bot.send_message(chat_id, "⛔ پرداخت آنلاین فعلاً در دسترس نیست.")
+        return
     main_bot = bf._main_bot_username()
     if not main_bot:
         bot.send_message(chat_id, "❌ ارتباط با تلگرام برقرار نشد؛ چند لحظه بعد دوباره بزن.")

@@ -1,0 +1,2302 @@
+[
+ {
+  "old_hash": "46f3de6bd5899472d613b1c19bf26a944e959351",
+  "question": {
+   "id": "GPT-histology-gap103-005",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 11,
+   "topic": "مویرگ",
+   "difficulty": 3,
+   "question": "در بافتی، اندوتلیوم مویرگ بدون منفذ است، تیغه پایه کامل دارد و مواد بیشتر با ترانس‌سیتوز عبور می‌کنند. این مویرگ از کجاست؟",
+   "options": [
+    "پرزهای ایلئوم",
+    "سینوزوئید کبد",
+    "عضله‌ی اسکلتی",
+    "گلومرول کلیه"
+   ],
+   "correct_option": 3,
+   "explanation": "مویرگ پیوسته در عضله و مغز دیده می‌شود و تبادل را محدود و کنترل‌شده می‌کند.",
+   "tags": [
+    "مویرگ"
+   ]
+  }
+ },
+ {
+  "old_hash": "360d3b85161fbda7b092327430f11cde4ac6cf44",
+  "question": {
+   "id": "GPT-histology-gap99-005",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 11,
+   "topic": "دیواره رگ",
+   "difficulty": 3,
+   "question": "در سندرم مارفان، نقص فیبریلین بیش از همه لایه میانی آئورت را سست می‌کند. کدام جزء شاخص این لایه آسیب می‌بیند؟",
+   "options": [
+    "دریچه‌های لانه‌ای",
+    "رشته‌های رتیکولر",
+    "تیغه‌های الاستیک",
+    "دسته‌های کلاژن دو"
+   ],
+   "correct_option": 3,
+   "explanation": "لایه میانی شریان الاستیک تیغه‌های الاستیک متعدد دارد که فیبریلین در سازمان آن‌ها نقش دارد.",
+   "tags": [
+    "دیواره رگ"
+   ]
+  }
+ },
+ {
+  "old_hash": "3ff769ee4a48153352b1f18c23ed41cc2acc673e",
+  "question": {
+   "id": "JUNQ17-C11-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 11,
+   "topic": "عروق",
+   "difficulty": 3,
+   "question": "دارویی تون عضله صاف یک دسته رگ را بالا می‌برد و فشار دیاستولی به‌شدت افزایش می‌یابد. هدف اصلی دارو کدام رگ است؟",
+   "options": [
+    "ونول‌ها",
+    "وریدها",
+    "مویرگ‌ها",
+    "آرتریول"
+   ],
+   "correct_option": 4,
+   "explanation": "آرتریول‌ها بیشترین سهم را در مقاومت محیطی دارند.",
+   "tags": [
+    "عروق"
+   ]
+  }
+ },
+ {
+  "old_hash": "3b55ddc8dd975ac966b3d899593ea1d7e0ae513a",
+  "question": {
+   "id": "JUNQ17-C11-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 11,
+   "topic": "قلب",
+   "difficulty": 3,
+   "question": "در سکته قلبی تمام‌جداری، نکروز همه لایه‌ها را می‌گیرد. بیشترین حجم بافت ازدست‌رفته مربوط به کدام لایه است؟",
+   "options": [
+    "اندوکارد",
+    "اپی‌کارد",
+    "میوکارد",
+    "پریکارد"
+   ],
+   "correct_option": 3,
+   "explanation": "میوکارد ضخیم‌ترین لایه دیواره قلب و از سلول‌های عضلانی قلبی است.",
+   "tags": [
+    "قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "53d2b46c2d83db0142cccc5f9d91edaad719ba7e",
+  "question": {
+   "id": "GPT-histology-gap100-004",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 12,
+   "topic": "بازوفیل",
+   "difficulty": 3,
+   "question": "در واکنش آنافیلاکسی، گلبولی با گرانول‌های درشت بازی‌دوست دگرانوله می‌شود. کدام ماده از این گرانول‌ها آزاد می‌گردد؟",
+   "options": [
+    "اینترفرون",
+    "هیستامین",
+    "لیزوزیم",
+    "ترومبین"
+   ],
+   "correct_option": 2,
+   "explanation": "گرانول بازوفیل هیستامین و هپارین دارد.",
+   "tags": [
+    "بازوفیل"
+   ]
+  }
+ },
+ {
+  "old_hash": "98b074c25b5c23c1d527761f4acc779fcfcc8d76",
+  "question": {
+   "id": "GPT-histology-gap102-006",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 12,
+   "topic": "پلاکت",
+   "difficulty": 3,
+   "question": "بیماری با خونریزی مخاطی، فاقد گرانول آلفا در پلاکت‌ها است. ذخیره کدام ماده در پلاکت او مختل شده است؟",
+   "options": [
+    "فیبرینوژن",
+    "یون کلسیم",
+    "پیروفسفات",
+    "سروتونین"
+   ],
+   "correct_option": 1,
+   "explanation": "گرانول آلفا فیبرینوژن، فاکتور ون‌ویلبراند و PDGF دارد؛ بقیه در گرانول دلتا هستند.",
+   "tags": [
+    "پلاکت"
+   ]
+  }
+ },
+ {
+  "old_hash": "0cd2f87e378fc13915f74168479d80da16331a5c",
+  "question": {
+   "id": "JUNQ17-C12-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 12,
+   "topic": "خون",
+   "difficulty": 3,
+   "question": "در شمارش افتراقی فرد سالم بزرگسال، یک گلبول سفید حدود ۶۰ درصد سلول‌ها را می‌سازد. هسته آن چه ظاهری دارد؟",
+   "options": [
+    "گرد و فشرده با لبه کم",
+    "لوبیایی با کروماتین ریز",
+    "دوقطعه با دانه‌های درشت",
+    "چندقطعه‌ای با رشته نازک"
+   ],
+   "correct_option": 4,
+   "explanation": "نوتروفیل فراوان‌ترین لکوسیت است و هسته ۳ تا ۵ قطعه‌ای دارد.",
+   "tags": [
+    "خون"
+   ]
+  }
+ },
+ {
+  "old_hash": "6cd8f0de335b64c5c9ed7739bd5d07f8060052f5",
+  "question": {
+   "id": "JUNQ17-C12-002",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 12,
+   "topic": "خون",
+   "difficulty": 3,
+   "question": "در عفونت کرمی، سلولی گرانول‌هایی با هسته بلوری روی لارو آزاد می‌کند. جزء اصلی این هسته بلوری چیست؟",
+   "options": [
+    "پروتئین کاتیونی",
+    "پراکسیداز ائوزینی",
+    "پروتئین بازی اصلی",
+    "نوروتوکسین سلولی"
+   ],
+   "correct_option": 3,
+   "explanation": "هسته کریستالی گرانول اختصاصی ائوزینوفیل از پروتئین بازی اصلی است.",
+   "tags": [
+    "خون"
+   ]
+  }
+ },
+ {
+  "old_hash": "e7b1d9c035818c42574e36e0bcbc938528a10444",
+  "question": {
+   "id": "JUNQ17-C12-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 12,
+   "topic": "خون",
+   "difficulty": 3,
+   "question": "سلولی درشت با هسته لوبیایی پس از خروج از خون در بافت به بیگانه‌خوار مقیم تبدیل می‌شود. این سلول کدام است؟",
+   "options": [
+    "لنفوسیت",
+    "مونوسیت",
+    "بازوفیل",
+    "نوتروفیل"
+   ],
+   "correct_option": 2,
+   "explanation": "مونوسیت پس از ورود به بافت به ماکروفاژ تمایز می‌یابد.",
+   "tags": [
+    "خون"
+   ]
+  }
+ },
+ {
+  "old_hash": "5096ebc2c922573ecb715ec26a7382e1422378d1",
+  "question": {
+   "id": "GPT-histology-gap103-006",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 13,
+   "topic": "خون‌سازی",
+   "difficulty": 3,
+   "question": "دارویی فقط سلول‌های در حال تقسیم را می‌کشد. کدام پیش‌ساز، دیرترین مرحله حساس به آن در رده گرانولوسیت است؟",
+   "options": [
+    "باند جوان",
+    "میلوبلاست",
+    "سگمانته",
+    "میلوسیت"
+   ],
+   "correct_option": 4,
+   "explanation": "تقسیم تا مرحله میلوسیت ادامه دارد و از متامیلوسیت متوقف می‌شود.",
+   "tags": [
+    "خون‌سازی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c843f030874d7a567c212677b0fc0e4eb0541dde",
+  "question": {
+   "id": "GPT-histology-gap99-006",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 13,
+   "topic": "خونسازی",
+   "difficulty": 3,
+   "question": "در رنگ‌آمیزی حیاتی خون محیطی، گلبول بی‌هسته‌ای شبکه‌ای از دانه‌های آبی نشان می‌دهد. این شبکه باقی‌مانده چیست؟",
+   "options": [
+    "ریبوزوم‌ها",
+    "هسته قدیمی",
+    "هموسیدرین",
+    "میتوکندری"
+   ],
+   "correct_option": 1,
+   "explanation": "رتیکولوسیت هنوز RNA ریبوزومی دارد که با رنگ حیاتی رسوب می‌کند.",
+   "tags": [
+    "خونسازی"
+   ]
+  }
+ },
+ {
+  "old_hash": "cc4ba98ab10ca470e9f8f7ce76b4e9948fbd1efe",
+  "question": {
+   "id": "JUNQ17-C13-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 13,
+   "topic": "خون‌سازی",
+   "difficulty": 3,
+   "question": "بیماری با جهش گیرنده ترومبوپویتین ترومبوسیتوپنی دارد. تکثیر کدام سلول مغز استخوان او بیشتر کاهش یافته است؟",
+   "options": [
+    "مگاکاریوسیت",
+    "اریتروبلاست",
+    "متامیلوسیت",
+    "رتیکولوسیت"
+   ],
+   "correct_option": 1,
+   "explanation": "پلاکت‌ها از قطعه‌قطعه شدن سیتوپلاسم مگاکاریوسیت ساخته می‌شوند.",
+   "tags": [
+    "خون‌سازی"
+   ]
+  }
+ },
+ {
+  "old_hash": "e4579f12f7f1084f95aeefd3583035eb21b334ec",
+  "question": {
+   "id": "JUNQ17-C13-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 13,
+   "topic": "خون‌سازی",
+   "difficulty": 3,
+   "question": "در رده قرمز، سلولی با سیتوپلاسم تقریباً صورتی و هسته کوچک متراکم دیده می‌شود. اتفاق بعدی برای آن چیست؟",
+   "options": [
+    "بیرون راندن هسته",
+    "پیدایش هسته درشت",
+    "یک تقسیم میتوزی",
+    "آغاز ساخت گلوبین"
+   ],
+   "correct_option": 1,
+   "explanation": "نورموبلاست ارتوکروماتیک هسته را دفع می‌کند و رتیکولوسیت می‌شود.",
+   "tags": [
+    "خون‌سازی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c6d0ea49885c12c59af8f64a7afc6c2d4ad536ce",
+  "question": {
+   "id": "GPT-histology-gap101-006",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 14,
+   "topic": "تیموس",
+   "difficulty": 3,
+   "question": "در مقایسه بافت‌شناسی تیموس و گره لنفی، نبود کدام ساختار در تیموس طبیعی مورد انتظار است؟",
+   "options": [
+    "مویرگ پیوسته",
+    "رگ لنفی وابران",
+    "رگ لنفی آوران",
+    "سلول رتیکولر"
+   ],
+   "correct_option": 3,
+   "explanation": "تیموس لنف را تصفیه نمی‌کند و رگ لنفی آوران ندارد.",
+   "tags": [
+    "تیموس"
+   ]
+  }
+ },
+ {
+  "old_hash": "48a5865c6ee16dae3bb3b80005aabf39c191fa51",
+  "question": {
+   "id": "GPT-histology-gap104-008",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 14,
+   "topic": "ایمنی",
+   "difficulty": 3,
+   "question": "باکتری روده‌ای از سلولی با چین‌های کوتاه به‌جای ریزپرز بلند وارد پلاک پیر می‌شود. کار طبیعی این سلول چیست؟",
+   "options": [
+    "ساخت ضدمیکروب",
+    "انتقال آنتی‌ژن",
+    "ترشح مخاط روده",
+    "ترشح آنتی‌بادی"
+   ],
+   "correct_option": 2,
+   "explanation": "سلول M آنتی‌ژن را از مجرا به سلول‌های ایمنی زیرین منتقل می‌کند.",
+   "tags": [
+    "ایمنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "0cb45d990cc30a3053ae73fc21c3c6569c078d6a",
+  "question": {
+   "id": "GPT-histology-gap99-007",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 14,
+   "topic": "طحال",
+   "difficulty": 3,
+   "question": "در برش طحال، تجمع اطراف یک شریانچه در فردی با فقدان مادرزادی تیموس خالی است. این ناحیه کدام است؟",
+   "options": [
+    "غلاف لنفاوی دور شریان",
+    "طناب سلولی پالپ قرمز",
+    "مرکز زایای پالپ سفید",
+    "ناحیه حاشیه‌ای فولیکول"
+   ],
+   "correct_option": 1,
+   "explanation": "غلاف لنفاوی اطراف شریانی ناحیه وابسته به لنفوسیت T است.",
+   "tags": [
+    "طحال"
+   ]
+  }
+ },
+ {
+  "old_hash": "c307a29ae01cb9c6d48c5ac7b5bfc374d6173aae",
+  "question": {
+   "id": "JUNQ17-C14-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 14,
+   "topic": "ایمنی",
+   "difficulty": 3,
+   "question": "در برش اندامی لنفاوی، اجسام متحدالمرکز از سلول‌های اپیتلیالی شاخی‌شده دیده می‌شود. این اجسام در کجا قرار دارند؟",
+   "options": [
+    "کورتکس تیموس",
+    "مدولای آدرنال",
+    "مدولای تیموس",
+    "مدولای عقده‌ها"
+   ],
+   "correct_option": 3,
+   "explanation": "جسمک‌های هاسال شاخص مدولای تیموس هستند.",
+   "tags": [
+    "ایمنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "dd770d6416e5711f3409ef29c787637ba2800481",
+  "question": {
+   "id": "JUNQ17-C14-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 14,
+   "topic": "لنفاوی",
+   "difficulty": 3,
+   "question": "پس از تزریق واکسن، مراکز زایا در گره لنفی مجاور بزرگ می‌شوند. این تغییر بیشتر در کدام ناحیه رخ می‌دهد؟",
+   "options": [
+    "سینوس قشر",
+    "طناب مدولا",
+    "قشر خارجی",
+    "قشر عمقی"
+   ],
+   "correct_option": 3,
+   "explanation": "فولیکول‌های B و مراکز زایا در قشر خارجی قرار دارند.",
+   "tags": [
+    "لنفاوی"
+   ]
+  }
+ },
+ {
+  "old_hash": "74657f2c62fb028940a4deef724b60953b9d8268",
+  "question": {
+   "id": "GPT-histology-gap100-005",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 15,
+   "topic": "معده",
+   "difficulty": 3,
+   "question": "در گاستریت خودایمنی، بیمار هم‌زمان کم‌اسیدی و کمبود ویتامین B12 دارد. کدام سلول غده معده تخریب شده است؟",
+   "options": [
+    "سلول پپتیک",
+    "سلول جداری",
+    "سلول G معده",
+    "سلول گردنی"
+   ],
+   "correct_option": 2,
+   "explanation": "سلول جداری هم اسید و هم فاکتور داخلی ترشح می‌کند.",
+   "tags": [
+    "معده"
+   ]
+  }
+ },
+ {
+  "old_hash": "79be2274e4bfc3558bc66652a8f3bc26f2484240",
+  "question": {
+   "id": "GPT-histology-gap101-008",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 15,
+   "topic": "غدد زیرمخاطی",
+   "difficulty": 3,
+   "question": "در بیوپسی لوله گوارش، زیر عضله مخاطی غدد موکوسی فراوانی با ترشح قلیایی دیده می‌شود. نمونه از کجاست؟",
+   "options": [
+    "کولون",
+    "دوازدهه",
+    "ته معده",
+    "تهی‌روده"
+   ],
+   "correct_option": 2,
+   "explanation": "غدد برونر در زیرمخاط دوازدهه ترشح قلیایی دارند.",
+   "tags": [
+    "غدد زیرمخاطی"
+   ]
+  }
+ },
+ {
+  "old_hash": "c6e2c60b1a9db92fe2a383a693fae38f3746bef6",
+  "question": {
+   "id": "GPT-histology-gap101-010",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 15,
+   "topic": "سلول M",
+   "difficulty": 3,
+   "question": "ویروسی خوراکی از اپیتلیوم پوشاننده فولیکول‌های لنفی ایلئوم وارد بدن می‌شود. ورود آن بیشتر از کدام سلول است؟",
+   "options": [
+    "سلول D",
+    "سلول L",
+    "سلول S",
+    "سلول M"
+   ],
+   "correct_option": 4,
+   "explanation": "سلول‌های M در اپیتلیوم روی پلاک‌های پیر هستند.",
+   "tags": [
+    "سلول M"
+   ]
+  }
+ },
+ {
+  "old_hash": "6e375d1259f0b711652779d1997278640b03a4eb",
+  "question": {
+   "id": "JUNQ17-C15-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 15,
+   "topic": "گوارش",
+   "difficulty": 3,
+   "question": "در برش روده باریک، سلول‌هایی هرمی با دانه‌های درشت اسیددوست و لیزوزیم دیده می‌شوند. جای معمول آن‌ها کجاست؟",
+   "options": [
+    "کنار پرز",
+    "ته کریپت",
+    "نوک پرزها",
+    "گردن غده"
+   ],
+   "correct_option": 2,
+   "explanation": "سلول‌های پانت در قاعده کریپت‌های لیبرکون قرار دارند.",
+   "tags": [
+    "گوارش"
+   ]
+  }
+ },
+ {
+  "old_hash": "349ffa689d36f3b7d9112d33e5554f2105d367a9",
+  "question": {
+   "id": "JUNQ17-C15-002",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 15,
+   "topic": "گوارش",
+   "difficulty": 3,
+   "question": "سلولی با قاعده باریک و بخش رأسی پر از قطرات کم‌رنگ، در رنگ PAS مثبت است. محصول اصلی آن چیست؟",
+   "options": [
+    "پیش‌آنزیم پپسینوژن",
+    "گلیکوپروتئین موسین",
+    "پپتید ضدمیکروبی قوی",
+    "هورمون محرک گاسترین"
+   ],
+   "correct_option": 2,
+   "explanation": "سلول جامی موسین ترشح می‌کند که PAS مثبت است.",
+   "tags": [
+    "گوارش"
+   ]
+  }
+ },
+ {
+  "old_hash": "0da55ca170dafde575483f2bd66dba1d91c4aee8",
+  "question": {
+   "id": "JUNQ17-C15-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 15,
+   "topic": "گوارش",
+   "difficulty": 3,
+   "question": "زخمی در ابتدای روده باریک غدد برونر را تخریب کرده است. عمق آسیب دست‌کم تا کدام لایه رسیده است؟",
+   "options": [
+    "لایه اپیتلیوم",
+    "لایه آدوانتیس",
+    "لایه زیرمخاط",
+    "لایه عضلانی"
+   ],
+   "correct_option": 3,
+   "explanation": "غدد برونر در زیرمخاط دوازدهه قرار دارند.",
+   "tags": [
+    "گوارش"
+   ]
+  }
+ },
+ {
+  "old_hash": "9bc75fdb0c55fdf4cf4b5a2c851fbf04e9058036",
+  "question": {
+   "id": "GPT-histology-gap100-006",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "صفرا",
+   "difficulty": 3,
+   "question": "داروی سمی از کانالیکول صفراوی نشت می‌کند، زیرا اتصالات محکم آن باز شده است. این اتصالات میان کدام سلول‌هاست؟",
+   "options": [
+    "دو هپاتوسیت مجاور",
+    "دو سلول مجرای صفرا",
+    "هپاتوسیت و کوپفر",
+    "دو سلول سینوزوئید"
+   ],
+   "correct_option": 1,
+   "explanation": "دیواره کانالیکول را غشای دو هپاتوسیت مجاور می‌سازد.",
+   "tags": [
+    "صفرا"
+   ]
+  }
+ },
+ {
+  "old_hash": "2a35a10ab7be9576579ae5771761fa3dc4f96f5f",
+  "question": {
+   "id": "GPT-histology-gap102-007",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "لوبول کبد",
+   "difficulty": 3,
+   "question": "در شوک هیپوولمیک، نکروز کبدی ابتدا در اطراف کدام ساختار دیده می‌شود؟",
+   "options": [
+    "مجرای صفرا",
+    "شریان کبدی",
+    "ورید مرکزی",
+    "ورید پورتال"
+   ],
+   "correct_option": 3,
+   "explanation": "ناحیه سه آسینوس دور ورید مرکزی کمترین اکسیژن را دارد.",
+   "tags": [
+    "لوبول کبد"
+   ]
+  }
+ },
+ {
+  "old_hash": "8d7b3781cd9ce40b8cfe4177a8b5de1f8147fc2d",
+  "question": {
+   "id": "GPT-histology-gap102-008",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "غده بزاقی",
+   "difficulty": 3,
+   "question": "در برش غده بزاقی، تقریباً همه واحدهای ترشحی سروزی‌اند و بافت چربی فراوان است. این غده کدام است؟",
+   "options": [
+    "پاروتید",
+    "زیرزبانی",
+    "زیرفکی",
+    "لبی کوچک"
+   ],
+   "correct_option": 1,
+   "explanation": "پاروتید غده‌ای تقریباً خالصاً سروزی است.",
+   "tags": [
+    "غده بزاقی"
+   ]
+  }
+ },
+ {
+  "old_hash": "1eb59a8c8dcfbc6f438ad5116af89a48be96065d",
+  "question": {
+   "id": "GPT-histology-gap104-010",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "کبد",
+   "difficulty": 3,
+   "question": "در کبد، سلولی در فضای دیسه ویتامین A ذخیره می‌کند و در آسیب مزمن کلاژن می‌سازد. این سلول کدام است؟",
+   "options": [
+    "سلول ستاره‌ای ایتو",
+    "سلول بیضی بنیادی",
+    "سلول کوپفر سینوسی",
+    "سلول منفذدار رگی"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول ایتو محل ذخیره ویتامین A و منشأ فیبروز است.",
+   "tags": [
+    "کبد"
+   ]
+  }
+ },
+ {
+  "old_hash": "bb68ce9968a34bdd91c27e6b6a41460fdae62060",
+  "question": {
+   "id": "JUNQ17-C16-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "کبد",
+   "difficulty": 3,
+   "question": "پس از تزریق ذرات کربن به خون، کدام سلول دیواره سینوزوئید کبد بیشترین ذرات را برمی‌دارد؟",
+   "options": [
+    "سلول ستاره",
+    "سلول کبدی",
+    "سلول پوششی",
+    "سلول کوپفر"
+   ],
+   "correct_option": 4,
+   "explanation": "کوپفر ماکروفاژ مقیم سینوزوئید است.",
+   "tags": [
+    "کبد"
+   ]
+  }
+ },
+ {
+  "old_hash": "33b051120b86b6ea558e5d7403e78378a628f156",
+  "question": {
+   "id": "JUNQ17-C16-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "پانکراس",
+   "difficulty": 3,
+   "question": "توموری از بخش درون‌ریز پانکراس باعث افت مکرر قند خون شده است. منشأ آن کدام ساختار است؟",
+   "options": [
+    "آسینی‌های سروزی",
+    "جزایر لانگرهانس",
+    "سلول مرکزآسینی",
+    "مجاری بین‌لوبولی"
+   ],
+   "correct_option": 2,
+   "explanation": "انسولین را سلول‌های بتای جزایر لانگرهانس می‌سازند.",
+   "tags": [
+    "پانکراس"
+   ]
+  }
+ },
+ {
+  "old_hash": "b03a7784b7cd1dca451ed35f74f658eb77b49bf4",
+  "question": {
+   "id": "JUNQ17-C16-302",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 16,
+   "topic": "کبد",
+   "difficulty": 3,
+   "question": "پروتئین پلاسما از منافذ سینوزوئید گذشته و به ریزپرزهای هپاتوسیت می‌رسد. این تماس در کدام فضا رخ می‌دهد؟",
+   "options": [
+    "فضای باب",
+    "فضای صفرا",
+    "فضای مال",
+    "فضای دیسه"
+   ],
+   "correct_option": 4,
+   "explanation": "فضای دیسه بین هپاتوسیت و اندوتلیوم سینوزوئید است.",
+   "tags": [
+    "کبد"
+   ]
+  }
+ },
+ {
+  "old_hash": "fe6d5c2859fa4ed5fe8581ac74e846f79794b196",
+  "question": {
+   "id": "GPT-histology-gap100-007",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 17,
+   "topic": "برونشیول",
+   "difficulty": 3,
+   "question": "سلول‌هایی گنبدی و بدون مژک که پروتئین‌های محافظ ترشح و اپیتلیوم را ترمیم می‌کنند، بیشتر کجا یافت می‌شوند؟",
+   "options": [
+    "مجرای آلوئول دور",
+    "برونش لوبی اصلی",
+    "بخش فوقانی نای",
+    "برونشیول انتهایی"
+   ],
+   "correct_option": 4,
+   "explanation": "سلول کلاب در برونشیول‌های انتهایی فراوان است.",
+   "tags": [
+    "برونشیول"
+   ]
+  }
+ },
+ {
+  "old_hash": "390331a887e07f067a4d34347e743d91644baa00",
+  "question": {
+   "id": "GPT-histology-gap103-007",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 17,
+   "topic": "دستگاه تنفس",
+   "difficulty": 3,
+   "question": "پس از آسیب سمی، سلول‌های پهن پوشاننده آلوئول از بین رفته‌اند. ترمیم آن‌ها از تکثیر کدام سلول است؟",
+   "options": [
+    "پنوموسیت نوع یک",
+    "اندوتلیوم مویرگ",
+    "پنوموسیت نوع دو",
+    "ماکروفاژ آلوئول"
+   ],
+   "correct_option": 3,
+   "explanation": "پنوموسیت نوع دو تکثیر و به نوع یک تمایز می‌یابد.",
+   "tags": [
+    "دستگاه تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "4d52647d0110bdfaf4b73a45e7093c69242cb1ec",
+  "question": {
+   "id": "JUNQ17-C17-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 17,
+   "topic": "تنفس",
+   "difficulty": 3,
+   "question": "نوزاد نارس دچار روی‌هم‌خوابیدن آلوئول‌ها شده است. کدام اندامک سلول سازنده ماده ناکافی، آن را ذخیره می‌کند؟",
+   "options": [
+    "دانه‌های موکوس",
+    "اجسام متراکم",
+    "وزیکول‌های ریز",
+    "اجسام لایه‌ای"
+   ],
+   "correct_option": 4,
+   "explanation": "سورفاکتانت در اجسام لایه‌ای پنوموسیت نوع دو ذخیره می‌شود.",
+   "tags": [
+    "تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "443d2d993e26b30d91227d1c1205a42f28d71632",
+  "question": {
+   "id": "JUNQ17-C17-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 17,
+   "topic": "تنفس",
+   "difficulty": 3,
+   "question": "در فرد سیگاری، اپیتلیوم طبیعی نای دچار متاپلازی سنگفرشی شده است. اپیتلیوم اولیه از چه نوعی بوده است؟",
+   "options": [
+    "استوانه‌ای ساده بلند",
+    "استوانه‌ای مطبق کاذب",
+    "سنگفرشی مطبق شاخی‌شده",
+    "مکعبی مطبق دولایه‌ای"
+   ],
+   "correct_option": 2,
+   "explanation": "اپیتلیوم تنفسی نای استوانه‌ای مطبق کاذب مژک‌دار است.",
+   "tags": [
+    "تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "24b6e1d75beb44e5b5444b050b3cb9424ce78136",
+  "question": {
+   "id": "GPT-histology-gap103-008",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 18,
+   "topic": "پوست",
+   "difficulty": 3,
+   "question": "در بیوپسی پوستی، میان لایه دانه‌دار و شاخی نوار شفافی دیده می‌شود. محتمل‌ترین محل نمونه کجاست؟",
+   "options": [
+    "ساعد",
+    "گونه",
+    "ساق پا",
+    "کف پا"
+   ],
+   "correct_option": 4,
+   "explanation": "لایه شفاف در پوست ضخیم کف دست و پا دیده می‌شود.",
+   "tags": [
+    "پوست"
+   ]
+  }
+ },
+ {
+  "old_hash": "d2b2d2d49e33d0e15672e6a6c7dd4f04e5526669",
+  "question": {
+   "id": "GPT-histology-gap99-008",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 18,
+   "topic": "لایه‌های اپیدرم",
+   "difficulty": 3,
+   "question": "در سوختگی سطحی، اپیدرم از سلول‌های باقی‌مانده بازسازی می‌شود. منبع اصلی این سلول‌ها کدام لایه است؟",
+   "options": [
+    "لایه خاردار",
+    "لایه قاعده‌ای",
+    "لایه دانه‌دار",
+    "لایه کراتینی"
+   ],
+   "correct_option": 2,
+   "explanation": "سلول‌های بنیادی اپیدرم در لایه قاعده‌ای هستند.",
+   "tags": [
+    "لایه‌های اپیدرم"
+   ]
+  }
+ },
+ {
+  "old_hash": "b0c0a384ef3aa30af0d591ddcd0f602ec757fb14",
+  "question": {
+   "id": "JUNQ17-C18-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 18,
+   "topic": "پوست",
+   "difficulty": 3,
+   "question": "سلولی با منشأ ستیغ عصبی در لایه قاعده‌ای، اندامک‌های رنگی را به سلول‌های مجاور می‌دهد. نام آن چیست؟",
+   "options": [
+    "سلول کراتینوسیت",
+    "سلول مرکل حسی",
+    "سلول لانگرهانس",
+    "سلول ملانوسیت"
+   ],
+   "correct_option": 4,
+   "explanation": "ملانوسیت ملانوزوم را به کراتینوسیت‌ها منتقل می‌کند.",
+   "tags": [
+    "پوست"
+   ]
+  }
+ },
+ {
+  "old_hash": "1a7eb0dee2e60656906e9c8277ca12dc95bc6914",
+  "question": {
+   "id": "JUNQ17-C18-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 18,
+   "topic": "پوست",
+   "difficulty": 3,
+   "question": "در درماتیت تماسی، سلولی اپیدرمی با گرانول راکتی‌شکل به گره لنفی مهاجرت می‌کند. منشأ این سلول کجاست؟",
+   "options": [
+    "ستیغ عصبی تنه",
+    "مغز استخوان",
+    "اکتودرم پوست",
+    "مزودرم پوست"
+   ],
+   "correct_option": 2,
+   "explanation": "سلول لانگرهانس با گرانول بیربک منشأ مغز استخوانی دارد.",
+   "tags": [
+    "پوست"
+   ]
+  }
+ },
+ {
+  "old_hash": "4d7a6a72aa0a0079020c9f048bca875090f5fdbf",
+  "question": {
+   "id": "GPT-histology-gap100-008",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 19,
+   "topic": "مجرای جمع‌کننده",
+   "difficulty": 3,
+   "question": "بیماری با جهش آکواپورین ۲ ادرار رقیق فراوان دارد. کدام سلول کلیه او به وازوپرسین پاسخ مؤثر نمی‌دهد؟",
+   "options": [
+    "سلول رابط",
+    "سلول اصلی",
+    "سلول مزانژ",
+    "سلول پایی"
+   ],
+   "correct_option": 2,
+   "explanation": "آکواپورین ۲ در سلول‌های اصلی مجرای جمع‌کننده قرار می‌گیرد.",
+   "tags": [
+    "مجرای جمع‌کننده"
+   ]
+  }
+ },
+ {
+  "old_hash": "536f508567d30c30e55bc830393858047b17a679",
+  "question": {
+   "id": "GPT-histology-gap101-004",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 19,
+   "topic": "گلومرول",
+   "difficulty": 3,
+   "question": "در میکروسکوپ الکترونی گلومرول، اندوتلیوم منافذ فراوان دارد. ویژگی این منافذ کدام است؟",
+   "options": [
+    "داشتن اتصال سخت",
+    "داشتن دیافراگم",
+    "نبود تیغه پایه",
+    "نداشتن دیافراگم"
+   ],
+   "correct_option": 4,
+   "explanation": "اندوتلیوم گلومرول منفذدار و بدون دیافراگم است.",
+   "tags": [
+    "گلومرول"
+   ]
+  }
+ },
+ {
+  "old_hash": "6dbb7232c8e075677648b85fcafcbe47ab512917",
+  "question": {
+   "id": "GPT-histology-gap102-009",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 19,
+   "topic": "دستگاه جنب گلومرولی",
+   "difficulty": 3,
+   "question": "در تنگی شریان کلیوی، سلول‌هایی پر از دانه در دیواره یک رگ افزایش می‌یابند. این سلول‌ها در کجا قرار دارند؟",
+   "options": [
+    "آرتریول آوران",
+    "آرتریول وابران",
+    "مزانژ گلومرول",
+    "لوله دور کلیوی"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول‌های ژوکستاگلومرولار عضله صاف تغییریافته آرتریول آوران هستند.",
+   "tags": [
+    "دستگاه جنب گلومرولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ee8e0104e6cc459da6dfde4357af62defc500235",
+  "question": {
+   "id": "JUNQ17-C19-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 19,
+   "topic": "کلیه",
+   "difficulty": 3,
+   "question": "در سندرم نفروتیک، زوائد پایی سلول‌های دور مویرگ گلومرول محو شده‌اند. این سلول‌ها متعلق به کدام بخش‌اند؟",
+   "options": [
+    "ماکولای لوله دور",
+    "لایه احشایی بومن",
+    "مزانژیوم عروقی",
+    "لایه جداری بومن"
+   ],
+   "correct_option": 2,
+   "explanation": "پودوسیت‌ها لایه احشایی کپسول بومن را می‌سازند.",
+   "tags": [
+    "کلیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "169bd3389d08f3df2ac3f4c597379fc5f97457df",
+  "question": {
+   "id": "JUNQ17-C19-002",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 19,
+   "topic": "کلیه",
+   "difficulty": 3,
+   "question": "سلول‌هایی متراکم و بلند، غلظت سدیم کلرید مایع لوله را حس می‌کنند. این سلول‌ها جزء دیواره کدام بخش‌اند؟",
+   "options": [
+    "لوله رابط قشری",
+    "لوله پیچیده دور",
+    "مجرای جمع‌کننده",
+    "شاخه بالارو هنله"
+   ],
+   "correct_option": 2,
+   "explanation": "ماکولادنسا بخشی از دیواره لوله دور در قطب عروقی است.",
+   "tags": [
+    "کلیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "c95aa37a1e84223beb9bf97303d1e804bb1ac7a8",
+  "question": {
+   "id": "JUNQ17-C19-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 19,
+   "topic": "کلیه",
+   "difficulty": 3,
+   "question": "در نکروز حاد توبولی، لبه برسی سلول‌ها از بین رفته و بازجذب گلوکز مختل است. کدام بخش آسیب دیده است؟",
+   "options": [
+    "لوله پیچیده دوردست",
+    "مجرای جمع‌کننده‌ها",
+    "لوله پیچیده نزدیک",
+    "شاخه بالارو هنله"
+   ],
+   "correct_option": 3,
+   "explanation": "حاشیه مسواکی و بازجذب گلوکز ویژه لوله پیچیده نزدیک است.",
+   "tags": [
+    "کلیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "87f9df5145f3b543d03828b5973d75fa30e24ca1",
+  "question": {
+   "id": "GPT-histology-gap103-009",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 20,
+   "topic": "غدد درون‌ریز",
+   "difficulty": 3,
+   "question": "پس از برداشتن ناخواسته پاراتیروئیدها، کلسیم خون افت می‌کند. کدام سلول منبع هورمون ازدست‌رفته است؟",
+   "options": [
+    "سلول جانبی",
+    "سلول شفاف",
+    "سلول کلوئید",
+    "سلول اصلی"
+   ],
+   "correct_option": 4,
+   "explanation": "سلول‌های اصلی PTH ترشح می‌کنند.",
+   "tags": [
+    "غدد درون‌ریز"
+   ]
+  }
+ },
+ {
+  "old_hash": "1cad6158e420e3f0f5c0b669182003b0518ac42c",
+  "question": {
+   "id": "GPT-histology-gap99-009",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 20,
+   "topic": "هیپوفیز",
+   "difficulty": 3,
+   "question": "قطع ساقه هیپوفیز موجب پرادراری شده است. هورمون مسئول به‌طور طبیعی در جسم سلولی کجا ساخته می‌شود؟",
+   "options": [
+    "لوب خلفی غده هیپوفیز",
+    "هسته‌های هیپوتالاموس",
+    "غده پینه‌آل درون مغز",
+    "لوب قدامی غده هیپوفیز"
+   ],
+   "correct_option": 2,
+   "explanation": "وازوپرسین در هسته‌های هیپوتالاموس ساخته و در لوب خلفی ذخیره می‌شود.",
+   "tags": [
+    "هیپوفیز"
+   ]
+  }
+ },
+ {
+  "old_hash": "a7c35d9160e95b69d1e0aeb6cb8e510ddedf0437",
+  "question": {
+   "id": "JUNQ17-C20-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 20,
+   "topic": "غدد",
+   "difficulty": 3,
+   "question": "توموری با دانه‌هایی که با نمک کروم قهوه‌ای می‌شوند، حملات فشار خون می‌دهد. منشأ رویانی سلول آن چیست؟",
+   "options": [
+    "ستیغ عصبی",
+    "اندودرم حلق",
+    "مزودرم محور",
+    "لوله عصبی"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول‌های کرومافین مدولای آدرنال از ستیغ عصبی‌اند.",
+   "tags": [
+    "غدد"
+   ]
+  }
+ },
+ {
+  "old_hash": "10616837f4407461cafc2b3c1d10d31529ffb4b2",
+  "question": {
+   "id": "JUNQ17-C20-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 20,
+   "topic": "تیروئید",
+   "difficulty": 3,
+   "question": "کارسینوم مدولاری تیروئید سطح یک هورمون پپتیدی را بالا می‌برد. سلول منشأ تومور کجا قرار دارد؟",
+   "options": [
+    "کنار فولیکول‌ها",
+    "کپسول تیروئید",
+    "قشر غده فوق‌کلیه",
+    "درون کلوئیدها"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول‌های پارافولیکولی کلسی‌تونین می‌سازند و در کنار فولیکول‌ها هستند.",
+   "tags": [
+    "تیروئید"
+   ]
+  }
+ },
+ {
+  "old_hash": "a3f9d27f2e88ae5c08d1e124b9335098ba2ded1d",
+  "question": {
+   "id": "GPT-histology-gap100-009",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 21,
+   "topic": "بیضه",
+   "difficulty": 3,
+   "question": "در لوله منی‌ساز، اتصالات محکم میان دو سلول، سد خونی‌بیضه‌ای را می‌سازد. این سلول‌ها کدام‌اند؟",
+   "options": [
+    "سلول‌های سرتولی",
+    "اسپرماتوگونی‌ها",
+    "سلول‌های میوئید",
+    "سلول‌های لیدیگ"
+   ],
+   "correct_option": 1,
+   "explanation": "سد خونی‌بیضه‌ای از اتصالات محکم سلول‌های سرتولی مجاور ساخته می‌شود.",
+   "tags": [
+    "بیضه"
+   ]
+  }
+ },
+ {
+  "old_hash": "ba4e015171d54526e7b15799aa942cf35672052e",
+  "question": {
+   "id": "GPT-histology-gap101-005",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 21,
+   "topic": "استریوسیلیا",
+   "difficulty": 3,
+   "question": "در اپیدیدیم، زوائد بلند رأسی سلول‌ها در بازجذب مایع نقش دارند. اسکلت درونی این زوائد از چیست؟",
+   "options": [
+    "رشته‌های میوزین",
+    "ریزلوله توبولین",
+    "رشته‌های اکتینی",
+    "رشته‌های کراتین"
+   ],
+   "correct_option": 3,
+   "explanation": "استریوسیلیا ریزپرز بلند با هسته اکتینی است.",
+   "tags": [
+    "استریوسیلیا"
+   ]
+  }
+ },
+ {
+  "old_hash": "6cf4d58b26e3d905ea44d8592933ff4522eff088",
+  "question": {
+   "id": "GPT-histology-gap104-009",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 21,
+   "topic": "بیضه",
+   "difficulty": 3,
+   "question": "سلول‌هایی چندوجهی با کریستال‌های راینکه در بافت بینابینی بیضه دیده می‌شوند. تحریک آن‌ها با کدام است؟",
+   "options": [
+    "هورمون LH",
+    "هورمون TSH",
+    "هورمون hPL",
+    "هورمون GH"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول لیدیگ با LH تحریک و تستوسترون می‌سازد.",
+   "tags": [
+    "بیضه"
+   ]
+  }
+ },
+ {
+  "old_hash": "f5785d91a27d454d8c8ee1febb44ebeba3b66994",
+  "question": {
+   "id": "JUNQ17-C21-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 21,
+   "topic": "بیضه",
+   "difficulty": 3,
+   "question": "در نبود سلول‌های زایا، سطح FSH بالا می‌رود ولی تستوسترون طبیعی است. علت افزایش FSH کاهش کدام است؟",
+   "options": [
+    "آندروژن سرتولی",
+    "استرادیول لیدیگ",
+    "اینهیبین لیدیگ",
+    "اینهیبین سرتولی"
+   ],
+   "correct_option": 4,
+   "explanation": "آسیب اپیتلیوم زایا با کاهش اینهیبین سرتولی، FSH را بالا می‌برد.",
+   "tags": [
+    "بیضه"
+   ]
+  }
+ },
+ {
+  "old_hash": "318dbf1d1583d488384fefc76f465deab38bff5f",
+  "question": {
+   "id": "JUNQ17-C21-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 21,
+   "topic": "اسپرم",
+   "difficulty": 3,
+   "question": "مردی نابارور اسپرم‌هایی با سر گرد و بدون کلاهک آنزیمی دارد. نقص در کدام اندامک اسپرماتید محتمل است؟",
+   "options": [
+    "جفت سانتریول",
+    "میتوکندریون",
+    "پراکسی‌زوم‌ها",
+    "دستگاه گلژی"
+   ],
+   "correct_option": 4,
+   "explanation": "آکروزوم از دستگاه گلژی ساخته می‌شود.",
+   "tags": [
+    "اسپرم"
+   ]
+  }
+ },
+ {
+  "old_hash": "adaf2070a417b186b63c3681f0897862c8c754bc",
+  "question": {
+   "id": "GPT-histology-gap100-010",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 22,
+   "topic": "رحم",
+   "difficulty": 3,
+   "question": "پس از قاعدگی، اپیتلیوم رحم از غدد باقی‌مانده ترمیم می‌شود. این غدد در کدام لایه مانده‌اند؟",
+   "options": [
+    "لایه متراکم",
+    "لایه اسفنجی",
+    "لایه قاعده‌ای",
+    "لایه ماهیچه‌ای"
+   ],
+   "correct_option": 3,
+   "explanation": "لایه قاعده‌ای ریزش نمی‌کند و منشأ بازسازی است.",
+   "tags": [
+    "رحم"
+   ]
+  }
+ },
+ {
+  "old_hash": "003cc1fd298b5eb9c1d713e6c13c7fc5d9c3faa4",
+  "question": {
+   "id": "GPT-histology-gap102-010",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 22,
+   "topic": "فولیکول",
+   "difficulty": 3,
+   "question": "مهار آنزیم آروماتاز تخمدان، پیش‌ساز ساخته‌شده در سلول‌های تکا را انباشته می‌کند. این پیش‌ساز کدام است؟",
+   "options": [
+    "هیدروکورتیزون",
+    "آندروستندیون",
+    "کورتیکوسترون",
+    "استرون سولفات"
+   ],
+   "correct_option": 2,
+   "explanation": "تکای داخلی آندروژن می‌سازد و گرانولوزا آن را به استروژن تبدیل می‌کند.",
+   "tags": [
+    "فولیکول"
+   ]
+  }
+ },
+ {
+  "old_hash": "a64b4adbb345c725495debca719385f1e6c126e9",
+  "question": {
+   "id": "GPT-histology-gap104-007",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 22,
+   "topic": "تخمدان",
+   "difficulty": 3,
+   "question": "در فولیکول در حال رشد، تبدیل آندروژن به استروژن در سلول‌های گرانولوزا بیشتر با تحریک کدام است؟",
+   "options": [
+    "هورمون GH",
+    "هورمون hPL",
+    "هورمون FSH",
+    "هورمون LH"
+   ],
+   "correct_option": 3,
+   "explanation": "FSH آروماتاز گرانولوزا را فعال می‌کند.",
+   "tags": [
+    "تخمدان"
+   ]
+  }
+ },
+ {
+  "old_hash": "29877331be4f0e2415a17dca4677fe37aa27f348",
+  "question": {
+   "id": "JUNQ17-C22-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 22,
+   "topic": "تناسلی",
+   "difficulty": 3,
+   "question": "در اوایل بارداری، برداشتن ساختار زردرنگ تخمدان موجب سقط می‌شود. بقای این ساختار را کدام حفظ می‌کند؟",
+   "options": [
+    "هورمون FSH مادر",
+    "هورمون LH مادر",
+    "هورمون hCG جفت",
+    "پرولاکتین جنین"
+   ],
+   "correct_option": 3,
+   "explanation": "hCG جسم زرد را حفظ می‌کند تا پروژسترون ترشح کند.",
+   "tags": [
+    "تناسلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "38b48473007b3a9aa6639034a4456939dbe68cc4",
+  "question": {
+   "id": "JUNQ17-C22-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 22,
+   "topic": "تخمدان",
+   "difficulty": 3,
+   "question": "جهش ژن‌های ZP لایه‌ای گلیکوپروتئینی را از بین برده است. نخستین پیامد مورد انتظار کدام است؟",
+   "options": [
+    "اتصال نیافتن اسپرم",
+    "توقف رشد لوله رحمی",
+    "آغاز نشدن قاعدگی",
+    "نبود جسم قطبی اول"
+   ],
+   "correct_option": 1,
+   "explanation": "زونا پلوسیدا محل اتصال اختصاصی اسپرم است.",
+   "tags": [
+    "تخمدان"
+   ]
+  }
+ },
+ {
+  "old_hash": "48510b266a84a50bac4be891dfdbd3b92652743a",
+  "question": {
+   "id": "GPT-histology-gap103-010",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 23,
+   "topic": "شبکیه",
+   "difficulty": 3,
+   "question": "بیماری با دژنراسیون ماکولا هنگام خواندن مشکل شدید دارد. گودی مرکزی آسیب‌دیده عمدتاً چه دارد؟",
+   "options": [
+    "رگ‌های خونی فراوان",
+    "آکسون‌های بینایی",
+    "مخروط‌های متراکم",
+    "استوانه‌های متراکم"
+   ],
+   "correct_option": 3,
+   "explanation": "فووآ پر از مخروط و بدون رگ است.",
+   "tags": [
+    "شبکیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "c1d9c994c86c06bac852f9c0b835cbc9d06a8142",
+  "question": {
+   "id": "GPT-histology-gap99-010",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 23,
+   "topic": "شبکیه",
+   "difficulty": 3,
+   "question": "کمبود ویتامین A ابتدا شب‌کوری می‌دهد. رنگدانه کاهش‌یافته در کدام بخش سلول گیرنده قرار دارد؟",
+   "options": [
+    "میتوکندری درونی",
+    "پایانه سیناپسی",
+    "دیسک قطعه خارجی",
+    "هسته سلول گیرنده"
+   ],
+   "correct_option": 3,
+   "explanation": "رودوپسین در دیسک‌های قطعه خارجی سلول استوانه‌ای است.",
+   "tags": [
+    "شبکیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "624572adfcbc930e1413e463e5689cfe9a704af0",
+  "question": {
+   "id": "JUNQ17-C23-001",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 23,
+   "topic": "گوش",
+   "difficulty": 3,
+   "question": "داروی اتوتوکسیک سلول‌های مویی مسئول شنوایی را تخریب کرده است. این سلول‌ها روی کدام ساختار قرار دارند؟",
+   "options": [
+    "غشای اتولیتی",
+    "غشای تکتوریال",
+    "غشای رایسنر",
+    "غشای قاعده‌ای"
+   ],
+   "correct_option": 4,
+   "explanation": "سلول‌های مویی اندام کورتی روی غشای قاعده‌ای‌اند.",
+   "tags": [
+    "گوش"
+   ]
+  }
+ },
+ {
+  "old_hash": "e03647348b240fdb17835dbe18f58caa51039538",
+  "question": {
+   "id": "JUNQ17-C23-301",
+   "subject": "histology",
+   "book": "Junqueira's Basic Histology (17th ed.)",
+   "chapter_no": 23,
+   "topic": "چشم",
+   "difficulty": 3,
+   "question": "در قرنیه، بیشترین ضخامت را لایه‌ای با دسته‌های کلاژن منظم می‌سازد. شفافیت آن به چه وابسته است؟",
+   "options": [
+    "نظم رشته‌ها و کم‌آبی",
+    "رشته‌های الاستیک درشت",
+    "تورم و رگ‌زایی بافت",
+    "رنگدانه سلول‌های سطحی"
+   ],
+   "correct_option": 1,
+   "explanation": "استرومای قرنیه به‌علت آرایش منظم کلاژن و کم‌آبی نسبی شفاف است.",
+   "tags": [
+    "چشم"
+   ]
+  }
+ },
+ {
+  "old_hash": "2f2bb86dc9539b43a5d3b86afa3b612074c9c4c0",
+  "question": {
+   "id": "GPT-embryology-gap103-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 1,
+   "topic": "پیام‌رسانی",
+   "difficulty": 3,
+   "question": "جنینی پیشانی تک‌لوبی و یک دندان پیش میانی دارد. نقص کدام پیام در خط وسط محتمل‌تر است؟",
+   "options": [
+    "لیگاند Notch",
+    "سونیک هج‌هاگ",
+    "پروتئین FGF8",
+    "لیگاند BMP7"
+   ],
+   "correct_option": 2,
+   "explanation": "جهش SHH با هولوپروزنسفالی همراه است.",
+   "tags": [
+    "پیام‌رسانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "9d4be0e4caf5c6e7d97e14988e05ede11fafdc30",
+  "question": {
+   "id": "GPT-embryology-gap99-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 1,
+   "topic": "پیام‌رسانی",
+   "difficulty": 3,
+   "question": "در مسیری رویانی، لیگاند غشایی یک سلول گیرنده سلول همسایه را فعال می‌کند. گام بعدی کدام است؟",
+   "options": [
+    "فسفریله شدن تیروزین گیرنده",
+    "برش گیرنده و ورود آن به هسته",
+    "آزاد شدن کلسیم از انبار سلول",
+    "باز شدن کانال یونی غشای سلول"
+   ],
+   "correct_option": 2,
+   "explanation": "در مسیر Notch دم داخل‌سلولی گیرنده بریده و وارد هسته می‌شود.",
+   "tags": [
+    "پیام‌رسانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "36c255c61556fec9b21b69f04b28ef684520675a",
+  "question": {
+   "id": "LANG15-C01-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 1,
+   "topic": "پیام‌رسانی",
+   "difficulty": 3,
+   "question": "جنین موش با بیان نابجای ژنی، مهره گردنی دارای دنده می‌سازد. این تغییر هویت قطعه‌ای از کدام خانواده است؟",
+   "options": [
+    "ژن‌های HOX",
+    "ژن‌های PAX",
+    "ژن‌های SOX",
+    "ژن‌های TBX"
+   ],
+   "correct_option": 1,
+   "explanation": "ژن‌های HOX هویت قطعه‌ها را در محور قدامی‌خلفی تعیین می‌کنند.",
+   "tags": [
+    "پیام‌رسانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "4f79cf303e238439aa4aca927b453a84cb7c2527",
+  "question": {
+   "id": "LANG15-C01-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 1,
+   "topic": "پیام‌رسانی",
+   "difficulty": 3,
+   "question": "در آزمایشی، پیوند نوتوکورد اضافی کنار لوله عصبی سلول‌های حرکتی تازه می‌سازد. عامل این القا کدام است؟",
+   "options": [
+    "پروتئین FGF",
+    "پروتئین BMP",
+    "پروتئین WNT",
+    "پروتئین SHH"
+   ],
+   "correct_option": 4,
+   "explanation": "SHH مترشحه از نوتوکورد بخش شکمی لوله عصبی را الگو می‌دهد.",
+   "tags": [
+    "پیام‌رسانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "a51ba70baaa904616716b919e666dcd48eefb56f",
+  "question": {
+   "id": "GPT-embryology-gap100-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 2,
+   "topic": "میوز",
+   "difficulty": 3,
+   "question": "در میوز یک، یک جفت همولوگ جدا نمی‌شود و میوز دو طبیعی است. کروموزوم آن جفت در چهار گامت چگونه است؟",
+   "options": [
+    "سه گامت دارای یک و یک گامت فاقد",
+    "یک گامت دارای دو و سه گامت عادی",
+    "دو گامت عادی و دو گامت دارای دو",
+    "دو گامت دارای دو و دو گامت فاقد"
+   ],
+   "correct_option": 4,
+   "explanation": "جدا نشدن در میوز اول همه گامت‌ها را غیرطبیعی می‌کند.",
+   "tags": [
+    "میوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "99801442a203894c8bbf68e780ef7d0407d978e6",
+  "question": {
+   "id": "GPT-embryology-gap102-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 2,
+   "topic": "اسپرم‌زایی",
+   "difficulty": 3,
+   "question": "اسپرماتیدها بدون هیچ تقسیمی سر، تاژک و آکروزوم پیدا می‌کنند. این فرایند چه نام دارد؟",
+   "options": [
+    "اسپرماتوژنز",
+    "اسپرمیوژنز",
+    "ظرفیت‌یابی",
+    "اسپرمیاسیون"
+   ],
+   "correct_option": 2,
+   "explanation": "اسپرمیوژنز تمایز شکلی اسپرماتید به اسپرم است.",
+   "tags": [
+    "اسپرم‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "029039896361e6494726405d959383b23108d92e",
+  "question": {
+   "id": "GPT-embryology-gap104-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 2,
+   "topic": "گامتوژنز",
+   "difficulty": 3,
+   "question": "در تخمدان نوزاد دختر، بیشتر سلول‌های زایا در کدام وضعیت کروموزومی متوقف‌اند؟",
+   "options": [
+    "متافاز اول میوزی",
+    "تلوفاز اووگونیایی",
+    "دیپلوتن پروفاز یک",
+    "متافاز دوم میوزی"
+   ],
+   "correct_option": 3,
+   "explanation": "اووسیت اولیه در مرحله دیپلوتن پروفاز اول متوقف است.",
+   "tags": [
+    "گامتوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "3489108816716e4794c80b5e896696a060272ba7",
+  "question": {
+   "id": "LANG15-C02-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 2,
+   "topic": "گامتوژنز",
+   "difficulty": 3,
+   "question": "اووسیت آزادشده در تخمک‌گذاری لقاح نمی‌یابد. این سلول هنگام تخریب در کدام مرحله است؟",
+   "options": [
+    "متافاز میوز اول",
+    "پروفاز میوز اول",
+    "متافاز میوز دوم",
+    "آنافاز میوز دوم"
+   ],
+   "correct_option": 3,
+   "explanation": "اووسیت ثانویه تا لقاح در متافاز دوم می‌ماند.",
+   "tags": [
+    "گامتوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "6c42ea871bda08919cf555005bd94b37b55432c1",
+  "question": {
+   "id": "LANG15-C02-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 2,
+   "topic": "گامتوژنز",
+   "difficulty": 3,
+   "question": "در بیضه پسر پنج‌ساله، لوله‌ها هنوز مجرا ندارند. کدام سلول زایا در آن‌ها دیده می‌شود؟",
+   "options": [
+    "اسپرماتوگونیوم",
+    "اسپرماتوسیت دو",
+    "اسپرماتید گرد",
+    "اسپرماتوزوئید"
+   ],
+   "correct_option": 1,
+   "explanation": "تا بلوغ فقط سلول‌های زایای اولیه و اسپرماتوگونی در لوله‌ها هستند.",
+   "tags": [
+    "گامتوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "a1f5910a80f37808b99922d1b725aca703c41785",
+  "question": {
+   "id": "LANG15-C02-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 2,
+   "topic": "گامتوژنز",
+   "difficulty": 3,
+   "question": "اگر صد اسپرماتوسیت اولیه و صد اووسیت اولیه میوز کامل کنند، حداکثر چند گامت کارآمد به دست می‌آید؟",
+   "options": [
+    "۲۰۰ اسپرم و ۲۰۰ تخمک",
+    "۴۰۰ اسپرم و ۴۰۰ تخمک",
+    "۲۰۰ اسپرم و ۱۰۰ تخمک",
+    "۴۰۰ اسپرم و ۱۰۰ تخمک"
+   ],
+   "correct_option": 4,
+   "explanation": "هر اسپرماتوسیت چهار اسپرم و هر اووسیت یک تخمک کارآمد می‌دهد.",
+   "tags": [
+    "گامتوژنز"
+   ]
+  }
+ },
+ {
+  "old_hash": "784d0b3ac3bd97ea702339b6216f69a2b015d49b",
+  "question": {
+   "id": "GPT-embryology-gap100-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "لقاح",
+   "difficulty": 3,
+   "question": "تخمکی آزمایشگاهی پس از ورود اسپرم گرانول‌های قشری آزاد نمی‌کند. محتمل‌ترین پیامد کدام است؟",
+   "options": [
+    "توقف میوز دوم",
+    "ماندن در متافاز",
+    "نبود پیش‌هسته نر",
+    "ورود چند اسپرم"
+   ],
+   "correct_option": 4,
+   "explanation": "واکنش قشری مانع پلی‌اسپرمی است.",
+   "tags": [
+    "لقاح"
+   ]
+  }
+ },
+ {
+  "old_hash": "cc5feeddd5ec84b8ad785e8ee0d05bfa4abfb240",
+  "question": {
+   "id": "GPT-embryology-gap101-008",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "میوز تخمک",
+   "difficulty": 3,
+   "question": "در برش لوله رحمی، تخمکی با یک جسم قطبی و بدون اسپرم دیده می‌شود. جسم قطبی دوم کی پدید می‌آید؟",
+   "options": [
+    "پیش از تخمک‌ریزی",
+    "پس از نفوذ اسپرم",
+    "همراه اوج ترشح LH",
+    "هنگام لانه‌گزینی"
+   ],
+   "correct_option": 2,
+   "explanation": "میوز دوم پس از ورود اسپرم کامل می‌شود.",
+   "tags": [
+    "میوز تخمک"
+   ]
+  }
+ },
+ {
+  "old_hash": "4c8da064e3c95e729eb8c7d184533b5833bb4a20",
+  "question": {
+   "id": "GPT-embryology-gap102-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "ظرفیت‌یابی",
+   "difficulty": 3,
+   "question": "در IVF معمولی، اسپرم تازه انزال‌شده باید ابتدا ظرفیت‌یابی شود. تغییر اصلی در این مرحله کدام است؟",
+   "options": [
+    "حذف پوشش سطحی سر اسپرم",
+    "کسب اولیه توان تاژک‌زنی",
+    "کاهش نیمی از کروموزوم‌ها",
+    "آزادسازی آنزیم آکروزوم"
+   ],
+   "correct_option": 1,
+   "explanation": "ظرفیت‌یابی برداشت گلیکوپروتئین‌ها و کلسترول از غشای سر است.",
+   "tags": [
+    "ظرفیت‌یابی"
+   ]
+  }
+ },
+ {
+  "old_hash": "fc778967d4cccf2a7b925907cac421e139565da8",
+  "question": {
+   "id": "GPT-embryology-gap104-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "هفته اول",
+   "difficulty": 3,
+   "question": "رویانی حدود شانزده سلولی و هنوز بدون حفره در حال ورود به رحم است. سن تقریبی آن چند روز است؟",
+   "options": [
+    "۹ تا ۱۰ روز",
+    "۳ تا ۴ روز",
+    "۶ تا ۷ روز",
+    "۱ تا ۲ روز"
+   ],
+   "correct_option": 2,
+   "explanation": "مورولا حدود روز سوم تا چهارم وارد رحم می‌شود.",
+   "tags": [
+    "هفته اول"
+   ]
+  }
+ },
+ {
+  "old_hash": "6eca735a38cf8eff04ae48dbd62ef182038cd929",
+  "question": {
+   "id": "LANG15-C03-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "لقاح",
+   "difficulty": 3,
+   "question": "زنی با چسبندگی آمپول لوله رحم نابارور است. کدام رویداد طبیعی بیش از همه در آن ناحیه مختل می‌شود؟",
+   "options": [
+    "تکمیل میوز اول",
+    "ساخت بلاستوسل",
+    "جایگیری رویان",
+    "ترکیب دو گامت"
+   ],
+   "correct_option": 4,
+   "explanation": "لقاح معمولاً در آمپول لوله رحم رخ می‌دهد.",
+   "tags": [
+    "لقاح"
+   ]
+  }
+ },
+ {
+  "old_hash": "818bc674ce501882ccd44dbcaca681d366d162ea",
+  "question": {
+   "id": "LANG15-C03-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "لانه‌گزینی",
+   "difficulty": 3,
+   "question": "بلاستوسیست پیش از چسبیدن به آندومتر باید یک پوشش را از دست بدهد. زمان آغاز اتصال پس از آن کدام است؟",
+   "options": [
+    "حدود روز نهم",
+    "حدود روز ششم",
+    "حدود روز سوم",
+    "حدود روز دهم"
+   ],
+   "correct_option": 2,
+   "explanation": "پس از خروج از زونا، لانه‌گزینی حدود روز ششم آغاز می‌شود.",
+   "tags": [
+    "لانه‌گزینی"
+   ]
+  }
+ },
+ {
+  "old_hash": "11dd65d265d674eadf14c0f9c05bff3a203ac9e9",
+  "question": {
+   "id": "LANG15-C03-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 3,
+   "topic": "هفته اول",
+   "difficulty": 3,
+   "question": "در تسهیم، بلاستومرها محکم به هم فشرده و توده توپ‌مانندی می‌سازند. پیدایش کدام، مرحله بعد را مشخص می‌کند؟",
+   "options": [
+    "حفره کوریونیک",
+    "حفره آمنیون",
+    "حفره بلاستوسل",
+    "حفره زرده‌ای"
+   ],
+   "correct_option": 3,
+   "explanation": "ورود مایع به مورولا بلاستوسل و بلاستوسیست را می‌سازد.",
+   "tags": [
+    "هفته اول"
+   ]
+  }
+ },
+ {
+  "old_hash": "4701938ee1977e095d6326477c2954830eada2d5",
+  "question": {
+   "id": "GPT-embryology-gap100-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 4,
+   "topic": "لانه‌گزینی",
+   "difficulty": 3,
+   "question": "بخشی از تروفوبلاست بی‌مرز سلولی است و در آندومتر پیش می‌رود. سلول‌های تازه آن از کجا تأمین می‌شوند؟",
+   "options": [
+    "هیپوبلاست رویان",
+    "توده درون‌سلولی",
+    "سیتوتروفوبلاست",
+    "دسیدوای مادری"
+   ],
+   "correct_option": 3,
+   "explanation": "سنسیشیوتروفوبلاست تقسیم نمی‌شود و از سیتوتروفوبلاست تغذیه می‌شود.",
+   "tags": [
+    "لانه‌گزینی"
+   ]
+  }
+ },
+ {
+  "old_hash": "19ca480e0d0a290ba24677a54bdbcdf917ecdf87",
+  "question": {
+   "id": "GPT-embryology-gap103-010",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 4,
+   "topic": "هفته دوم",
+   "difficulty": 3,
+   "question": "در نمونه روز هشتم، فیگور میتوز در یک لایه تروفوبلاست دیده می‌شود و در دیگری نه. لایه متمیتوز کدام است؟",
+   "options": [
+    "سیتوتروفوبلاست",
+    "سنسیشیال خارجی",
+    "اپی‌بلاست رویانی",
+    "هیپوبلاست اولیه"
+   ],
+   "correct_option": 1,
+   "explanation": "میتوز در سیتوتروفوبلاست رخ می‌دهد.",
+   "tags": [
+    "هفته دوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "a5227e1c4d196197918493fe8610d254a6902059",
+  "question": {
+   "id": "LANG15-C04-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 4,
+   "topic": "هفته دوم",
+   "difficulty": 3,
+   "question": "رده سلولی برداشته‌شده از اپی‌بلاست هر سه لایه زایا را می‌سازد. خود اپی‌بلاست از کدام منشأ گرفته است؟",
+   "options": [
+    "توده سلولی داخلی",
+    "مزودرم برون رویان",
+    "لایه تروفوبلاست",
+    "دسیدوای رحم مادر"
+   ],
+   "correct_option": 1,
+   "explanation": "اپی‌بلاست و هیپوبلاست از امبریوبلاست هستند.",
+   "tags": [
+    "هفته دوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "06bacd92042a53940ee0e33e9fea215c37b17b6b",
+  "question": {
+   "id": "LANG15-C04-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 4,
+   "topic": "هفته دوم",
+   "difficulty": 3,
+   "question": "آزمایش ادرار بارداری زیرواحد بتای یک هورمون را می‌سنجد. چرا زیرواحد آلفا انتخاب نمی‌شود؟",
+   "options": [
+    "دفع نشدن از کلیه‌ها",
+    "ساخت دیرهنگام جفتی",
+    "نبود آن در خون مادر",
+    "اشتراک با LH و TSH"
+   ],
+   "correct_option": 4,
+   "explanation": "زیرواحد آلفا میان hCG، LH، FSH و TSH مشترک است.",
+   "tags": [
+    "هفته دوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "433ea8e459b45a7195ca01eb2ed68627a6d275a7",
+  "question": {
+   "id": "LANG15-C04-302",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 4,
+   "topic": "هفته دوم",
+   "difficulty": 3,
+   "question": "در پایان هفته دوم، حفره‌های کوچک به هم می‌پیوندند و سلوم خارج رویانی می‌سازند. ساقه اتصالی در کدام بافت است؟",
+   "options": [
+    "مزودرم خارج رویانی",
+    "اندودرم کیسه زرده",
+    "سنسیشیوتروفوبلاست",
+    "اکتودرم سقف آمنیون"
+   ],
+   "correct_option": 1,
+   "explanation": "حفره کوریونی و ساقه اتصالی در مزودرم خارج رویانی‌اند.",
+   "tags": [
+    "هفته دوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "013feb44fc17af433db46e640707006427fedee8",
+  "question": {
+   "id": "GPT-embryology-gap100-004",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 5,
+   "topic": "خط اولیه",
+   "difficulty": 3,
+   "question": "نوزادی توده‌ای در ناحیه دنبالچه با دندان و مو دارد. بقای کدام ساختار رویانی علت محتمل است؟",
+   "options": [
+    "طناب نوتوکورد",
+    "رگه ابتدایی",
+    "کیسه زرده‌ای",
+    "ستیغ عصبی دم"
+   ],
+   "correct_option": 2,
+   "explanation": "بقایای خط اولیه تراتوم ساکروکوکسیژئال می‌دهد.",
+   "tags": [
+    "خط اولیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "8cef86c9941e6c981ad8b5063f65a98ad5f0bf7c",
+  "question": {
+   "id": "GPT-embryology-gap104-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 5,
+   "topic": "هفته سوم",
+   "difficulty": 3,
+   "question": "تخریب گره ابتدایی در رویان آزمایشی، بیش از همه از پیدایش کدام ساختار جلوگیری می‌کند؟",
+   "options": [
+    "نوتوکورد",
+    "آلانتوئیس",
+    "کوریون‌ها",
+    "کیسه زرده"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول‌های مهاجر از گره ابتدایی نوتوکورد را می‌سازند.",
+   "tags": [
+    "هفته سوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "d423b3127d2fb8966c652498c39b874bab588779",
+  "question": {
+   "id": "LANG15-C05-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 5,
+   "topic": "گاستروله",
+   "difficulty": 3,
+   "question": "در هفته سوم، سلول‌های اپی‌بلاست از شیاری فرو می‌روند. نخستین گروه فرورفته کدام لایه را می‌سازد؟",
+   "options": [
+    "مزودرم صفحه‌ای",
+    "مزودرم محوری",
+    "اکتودرم سطحی",
+    "اندودرم نهایی"
+   ],
+   "correct_option": 4,
+   "explanation": "اولین سلول‌ها هیپوبلاست را جابه‌جا و اندودرم نهایی می‌سازند.",
+   "tags": [
+    "گاستروله"
+   ]
+  }
+ },
+ {
+  "old_hash": "0a014d9c7abbb6aee793be0cc0cfee95231b1d6f",
+  "question": {
+   "id": "LANG15-C05-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 5,
+   "topic": "نوتوکورد",
+   "difficulty": 3,
+   "question": "توموری بدخیم در کلیووس از بقایای ساختار محوری رویان است. همین ساختار در ستون مهره بالغ چه می‌شود؟",
+   "options": [
+    "هسته پالپی دیسک",
+    "رباط زرد مهره‌ها",
+    "تنه استخوان مهره",
+    "حلقه فیبری دیسک"
+   ],
+   "correct_option": 1,
+   "explanation": "کوردوما از بقایای نوتوکورد است که هسته پالپی را می‌سازد.",
+   "tags": [
+    "نوتوکورد"
+   ]
+  }
+ },
+ {
+  "old_hash": "ad69faec99609b42152f478ea08686a245dc479c",
+  "question": {
+   "id": "LANG15-C05-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 5,
+   "topic": "هفته سوم",
+   "difficulty": 3,
+   "question": "اگر پیام‌های نوتوکورد به اکتودرم پشتی حذف شود، این اکتودرم بیشتر به چه تبدیل می‌شود؟",
+   "options": [
+    "ستیغ عصبی سر",
+    "مزودرم محور",
+    "صفحه عصبی سر",
+    "اپیدرم سطحی"
+   ],
+   "correct_option": 4,
+   "explanation": "بدون مهار BMP4، اکتودرم سرنوشت اپیدرمی می‌گیرد.",
+   "tags": [
+    "هفته سوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "e4ad93c7d0f1a448dae5a8743585c33cc5934aa5",
+  "question": {
+   "id": "GPT-embryology-gap99-002",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 6,
+   "topic": "ستیغ عصبی",
+   "difficulty": 3,
+   "question": "نوزادی یبوست و نبود گانگلیون در دیواره کولون دارد. مهاجرت ناقص همین رده، کدام را نیز درگیر می‌کند؟",
+   "options": [
+    "هپاتوسیت‌ها",
+    "انتروسیت‌ها",
+    "پودوسیت‌ها",
+    "ملانوسیت‌ها"
+   ],
+   "correct_option": 4,
+   "explanation": "گانگلیون‌های روده و ملانوسیت‌ها هر دو از ستیغ عصبی‌اند.",
+   "tags": [
+    "ستیغ عصبی"
+   ]
+  }
+ },
+ {
+  "old_hash": "40f837604f889e3f676bc97574b7fb4696075a36",
+  "question": {
+   "id": "LANG15-C06-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 6,
+   "topic": "مشتقات",
+   "difficulty": 3,
+   "question": "ماده‌ای سمی اختصاصاً نورواکتودرم را در هفته سوم از بین می‌برد. ساخت کدام ساختار مختل می‌شود؟",
+   "options": [
+    "شبکیه چشم",
+    "مینای دندان",
+    "مخاط دهان",
+    "عدسی دو چشم"
+   ],
+   "correct_option": 1,
+   "explanation": "شبکیه از دیانسفال و نورواکتودرم است؛ بقیه از اکتودرم سطحی‌اند.",
+   "tags": [
+    "مشتقات"
+   ]
+  }
+ },
+ {
+  "old_hash": "a0617edaf3a0ed759f4c0261091cfa72798d83a1",
+  "question": {
+   "id": "LANG15-C06-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 6,
+   "topic": "مشتقات",
+   "difficulty": 3,
+   "question": "نقص مزودرم بینابینی در رویان، ساخت کدام جفت را بیشتر مختل می‌کند؟",
+   "options": [
+    "قلب و طحال اولیه",
+    "مهره‌ها و درم پشت",
+    "کلیه‌ها و گنادها",
+    "کبد و لوزالمعده"
+   ],
+   "correct_option": 3,
+   "explanation": "دستگاه ادراری‌تناسلی از مزودرم بینابینی است.",
+   "tags": [
+    "مشتقات"
+   ]
+  }
+ },
+ {
+  "old_hash": "05904c3f94211bb3ba2d70281cc69ed64136e1bd",
+  "question": {
+   "id": "GPT-embryology-gap103-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 7,
+   "topic": "دیافراگم",
+   "difficulty": 3,
+   "question": "نوزادی با احشای شکم در قفسه سینه، زجر تنفسی شدید دارد. علت اصلی کوچک ماندن ریه او چیست؟",
+   "options": [
+    "کمبود سورفاکتانت",
+    "فشار فیزیکی احشا",
+    "فشار خون مادری",
+    "انسداد کامل نای"
+   ],
+   "correct_option": 2,
+   "explanation": "احشای فتق‌شده جلوی رشد ریه را می‌گیرند.",
+   "tags": [
+    "دیافراگم"
+   ]
+  }
+ },
+ {
+  "old_hash": "dcdb3e4acc51960905700ed1e63250b1f875d402",
+  "question": {
+   "id": "GPT-embryology-gap99-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 7,
+   "topic": "حفرات بدن",
+   "difficulty": 3,
+   "question": "در هفته چهارم، سلوم داخل رویانی صفحه‌ای مزودرمی را به دو لایه تقسیم می‌کند. لایه چسبیده به اندودرم چه نام دارد؟",
+   "options": [
+    "مزودرم سومیتی",
+    "مزودرم جداری",
+    "مزودرم احشایی",
+    "مزودرم میانی"
+   ],
+   "correct_option": 3,
+   "explanation": "لایه احشایی صفحه جانبی همراه اندودرم است.",
+   "tags": [
+    "حفرات بدن"
+   ]
+  }
+ },
+ {
+  "old_hash": "cbdf390764e644a03adb7947f2ee88550f680d8e",
+  "question": {
+   "id": "LANG15-C07-001",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 7,
+   "topic": "حفرات بدن",
+   "difficulty": 3,
+   "question": "در شایع‌ترین فتق مادرزادی دیافراگم، احشا از خلف و سمت چپ بالا می‌روند. کدام ساختار بسته نشده است؟",
+   "options": [
+    "مدخل مری در دیافراگم",
+    "شکاف استرنوکوستال جلو",
+    "مجرای پلوروپریتونئال",
+    "مجرای پریکاردیوپلورال"
+   ],
+   "correct_option": 3,
+   "explanation": "نقص غشای پلوروپریتونئال مجرای آن را باز می‌گذارد.",
+   "tags": [
+    "حفرات بدن"
+   ]
+  }
+ },
+ {
+  "old_hash": "07cc3e2e3245a1edc913f135ab4fbf93f6cf7cf4",
+  "question": {
+   "id": "LANG15-C07-301",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 7,
+   "topic": "حفرات",
+   "difficulty": 3,
+   "question": "سپتوم عرضی ابتدا در سطح گردنی است و بعد پایین می‌آید. در دیافراگم بالغ چه چیزی از آن باقی می‌ماند؟",
+   "options": [
+    "رباط کمانی‌ها",
+    "ساق‌های خلفی",
+    "تاندون مرکزی",
+    "لبه‌ی عضلانی"
+   ],
+   "correct_option": 3,
+   "explanation": "سپتوم عرضی تاندون مرکزی دیافراگم را می‌سازد.",
+   "tags": [
+    "حفرات"
+   ]
+  }
+ },
+ {
+  "old_hash": "caa5d69bf7fe883c1e617702cd5a328bd43c3318",
+  "question": {
+   "id": "GPT-embryology-gap100-005",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "دوقلویی",
+   "difficulty": 3,
+   "question": "توده سلولی داخلی در روز ششم دو نیم می‌شود. آرایش جفت و پرده‌های دوقلوها چگونه خواهد بود؟",
+   "options": [
+    "یک کوریون و دو آمنیون",
+    "یک کوریون و یک آمنیون",
+    "دو کوریون و یک آمنیون",
+    "دو کوریون و دو آمنیون"
+   ],
+   "correct_option": 1,
+   "explanation": "جدایی در مرحله بلاستوسیست و پیش از آمنیون، مونوکوریون دی‌آمنیون می‌دهد.",
+   "tags": [
+    "دوقلویی"
+   ]
+  }
+ },
+ {
+  "old_hash": "bd414e82a10f0a1ffde9cb754c6c371bd68a98db",
+  "question": {
+   "id": "GPT-embryology-gap102-003",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "جفت",
+   "difficulty": 3,
+   "question": "در ماه پنجم، سد جفتی نازک‌تر می‌شود تا تبادل بیشتر شود. کدام جزء پیوستگی خود را از دست می‌دهد؟",
+   "options": [
+    "اندوتلیوم جنینی",
+    "سیتوتروفوبلاست",
+    "سنسیشیال خارجی",
+    "غشای پایه عروقی"
+   ],
+   "correct_option": 2,
+   "explanation": "سیتوتروفوبلاست از ماه چهارم ناپیوسته می‌شود.",
+   "tags": [
+    "جفت"
+   ]
+  }
+ },
+ {
+  "old_hash": "d0d16b368064041411c499f5ad4f4aabbb0d5dfe",
+  "question": {
+   "id": "GPT-embryology-gap104-004",
+   "subject": "embryology",
+   "book": "Langman's Medical Embryology (15th ed.)",
+   "chapter_no": 8,
+   "topic": "جفت",
+   "difficulty": 3,
+   "question": "مول هیداتیفرم سطح بسیار بالای یک هورمون جفتی می‌دهد. سلول سازنده آن کدام ویژگی را دارد؟",
+   "options": [
+    "یک هسته و مرز سلولی روشن",
+    "دوکی‌شکل و درون استروما",
+    "پهن و پوشاننده رگ جنین",
+    "چند هسته و بی‌مرز سلولی"
+   ],
+   "correct_option": 4,
+   "explanation": "hCG را سنسیشیوتروفوبلاست چندهسته‌ای ترشح می‌کند.",
+   "tags": [
+    "جفت"
+   ]
+  }
+ }
+]

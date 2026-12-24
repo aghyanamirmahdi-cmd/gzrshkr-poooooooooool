@@ -11,6 +11,7 @@ import threading
 import tempfile
 import token_crypto as tc
 import promo
+from redact import redact
 import report_input
 import time as time_module
 from datetime import datetime, date, timedelta
@@ -48,6 +49,9 @@ IS_CHILD_BOT = os.getenv("IS_CHILD_BOT", "") == "1"
 
 import group_guard
 group_guard.install()   # هیچ کیبورد پایین‌صفحه‌ای در گروه فرستاده نمی‌شود
+# مهلتِ «ارسال» فایل را requests از مهلت اتصال می‌گیرد؛ پیش‌فرض ۱۵ ثانیه برای آپلود بک‌آپ کم است
+# (خطای «The write operation timed out»)
+telebot.apihelper.CONNECT_TIMEOUT = 90
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
 app = Flask(__name__)
 
@@ -121,6 +125,7 @@ ADMIN_BUTTONS = {
     "sms_admin": "📱 یادآور پیامکی",
     "sellers": "🛡 فروشنده‌ها",
     "staff": "👮 ادمین‌های ربات",
+    "button_visibility": "👁 نمایش/مخفی دکمه‌ها",
     "back": "↩️ بازگشت",
 }
 
@@ -300,6 +305,8 @@ def init_db():
 
     import sms_reminder
     sms_reminder.init_tables(db_exec)
+    import parent_support
+    parent_support.init_tables(db_exec)
 
     # پروفایل کاربر (پیش‌فرض همه‌ی فیلدها پنهان است؛ public_fields = فیلدهای قابل‌نمایش برای دیگران)
     db_exec("""
@@ -1768,7 +1775,8 @@ def main_menu_kb(user_id: int):
     kb.row(MENU_BUTTONS["settings"], MENU_BUTTONS["help"])
     if is_staff(user_id):
         kb.row(MENU_BUTTONS["admin_panel"])
-    return kb
+    import button_visibility
+    return button_visibility.filter_kb(kb, user_id)
 
 def user_help_text(user_id: int) -> str:
     """راهنمای کاربر؛ متناسب با نقش همین ربات (مادر یا فرزند) و تنظیمات فعلی."""
@@ -1892,7 +1900,8 @@ def report_date_kb(user_id: Optional[int] = None):
             kb.row(*[mk(d) for d in group[i:i + 2]])
     kb.row(MENU_BUTTONS["add_test"])      # رکورد تست یک درس؛ از منوی اصلی به اینجا منتقل شد
     kb.row("↩️ انصراف")
-    return kb
+    import button_visibility
+    return button_visibility.filter_kb(kb, user_id)
 
 def report_date_prompt_text() -> str:
     back, ahead = get_report_window()
@@ -1907,14 +1916,15 @@ def report_date_prompt_text() -> str:
         "📝 اگر فقط می‌خواهی تعداد تست یک درس را جدا ثبت کنی، «ثبت رکورد تست» را بزن."
     )
 
-def settings_kb():
+def settings_kb(user_id: Optional[int] = None):
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
     kb.row(SETTINGS_BUTTONS["set_reminder"], SETTINGS_BUTTONS["toggle_reminder"])
     kb.row(SETTINGS_BUTTONS["set_group"], SETTINGS_BUTTONS["set_goal"])
     kb.row(SETTINGS_BUTTONS["profile"], SETTINGS_BUTTONS["toggle_id"])
     kb.row(SETTINGS_BUTTONS["nickname"], SETTINGS_BUTTONS["homework"])
     kb.row(SETTINGS_BUTTONS["back"])
-    return kb
+    import button_visibility
+    return button_visibility.filter_kb(kb, user_id)
 
 # دستورهایی که در چت خصوصی کار می‌کنند (در منوی ☰ ادمین)
 ADMIN_PRIVATE_COMMANDS = [
@@ -1927,7 +1937,15 @@ ADMIN_PRIVATE_COMMANDS = [
     ("streak", "استریک"), ("reports", "گزارش‌های قبلی"), ("goals", "اهداف"),
     ("start", "منوی اصلی"), ("help", "راهنما"), ("cancel", "لغو عملیات"),
 ]
-MOTHER_ONLY_COMMANDS = [("exam", "مرکز آزمون"), ("wallet", "کیف پول"), ("medals", "مدال‌ها"), ("mybot", "ساخت ربات من")]
+MOTHER_ONLY_COMMANDS = [("exam", "مرکز آزمون"), ("wallet", "کیف پول"), ("medals", "مدال‌ها"), ("mybot", "ساخت ربات من"),
+                        ("coins", "سکه‌ها"), ("verify", "احراز هویت فروشنده")]
+# فقط ربات مادر و تیم مدیریت
+MOTHER_ADMIN_COMMANDS = [
+    ("examadmin", "مدیریت مرکز آزمون"), ("qedit", "ویرایش سؤال‌ها"), ("examsite", "لینک سایت آزمون"),
+    ("sellers", "مدیریت فروشنده‌ها"), ("sitetest", "تست اتصال سایت"),
+    ("examexport", "انتقال بانک سؤال به سایت (مالک)"), ("examhistory", "انتقال سوابق به سایت (مالک)"),
+    ("examlog", "خطاهای انتقال (مالک)"), ("mem", "مصرف حافظه (مالک)"),
+]
 # دستورهایی که باید داخل خود گروه زده شوند
 ADMIN_GROUP_COMMANDS = [
     ("addgroup", "ثبت گروه مطالعاتی"), ("removegroup", "حذف گروه مطالعاتی"),
@@ -1937,7 +1955,8 @@ ADMIN_GROUP_COMMANDS = [
 ]
 
 def admin_private_commands():
-    return ADMIN_PRIVATE_COMMANDS + ([] if IS_CHILD_BOT else MOTHER_ONLY_COMMANDS)
+    mother = [] if IS_CHILD_BOT else MOTHER_ADMIN_COMMANDS + MOTHER_ONLY_COMMANDS
+    return ADMIN_PRIVATE_COMMANDS + [("admins", "ادمین‌های کمکی (مالک)")] + mother
 
 def admin_commands_text() -> str:
     def lines(items):
@@ -1959,9 +1978,13 @@ def menu_commands_for(user_id: int) -> list:
         return [("admin", "🛠 پنل ادمین")] + BASE_COMMANDS
     mother = [] if IS_CHILD_BOT else MOTHER_ONLY_COMMANDS
     if is_allowed(user_id) and not is_banned(user_id):
-        return USER_COMMANDS + mother + BASE_COMMANDS
-    # بدون دسترسی/محروم: فقط چیزهایی که بدون عضویت کار می‌کنند
-    return [c for c in mother if c[0] in ("wallet", "mybot")] + BASE_COMMANDS
+        cmds = USER_COMMANDS + mother + BASE_COMMANDS
+    else:
+        # بدون دسترسی/محروم: فقط چیزهایی که بدون عضویت کار می‌کنند
+        cmds = [c for c in mother if c[0] in ("wallet", "mybot")] + BASE_COMMANDS
+    import button_visibility
+    off = button_visibility.hidden_commands()
+    return [c for c in cmds if c[0] not in off]
 
 _menu_cache: Dict[int, tuple] = {}
 
@@ -2052,7 +2075,7 @@ def admin_settings_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
     kb.row(ADMIN_BUTTONS["set_channel"], ADMIN_BUTTONS["remove_channel"])
     kb.row(ADMIN_BUTTONS["set_report_window"], ADMIN_BUTTONS["set_backup_interval"])
-    kb.row(ADMIN_BUTTONS["sms_admin"])
+    kb.row(ADMIN_BUTTONS["sms_admin"], ADMIN_BUTTONS["button_visibility"])
     kb.row(ADMIN_BUTTONS["home"])
     return _only_permitted(kb)
 
@@ -3170,7 +3193,8 @@ def reset_bot():
         "allowed_users", "memberships", "settings", "audit_log", "managed_groups",
         "quizzes", "quiz_admins", "quiz_sessions", "quiz_session_users",
         "quiz_round_assignments", "user_quiz_history", "subjects",
-        "study_groups", "study_group_members", "group_members", "user_profiles"
+        "study_groups", "study_group_members", "group_members", "user_profiles",
+        "supporters", "supporter_invites"
     ]
     for tbl in tables:
         db_exec(f"DELETE FROM {tbl}")
@@ -3276,6 +3300,9 @@ def reset_selective(sel: set, chat_ids: Optional[list]) -> Dict[str, int]:
             if "access" in sel and "users" not in sel:
                 run(cur, "allowed_users", "DELETE FROM allowed_users")
                 run(cur, "memberships", "DELETE FROM memberships")
+            if "users" in sel:
+                run(cur, "supporters", "DELETE FROM supporters")
+                run(cur, "supporter_invites", "DELETE FROM supporter_invites")
             if "audit" in sel:
                 run(cur, "audit_log", "DELETE FROM audit_log")
             if "quiz_bank" in sel:
@@ -3594,7 +3621,7 @@ def toggle_id_in_ranking(message):
         txt = "✅ از این به بعد @یوزرنیمت کنار اسمت در رتبه‌بندی‌ها نمایش داده می‌شود."
     else:
         txt = "🙈 آیدی‌ات در رتبه‌بندی‌ها پنهان شد؛ فقط اسمت نمایش داده می‌شود."
-    bot.send_message(message.chat.id, txt, reply_markup=settings_kb())
+    bot.send_message(message.chat.id, txt, reply_markup=settings_kb(message.from_user.id))
 
 def show_users_list(message):
     rows = db_exec(
@@ -4099,6 +4126,8 @@ def profile_kb(uid: int):
         kb.row(types.InlineKeyboardButton("👥 انتخاب گروه اصلی", callback_data="mg:menu"))
     if not IS_CHILD_BOT:
         kb.row(types.InlineKeyboardButton("🏅 مدال‌های من", callback_data="md:home"))
+    import parent_support
+    kb.row(types.InlineKeyboardButton(parent_support.BTN_PROFILE, callback_data="sp:menu"))
     import sms_reminder
     if sms_reminder.sms_enabled() or sms_reminder.get_phone(uid):
         kb.row(types.InlineKeyboardButton("📱 شماره برای یادآور پیامکی", callback_data="sms:menu"))
@@ -4257,7 +4286,8 @@ def export_excel_bytes() -> bytes:
     if Workbook is None:
         raise RuntimeError("openpyxl نصب نیست")
     fd_, fname = tempfile.mkstemp(prefix="study_bot_export_", suffix=".xlsx"); os.close(fd_)   # نام یکتا؛ رباتای ساخته‌شده یک /tmp مشترک دارند
-    wb = Workbook()
+    import excel_safety
+    wb = excel_safety.guard(Workbook())
     ws = wb.active
     ws.title = "users"
     user_headers = [
@@ -4299,6 +4329,11 @@ def export_excel_bytes() -> bytes:
         sms_reminder.add_sheets(wb)
     except Exception as e:
         print(f"⚠️ ثبت یادآور پیامکی در بک‌آپ ناموفق: {type(e).__name__}")
+    try:
+        import parent_support
+        parent_support.add_sheets(wb)
+    except Exception as e:
+        print(f"⚠️ ثبت حامی‌های مطالعاتی در بک‌آپ ناموفق: {type(e).__name__}")
     if not IS_CHILD_BOT:
         try:   # اطلاعات مشتری‌ها و ربات‌های ساخته‌شده (با گروه بک‌آپ هرکدام) هم در بک‌آپ ربات اصلی ذخیره شود
             import bot_factory
@@ -4617,6 +4652,11 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
         sms_reminder.restore_sheets(wb, merge)
     except Exception as e:
         print(f"⚠️ بازیابی یادآور پیامکی ناموفق: {type(e).__name__}")
+    try:
+        import parent_support
+        parent_support.restore_sheets(wb, merge)
+    except Exception as e:
+        print(f"⚠️ بازیابی حامی‌های مطالعاتی ناموفق: {type(e).__name__}")
     print(f"✅ بازیابی {'ادغامی' if merge else 'کامل'} انجام شد.")
 
 def start_restore_flow(message, merge: bool = False):
@@ -4749,14 +4789,41 @@ def _sub_caption() -> str:
         return ""
     return (f"\n📅 اشتراک تا {to_jalali(d[1].date())} — باقی‌مانده: {sub_remaining_text(d[1])}").translate(_SUB_FA)
 
+BACKUP_UPLOAD_TIMEOUT = 180        # پیش‌فرض کتابخانه ۳۰ ثانیه است و برای آپلود فایل کم می‌آید
+BACKUP_SEND_TRIES = 3
+_backup_lock = threading.Lock()
+_backup_again = threading.Event()
+
+def _upload_backup(chat_id: int, data: bytes, fname: str, caption: str, **kwargs):
+    """آپلود با تلاش دوباره؛ محدودیت تعداد پیام (429) و تبدیل گروه به سوپرگروه را هم رسیدگی می‌کند.
+    خروجی: (پیام، آیدی چتی که واقعاً فایل را گرفت)."""
+    for attempt in range(BACKUP_SEND_TRIES):
+        try:
+            return bot.send_document(chat_id, (fname, data), caption=caption,
+                                     timeout=BACKUP_UPLOAD_TIMEOUT, **kwargs), chat_id
+        except Exception as e:
+            info = (getattr(e, "result_json", None) or {}).get("parameters") or {}
+            code = getattr(e, "error_code", None)
+            if info.get("migrate_to_chat_id"):           # آیدی گروه عوض شده
+                chat_id = int(info["migrate_to_chat_id"])
+                set_setting("backup_chat_id", str(chat_id))
+                set_setting("backup_pin_msg_id", "")
+                _notify_admins("ℹ️ گروه بک‌آپ به سوپرگروه تبدیل شده و آیدی‌اش عوض شده:\n"
+                               f"<code>{chat_id}</code>\nاگر BACKUP_CHAT_ID تنظیم است، این مقدار را آنجا بگذار.")
+            elif code and 400 <= code < 500 and code != 429:
+                raise                                    # تکرار فایده ندارد (دسترسی، آیدی اشتباه، …)
+            if attempt == BACKUP_SEND_TRIES - 1:
+                raise
+            time_module.sleep(min(int(info.get("retry_after") or 5 * (attempt + 1)), 60))
+
 def _send_backup_to_group(chat_id: int, data: bytes, fname: str) -> bool:
     caption = f"🔄 بکآپ خودکار — {jalali_datetime_str(dt_str())}" + _sub_caption()
-    msg = bot.send_document(chat_id, (fname, data), caption=caption, disable_notification=True)
+    msg, chat_id = _upload_backup(chat_id, data, fname, caption, disable_notification=True)
     old_id = get_setting("backup_pin_msg_id", "")
     try:
         bot.pin_chat_message(chat_id, msg.message_id, disable_notification=True)
     except Exception as e:
-        _notify_admins(f"⚠️ بک‌آپ در گروه ارسال شد ولی پین نشد.\nربات باید ادمین گروه باشد و دسترسی «Pin messages» داشته باشد.\n{html.escape(str(e))}")
+        _notify_admins(f"⚠️ بک‌آپ در گروه ارسال شد ولی پین نشد.\nربات باید ادمین گروه باشد و دسترسی «Pin messages» داشته باشد.\n{html.escape(redact(e))}")
         return True
     set_setting("backup_pin_msg_id", str(msg.message_id))
     if old_id.isdigit() and int(old_id) != msg.message_id:
@@ -4766,30 +4833,56 @@ def _send_backup_to_group(chat_id: int, data: bytes, fname: str) -> bool:
             pass
     return True
 
+def _run_backup():
+    try:
+        data = export_excel_bytes()
+        fname = f"backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+        sent_to_group, why = False, ""
+        chat_id = get_backup_chat_id()
+        if chat_id and _startup_restore_status == "failed":
+            why = ("\n\n⚠️ به گروه فرستاده نشد: موقع روشن شدن ربات، خواندن بک‌آپ پین‌شده ناموفق بود. "
+                   "ربات را ری‌استارت کن. اگر داده‌های فعلی کامل است، در گروه /setbackup بزن.")
+        elif chat_id:
+            try:
+                sent_to_group = _send_backup_to_group(chat_id, data, fname)
+            except Exception as e:
+                _notify_admins(f"⚠️ ارسال بک‌آپ به گروه <code>{chat_id}</code> ناموفق بود:\n{html.escape(redact(e))}\nبک‌آپ به پیوی ادمین‌ها ارسال می‌شود.")
+        if len(data) > MAX_RESTORE_FILE_BYTES:
+            _notify_admins(f"⚠️ حجم بک‌آپ {len(data) // (1024 * 1024)} مگابایت است و از سقف بازیابی خودکار بیشتر شده.")
+        delivered = sent_to_group
+        if not sent_to_group:
+            caption = f"🔄 بکآپ خودکار — {jalali_datetime_str(dt_str())}" + _sub_caption() + why
+            for admin_id in ADMIN_IDS:
+                try:
+                    _upload_backup(admin_id, data, fname, caption)
+                    delivered = True
+                except Exception as e:
+                    print(f"backup to admin error: {redact(e)}")
+        if delivered:
+            set_setting("last_backup_time", dt_str())
+    except Exception as e:
+        # قبلاً بی‌صدا رد می‌شد و معلوم نبود چرا بک‌آپ نمی‌آید
+        print(f"backup error: {redact(repr(e))}")
+        _notify_admins(f"❌ ساخت بک‌آپ ناموفق بود:\n<code>{html.escape(redact(repr(e))[:600])}</code>")
+
 def send_auto_backup():
     # زمان تلاش را همان اول ثبت می‌کنیم تا در صورت خطا هر دقیقه تکرار نشود
     try: set_setting("last_backup_ts", str(int(time_module.time())))
     except Exception: pass
     if Workbook is None: return
+    # هم‌زمان فقط یک بک‌آپ؛ درخواست‌های وسطِ کار با هم یک بک‌آپِ بعدی می‌شوند (جلوگیری از 429)
+    if not _backup_lock.acquire(blocking=False):
+        _backup_again.set()
+        return
     try:
-        data = export_excel_bytes()
-        fname = f"backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
-        sent_to_group = False
-        chat_id = get_backup_chat_id()
-        if chat_id and _startup_restore_status != "failed":
-            try:
-                sent_to_group = _send_backup_to_group(chat_id, data, fname)
-            except Exception as e:
-                _notify_admins(f"⚠️ ارسال بک‌آپ به گروه ناموفق بود:\n{html.escape(str(e))}\nبک‌آپ به پیوی ادمین‌ها ارسال می‌شود.")
-        if not sent_to_group:
-            for admin_id in ADMIN_IDS:
-                try:
-                    bot.send_document(admin_id, (fname, data), caption=f"🔄 بکآپ خودکار — {jalali_datetime_str(dt_str())}" + _sub_caption())
-                except Exception:
-                    pass
-        set_setting("last_backup_time", dt_str())
-    except Exception:
-        pass
+        while True:
+            _backup_again.clear()
+            _run_backup()
+            if not _backup_again.is_set():
+                break
+            time_module.sleep(30)
+    finally:
+        _backup_lock.release()
 
 # ---------- سرزنش شبانه ----------
 _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
@@ -5481,6 +5574,11 @@ def reminder_worker():
             hour = current.hour
             auto_unban_expired()
             auto_ban_missed_users()
+            try:
+                import parent_support
+                threading.Thread(target=parent_support.send_daily, daemon=True).start()
+            except Exception as _e:
+                print(f"supporter job error: {_e!r}")
             if not IS_CHILD_BOT:
                 try:
                     import medals
@@ -5557,6 +5655,8 @@ def delete_user_account(target_id: int, actor_id: int, block: bool = False) -> T
         except Exception as e:
             print(f"delete_user_account {t}: {e}")
     db_exec("DELETE FROM users WHERE user_id=?", (target_id,))
+    import parent_support
+    parent_support.delete_user(target_id)
     if block:
         db_exec("INSERT OR REPLACE INTO users (user_id, created_at, is_banned, ban_reason, banned_at, banned_by, banned_until) VALUES (?, ?, 1, ?, ?, ?, '')",
                 (target_id, dt_str(), "حذف‌شده توسط ادمین", dt_str(), actor_id))
@@ -5820,7 +5920,7 @@ def handle_simple_state(message) -> bool:
         if normalize_text(text) in ("حذف", "پاک", "حذف اسم مستعار"):
             db_exec("UPDATE users SET display_nickname='' WHERE user_id=?", (uid,))
             clear_state(uid)
-            bot.send_message(message.chat.id, "✅ اسم مستعار حذف شد؛ اسم اصلی‌ات نمایش داده می‌شود.", reply_markup=settings_kb())
+            bot.send_message(message.chat.id, "✅ اسم مستعار حذف شد؛ اسم اصلی‌ات نمایش داده می‌شود.", reply_markup=settings_kb(message.from_user.id))
             return True
         nick = clean_nickname(text)
         if nick is None:
@@ -5829,7 +5929,7 @@ def handle_simple_state(message) -> bool:
         db_exec("UPDATE users SET display_nickname=? WHERE user_id=?", (nick, uid))
         audit(uid, "nickname_set", uid, nick)
         clear_state(uid)
-        bot.send_message(message.chat.id, f"✅ از این به بعد در رتبه‌بندی‌ها با اسم <b>{html.escape(nick, quote=False)}</b> نمایش داده می‌شوی.", reply_markup=settings_kb())
+        bot.send_message(message.chat.id, f"✅ از این به بعد در رتبه‌بندی‌ها با اسم <b>{html.escape(nick, quote=False)}</b> نمایش داده می‌شوی.", reply_markup=settings_kb(message.from_user.id))
         return True
 
     # پروفایل
@@ -6234,8 +6334,17 @@ def register_core_handlers(bot_instance):
         try:
             if not is_admin(message.from_user.id): return
             cid = message.chat.id
+            global _startup_restore_status
             set_setting("backup_chat_id", str(cid))
             set_setting("backup_pin_msg_id", "")
+            _startup_restore_status = "none"      # تصمیم صریح ادمین: از الان در همین گروه بک‌آپ بگیر
+            if BACKUP_CHAT_ID and not IS_CHILD_BOT and BACKUP_CHAT_ID != str(cid):
+                bot_instance.reply_to(
+                    message,
+                    "⚠️ متغیر <code>BACKUP_CHAT_ID</code> روی سرور آیدی دیگری دارد و بر این دستور اولویت دارد؛ "
+                    f"بک‌آپ به این گروه نمی‌آید.\nمقدار آن را به <code>{cid}</code> تغییر بده یا پاکش کن.",
+                    parse_mode="HTML")
+                return
             bot_instance.reply_to(
                 message,
                 f"✅ این گروه به‌عنوان گروه بک‌آپ تنظیم شد.\n"
@@ -6649,7 +6758,7 @@ def register_core_handlers(bot_instance):
                 bot_instance.send_message(chat_id, "📝 درس مورد نظر را انتخاب کن:", reply_markup=kb)
                 return
             if text == MENU_BUTTONS["prev_reports"]: show_last_reports(message); return
-            if text == MENU_BUTTONS["settings"]: bot_instance.send_message(chat_id, "⚙️ تنظیمات:", reply_markup=settings_kb()); return
+            if text == MENU_BUTTONS["settings"]: bot_instance.send_message(chat_id, "⚙️ تنظیمات:", reply_markup=settings_kb(uid)); return
             if text == MENU_BUTTONS["help"]: cmd_help(message); return
             if text == MENU_BUTTONS["back"]: bot_instance.send_message(chat_id, "↩️ بازگشت به منوی اصلی:", reply_markup=main_menu_kb(uid)); return
 

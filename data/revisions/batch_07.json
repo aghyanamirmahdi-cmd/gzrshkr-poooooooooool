@@ -1,0 +1,2302 @@
+[
+ {
+  "old_hash": "102591787e2629a9f0afaae67f201ed9807bcec3",
+  "question": {
+   "id": "GPT-virology-gap99-005",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 37,
+   "topic": "دوره کمون",
+   "difficulty": 3,
+   "question": "فردی امروز با ویروسی آلوده شده و علائمش پنج روز بعد آغاز می‌شود. این فاصلهٔ بدون علامت چه نام دارد؟",
+   "options": [
+    "دورهٔ اکلیپس ویروس",
+    "دورهٔ کمون بیماری",
+    "دورهٔ پنجرهٔ سرولوژی",
+    "دورهٔ نقاهت بیماری"
+   ],
+   "correct_option": 2,
+   "explanation": "دورهٔ کمون فاصلهٔ ورود عامل تا آغاز علائم است.",
+   "tags": [
+    "دوره کمون"
+   ]
+  }
+ },
+ {
+  "old_hash": "36fae9e9435ba614f87510033f877fff442789ab",
+  "question": {
+   "id": "MUR10-C37-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 37,
+   "topic": "انتشار",
+   "difficulty": 3,
+   "question": "ویروسی پس از تکثیر در مخاط، از راه جریان خون به پوست و کبد می‌رسد. این مرحلهٔ خونی چه نام دارد؟",
+   "options": [
+    "ویروری، با دفع ادراری",
+    "ویرمی، با انتشار خونی",
+    "نوروتروپیسم، با راه عصبی",
+    "باکتریمی، با منشأ خونی"
+   ],
+   "correct_option": 2,
+   "explanation": "حضور ویروس در خون ویرمی نام دارد و راه انتشار به اندام‌های دور است.",
+   "tags": [
+    "انتشار"
+   ]
+  }
+ },
+ {
+  "old_hash": "9e023c17b1cd96672f74acdd44c96dee0f9efe7a",
+  "question": {
+   "id": "MUR10-C37-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 37,
+   "topic": "عفونت مادرزادی",
+   "difficulty": 3,
+   "question": "نوزادی کم‌شنوایی حسی‌عصبی، پتشی و کلسیفیکاسیون دور بطنی دارد. محتمل‌ترین عامل مادرزادی کدام است؟",
+   "options": [
+    "ویروس هرپس سیمپلکس ۲",
+    "ویروس پاروو B19 انسانی",
+    "ویروس واریسلا-زوستر",
+    "سیتومگالوویروس انسانی"
+   ],
+   "correct_option": 4,
+   "explanation": "کلسیفیکاسیون دور بطنی و کم‌شنوایی الگوی شاخص CMV مادرزادی است.",
+   "tags": [
+    "عفونت مادرزادی"
+   ]
+  }
+ },
+ {
+  "old_hash": "359a089f6c28c972bceffcce0fca4d655b14e60f",
+  "question": {
+   "id": "MUR10-C37-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 37,
+   "topic": "ایمنی‌پاتولوژی",
+   "difficulty": 3,
+   "question": "ویروس هپاتیت B خود چندان سلول‌کش نیست. آسیب کبدی حاد عمدتاً از چه ناشی می‌شود؟",
+   "options": [
+    "حملهٔ لنفوسیت T به هپاتوسیت",
+    "انسداد مجاری با ذرات ویروسی",
+    "رسوب اگزوتوکسین ویروس در کبد",
+    "لیز مستقیم هپاتوسیت با ویروس"
+   ],
+   "correct_option": 1,
+   "explanation": "لنفوسیت‌های T سیتوتوکسیک سلول‌های آلوده را از بین می‌برند.",
+   "tags": [
+    "ایمنی‌پاتولوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "0ac9c3a724b57452d77db91023804084231d05a9",
+  "question": {
+   "id": "GPT-virology-gap100-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 38,
+   "topic": "سنجش عفونت‌زایی",
+   "difficulty": 3,
+   "question": "در سنجش پلاک، ۵۰ پلاک از ۰٫۱ میلی‌لیتر رقت ۱ به ۱۰۰۰ به دست آمده است. این آزمون چه چیزی را می‌سنجد؟",
+   "options": [
+    "تعداد کل ذرات ویروسی در نمونه",
+    "مقدار آنتی‌بادی خنثی‌کنندهٔ سرم",
+    "تعداد واحدهای عفونت‌زای ویروس",
+    "غلظت کل پروتئین‌های کپسید آن"
+   ],
+   "correct_option": 3,
+   "explanation": "هر پلاک از یک واحد عفونت‌زا پدید می‌آید و ذرات معیوب شمرده نمی‌شوند.",
+   "tags": [
+    "سنجش عفونت‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "9cd363364073a0f53f72a30cb7b13ba9041e82cd",
+  "question": {
+   "id": "GPT-virology-gap104-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 38,
+   "topic": "تشخیص ویروسی",
+   "difficulty": 3,
+   "question": "بیماری سه روز است تب و بثورات دارد. با یک نمونهٔ سرم، کدام یافته بیشتر عفونت اخیر را نشان می‌دهد؟",
+   "options": [
+    "IgG اختصاصی مثبت",
+    "IgM اختصاصی مثبت",
+    "IgE تام افزایش‌یافته",
+    "IgA تام افزایش‌یافته"
+   ],
+   "correct_option": 2,
+   "explanation": "IgM اختصاصی زودتر ظاهر می‌شود و نشانهٔ عفونت تازه است.",
+   "tags": [
+    "تشخیص ویروسی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ec49a211fbda23d540aa0db4c9210867d21a8bc5",
+  "question": {
+   "id": "MUR10-C38-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 38,
+   "topic": "تشخیص مولکولی",
+   "difficulty": 3,
+   "question": "برای یافتن ژنوم یک ویروس RNA دار در مایع مغزی‌نخاعی، چرا باید پیش از PCR مرحله‌ای افزود؟",
+   "options": [
+    "تبدیل RNA به پروتئین لازم است",
+    "تبدیل RNA به cDNA لازم است",
+    "شکستن RNA با DNase لازم است",
+    "متیلاسیون ژنوم ویروس لازم است"
+   ],
+   "correct_option": 2,
+   "explanation": "DNA پلیمراز PCR الگوی RNA را نمی‌خواند و رونویسی معکوس لازم است.",
+   "tags": [
+    "تشخیص مولکولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "2c884416c3cfcdbffc89b3808d27586575b3a3b4",
+  "question": {
+   "id": "MUR10-C38-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 38,
+   "topic": "سرولوژی",
+   "difficulty": 3,
+   "question": "دو نمونهٔ سرم با فاصلهٔ دو هفته گرفته شده است. کدام تغییر، عفونت حاد را بیشتر تأیید می‌کند؟",
+   "options": [
+    "منفی‌ماندن IgM در هر دو سرم",
+    "افزایش چهاربرابری تیتر IgG",
+    "ثابت‌ماندن تیتر بالای IgG",
+    "کاهش دوبرابری در تیتر IgG"
+   ],
+   "correct_option": 2,
+   "explanation": "افزایش حداقل چهاربرابری تیتر در سرم‌های جفت نشانهٔ عفونت اخیر است.",
+   "tags": [
+    "سرولوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "a35651b6d81bf516d9db38c69e5b81809ad70ef3",
+  "question": {
+   "id": "MUR10-C38-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 38,
+   "topic": "کشت سلولی",
+   "difficulty": 3,
+   "question": "سلول‌های کشت‌شده تغییر آشکاری ندارند ولی گلبول قرمز به سطح آن‌ها می‌چسبد. این به چه دلیل است؟",
+   "options": [
+    "رسوب کپسید ویروس درون هسته‌ها",
+    "ادغام ژنوم ویروس در کروموزوم",
+    "بیان هماگلوتینین ویروس در غشا",
+    "تولید اینترفرون در محیط کشتشان"
+   ],
+   "correct_option": 3,
+   "explanation": "ویروس‌هایی مانند آنفلوانزا هماگلوتینین را روی غشای سلول آلوده قرار می‌دهند.",
+   "tags": [
+    "کشت سلولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "3a5f1afd7e9673c916e25fb8519f92a7a6eb91d3",
+  "question": {
+   "id": "MUR10-C38-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 38,
+   "topic": "سیتولوژی",
+   "difficulty": 3,
+   "question": "در بیوپسی بیمار پیوندی، سلول بزرگ با انکلوزیون هسته‌ای «چشم جغد» دیده می‌شود. عامل کدام است؟",
+   "options": [
+    "ویروس پاپیلومای انسانی",
+    "سیتومگالوویروس انسانی",
+    "ویروس هرپس سیمپلکس یک",
+    "آدنوویروس تیپ چهل‌ویک"
+   ],
+   "correct_option": 2,
+   "explanation": "CMV سلول را بزرگ می‌کند و انکلوزیون هسته‌ای با هالهٔ روشن می‌سازد.",
+   "tags": [
+    "سیتولوژی"
+   ]
+  }
+ },
+ {
+  "old_hash": "db0d54e03a0718e1a29748b0008dd1b57ea9c42d",
+  "question": {
+   "id": "GPT-virology-gap100-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "داروی HIV",
+   "difficulty": 3,
+   "question": "زیدوودین تری‌فسفات به زنجیرهٔ در حال ساخت افزوده می‌شود. چرا سنتز متوقف می‌شود؟",
+   "options": [
+    "تخریب آنزیم پروتئاز ویروسی",
+    "نبود گروه ۵ پریم فسفات قند",
+    "نبود گروه ۳ پریم هیدروکسیل",
+    "اتصال متقاطع دو رشتهٔ الگو"
+   ],
+   "correct_option": 3,
+   "explanation": "AZT به‌جای 3′-OH گروه آزیدو دارد و پیوند فسفودی‌استر بعدی ساخته نمی‌شود.",
+   "tags": [
+    "داروی HIV"
+   ]
+  }
+ },
+ {
+  "old_hash": "b180441f6fe8f98eb6f0046bb912aa62564faf5a",
+  "question": {
+   "id": "GPT-virology-gap101-006",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "آسیکلوویر",
+   "difficulty": 3,
+   "question": "آسیکلوویر بر CMV اثر کمی دارد. علت اصلی کدام است؟",
+   "options": [
+    "فقدان تیمیدین کیناز مناسب",
+    "تجزیهٔ دارو با پروتئاز ویروس",
+    "دفع فعال دارو از هستهٔ سلول",
+    "فقدان DNA پلیمراز ویروسی"
+   ],
+   "correct_option": 1,
+   "explanation": "CMV آنزیمی ندارد که آسیکلوویر را به‌خوبی فسفریله کند.",
+   "tags": [
+    "آسیکلوویر"
+   ]
+  }
+ },
+ {
+  "old_hash": "63af7b392d5dbafa5f10bf0aece52c4017dcb926",
+  "question": {
+   "id": "GPT-virology-gap101-009",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "واکسن زنده",
+   "difficulty": 3,
+   "question": "زنی غیرایمن در برابر چند عفونت باردار است. کدام واکسن باید تا پس از زایمان به تعویق بیفتد؟",
+   "options": [
+    "آنفلوانزای تزریقی غیرفعال",
+    "سرخجه، چون ویروس زنده است",
+    "هپاتیت B نوترکیب بدون ژنوم",
+    "کزاز، چون توکسوئید زنده است"
+   ],
+   "correct_option": 2,
+   "explanation": "واکسن زندهٔ ضعیف‌شده از نظر تئوری برای جنین خطر دارد.",
+   "tags": [
+    "واکسن زنده"
+   ]
+  }
+ },
+ {
+  "old_hash": "6865b8ff8e38fc1322ab4fee0eb00bcde590a8c4",
+  "question": {
+   "id": "GPT-virology-gap102-009",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "داروی ضدویروس",
+   "difficulty": 3,
+   "question": "سیدوفوویر بر سویهٔ CMV با جهش کیناز UL97 همچنان مؤثر است. چرا؟",
+   "options": [
+    "پروتئاز ویروس فعالش می‌کند",
+    "خودش یک گروه فسفونات دارد",
+    "بدون ورود به سلول اثر می‌کند",
+    "مهارکنندهٔ نورآمینیداز است"
+   ],
+   "correct_option": 2,
+   "explanation": "آنالوگ نوکلئوتیدی است و برای فسفریلاسیون اول به کیناز ویروسی نیاز ندارد.",
+   "tags": [
+    "داروی ضدویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "63f02fca72c181517b6e0beac811b7048fca163a",
+  "question": {
+   "id": "GPT-virology-gap104-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "ضدویروس",
+   "difficulty": 3,
+   "question": "چرا آسیکلوویر در سلول آلوده به HSV بسیار بیشتر از سلول سالم فعال می‌شود؟",
+   "options": [
+    "کیناز ویروس فسفات اول را می‌افزاید",
+    "گیرندهٔ دارو را فقط ویروس می‌سازد",
+    "پروتئاز ویروس پیش‌دارو را فعال می‌کند",
+    "سلول سالم دارو را کاملاً تجزیه می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "تیمیدین کیناز ویروسی گام محدودکننده را انجام می‌دهد و فعال‌سازی انتخابی است.",
+   "tags": [
+    "ضدویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "80c1faa59375471f341a133dfce1cc01400f1aa6",
+  "question": {
+   "id": "MUR10-C39-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "آنتی‌ویروال",
+   "difficulty": 3,
+   "question": "داروی اوسلتامیویر داده شده است. کدام مرحلهٔ چرخهٔ آنفلوانزا بیش از همه مختل می‌شود؟",
+   "options": [
+    "ترجمهٔ پروتئین‌ها در ریبوزوم",
+    "رهایی ویریون از سلول آلوده",
+    "رونویسی از ژنوم درون هسته‌ها",
+    "برهنه‌شدن ژنوم در اندوزوم‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "مهار نورآمینیداز مانع جداشدن ویریون از سیالیک اسید می‌شود.",
+   "tags": [
+    "آنتی‌ویروال"
+   ]
+  }
+ },
+ {
+  "old_hash": "13dac66894a660f3e06d00d489541e3eefe62c9c",
+  "question": {
+   "id": "MUR10-C39-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "آسیکلوویر",
+   "difficulty": 3,
+   "question": "پس از فسفریلاسیون اول با آنزیم ویروسی، تبدیل آسیکلوویر به شکل تری‌فسفات با چیست؟",
+   "options": [
+    "تیمیدین کیناز همان ویروس",
+    "DNA پلیمراز ویروسی هرپس",
+    "کینازهای خود سلول میزبان",
+    "پروتئازهای اختصاصی ویروس"
+   ],
+   "correct_option": 3,
+   "explanation": "فسفات‌های دوم و سوم را کینازهای سلولی می‌افزایند.",
+   "tags": [
+    "آسیکلوویر"
+   ]
+  }
+ },
+ {
+  "old_hash": "e10e59da89ccb90db470974d8dcbd32ba9615f9b",
+  "question": {
+   "id": "MUR10-C39-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "مقاومت",
+   "difficulty": 3,
+   "question": "ضایعهٔ HSV در بیمار ایدزی با وجود آسیکلوویر پیشرفت می‌کند و سویه فاقد تیمیدین کیناز است. انتخاب مناسب کدام است؟",
+   "options": [
+    "فوسکارنت، بی‌نیاز از کیناز",
+    "گانسیکلوویر به شکل تزریقی",
+    "فامسیکلوویر با مدت طولانی",
+    "والاسیکلوویر با دوز بالاتر"
+   ],
+   "correct_option": 1,
+   "explanation": "فوسکارنت مستقیماً DNA پلیمراز را مهار می‌کند و فعال‌سازی نمی‌خواهد.",
+   "tags": [
+    "مقاومت"
+   ]
+  }
+ },
+ {
+  "old_hash": "04d9c376f62b38215db3056891bd62bac178590c",
+  "question": {
+   "id": "MUR10-C39-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "آنفلوانزا",
+   "difficulty": 3,
+   "question": "آمانتادین بر آنفلوانزا A با کدام سازوکار اثر می‌کند و امروزه چرا کمتر به کار می‌رود؟",
+   "options": [
+    "مهار کانال M2 و مقاومت گسترده",
+    "مهار نورآمینیداز و سمیت کبدی",
+    "مهار آنزیم پلیمراز و جذب اندک",
+    "مهار هماگلوتینین و قیمت زیاد"
+   ],
+   "correct_option": 1,
+   "explanation": "آمانتادین مانع برهنه‌شدن می‌شود ولی بیشتر سویه‌ها مقاوم‌اند.",
+   "tags": [
+    "آنفلوانزا"
+   ]
+  }
+ },
+ {
+  "old_hash": "d182512d25f85525aa425deec8f37461049a31f1",
+  "question": {
+   "id": "MUR10-C39-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 39,
+   "topic": "داروها",
+   "difficulty": 3,
+   "question": "بیمار با CD4 بسیار پایین، رتینیت CMV دارد. کدام دارو انتخاب مناسب و کدام عارضه‌اش مهم است؟",
+   "options": [
+    "آسیکلوویر، با کریستال‌سازی ادراری",
+    "اوسلتامیویر، با تهوع و استفراغ‌ها",
+    "آمانتادین، با بی‌خوابی و سرگیجه",
+    "گانسیکلوویر، با سرکوب مغز استخوان"
+   ],
+   "correct_option": 4,
+   "explanation": "گانسیکلوویر (یا والگانسیکلوویر) خط اول است و نوتروپنی می‌دهد.",
+   "tags": [
+    "داروها"
+   ]
+  }
+ },
+ {
+  "old_hash": "5c9caf62810ac2b08ea42293f054cdf6b49be634",
+  "question": {
+   "id": "GPT-virology-gap100-005",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 40,
+   "topic": "زگیل",
+   "difficulty": 3,
+   "question": "چرا تکثیر کامل HPV در پوست به تمایز سلول آلوده وابسته است؟",
+   "options": [
+    "تولید ویریون در فیبروبلاست درم",
+    "تولید ویریون در سلول عصبی پوست",
+    "تولید ویریون در لنفوسیت‌های پوست",
+    "تولید ویریون در کراتینوسیت بالغ"
+   ],
+   "correct_option": 4,
+   "explanation": "ژن‌های دیررس کپسید فقط در لایه‌های متمایز اپیتلیوم بیان می‌شوند.",
+   "tags": [
+    "زگیل"
+   ]
+  }
+ },
+ {
+  "old_hash": "a57df0f423a82c0f484c26d36226e2efec52fdbb",
+  "question": {
+   "id": "GPT-virology-gap104-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 40,
+   "topic": "پاپیلوما",
+   "difficulty": 3,
+   "question": "پروتئین E7 ویروس HPV پرخطر چگونه چرخهٔ سلولی را به فاز S می‌راند؟",
+   "options": [
+    "فعال‌کردن p21 و توقف سیکلین",
+    "مهار تلومراز و کوتاهی تلومر",
+    "غیرفعال‌کردن Rb و رهایی E2F",
+    "تجزیهٔ p53 و مهار مرگ سلولی"
+   ],
+   "correct_option": 3,
+   "explanation": "E7 به Rb متصل می‌شود و عامل رونویسی E2F آزاد می‌ماند.",
+   "tags": [
+    "پاپیلوما"
+   ]
+  }
+ },
+ {
+  "old_hash": "92135e7bdf7da66e2616bad096d4a00203ee216e",
+  "question": {
+   "id": "MUR10-C40-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 40,
+   "topic": "HPV",
+   "difficulty": 3,
+   "question": "غربالگری زنی HPV مثبت است. کدام جفت تیپ بیشترین فوریت پیگیری را ایجاد می‌کند؟",
+   "options": [
+    "تیپ‌های ۱ و ۲ پوست دست",
+    "تیپ‌های ۳ و ۱۰ زگیل صاف",
+    "تیپ‌های ۶ و ۱۱ کم‌خطر",
+    "تیپ‌های ۱۶ و ۱۸ پرخطر"
+   ],
+   "correct_option": 4,
+   "explanation": "۱۶ و ۱۸ عامل بیشتر سرطان‌های دهانهٔ رحم‌اند.",
+   "tags": [
+    "HPV"
+   ]
+  }
+ },
+ {
+  "old_hash": "797e1383553abbb02a2b3cde5291b57336de39e2",
+  "question": {
+   "id": "MUR10-C40-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 40,
+   "topic": "انکوژن",
+   "difficulty": 3,
+   "question": "سلولی که E6 ویروس HPV پرخطر را بیان می‌کند، پس از آسیب DNA چرا نمی‌میرد؟",
+   "options": [
+    "کاسپاز ۸ خیلی بیشتر ساخته می‌شود",
+    "سیکلین D به‌طور کامل حذف می‌شود",
+    "p53 زودتر از موعد تجزیه می‌شود",
+    "Rb بیش‌ازحد معمول فعال می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "E6 با لیگاز سلولی E6AP تخریب p53 را تسریع می‌کند.",
+   "tags": [
+    "انکوژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "f3062138dcd78c91f3552db6be78be0d762c760e",
+  "question": {
+   "id": "MUR10-C40-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 40,
+   "topic": "پلیوماویروس",
+   "difficulty": 3,
+   "question": "بیمار تحت درمان ناتالیزوماب دچار نقایص عصبی پیشرونده و ضایعات مادهٔ سفید شده است. عامل کدام است؟",
+   "options": [
+    "ویروس B19 در سلول‌های خونی",
+    "ویروس BK در توبول‌های کلیه",
+    "ویروس JC در الیگودندروسیت",
+    "ویروس EB در لنفوسیت‌های B"
+   ],
+   "correct_option": 3,
+   "explanation": "فعال‌شدن JC الیگودندروسیت‌ها را تخریب و PML ایجاد می‌کند.",
+   "tags": [
+    "پلیوماویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "99d583189d634bdc824c23fa687535b544cc10fe",
+  "question": {
+   "id": "MUR10-C40-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 40,
+   "topic": "HPV",
+   "difficulty": 3,
+   "question": "بیماری زگیل‌های تناسلی متعدد دارد. محتمل‌ترین تیپ‌ها و خطر سرطان‌زایی آن‌ها کدام است؟",
+   "options": [
+    "۶ و ۱۱، با خطر سرطان اندک",
+    "۳۱ و ۳۳، با خطر سرطان اندک",
+    "۶ و ۱۱، با خطر سرطان زیاد",
+    "۱۶ و ۱۸، با خطر سرطان اندک"
+   ],
+   "correct_option": 1,
+   "explanation": "تیپ‌های ۶ و ۱۱ عامل بیشتر کوندیلوم‌ها و کم‌خطرند.",
+   "tags": [
+    "HPV"
+   ]
+  }
+ },
+ {
+  "old_hash": "557fe9b74e10de6c70da3338bbbdb3d6e1630f90",
+  "question": {
+   "id": "GPT-virology-gap103-006",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 41,
+   "topic": "آدنوویروس",
+   "difficulty": 3,
+   "question": "پسربچه‌ای ناگهان ادرار خونی و سوزش دارد و کشت باکتری منفی است. عامل محتمل کدام است؟",
+   "options": [
+    "آدنوویروس تیپ‌های ۸ و ۱۹",
+    "آدنوویروس تیپ‌های ۴۰ و ۴۱",
+    "آدنوویروس تیپ‌های ۱۱ و ۲۱",
+    "آدنوویروس تیپ‌های ۱ و ۲"
+   ],
+   "correct_option": 3,
+   "explanation": "سیستیت هموراژیک حاد با تیپ‌های ۱۱ و ۲۱ همراه است.",
+   "tags": [
+    "آدنوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "75330b2269e51245d54df23f57c7bc179ebd4716",
+  "question": {
+   "id": "GPT-virology-gap99-006",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 41,
+   "topic": "بیماری آدنوویروس",
+   "difficulty": 3,
+   "question": "چند کودک پس از شنا در یک استخر دچار تب، گلودرد و قرمزی چشم شده‌اند. عامل محتمل کدام است؟",
+   "options": [
+    "آدنوویروس تیپ‌های ۳ و ۷",
+    "رینوویروس تیپ‌های متعدد",
+    "روتاویروس گروه A کودکان",
+    "پاروویروس تیپ B19 انسانی"
+   ],
+   "correct_option": 1,
+   "explanation": "تب حلقی‌ملتحمه‌ای از ویژگی‌های آدنوویروس است و با آب استخر منتقل می‌شود.",
+   "tags": [
+    "بیماری آدنوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "0848a8c5c5944ddced33970e249a7c375d7e44cb",
+  "question": {
+   "id": "MUR10-C41-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 41,
+   "topic": "گاستروانتریت",
+   "difficulty": 3,
+   "question": "شیرخواری اسهال طولانی دارد و آنتی‌ژن آدنوویروس در مدفوع مثبت است. تیپ‌های مورد انتظار کدام‌اند؟",
+   "options": [
+    "تیپ‌های رودهٔ ۴۰ و ۴۱",
+    "تیپ‌های تنفسی ۴ و ۷",
+    "تیپ‌های ادراری ۱۱ و ۲۱",
+    "تیپ‌های چشمی ۸ و ۳۷"
+   ],
+   "correct_option": 1,
+   "explanation": "آدنوویروس‌های ۴۰ و ۴۱ مسئول گاستروانتریت کودکان‌اند.",
+   "tags": [
+    "گاستروانتریت"
+   ]
+  }
+ },
+ {
+  "old_hash": "9114643d56199a53e74c5068a8ac75f0d62d4f1e",
+  "question": {
+   "id": "MUR10-C41-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 41,
+   "topic": "ساختار",
+   "difficulty": 3,
+   "question": "آنتی‌بادی علیه کدام ساختار آدنوویروس بیشتر مانع اتصال اولیه به گیرندهٔ CAR می‌شود؟",
+   "options": [
+    "هگزون سطوح میانی کپسید",
+    "پروتئاز درون کپسید ویروس",
+    "فیبر متصل به پایهٔ پنتون",
+    "پروتئین هستهٔ متصل به DNA"
+   ],
+   "correct_option": 3,
+   "explanation": "انتهای فیبر به گیرنده متصل می‌شود و سپس پنتون با اینتگرین تعامل می‌کند.",
+   "tags": [
+    "ساختار"
+   ]
+  }
+ },
+ {
+  "old_hash": "cfee53d333a129791e5933ede62f3901c3c55eed",
+  "question": {
+   "id": "MUR10-C41-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 41,
+   "topic": "آدنوویروس",
+   "difficulty": 3,
+   "question": "آدنوویروس برای ساخت mRNA و ژنوم خود در کدام محل و با چه ژنومی عمل می‌کند؟",
+   "options": [
+    "هسته، با DNA تک‌رشتهٔ خطی",
+    "هسته، با DNA دورشتهٔ خطی",
+    "سیتوزول، با DNA دورشتهٔ خطی",
+    "سیتوزول، با RNA دورشتهٔ خطی"
+   ],
+   "correct_option": 2,
+   "explanation": "آدنوویروس DNA دورشتهٔ خطی دارد و در هسته تکثیر می‌شود.",
+   "tags": [
+    "آدنوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "303ed46b25eda66628947957fbfdad94aeb882b6",
+  "question": {
+   "id": "GPT-virology-gap100-006",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "هرپس سیمپلکس",
+   "difficulty": 3,
+   "question": "بیماری تب، تغییر رفتار و تشنج دارد و LCR گلبول قرمز دارد. کدام یافتهٔ تصویربرداری مورد انتظار است؟",
+   "options": [
+    "درگیری نیمکره‌های مخچه",
+    "درگیری لوب تمپورال مغز",
+    "درگیری محدود پل مغزی",
+    "درگیری لوب پس‌سری مغز"
+   ],
+   "correct_option": 2,
+   "explanation": "انسفالیت HSV تمایل به لوب تمپورال دارد و باید فوراً آسیکلوویر داده شود.",
+   "tags": [
+    "هرپس سیمپلکس"
+   ]
+  }
+ },
+ {
+  "old_hash": "6f45a0a335bf33293a82cee06914347cbe496e3f",
+  "question": {
+   "id": "GPT-virology-gap101-005",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "مونونوکلئوز",
+   "difficulty": 3,
+   "question": "در مونونوکلئوز EBV، بیشتر لنفوسیت‌های آتیپیک خون محیطی چه هستند؟",
+   "options": [
+    "لنفوسیت B آلوده و در حال تکثیر",
+    "پلاسماسل ترشح‌کنندهٔ هتروفیل‌ها",
+    "لنفوسیت T واکنشی علیه B آلوده",
+    "مونوسیت فعال با ویروس درون‌سلولی"
+   ],
+   "correct_option": 3,
+   "explanation": "ویروس B را آلوده می‌کند ولی سلول‌های آتیپیک عمدتاً T سیتوتوکسیک‌اند.",
+   "tags": [
+    "مونونوکلئوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "9b00b31482a55817b654e65a1c19c78518c3b425",
+  "question": {
+   "id": "GPT-virology-gap102-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "نهفتگی EBV",
+   "difficulty": 3,
+   "question": "مردی تودهٔ گردنی و تیتر بالای IgA علیه آنتی‌ژن کپسیدی EBV دارد. کدام تشخیص محتمل‌تر است؟",
+   "options": [
+    "سارکوم کاپوسی ناحیهٔ دهان",
+    "لوسمی سلول T بزرگسالان",
+    "کارسینوم سلول سنگفرشی زبان",
+    "کارسینوم ناحیهٔ نازوفارنکس"
+   ],
+   "correct_option": 4,
+   "explanation": "IgA ضد VCA با کارسینوم نازوفارنکس ارتباط دارد.",
+   "tags": [
+    "نهفتگی EBV"
+   ]
+  }
+ },
+ {
+  "old_hash": "2883763df400aef688581814de89062c98aa668c",
+  "question": {
+   "id": "GPT-virology-gap104-005",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "هرپس‌ویروس",
+   "difficulty": 3,
+   "question": "پس از بهبود مونونوکلئوز، ژنوم EBV در کدام مخزن و به چه شکل باقی می‌ماند؟",
+   "options": [
+    "B خاطره‌ای، به شکل اپیزوم",
+    "ماکروفاژ، به شکل ادغام‌شده",
+    "T خاطره‌ای، به شکل اپیزوم",
+    "نورون حسی، به شکل ادغام‌شده"
+   ],
+   "correct_option": 1,
+   "explanation": "EBV در لنفوسیت B خاطره‌ای به صورت DNA حلقوی خارج‌کروموزومی نهفته است.",
+   "tags": [
+    "هرپس‌ویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "c497642ce88cd9a0a246b620ab8b22067aa7a2ca",
+  "question": {
+   "id": "MUR10-C42-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "نهفتگی",
+   "difficulty": 3,
+   "question": "سالمندی تاول‌های دردناک روی یک درماتوم سینه دارد. منشأ ویروس فعال‌شده کجاست؟",
+   "options": [
+    "نورون حرکتی شاخ قدامی نخاع",
+    "سلول قاعده‌ای لایهٔ اپیدرم",
+    "گانگلیون ریشهٔ خلفی نخاع",
+    "لنفوسیت B در خون محیطی"
+   ],
+   "correct_option": 3,
+   "explanation": "زونا از فعال‌شدن VZV نهفته در گانگلیون حسی است.",
+   "tags": [
+    "نهفتگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "bdfb0509677d67778860fc0663f6b336c0b025e9",
+  "question": {
+   "id": "MUR10-C42-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "EBV",
+   "difficulty": 3,
+   "question": "آنتی‌بادی مسدودکنندهٔ کدام مولکول، ورود EBV به لنفوسیت B را بیشتر مهار می‌کند؟",
+   "options": [
+    "زنجیرهٔ مجموعهٔ CD3",
+    "مولکول همراه سلول CD8",
+    "گیرندهٔ کمپلمان CD21",
+    "گیرندهٔ کمکی مولکول CD4"
+   ],
+   "correct_option": 3,
+   "explanation": "پروتئین gp350 ویروس به CD21 (CR2) متصل می‌شود.",
+   "tags": [
+    "EBV"
+   ]
+  }
+ },
+ {
+  "old_hash": "08199b7854c90a17946dc15f967472d9700fca98",
+  "question": {
+   "id": "MUR10-C42-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "مونونوکلئوز",
+   "difficulty": 3,
+   "question": "جوانی تب طولانی و لنفوسیت آتیپیک دارد، ولی آزمون هتروفیل منفی است و گلودرد خفیف است. عامل محتمل‌تر کدام است؟",
+   "options": [
+    "ویروس هرپس سیمپلکس دو",
+    "ویروس واریسلا-زوستر",
+    "ویروس اپشتین-بار انسانی",
+    "سیتومگالوویروس انسانی"
+   ],
+   "correct_option": 4,
+   "explanation": "CMV شایع‌ترین علت مونونوکلئوز هتروفیل‌منفی است.",
+   "tags": [
+    "مونونوکلئوز"
+   ]
+  }
+ },
+ {
+  "old_hash": "b6ff7775fdd2f957e2fd004f1510b6ba4ae47cc8",
+  "question": {
+   "id": "MUR10-C42-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "HHV",
+   "difficulty": 3,
+   "question": "بیمار مبتلا به ایدز لکه‌های ارغوانی پوستی با سلول‌های دوکی دارد. ویروس همراه کدام است؟",
+   "options": [
+    "HSV-2 از زیرخانوادهٔ آلفا",
+    "HHV-8 از زیرخانوادهٔ گاما",
+    "HHV-6 از زیرخانوادهٔ بتا",
+    "HHV-7 از زیرخانوادهٔ بتا"
+   ],
+   "correct_option": 2,
+   "explanation": "سارکوم کاپوسی با HHV-8 مرتبط است.",
+   "tags": [
+    "HHV"
+   ]
+  }
+ },
+ {
+  "old_hash": "72c117871f64cf1ddbabd45a5d971d736b6ae9c2",
+  "question": {
+   "id": "MUR10-C42-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "هرپس",
+   "difficulty": 3,
+   "question": "کودکی بثورات خارش‌داری دارد که هم‌زمان ماکول، وزیکول و دلمه دیده می‌شود. عامل کدام است؟",
+   "options": [
+    "ویروس مولوسکوم پوست",
+    "ویروس واریسلا-زوستر",
+    "ویروس آبلهٔ انسانی",
+    "ویروس هرپس سیمپلکس"
+   ],
+   "correct_option": 2,
+   "explanation": "ضایعات در مراحل مختلف هم‌زمان ویژگی آبله‌مرغان است.",
+   "tags": [
+    "هرپس"
+   ]
+  }
+ },
+ {
+  "old_hash": "cde7c5681adf796031c865f412e03e6842f26e0d",
+  "question": {
+   "id": "MUR10-C42-402",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 42,
+   "topic": "HHV-6",
+   "difficulty": 3,
+   "question": "شیرخواری سه روز تب بالا دارد و با قطع تب بثورات صورتی ظاهر می‌شود. عامل بیشتر کدام است؟",
+   "options": [
+    "هرپس‌ویروس انسانی تیپ ۶",
+    "هرپس‌ویروس انسانی تیپ ۴",
+    "هرپس‌ویروس انسانی تیپ ۸",
+    "هرپس‌ویروس انسانی تیپ ۲"
+   ],
+   "correct_option": 1,
+   "explanation": "روزئولا بیشتر با HHV-6 ایجاد می‌شود.",
+   "tags": [
+    "HHV-6"
+   ]
+  }
+ },
+ {
+  "old_hash": "9b82d672108252d2ac151f38fbcb75311bf75b3e",
+  "question": {
+   "id": "GPT-virology-gap103-007",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 43,
+   "topic": "مولوسکوم",
+   "difficulty": 3,
+   "question": "مرد بزرگسالی صدها ضایعهٔ ناف‌دار بزرگ مولوسکوم روی صورت دارد. کدام بررسی مهم‌تر است؟",
+   "options": [
+    "آزمون انفجار تنفسی نوتروفیل",
+    "بررسی کمبود IgA ترشحی سرم",
+    "اندازه‌گیری اجزای کمپلمان",
+    "ارزیابی ایمنی سلولی و HIV"
+   ],
+   "correct_option": 4,
+   "explanation": "مولوسکوم گسترده در بزرگسال نشانهٔ نقص ایمنی سلولی است.",
+   "tags": [
+    "مولوسکوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "d0f54bfb2d03fde98704a027a848ad36d30a3c13",
+  "question": {
+   "id": "GPT-virology-gap99-007",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 43,
+   "topic": "پاکس‌ویروس",
+   "difficulty": 3,
+   "question": "پاکس‌ویروس DNA دار است ولی در سیتوپلاسم تکثیر می‌شود. چه چیزی این را ممکن می‌کند؟",
+   "options": [
+    "داشتن آنزیم ترانس‌کریپتاز معکوس",
+    "استفاده از RNA پلیمراز هسته‌ای",
+    "همراه داشتن آنزیم‌های رونویسی",
+    "ادغام ژنوم در DNA میتوکندری"
+   ],
+   "correct_option": 3,
+   "explanation": "ویریون RNA پلیمراز وابسته به DNA خود را دارد.",
+   "tags": [
+    "پاکس‌ویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "699d8d8654b04090f8ed0431e1574efa271fc628",
+  "question": {
+   "id": "MUR10-C43-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 43,
+   "topic": "آبله",
+   "difficulty": 3,
+   "question": "کدام ویژگی آبله بیشترین کمک را به ریشه‌کنی جهانی آن کرد؟",
+   "options": [
+    "نداشتن مخزن غیرانسانی",
+    "تغییر آنتی‌ژنی سالانهٔ آن",
+    "وجود ناقلان بی‌علامت زیاد",
+    "نهفتگی طولانی در عصب‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "میزبان منحصر انسانی، بیماری آشکار و واکسن مؤثر ریشه‌کنی را ممکن کرد.",
+   "tags": [
+    "آبله"
+   ]
+  }
+ },
+ {
+  "old_hash": "853767b8d3028202fcfce9365d861d0af5a50af7",
+  "question": {
+   "id": "MUR10-C43-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 43,
+   "topic": "تکثیر",
+   "difficulty": 3,
+   "question": "کدام ویروس DNA دار برای رونویسی اولیه به هستهٔ سلول وابسته نیست؟",
+   "options": [
+    "ویروس خانوادهٔ پاپیلوما",
+    "ویروس خانوادهٔ آدنو",
+    "ویروس خانوادهٔ هرپس",
+    "ویروس خانوادهٔ پاکس"
+   ],
+   "correct_option": 4,
+   "explanation": "پاکس‌ویروس‌ها تمام چرخه را در سیتوپلاسم انجام می‌دهند.",
+   "tags": [
+    "تکثیر"
+   ]
+  }
+ },
+ {
+  "old_hash": "46921e306fc2f90c3074df14d06c0e4f820c94a7",
+  "question": {
+   "id": "MUR10-C43-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 43,
+   "topic": "پاکس",
+   "difficulty": 3,
+   "question": "در برش ضایعهٔ ناف‌دار مرواریدی پوست، کدام یافتهٔ بافتی مورد انتظار است؟",
+   "options": [
+    "کویلوسیت با هالهٔ دور هسته",
+    "اجسام مولوسکوم سیتوپلاسمی",
+    "اجسام نگری در کراتینوسیت‌ها",
+    "سلول‌های چندهسته‌ای تزانک"
+   ],
+   "correct_option": 2,
+   "explanation": "اجسام Henderson-Paterson در سیتوپلاسم دیده می‌شوند.",
+   "tags": [
+    "پاکس"
+   ]
+  }
+ },
+ {
+  "old_hash": "aab66ad127c08ee445213c4e227ed5de60a1ac73",
+  "question": {
+   "id": "GPT-virology-gap103-008",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 44,
+   "topic": "پاروویروس",
+   "difficulty": 3,
+   "question": "زن بزرگسالی پس از تماس با کودک بیمار، آرتریت متقارن دست‌ها دارد. سازوکار اصلی کدام است؟",
+   "options": [
+    "تکثیر ویروس در غضروف مفصل",
+    "ترشح سوپرآنتی‌ژن در سینوویوم",
+    "لیز لنفوسیت T در مایع مفصلی",
+    "رسوب کمپلکس ایمنی در مفصل"
+   ],
+   "correct_option": 4,
+   "explanation": "بثورات و آرتریت B19 پس از پیدایش آنتی‌بادی و با کمپلکس ایمنی رخ می‌دهد.",
+   "tags": [
+    "پاروویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "9892bab2e5273ded914d28b434b6fdb3d78560c5",
+  "question": {
+   "id": "GPT-virology-gap99-008",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 44,
+   "topic": "پاروویروس",
+   "difficulty": 3,
+   "question": "پاروویروس B19 برای ورود و تکثیر، کدام سلول و گیرنده را ترجیح می‌دهد؟",
+   "options": [
+    "لنفوسیت B بالغ با گیرندهٔ CD21",
+    "نورون حرکتی با گیرندهٔ CD155",
+    "پیش‌ساز لنفوئید با مولکول CD4",
+    "پیش‌ساز اریتروئید با آنتی‌ژن P"
+   ],
+   "correct_option": 4,
+   "explanation": "گلوبوزید (آنتی‌ژن P) گیرنده است و سلول در حال تقسیم لازم است.",
+   "tags": [
+    "پاروویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "2348a8e1213b13e9857dbf315c32814ae963b47c",
+  "question": {
+   "id": "MUR10-C44-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 44,
+   "topic": "B19",
+   "difficulty": 3,
+   "question": "کودکی گونه‌های سرخ «سیلی‌خورده» و سپس بثورات توری دارد. عامل و زمان سرایت کدام درست است؟",
+   "options": [
+    "B19، بیشتر پیش از ظهور بثورات",
+    "B19، بیشتر پس از ظهور بثورات‌ها",
+    "سرخجه، تنها پس از محوشدن راش",
+    "HHV-6، فقط در زمان دلمه‌بستن"
+   ],
+   "correct_option": 1,
+   "explanation": "هنگام بروز راش، ویرمی تمام شده و سرایت اندک است.",
+   "tags": [
+    "B19"
+   ]
+  }
+ },
+ {
+  "old_hash": "d388bbf3441d80c870b6036140041c1866bb827d",
+  "question": {
+   "id": "MUR10-C44-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 44,
+   "topic": "عوارض",
+   "difficulty": 3,
+   "question": "بیمار مبتلا به کم‌خونی داسی ناگهان رنگ‌پریده با رتیکولوسیت نزدیک صفر است. تبیین درست کدام است؟",
+   "options": [
+    "کمبود فولات در اثر مصرف زیاد",
+    "افزایش همولیز در اثر مالاریا",
+    "توقف خون‌سازی در اثر B19",
+    "احتباس گلبول قرمز در طحال"
+   ],
+   "correct_option": 3,
+   "explanation": "B19 پیش‌سازها را تخریب و بحران آپلاستیک می‌دهد.",
+   "tags": [
+    "عوارض"
+   ]
+  }
+ },
+ {
+  "old_hash": "4b14e43f5df8e945a5755ab6461687c0c23092e1",
+  "question": {
+   "id": "MUR10-C44-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 44,
+   "topic": "B19",
+   "difficulty": 3,
+   "question": "زن باردار غیرایمن به B19 آلوده شده است. کدام پایش جنینی اهمیت بیشتری دارد؟",
+   "options": [
+    "سنجش دور سر برای میکروسفالی",
+    "سونوگرافی برای کشف هیدروپس",
+    "معاینه برای یافتن آب‌مروارید",
+    "اکو برای بررسی بازماندن مجرا"
+   ],
+   "correct_option": 2,
+   "explanation": "کم‌خونی شدید جنین به نارسایی قلبی و هیدروپس می‌انجامد.",
+   "tags": [
+    "B19"
+   ]
+  }
+ },
+ {
+  "old_hash": "1e14abe5806399661ed3e6715a020b856c4ef6a2",
+  "question": {
+   "id": "GPT-virology-gap100-007",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 45,
+   "topic": "سرماخوردگی",
+   "difficulty": 3,
+   "question": "رینوویروس در مخاط بینی بهتر از ریه تکثیر می‌شود. کدام ویژگی آن این را توضیح می‌دهد؟",
+   "options": [
+    "تکثیر بهتر در دمای حدود ۴۱ درجه",
+    "وابستگی به ناقل بندپای تنفسی",
+    "تکثیر بهتر در دمای حدود ۳۳ درجه",
+    "نیاز به محیط بسیار اسیدی مخاط"
+   ],
+   "correct_option": 3,
+   "explanation": "دمای پایین‌تر مجاری فوقانی برای رینوویروس مناسب است.",
+   "tags": [
+    "سرماخوردگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "177b0f3c7d0ef9d1fd21aed4a9aa1a19b4c2f88a",
+  "question": {
+   "id": "GPT-virology-gap102-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 45,
+   "topic": "پولیو",
+   "difficulty": 3,
+   "question": "خطر اصلی واکسن خوراکی فلج اطفال که در نوع تزریقی غیرفعال وجود ندارد، کدام است؟",
+   "options": [
+    "ناتوانی در ایجاد IgA روده‌ای",
+    "بی‌اثرشدن در اثر اسید معده",
+    "بازگشت سویه به بیماری‌زایی",
+    "انتقال ویروس‌های خونی با سوزن"
+   ],
+   "correct_option": 3,
+   "explanation": "ویروس زنده می‌تواند جهش برگشتی دهد و فلج ناشی از واکسن ایجاد کند.",
+   "tags": [
+    "پولیو"
+   ]
+  }
+ },
+ {
+  "old_hash": "55c3775ce3df59e299d530ea78fd9b171b58b0fd",
+  "question": {
+   "id": "MUR10-C45-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 45,
+   "topic": "پولیو",
+   "difficulty": 3,
+   "question": "کودکی فلج شل نامتقارن بدون اختلال حسی دارد. کدام سلول هدف تخریب شده است؟",
+   "options": [
+    "سلول شوان اعصاب محیطی",
+    "سلول پورکنژ قشر مخچه",
+    "نورون حسی گانگلیون خلفی",
+    "نورون حرکتی شاخ قدامی"
+   ],
+   "correct_option": 4,
+   "explanation": "پولیوویروس نورون‌های حرکتی تحتانی را تخریب می‌کند.",
+   "tags": [
+    "پولیو"
+   ]
+  }
+ },
+ {
+  "old_hash": "db1b93a3329c307ca63cd92ad2448088c6748f41",
+  "question": {
+   "id": "MUR10-C45-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 45,
+   "topic": "رینوویروس",
+   "difficulty": 3,
+   "question": "دو پیکورناویروس بلعیده می‌شوند؛ چرا رینوویروس برخلاف انتروویروس به روده نمی‌رسد؟",
+   "options": [
+    "کپسید آن در اسید ناپایدار است",
+    "گیرندهٔ آن تنها روی نورون است",
+    "ژنوم آن را آمیلاز بزاق می‌شکند",
+    "پوشش لیپیدی آن در صفرا حل می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "رینوویروس به pH اسیدی حساس است.",
+   "tags": [
+    "رینوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "428a9184e7e692160f01c8778413b67a4cc2bd61",
+  "question": {
+   "id": "MUR10-C45-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 45,
+   "topic": "کوکساکی",
+   "difficulty": 3,
+   "question": "جوانی پس از سرماخوردگی دچار درد سینه، آریتمی و نارسایی قلب شده است. عامل محتمل‌تر کدام است؟",
+   "options": [
+    "کوکساکی ویروس گروه B",
+    "کوکساکی ویروس گروه A",
+    "پولیوویروس وحشی تیپ ۱",
+    "رینوویروس تیپ‌های شایع"
+   ],
+   "correct_option": 1,
+   "explanation": "کوکساکی B علت مهم میوکاردیت و پریکاردیت است.",
+   "tags": [
+    "کوکساکی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b074b07fd074cf443c2e689d012ae6600750aaba",
+  "question": {
+   "id": "MUR10-C45-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 45,
+   "topic": "انتقال",
+   "difficulty": 3,
+   "question": "پولیوویروس سیستم عصبی را درگیر می‌کند. ورود آن به بدن و دفع اصلی‌اش از چه راهی است؟",
+   "options": [
+    "دهانی، با دفع از مدفوع",
+    "پوستی، با دفع از بزاق سگ",
+    "استنشاقی، با دفع از ادرار",
+    "خونی، با دفع از راه تناسلی"
+   ],
+   "correct_option": 1,
+   "explanation": "انتقال عمدتاً مدفوعی-دهانی است.",
+   "tags": [
+    "انتقال"
+   ]
+  }
+ },
+ {
+  "old_hash": "604a3706d400293e0f422d6fb4a2fc4937d7fd40",
+  "question": {
+   "id": "GPT-virology-gap103-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 46,
+   "topic": "کوروناویروس",
+   "difficulty": 3,
+   "question": "جهشی در گیرندهٔ DPP4 سلول را مقاوم کرده است. ورود کدام ویروس بیشتر مختل می‌شود؟",
+   "options": [
+    "ویروس نقص ایمنی انسان",
+    "کوروناویروس عامل SARS",
+    "ویروس اپشتین-بار انسان",
+    "کوروناویروس عامل MERS"
+   ],
+   "correct_option": 4,
+   "explanation": "MERS-CoV از DPP4 (CD26) استفاده می‌کند.",
+   "tags": [
+    "کوروناویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "00522e080785cda091466b8a914abdea96182c4f",
+  "question": {
+   "id": "GPT-virology-gap104-009",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 46,
+   "topic": "کوروناویروس",
+   "difficulty": 3,
+   "question": "کوروناویروس‌های فصلی مانند 229E و OC43 معمولاً چه تصویر بالینی ایجاد می‌کنند؟",
+   "options": [
+    "هپاتیت حاد با زردی بسیار شدید",
+    "اسهال خونی همراه با تب بالا",
+    "سندرم دیسترس تنفسی کشنده‌ای",
+    "عفونت خفیف راه تنفسی فوقانی"
+   ],
+   "correct_option": 4,
+   "explanation": "این سویه‌ها از عوامل سرماخوردگی‌اند.",
+   "tags": [
+    "کوروناویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "2d848992a6569beeac77f42a60e6b1375fcc9e8e",
+  "question": {
+   "id": "GPT-virology-gap99-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 46,
+   "topic": "تکثیر کوروناویروس",
+   "difficulty": 3,
+   "question": "محل تکثیر ژنوم کوروناویروس و منشأ پوشش آن کدام است؟",
+   "options": [
+    "سیتوپلاسم و غشای ERGIC",
+    "سیتوپلاسم و غشای پلاسمایی",
+    "هسته و غشای دستگاه گلژی",
+    "هسته و غشای داخلی هسته"
+   ],
+   "correct_option": 1,
+   "explanation": "کوروناویروس در سیتوپلاسم تکثیر و در بخش میانی ER-گلژی جوانه می‌زند.",
+   "tags": [
+    "تکثیر کوروناویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "adba3513c3376faf88c7f49f920474c08dc546d5",
+  "question": {
+   "id": "MUR10-C46-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 46,
+   "topic": "SARS-CoV-2",
+   "difficulty": 3,
+   "question": "آنتی‌بادی علیه دامنهٔ RBD پروتئین اسپایک SARS-CoV-2 چگونه عفونت را خنثی می‌کند؟",
+   "options": [
+    "مانع اتصال ویروس به DPP4 می‌شود",
+    "مانع فعالیت پلیمراز ویروس می‌شود",
+    "مانع فعالیت پروتئاز اصلی می‌شود",
+    "مانع اتصال ویروس به ACE2 می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "RBD محل اتصال به گیرندهٔ ACE2 است.",
+   "tags": [
+    "SARS-CoV-2"
+   ]
+  }
+ },
+ {
+  "old_hash": "a84b3464b5d41ce007afcdd76b9c81803e6d2ed3",
+  "question": {
+   "id": "MUR10-C46-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 46,
+   "topic": "ژنوم",
+   "difficulty": 3,
+   "question": "ژنوم کوروناویروس چه ویژگی‌ای دارد که تکثیر دقیق ژنوم بزرگش را ممکن می‌کند؟",
+   "options": [
+    "آنزیم ویرایشگر اگزونوکلئاز",
+    "ژنوم دورشتهٔ قطعه‌قطعه‌شده",
+    "آنزیم ترانس‌کریپتاز معکوس",
+    "DNA پلیمراز سلول‌های میزبان"
+   ],
+   "correct_option": 1,
+   "explanation": "nsp14 فعالیت تصحیح دارد و RNA تک‌رشتهٔ مثبت حدود ۳۰ کیلوباز است.",
+   "tags": [
+    "ژنوم"
+   ]
+  }
+ },
+ {
+  "old_hash": "4504fb4b6de938a0c57f68c2e2ede63a280fded8",
+  "question": {
+   "id": "GPT-virology-gap103-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 47,
+   "topic": "نوروویروس",
+   "difficulty": 3,
+   "question": "ژنوم نوروویروس پس از ورود به سلول چگونه نخستین پروتئین‌هایش را می‌سازد؟",
+   "options": [
+    "ابتدا رونویسی می‌شود، RNA منفی",
+    "ابتدا در هسته نسخه می‌شود، DNA",
+    "با آنزیم همراه باز می‌شود، dsRNA",
+    "مستقیم ترجمه می‌شود، RNA مثبت"
+   ],
+   "correct_option": 4,
+   "explanation": "نوروویروس RNA تک‌رشتهٔ مثبت دارد.",
+   "tags": [
+    "نوروویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "dfa8efc0b6e38f31ed07aae11daf9d9b88a1d620",
+  "question": {
+   "id": "GPT-virology-gap99-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 47,
+   "topic": "نوروویروس",
+   "difficulty": 3,
+   "question": "ضدعفونی دست با الکل در کنترل نوروویروس ناکافی است. علت کدام است؟",
+   "options": [
+    "پوشش چربی بسیار ضخیم است",
+    "ژنوم از جنس DNA حلقوی است",
+    "ویروس اسپور مقاوم می‌سازد",
+    "کپسید فاقد پوشش چربی است"
+   ],
+   "correct_option": 4,
+   "explanation": "ویروس‌های بدون پوشش به الکل مقاوم‌ترند.",
+   "tags": [
+    "نوروویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "4a46c593f8a9ccd472e01a6bfc1f3b3082dd4504",
+  "question": {
+   "id": "MUR10-C47-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 47,
+   "topic": "نوروویروس",
+   "difficulty": 3,
+   "question": "طی یک روز، ده‌ها مسافر کشتی دچار استفراغ شدید شده‌اند و بیماری دو روزه برطرف می‌شود. عامل محتمل کدام است؟",
+   "options": [
+    "آنتروویروس با کمون طولانی",
+    "هپاتیت A با کمون بسیار کوتاه",
+    "روتاویروس با دوز عفونی زیاد",
+    "نوروویروس با دوز عفونی کم"
+   ],
+   "correct_option": 4,
+   "explanation": "دوز بسیار کم و پایداری محیطی همه‌گیری سریع می‌سازد.",
+   "tags": [
+    "نوروویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "154c2965821025d65ba5b502bdca37e9d193bcfc",
+  "question": {
+   "id": "MUR10-C47-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 47,
+   "topic": "کنترل",
+   "difficulty": 3,
+   "question": "برای سطحی که با استفراغ بیمار مبتلا به نوروویروس آلوده شده، کدام ماده مناسب‌تر است؟",
+   "options": [
+    "محلول نمک فیزیولوژیک",
+    "محلول بنزالکونیوم رقیق",
+    "محلول هیپوکلریت سدیم",
+    "محلول اتانول هفتاددرصد"
+   ],
+   "correct_option": 3,
+   "explanation": "کلر با غلظت کافی ویروس بدون پوشش را غیرفعال می‌کند.",
+   "tags": [
+    "کنترل"
+   ]
+  }
+ },
+ {
+  "old_hash": "e0de2914a4ed0f47fd4cf17150d5231c79423bac",
+  "question": {
+   "id": "GPT-virology-gap100-008",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "سرخک",
+   "difficulty": 3,
+   "question": "کودک سوءتغذیه‌ای مبتلا به سرخک است. کدام مکمل خطر عوارض و مرگ را کاهش می‌دهد؟",
+   "options": [
+    "ویتامین A با دوز درمانی",
+    "ویتامین E با دوز درمانی",
+    "ویتامین K با دوز درمانی",
+    "ویتامین B1 با دوز درمانی"
+   ],
+   "correct_option": 1,
+   "explanation": "سازمان جهانی بهداشت تجویز ویتامین A را توصیه می‌کند.",
+   "tags": [
+    "سرخک"
+   ]
+  }
+ },
+ {
+  "old_hash": "42bcba74d89f9ccffcd7826a9f98e17add075cac",
+  "question": {
+   "id": "GPT-virology-gap101-007",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "پلیمراز ویریون",
+   "difficulty": 3,
+   "question": "ژنوم خالص کدام ویروس به‌تنهایی در سلول عفونت ایجاد نمی‌کند، چون پلیمرازش باید همراه ویریون باشد؟",
+   "options": [
+    "ویروس عامل بیماری دانگ",
+    "ویروس عامل بیماری سرخک",
+    "ویروس عامل فلج اطفال‌ها",
+    "ویروس عامل تب سرخجه"
+   ],
+   "correct_option": 2,
+   "explanation": "سرخک RNA منفی دارد؛ سه گزینهٔ دیگر RNA مثبت‌اند.",
+   "tags": [
+    "پلیمراز ویریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "0fea1e81d93d58fc7d06274d2fd90b8e97242108",
+  "question": {
+   "id": "GPT-virology-gap102-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "واکسن سرخک",
+   "difficulty": 3,
+   "question": "پارامیکسوویروسی پروتئین F غیرقابل‌برش دارد. کدام پیامد مورد انتظار است؟",
+   "options": [
+    "ناتوانی در اتصال به بادی",
+    "ناتوانی در ادغام دو غشا",
+    "ناتوانی در رونویسی ژنوم",
+    "ناتوانی در ساخت کپسید"
+   ],
+   "correct_option": 2,
+   "explanation": "F0 باید به F1 و F2 بریده شود تا ادغام رخ دهد.",
+   "tags": [
+    "واکسن سرخک"
+   ]
+  }
+ },
+ {
+  "old_hash": "9fdf370cf355b7ce702303303d3fa48ca438d57c",
+  "question": {
+   "id": "GPT-virology-gap104-007",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "پارامیکسوویروس",
+   "difficulty": 3,
+   "question": "در بافت لنفاوی، سلول‌های غول‌پیکر وارتین-فینکلدی دیده می‌شود. عامل کدام است؟",
+   "options": [
+    "ویروس سرخجه انسانی",
+    "ویروس سرخک انسانی",
+    "ویروس هاری انسانی",
+    "ویروس اوریون انسانی"
+   ],
+   "correct_option": 2,
+   "explanation": "این سلول‌ها از ادغام لنفوسیت‌ها در سرخک پدید می‌آیند.",
+   "tags": [
+    "پارامیکسوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "721fd195926c3c390226acfe40e162037f53cf28",
+  "question": {
+   "id": "MUR10-C48-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "سرخک",
+   "difficulty": 3,
+   "question": "کودک تب‌دار با سرفه و ملتحمه، لکه‌های ریز سفید روی مخاط گونه دارد. گام درست کدام است؟",
+   "options": [
+    "بی‌نیازی از جداسازی تا راش",
+    "درمان پنی‌سیلین برای مخملک",
+    "جداسازی هوابرد به‌علت سرخک",
+    "جداسازی تماسی به‌علت زونا"
+   ],
+   "correct_option": 3,
+   "explanation": "لکه‌های کوپلیک پیش از راش ظاهر می‌شوند و سرخک بسیار مسری است.",
+   "tags": [
+    "سرخک"
+   ]
+  }
+ },
+ {
+  "old_hash": "99e5840cdb1ec9d2f613810cf78c5a54fe03dcb1",
+  "question": {
+   "id": "MUR10-C48-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "RSV",
+   "difficulty": 3,
+   "question": "شیرخوار دوماهه‌ای در زمستان خس‌خس، تاکی‌پنه و پرهوایی ریه دارد. عامل شایع‌تر کدام است؟",
+   "options": [
+    "ویروس اپشتین-بار انسان",
+    "ویروس پاراآنفلوانزای ۴",
+    "ویروس اوریون پاروتید",
+    "ویروس سنسیشیال تنفسی"
+   ],
+   "correct_option": 4,
+   "explanation": "RSV علت اصلی برونشیولیت شیرخواران است.",
+   "tags": [
+    "RSV"
+   ]
+  }
+ },
+ {
+  "old_hash": "cc3729613d393d9c41f4e0e22176484d652c64d5",
+  "question": {
+   "id": "MUR10-C48-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "عوارض سرخک",
+   "difficulty": 3,
+   "question": "نوجوانی سال‌ها پس از سرخک دچار افت شناختی و پرش‌های عضلانی می‌شود. سازوکار کدام است؟",
+   "options": [
+    "آلودگی تازه با سویهٔ دیگر",
+    "ماندن ویروس معیوب در مغز",
+    "ادغام DNA ویروس در نورون",
+    "فعال‌شدن ویروس از گانگلیون"
+   ],
+   "correct_option": 2,
+   "explanation": "SSPE نتیجهٔ عفونت پایدار با ویروس سرخک دارای نقص (اغلب پروتئین M) است.",
+   "tags": [
+    "عوارض سرخک"
+   ]
+  }
+ },
+ {
+  "old_hash": "65e60d69298d01c4487dd92dc75ca2bf92d938d8",
+  "question": {
+   "id": "MUR10-C48-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "اوریون",
+   "difficulty": 3,
+   "question": "جوانی تورم دردناک پاروتید و سپس درد بیضه دارد. کدام عامل محتمل‌تر است؟",
+   "options": [
+    "ویروس سرخک انسانی",
+    "ویروس اوریون انسانی",
+    "ویروس پاراآنفلوانزا",
+    "ویروس سرخجه انسانی"
+   ],
+   "correct_option": 2,
+   "explanation": "اوریون پاروتیت، ارکیت و مننژیت می‌دهد.",
+   "tags": [
+    "اوریون"
+   ]
+  }
+ },
+ {
+  "old_hash": "d34f2c45940d189f1ca2fd8a05cf3f298233ce73",
+  "question": {
+   "id": "MUR10-C48-402",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 48,
+   "topic": "پاراآنفلوانزا",
+   "difficulty": 3,
+   "question": "کودک دوساله‌ای سرفهٔ پارس‌مانند، استریدور و نمای «نوک مداد» در گردن دارد. عامل شایع‌تر کدام است؟",
+   "options": [
+    "ویروس پاراآنفلوانزا",
+    "ویروس کرونای فصلی‌ها",
+    "ویروس رینوی انسانی",
+    "ویروس سنسیشیال ریه"
+   ],
+   "correct_option": 1,
+   "explanation": "پاراآنفلوانزا شایع‌ترین عامل کروپ است.",
+   "tags": [
+    "پاراآنفلوانزا"
+   ]
+  }
+ },
+ {
+  "old_hash": "8e2b38fdaa676784114ca8e7c12683ee693de92f",
+  "question": {
+   "id": "GPT-virology-gap101-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 49,
+   "topic": "تکثیر هسته‌ای",
+   "difficulty": 3,
+   "question": "دارویی ورود RNA پلیمراز II سلول را مختل می‌کند و تکثیر یک ویروس RNA دار را هم متوقف می‌کند. کدام ویروس است؟",
+   "options": [
+    "سرخک، با پلیمراز همراه خود",
+    "دنگی، با ترجمهٔ مستقیم",
+    "هاری، با تکثیر سیتوزولی",
+    "آنفلوانزا، با ربودن کلاهک"
+   ],
+   "correct_option": 4,
+   "explanation": "آنفلوانزا در هسته کلاهک mRNA میزبان را می‌دزدد.",
+   "tags": [
+    "تکثیر هسته‌ای"
+   ]
+  }
+ },
+ {
+  "old_hash": "b08bcc61cb0204bbcf0bbb3ca0e2e4e30bbff5b8",
+  "question": {
+   "id": "GPT-virology-gap99-009",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 49,
+   "topic": "واکسن آنفلوانزا",
+   "difficulty": 3,
+   "question": "چرا آنتی‌بادی ناشی از واکسن آنفلوانزای پارسال ممکن است امسال کمتر محافظت کند؟",
+   "options": [
+    "جهش‌های تدریجی در HA و NA",
+    "حذف کامل آنتی‌ژن‌های سطحی",
+    "نهفتگی ویروس در اعصاب ریه",
+    "ادغام ژنوم ویروس در میزبان"
+   ],
+   "correct_option": 1,
+   "explanation": "رانش آنتی‌ژنی محل‌های خنثی‌سازی را تغییر می‌دهد.",
+   "tags": [
+    "واکسن آنفلوانزا"
+   ]
+  }
+ },
+ {
+  "old_hash": "914c0e2b96027879c0dae4f7d68c85bd2a8f0bd9",
+  "question": {
+   "id": "MUR10-C49-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 49,
+   "topic": "آنتی‌ژن",
+   "difficulty": 3,
+   "question": "جهشی در محل اتصال هماگلوتینین به سیالیک اسید رخ داده است. کدام مرحله مستقیماً مختل می‌شود؟",
+   "options": [
+    "برهنه‌شدن ژنوم ویروس",
+    "چسبیدن ویریون به سلول",
+    "بسته‌بندی قطعات ژنومی",
+    "رهایی ویریون از سلول‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "HA مسئول اتصال است و NA مسئول رهاسازی.",
+   "tags": [
+    "آنتی‌ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "f9735360c222b9f5ef5a357cdf675a1ba4f15e9e",
+  "question": {
+   "id": "MUR10-C49-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 49,
+   "topic": "تغییر آنتی‌ژنی",
+   "difficulty": 3,
+   "question": "زیرتیپ تازه‌ای از آنفلوانزا A با HA ناآشنا در انسان همه‌گیر شده است. سازوکار محتمل کدام است؟",
+   "options": [
+    "حذف پوشش لیپیدی ویروس",
+    "نوترکیبی با ژنوم میزبان",
+    "بازآرایی قطعات دو سویه",
+    "انباشت جهش‌های نقطه‌ای"
+   ],
+   "correct_option": 3,
+   "explanation": "هم‌عفونتی و تبادل قطعات، شیفت آنتی‌ژنی می‌سازد.",
+   "tags": [
+    "تغییر آنتی‌ژنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "40a408f5b311bb66c7c0749ee6c8ef83be6f9d0d",
+  "question": {
+   "id": "MUR10-C49-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 49,
+   "topic": "دارو",
+   "difficulty": 3,
+   "question": "چرا شیفت آنتی‌ژنی و پاندمی عمدتاً در آنفلوانزا A دیده می‌شود، نه B؟",
+   "options": [
+    "فقط انسان را آلوده می‌سازد",
+    "پلیمراز آن خطایی نمی‌کند",
+    "مخازن حیوانی گسترده دارد",
+    "ژنوم آن اصلاً قطعه‌قطعه نیست"
+   ],
+   "correct_option": 3,
+   "explanation": "وجود مخزن در پرندگان و خوک، بازآرایی با زیرتیپ‌های تازه را ممکن می‌کند.",
+   "tags": [
+    "دارو"
+   ]
+  }
+ },
+ {
+  "old_hash": "e519117c0507b9356acb651adab839e292332adb",
+  "question": {
+   "id": "GPT-virology-gap103-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 50,
+   "topic": "هاری",
+   "difficulty": 3,
+   "question": "چرا ندیدن جسم نگری در بافت مغز، هاری را رد نمی‌کند؟",
+   "options": [
+    "تنها مخصوص ویروس سرخک است",
+    "در همهٔ موارد تشکیل نمی‌شود",
+    "پیش از مرگ کاملاً حل می‌شود",
+    "فقط در سلول پوست تشکیل می‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "بخشی از بیماران جسم نگری ندارند؛ DFA آزمون حساس‌تری است.",
+   "tags": [
+    "هاری"
+   ]
+  }
+ },
+ {
+  "old_hash": "1319c586e186b98e524eaf07a8a75ffc18eee0ce",
+  "question": {
+   "id": "GPT-virology-gap99-003",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 50,
+   "topic": "فیلوویروس",
+   "difficulty": 3,
+   "question": "پرستاری از بیمار تب‌دار مشکوک به ابولا مراقبت می‌کند. مهم‌ترین راه پیشگیری کدام است؟",
+   "options": [
+    "کلرزنی آب آشامیدنی بخش‌ها",
+    "دفع پشه‌های داخل بیمارستان",
+    "حفاظت در برابر مایعات بدن",
+    "واکسیناسیون فلج کارکنان"
+   ],
+   "correct_option": 3,
+   "explanation": "انتقال عمدتاً با تماس مستقیم با خون و ترشحات است.",
+   "tags": [
+    "فیلوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "8a8bb9c1871cb0f5367d4513b566ed9d35d62830",
+  "question": {
+   "id": "MUR10-C50-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 50,
+   "topic": "هاری",
+   "difficulty": 3,
+   "question": "دورهٔ کمون هاری پس از گاز پا طولانی‌تر از گاز صورت است. علت کدام است؟",
+   "options": [
+    "مسیر آکسونی طولانی‌تر تا مغز",
+    "گردش خون کندتر در اندام تحتانی",
+    "دمای بالاتر پوست ناحیهٔ پا",
+    "تعداد کمتر گیرنده در عضلهٔ پا"
+   ],
+   "correct_option": 1,
+   "explanation": "ویروس با انتقال رتروگراد در آکسون پیش می‌رود.",
+   "tags": [
+    "هاری"
+   ]
+  }
+ },
+ {
+  "old_hash": "fe966139debb6c18dbc621e72bf436db34816345",
+  "question": {
+   "id": "MUR10-C50-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 50,
+   "topic": "پیشگیری",
+   "difficulty": 3,
+   "question": "فرد واکسینه‌نشده‌ای از سگی ناشناس زخم عمیق خورده است. مناسب‌ترین اقدام کدام است؟",
+   "options": [
+    "فقط واکسن پس از بروز علائم بالینی",
+    "شست‌وشو، ایمونوگلوبولین و واکسن",
+    "بخیهٔ فوری و آنتی‌بیوتیک وسیع‌اثر",
+    "فقط آسیکلوویر خوراکی برای ده روز"
+   ],
+   "correct_option": 2,
+   "explanation": "پیشگیری پس از تماس باید پیش از علائم عصبی انجام شود.",
+   "tags": [
+    "پیشگیری"
+   ]
+  }
+ },
+ {
+  "old_hash": "84318165e2cfd72c309bc2b74c67296579022808",
+  "question": {
+   "id": "GPT-virology-gap103-009",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 51,
+   "topic": "رئوویروس",
+   "difficulty": 3,
+   "question": "کدام ویژگی روتاویروس امکان پیدایش سویه‌های نوترکیب در هم‌عفونتی را فراهم می‌کند؟",
+   "options": [
+    "پوشش لیپیدی دولایه‌ای",
+    "ژنوم تک‌قطعه‌ای حلقوی",
+    "آنزیم اینتگراز ویروسی",
+    "ژنوم دارای یازده قطعه"
+   ],
+   "correct_option": 4,
+   "explanation": "قطعات ژنوم دو سویه می‌توانند بازآرایی شوند.",
+   "tags": [
+    "رئوویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "dd84d650cc04a1a9b8d4a12b4aed3e24c7cf2526",
+  "question": {
+   "id": "GPT-virology-gap99-010",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 51,
+   "topic": "روتاویروس",
+   "difficulty": 3,
+   "question": "در کدام گروه، نخستین عفونت روتاویروس بیشترین خطر کم‌آبی شدید را دارد؟",
+   "options": [
+    "سالمندان سالم شصت ساله",
+    "نوجوانان دوازده تا ۱۸ ساله",
+    "بزرگسالان سی تا ۵۰ ساله",
+    "شیرخواران شش تا ۲۴ ماهه"
+   ],
+   "correct_option": 4,
+   "explanation": "کاهش آنتی‌بادی مادری و ذخیرهٔ کم مایعات خطر را بالا می‌برد.",
+   "tags": [
+    "روتاویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "b63276fed2b237805e3d6c95b98360c06d6f758f",
+  "question": {
+   "id": "MUR10-C51-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 51,
+   "topic": "روتاویروس",
+   "difficulty": 3,
+   "question": "چرا روتاویروس باید RNA پلیمراز خود را همراه ویریون داشته باشد؟",
+   "options": [
+    "ژنوم dsRNA خوانده نمی‌شود",
+    "ژنوم در سلول ادغام می‌شود",
+    "ژنوم DNA به هسته نمی‌رود",
+    "ژنوم مثبت ترجمه نمی‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "سلول آنزیمی برای رونویسی از RNA دورشته ندارد.",
+   "tags": [
+    "روتاویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "04a0db4c119136f80ada3a412610dfd1af4246c3",
+  "question": {
+   "id": "MUR10-C51-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 51,
+   "topic": "بیماری‌زایی",
+   "difficulty": 3,
+   "question": "کدام پروتئین روتاویروس با افزایش کلسیم درون‌سلولی، ترشح روده‌ای را تحریک می‌کند؟",
+   "options": [
+    "پروتئین لایهٔ خارجی VP4",
+    "پروتئین لایهٔ خارجی VP7",
+    "پروتئین لایهٔ میانی VP6",
+    "پروتئین غیرساختاری NSP4"
+   ],
+   "correct_option": 4,
+   "explanation": "NSP4 مانند انتروتوکسین ویروسی عمل می‌کند.",
+   "tags": [
+    "بیماری‌زایی"
+   ]
+  }
+ },
+ {
+  "old_hash": "bf7ecedb99a88a4ba735c2c94cd5f7742ef92ca1",
+  "question": {
+   "id": "MUR10-C51-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 51,
+   "topic": "روتاویروس",
+   "difficulty": 3,
+   "question": "روتاویروس در محیط و هنگام عبور از معده پایدار می‌ماند. کدام ویژگی این را توضیح می‌دهد؟",
+   "options": [
+    "کپسید سه‌لایهٔ بدون پوشش",
+    "آنزیم ترمیم‌کنندهٔ کپسید",
+    "ژنوم تک‌رشتهٔ کاملاً برهنه",
+    "پوشش لیپیدی دولایهٔ ضخیم"
+   ],
+   "correct_option": 1,
+   "explanation": "کپسید چندلایه محافظ خوبی است.",
+   "tags": [
+    "روتاویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "553a5063c5ef17a73aaa159ef0b549c420567653",
+  "question": {
+   "id": "GPT-virology-gap101-008",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 52,
+   "topic": "دنگی شدید",
+   "difficulty": 3,
+   "question": "فردی که قبلاً دنگی سروتیپ ۱ گرفته، کدام مواجهه خطر بیشتر دنگی شدید دارد؟",
+   "options": [
+    "عفونت دوباره با سروتیپ ۱",
+    "عفونت بعدی با ویروس زیکا",
+    "دریافت واکسن تب زرد زنده",
+    "عفونت بعدی با سروتیپ ۲"
+   ],
+   "correct_option": 4,
+   "explanation": "آنتی‌بادی غیرخنثی‌کنندهٔ متقاطع ورود به ماکروفاژ را تقویت می‌کند.",
+   "tags": [
+    "دنگی شدید"
+   ]
+  }
+ },
+ {
+  "old_hash": "352b229921e86a071ec0deba156a0ae9fa817492",
+  "question": {
+   "id": "GPT-virology-gap102-005",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 52,
+   "topic": "سرخجه",
+   "difficulty": 3,
+   "question": "عفونت سرخجهٔ مادر در کدام زمان بیشترین احتمال ناهنجاری‌های متعدد قلب، چشم و گوش را دارد؟",
+   "options": [
+    "بین هفتهٔ ۲۸ تا ۳۲",
+    "بین هفتهٔ ۲۰ تا ۲۴",
+    "پیش از هفتهٔ دوازدهم",
+    "در هفتهٔ آخر بارداری"
+   ],
+   "correct_option": 3,
+   "explanation": "عفونت در دورهٔ اندام‌زایی خطرناک‌ترین است.",
+   "tags": [
+    "سرخجه"
+   ]
+  }
+ },
+ {
+  "old_hash": "0cbace4ec0cc58f84298b484f4255316d5d4036f",
+  "question": {
+   "id": "GPT-virology-gap104-006",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 52,
+   "topic": "فلاووی‌ویروس",
+   "difficulty": 3,
+   "question": "در چرخهٔ شهری تب زرد، کنترل کدام ناقل و زیستگاهش بیشترین اثر را دارد؟",
+   "options": [
+    "کنهٔ سخت در مراتع دام",
+    "پشهٔ آنوفل در شالیزار",
+    "پشهٔ آئدس در آب ظروف",
+    "پشهٔ خاکی در لانهٔ موش"
+   ],
+   "correct_option": 3,
+   "explanation": "آئدس اجیپتی در ذخایر آب اطراف منازل تکثیر می‌شود.",
+   "tags": [
+    "فلاووی‌ویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "04d13dcb104f6e85eff9780733e3deeab074dd42",
+  "question": {
+   "id": "MUR10-C52-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 52,
+   "topic": "دانگ",
+   "difficulty": 3,
+   "question": "بیماری تب، درد شدید استخوان و افت پلاکت پس از نیش پشه در روز دارد. ناقل محتمل کدام است؟",
+   "options": [
+    "پشهٔ آئدس روزگزن",
+    "کنهٔ هیالومای دامی",
+    "پشهٔ خاکی شب‌گزن",
+    "پشهٔ آنوفل شب‌گزن"
+   ],
+   "correct_option": 1,
+   "explanation": "دانگ با آئدس و اغلب در روز منتقل می‌شود.",
+   "tags": [
+    "دانگ"
+   ]
+  }
+ },
+ {
+  "old_hash": "d7fb2d8eaaa49b189cf5d2cf081d3e7b009b59d6",
+  "question": {
+   "id": "MUR10-C52-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 52,
+   "topic": "دانگ شدید",
+   "difficulty": 3,
+   "question": "در تقویت وابسته به آنتی‌بادی، ویروس دانگ از چه راهی بیشتر وارد ماکروفاژ می‌شود؟",
+   "options": [
+    "گیرندهٔ Fc و آنتی‌بادی متقاطع",
+    "گیرندهٔ ACE2 و پروتئین کمپلمان",
+    "گیرندهٔ CD21 و لنفوسیت خاطره",
+    "گیرندهٔ CD4 و آنتی‌بادی مخاطی"
+   ],
+   "correct_option": 1,
+   "explanation": "کمپلکس ویروس-آنتی‌بادی از راه Fc بلع می‌شود و تکثیر افزایش می‌یابد.",
+   "tags": [
+    "دانگ شدید"
+   ]
+  }
+ },
+ {
+  "old_hash": "af341e5e3b8ea5b8ce32543520dac1318318efd6",
+  "question": {
+   "id": "MUR10-C52-401",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 52,
+   "topic": "سرخجه",
+   "difficulty": 3,
+   "question": "زن بارداری در هفتهٔ هشتم با سرخجه تماس داشته و سابقهٔ ایمنی ندارد. اقدام درست کدام است؟",
+   "options": [
+    "تزریق فوری واکسن زنده",
+    "بررسی IgM و IgG اختصاصی",
+    "تجویز آسیکلوویر خوراکی",
+    "صبر تا زمان زایمان مادر"
+   ],
+   "correct_option": 2,
+   "explanation": "سرولوژی وضعیت عفونت را روشن می‌کند و واکسن زنده در بارداری منع دارد.",
+   "tags": [
+    "سرخجه"
+   ]
+  }
+ },
+ {
+  "old_hash": "3f9a817a84660638e8177818f3081195d7599134",
+  "question": {
+   "id": "GPT-virology-gap103-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 53,
+   "topic": "بونیاویرال‌ها",
+   "difficulty": 3,
+   "question": "ژنوم ویروس تب کریمه-کنگو چند قطعه دارد و قطبیت غالب آن چیست؟",
+   "options": [
+    "هشت قطعه، رشتهٔ منفی",
+    "دو قطعه، رشتهٔ منفی",
+    "سه قطعه، رشتهٔ منفی",
+    "سه قطعه، رشتهٔ مثبت"
+   ],
+   "correct_option": 3,
+   "explanation": "نایروویروس سه قطعهٔ S و M و L دارد.",
+   "tags": [
+    "بونیاویرال‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "ca9823d8a02ba0c91a83afc4e77480cbb0ad3682",
+  "question": {
+   "id": "GPT-virology-gap99-004",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 53,
+   "topic": "بونیاویرال‌ها",
+   "difficulty": 3,
+   "question": "برای پیشگیری از تب لاسا در روستا، کنترل کدام مخزن اهمیت بیشتری دارد؟",
+   "options": [
+    "خفاش‌های میوه‌خوار غار",
+    "پرندگان مهاجر تالاب‌ها",
+    "گوشتخواران وحشی جنگل",
+    "جوندگان جنس ماستومیس"
+   ],
+   "correct_option": 4,
+   "explanation": "ادرار و فضلهٔ ماستومیس منبع عفونت است.",
+   "tags": [
+    "بونیاویرال‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "82aafad0d64b6b49dcf43957480407ec8f8f7ca1",
+  "question": {
+   "id": "MUR10-C53-001",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 53,
+   "topic": "CCHF",
+   "difficulty": 3,
+   "question": "قصابی پس از ذبح دام و گزش کنه دچار تب و خونریزی شده است. ناقل اصلی بیماری محتمل کدام است؟",
+   "options": [
+    "پشهٔ جنس کولکس",
+    "کک موش سیاه شهری",
+    "کنهٔ جنس هیالوما",
+    "شپش تن انسان فقیر"
+   ],
+   "correct_option": 3,
+   "explanation": "CCHF با کنهٔ هیالوما و تماس با خون دام منتقل می‌شود.",
+   "tags": [
+    "CCHF"
+   ]
+  }
+ },
+ {
+  "old_hash": "1a632ea1254a265f48dd2c40332a51a30d49c318",
+  "question": {
+   "id": "MUR10-C53-002",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 53,
+   "topic": "هانتاویروس",
+   "difficulty": 3,
+   "question": "فردی پس از جاروکردن انبار پر از فضلهٔ موش دچار تب و ادم ریه شده است. راه انتقال کدام است؟",
+   "options": [
+    "بلع آب کلرزنی‌شدهٔ شهری",
+    "گزش کنه‌های روی دام‌ها",
+    "گزش پشه‌های داخل انبارها",
+    "استنشاق ذرات آلودهٔ فضله"
+   ],
+   "correct_option": 4,
+   "explanation": "هانتاویروس بیشتر با آئروسل ترشحات جوندگان منتقل می‌شود.",
+   "tags": [
+    "هانتاویروس"
+   ]
+  }
+ },
+ {
+  "old_hash": "d44625ce1c1daa4dcf83ccd52fb9e636b99ab685",
+  "question": {
+   "id": "GPT-virology-gap100-009",
+   "subject": "virology",
+   "book": "Murray Medical Microbiology (10th ed.)",
+   "chapter_no": 54,
+   "topic": "رتروویروس",
+   "difficulty": 3,
+   "question": "پس از ورود رتروویروس به سلول، کدام آنزیم همراه ویریون نخست ژنوم را به DNA تبدیل می‌کند؟",
+   "options": [
+    "پروتئاز همراه ویریون",
+    "ترانس‌کریپتاز معکوس",
+    "RNA پلیمراز II میزبان",
+    "اینتگراز همراه ویریون"
+   ],
+   "correct_option": 2,
+   "explanation": "رونویسی معکوس پیش از ادغام رخ می‌دهد.",
+   "tags": [
+    "رتروویروس"
+   ]
+  }
+ }
+]

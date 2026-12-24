@@ -1,1802 +1,1802 @@
 [
- {
-  "id": "GPT-physiology-gap100-001",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 5,
-  "topic": "پتانسیل عمل",
-  "difficulty": 2,
-  "question": "دوره تحریک‌ناپذیری مطلق نورون عمدتاً ناشی از چیست؟",
-  "options": [
-   "بسته شدن کانال کلر",
-   "توقف پمپ سدیم پتاسیم",
-   "باز ماندن کانال کلسیم",
-   "غیرفعالی کانال سدیم"
-  ],
-  "correct_option": 4,
-  "explanation": "تا دریچه غیرفعال‌سازی کانال سدیم به حالت اول برنگردد، محرک دیگری پتانسیل عمل نمی‌سازد.",
-  "tags": [
-   "پتانسیل عمل"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-002",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 6,
-  "topic": "سارکومر",
-  "difficulty": 1,
-  "question": "هنگام انقباض عضله اسکلتی، طول کدام بخش ثابت می‌ماند؟",
-  "options": [
-   "نوار A",
-   "نوار I",
-   "ناحیه H",
-   "سارکومر"
-  ],
-  "correct_option": 1,
-  "explanation": "نوار A برابر طول فیلامان میوزین است و با سر خوردن فیلامان‌ها تغییر نمی‌کند.",
-  "tags": [
-   "سارکومر"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-003",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 10,
-  "topic": "گره دهلیزی بطنی",
-  "difficulty": 2,
-  "question": "فایده تأخیر هدایت در گره AV چیست؟",
-  "options": [
-   "فرصت پر شدن بطن‌ها",
-   "کوتاه شدن دیاستول",
-   "انقباض هم‌زمان حفره‌ها",
-   "افزایش سرعت ضربان‌ساز"
-  ],
-  "correct_option": 1,
-  "explanation": "این تأخیر اجازه می‌دهد دهلیزها پیش از انقباض بطن‌ها خالی شوند.",
-  "tags": [
-   "گره دهلیزی بطنی"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-004",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 18,
-  "topic": "رفلکس کوشینگ",
-  "difficulty": 3,
-  "question": "افزایش شدید فشار داخل جمجمه معمولاً کدام ترکیب را ایجاد می‌کند؟",
-  "options": [
-   "پرفشاری و برادی‌کاردی",
-   "افت فشار و تاکی‌کاردی",
-   "پرفشاری و تاکی‌کاردی",
-   "افت فشار و برادی‌کاردی"
-  ],
-  "correct_option": 1,
-  "explanation": "ایسکمی ساقه مغز فشار شریانی را بالا می‌برد و رفلکس بارورسپتور ضربان را کم می‌کند.",
-  "tags": [
-   "رفلکس کوشینگ"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-005",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 27,
-  "topic": "فیلتراسیون گلومرولی",
-  "difficulty": 3,
-  "question": "انسداد حالب چگونه GFR را کاهش می‌دهد؟",
-  "options": [
-   "کاهش فشار کپسول بومن",
-   "کاهش فشار انکوتیک پلاسما",
-   "افزایش فشار کپسول بومن",
-   "افزایش سطح فیلتر گلومرول"
-  ],
-  "correct_option": 3,
-  "explanation": "برگشت فشار ادرار، فشار هیدروستاتیک کپسول بومن را بالا می‌برد و با فیلتراسیون مخالفت می‌کند.",
-  "tags": [
-   "فیلتراسیون گلومرولی"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-006",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 31,
-  "topic": "اسید و باز",
-  "difficulty": 3,
-  "question": "استفراغ مکرر محتویات معده بیشتر کدام اختلال را می‌دهد؟",
-  "options": [
-   "اسیدوز متابولیک",
-   "آلکالوز تنفسی",
-   "اسیدوز تنفسی",
-   "آلکالوز متابولیک"
-  ],
-  "correct_option": 4,
-  "explanation": "دفع اسید کلریدریک باعث افزایش بیکربنات پلاسما می‌شود.",
-  "tags": [
-   "اسید و باز"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-007",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 41,
-  "topic": "منحنی اکسیژن",
-  "difficulty": 2,
-  "question": "کدام تغییر منحنی تفکیک اکسیژن هموگلوبین را به راست می‌برد؟",
-  "options": [
-   "کاهش فشار CO2",
-   "افزایش pH خون",
-   "افزایش دمای بدن",
-   "کاهش مقدار BPG"
-  ],
-  "correct_option": 3,
-  "explanation": "دمای بالا میل هموگلوبین به اکسیژن را کم و تحویل آن به بافت را بیشتر می‌کند.",
-  "tags": [
-   "منحنی اکسیژن"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-008",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 55,
-  "topic": "رفلکس تاندونی",
-  "difficulty": 3,
-  "question": "تحریک اندام وتری گلژی چه اثری بر همان عضله دارد؟",
-  "options": [
-   "تحریک نورون حرکتی",
-   "افزایش طول دوک",
-   "مهار نورون حرکتی",
-   "انقباض عضله موافق"
-  ],
-  "correct_option": 3,
-  "explanation": "پیام اندام وتری از راه نورون رابط مهاری، تنش عضله را محدود می‌کند.",
-  "tags": [
-   "رفلکس تاندونی"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-009",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 79,
-  "topic": "گلوکاگون",
-  "difficulty": 1,
-  "question": "اثر اصلی گلوکاگون بر کبد کدام است؟",
-  "options": [
-   "افزایش ذخیره گلیکوژن",
-   "کاهش تولید گلوکز",
-   "افزایش ساخت اسید چرب",
-   "افزایش تولید گلوکز"
-  ],
-  "correct_option": 4,
-  "explanation": "گلوکاگون گلیکوژنولیز و گلوکونئوژنز کبدی را تحریک می‌کند.",
-  "tags": [
-   "گلوکاگون"
-  ]
- },
- {
-  "id": "GPT-physiology-gap100-010",
-  "subject": "physiology",
-  "book": "Guyton & Hall (14th ed.)",
-  "chapter_no": 82,
-  "topic": "چرخه قاعدگی",
-  "difficulty": 1,
-  "question": "هورمون غالب مرحله لوتئال کدام است؟",
-  "options": [
-   "تستوسترون",
-   "پرولاکتین",
-   "پروژسترون",
-   "اکسی‌توسین"
-  ],
-  "correct_option": 3,
-  "explanation": "جسم زرد مقدار زیادی پروژسترون ترشح می‌کند.",
-  "tags": [
-   "چرخه قاعدگی"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 1,
-  "topic": "اصطلاحات جهت",
-  "difficulty": 1,
-  "question": "ساختار نزدیک‌تر به خط وسط بدن چه نام دارد؟",
-  "options": [
-   "خارجی",
-   "خلفی",
-   "داخلی",
-   "تحتانی"
-  ],
-  "correct_option": 3,
-  "explanation": "داخلی یا مدیال یعنی نزدیک‌تر به صفحه میانی بدن.",
-  "tags": [
-   "اصطلاحات جهت"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-002",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 11,
-  "topic": "فتق اینگوینال",
-  "difficulty": 3,
-  "question": "فتق اینگوینال غیرمستقیم نسبت به عروق اپی‌گاستریک تحتانی کجاست؟",
-  "options": [
-   "در سمت داخل",
-   "در سمت خارج",
-   "در سطح خلف",
-   "در سطح زیر"
-  ],
-  "correct_option": 2,
-  "explanation": "فتق غیرمستقیم از حلقه عمقی، در خارج عروق اپی‌گاستریک تحتانی، وارد کانال می‌شود.",
-  "tags": [
-   "فتق اینگوینال"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-003",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 12,
-  "topic": "صفاق",
-  "difficulty": 2,
-  "question": "در خانم خوابیده به پشت، پایین‌ترین فضای لگنی صفاق کدام است؟",
-  "options": [
-   "وزیکویوتراین",
-   "رکتویوتراین",
-   "هپاتورنال",
-   "ساب‌فرنیک"
-  ],
-  "correct_option": 2,
-  "explanation": "بن‌بست راست‌روده‌ای رحمی عمیق‌ترین نقطه حفره صفاقی لگن در زن است.",
-  "tags": [
-   "صفاق"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-004",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 16,
-  "topic": "دهانه لگن",
-  "difficulty": 3,
-  "question": "کوچک‌ترین قطر قدامی‌خلفی ورودی لگن برای زایمان کدام است؟",
-  "options": [
-   "کونژوگه مامایی",
-   "کونژوگه حقیقی",
-   "کونژوگه مورب",
-   "قطر عرضی ورود"
-  ],
-  "correct_option": 1,
-  "explanation": "کونژوگه مامایی از پرومونتوار تا برجسته‌ترین نقطه خلفی سمفیز است.",
-  "tags": [
-   "دهانه لگن"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-005",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 20,
-  "topic": "تزریق عضلانی",
-  "difficulty": 2,
-  "question": "کدام ربع سرینی برای تزریق عضلانی امن‌تر است؟",
-  "options": [
-   "فوقانی داخلی",
-   "فوقانی خارجی",
-   "تحتانی خارجی",
-   "تحتانی داخلی"
-  ],
-  "correct_option": 2,
-  "explanation": "این ناحیه از عصب سیاتیک و عروق بزرگ سرینی دورتر است.",
-  "tags": [
-   "تزریق عضلانی"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-006",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 24,
-  "topic": "کف پا",
-  "difficulty": 2,
-  "question": "کدام رباط سر استخوان تالوس را از پایین نگه می‌دارد؟",
-  "options": [
-   "رباط فنری",
-   "رباط دلتوئید",
-   "رباط دوشاخه",
-   "رباط جمعی"
-  ],
-  "correct_option": 1,
-  "explanation": "رباط کالکانئوناویکولار پلانتار یا رباط فنری از سر تالوس و قوس داخلی حمایت می‌کند.",
-  "tags": [
-   "کف پا"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-007",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 30,
-  "topic": "پتریون",
-  "difficulty": 3,
-  "question": "شکستگی ناحیه پتریون بیشتر کدام شریان را تهدید می‌کند؟",
-  "options": [
-   "مغزی قدامی",
-   "مننژی میانی",
-   "قاعده‌ای مغز",
-   "مهره‌ای گردنی"
-  ],
-  "correct_option": 2,
-  "explanation": "شاخه قدامی شریان مننژی میانی درست زیر پتریون قرار دارد.",
-  "tags": [
-   "پتریون"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-008",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 31,
-  "topic": "مننژ",
-  "difficulty": 1,
-  "question": "خارجی‌ترین لایه مننژ کدام است؟",
-  "options": [
-   "سخت‌شامه",
-   "عنکبوتیه",
-   "نرم‌شامه",
-   "اپاندیم"
-  ],
-  "correct_option": 1,
-  "explanation": "سخت‌شامه لایه ضخیم و بیرونی مننژ است.",
-  "tags": [
-   "مننژ"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-009",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 33,
-  "topic": "حس صورت",
-  "difficulty": 1,
-  "question": "حس عمومی پوست صورت عمدتاً با کدام عصب است؟",
-  "options": [
-   "صورتی",
-   "زبانی‌حلقی",
-   "زیرزبانی",
-   "سه‌قلو"
-  ],
-  "correct_option": 4,
-  "explanation": "سه شاخه عصب تری‌ژمینال بیشتر پوست صورت را عصب می‌دهند.",
-  "tags": [
-   "حس صورت"
-  ]
- },
- {
-  "id": "GPT-anatomy-gap100-010",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 36,
-  "topic": "مفصل فکی",
-  "difficulty": 2,
-  "question": "کدام عضله بیشترین نقش را در بالا بردن فک پایین دارد؟",
-  "options": [
-   "دوبطنی",
-   "ماضغه",
-   "استایلوئید",
-   "کتفی‌لامی"
-  ],
-  "correct_option": 2,
-  "explanation": "ماستر از عضلات قوی جویدن و بالابرنده فک است.",
-  "tags": [
-   "مفصل فکی"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 1,
-  "topic": "مبانی متابولیسم",
-  "difficulty": 1,
-  "question": "مجموعه واکنش‌های ساخت مولکول‌های بزرگ چه نام دارد؟",
-  "options": [
-   "کاتابولیسم",
-   "آنابولیسم",
-   "پروتئولیز",
-   "هیدرولیز"
-  ],
-  "correct_option": 2,
-  "explanation": "آنابولیسم مسیرهای سازنده و معمولاً مصرف‌کننده انرژی است.",
-  "tags": [
-   "مبانی متابولیسم"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-002",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 7,
-  "topic": "کوآنزیم",
-  "difficulty": 2,
-  "question": "کوآنزیم آنزیم‌های آمینوترانسفراز کدام است؟",
-  "options": [
-   "تیامین پیروفسفات",
-   "پیریدوکسال فسفات",
-   "فلاوین مونونوکلئوتید",
-   "تتراهیدروفولیک اسید"
-  ],
-  "correct_option": 2,
-  "explanation": "مشتق ویتامین B6 حامل موقت گروه آمینو است.",
-  "tags": [
-   "کوآنزیم"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-003",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 12,
-  "topic": "اکسیداز",
-  "difficulty": 3,
-  "question": "کدام آنزیم پراکسید هیدروژن را به آب و اکسیژن تبدیل می‌کند؟",
-  "options": [
-   "اکسیداز",
-   "دهیدروژناز",
-   "هیدروکسیلاز",
-   "کاتالاز"
-  ],
-  "correct_option": 4,
-  "explanation": "کاتالاز دو مولکول H2O2 را به آب و O2 تجزیه می‌کند.",
-  "tags": [
-   "اکسیداز"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-004",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 14,
-  "topic": "سیری و گرسنگی",
-  "difficulty": 2,
-  "question": "پس از غذای پرکربوهیدرات، کدام مسیر کبدی افزایش می‌یابد؟",
-  "options": [
-   "گلوکونئوژنز",
-   "کتون‌سازی",
-   "بتااکسیداسیون",
-   "ساخت گلیکوژن"
-  ],
-  "correct_option": 4,
-  "explanation": "انسولین بالا ذخیره گلوکز به شکل گلیکوژن را تقویت می‌کند.",
-  "tags": [
-   "سیری و گرسنگی"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-005",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 15,
-  "topic": "پلی‌ساکاریدها",
-  "difficulty": 1,
-  "question": "ذخیره اصلی گلوکز در بدن انسان کدام است؟",
-  "options": [
-   "نشاسته",
-   "سلولز",
-   "اینولین",
-   "گلیکوژن"
-  ],
-  "correct_option": 4,
-  "explanation": "گلیکوژن عمدتاً در کبد و عضله ذخیره می‌شود.",
-  "tags": [
-   "پلی‌ساکاریدها"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-006",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 21,
-  "topic": "فسفولیپید",
-  "difficulty": 1,
-  "question": "ماده اصلی سورفاکتانت ریه کدام است؟",
-  "options": [
-   "دی‌پالمیتویل لسیتین",
-   "فسفاتیدیل اینوزیتول",
-   "اسفنگومیلین غشایی",
-   "کلسترول استریفیه"
-  ],
-  "correct_option": 1,
-  "explanation": "دی‌پالمیتویل فسفاتیدیل کولین کشش سطحی آلوئول را کاهش می‌دهد.",
-  "tags": [
-   "فسفولیپید"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-007",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 24,
-  "topic": "اسفنگولیپید",
-  "difficulty": 3,
-  "question": "تجمع گلوکوسربروزید در ماکروفاژ مشخصه کدام بیماری است؟",
-  "options": [
-   "بیماری گوشه",
-   "بیماری فابری",
-   "نیمن پیک",
-   "تی‌ساکس"
-  ],
-  "correct_option": 1,
-  "explanation": "کمبود بتاگلوکوسربروزیداز عامل بیماری گوشه است.",
-  "tags": [
-   "اسفنگولیپید"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-008",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 25,
-  "topic": "لیپوپروتئین",
-  "difficulty": 2,
-  "question": "فعال‌کننده اصلی لیپوپروتئین لیپاز کدام است؟",
-  "options": [
-   "آپوپروتئین B-48",
-   "آپوپروتئین A-I",
-   "آپوپروتئین C-II",
-   "آپوپروتئین B-100"
-  ],
-  "correct_option": 3,
-  "explanation": "آپو C-II برای هیدرولیز تری‌گلیسرید شیلومیکرون و VLDL لازم است.",
-  "tags": [
-   "لیپوپروتئین"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-009",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 29,
-  "topic": "کاتابولیسم اسیدآمینه",
-  "difficulty": 3,
-  "question": "نقص اکسیداز هموجنتیسیک اسید کدام بیماری را می‌دهد؟",
-  "options": [
-   "تیروزینمی",
-   "هیستیدینمی",
-   "سیستینوری",
-   "آلکاپتونوری"
-  ],
-  "correct_option": 4,
-  "explanation": "تجمع هموجنتیسات باعث تیره شدن ادرار و اکرونوز می‌شود.",
-  "tags": [
-   "کاتابولیسم اسیدآمینه"
-  ]
- },
- {
-  "id": "GPT-biochemistry-gap100-010",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 30,
-  "topic": "مشتقات اسیدآمینه",
-  "difficulty": 3,
-  "question": "پیش‌ساز مستقیم ساخت نیتریک اکسید کدام است؟",
-  "options": [
-   "گلوتامین",
-   "آرژینین",
-   "هیستیدین",
-   "متیونین"
-  ],
-  "correct_option": 2,
-  "explanation": "نیتریک اکسید سنتاز از آرژینین، NO و سیترولین می‌سازد.",
-  "tags": [
-   "مشتقات اسیدآمینه"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 2,
-  "topic": "لیزوزوم",
-  "difficulty": 2,
-  "question": "اندامک اصلی هضم درون‌سلولی کدام است؟",
-  "options": [
-   "پروتئازوم",
-   "پراکسی‌زوم",
-   "سانتریول",
-   "لیزوزوم"
-  ],
-  "correct_option": 4,
-  "explanation": "لیزوزوم آنزیم‌های هیدرولیتیک فعال در pH اسیدی دارد.",
-  "tags": [
-   "لیزوزوم"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-002",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 3,
-  "topic": "غشای هسته",
-  "difficulty": 1,
-  "question": "تبادل مولکول‌ها میان هسته و سیتوپلاسم از کجا است؟",
-  "options": [
-   "اتصال شکافی",
-   "کانال هاورس",
-   "منافذ هسته",
-   "مجاری لاکونا"
-  ],
-  "correct_option": 3,
-  "explanation": "مجموعه منفذ هسته عبور دوطرفه را تنظیم می‌کند.",
-  "tags": [
-   "غشای هسته"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-003",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 5,
-  "topic": "رشته ارتجاعی",
-  "difficulty": 3,
-  "question": "سندرم مارفان بیشتر با نقص کدام پروتئین همراه است؟",
-  "options": [
-   "فیبرونکتین",
-   "فیبریلین",
-   "لامینین",
-   "انتاکتین"
-  ],
-  "correct_option": 2,
-  "explanation": "فیبریلین داربست تشکیل رشته‌های الاستیک است.",
-  "tags": [
-   "رشته ارتجاعی"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-004",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 12,
-  "topic": "بازوفیل",
-  "difficulty": 2,
-  "question": "گرانول‌های بازوفیل کدام ترکیب را دارند؟",
-  "options": [
-   "هموگلوبین",
-   "میلین",
-   "کراتین",
-   "هیستامین"
-  ],
-  "correct_option": 4,
-  "explanation": "بازوفیل هیستامین و هپارین آزاد می‌کند و در آلرژی نقش دارد.",
-  "tags": [
-   "بازوفیل"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-005",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 15,
-  "topic": "معده",
-  "difficulty": 2,
-  "question": "اسید معده را کدام سلول ترشح می‌کند؟",
-  "options": [
-   "سلول اصلی",
-   "سلول جداری",
-   "سلول گردنی",
-   "سلول جامی"
-  ],
-  "correct_option": 2,
-  "explanation": "سلول جداری اسید کلریدریک و فاکتور داخلی می‌سازد.",
-  "tags": [
-   "معده"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-006",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 16,
-  "topic": "صفرا",
-  "difficulty": 3,
-  "question": "دیواره مجرای کوچک صفراوی کانالیکول را چه می‌سازد؟",
-  "options": [
-   "غشای دو هپاتوسیت",
-   "اندوتلیال سینوزوئید",
-   "سلول‌های کوپفر کبد",
-   "اپیتلیوم مکعبی ساده"
-  ],
-  "correct_option": 1,
-  "explanation": "کانالیکول فضای باریکی میان غشاهای هپاتوسیت‌های مجاور است.",
-  "tags": [
-   "صفرا"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-007",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 17,
-  "topic": "برونشیول",
-  "difficulty": 3,
-  "question": "سلول کلاب بیشتر در کدام بخش دیده می‌شود؟",
-  "options": [
-   "نای و برونش اصلی",
-   "حنجره بالای تارها",
-   "دیواره بین آلوئولی",
-   "برونشیول انتهایی"
-  ],
-  "correct_option": 4,
-  "explanation": "سلول کلاب مواد محافظ ترشح می‌کند و در ترمیم اپیتلیوم برونشیول نقش دارد.",
-  "tags": [
-   "برونشیول"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-008",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 19,
-  "topic": "مجرای جمع‌کننده",
-  "difficulty": 2,
-  "question": "وازوپرسین کانال آکواپورین را در کدام سلول‌ها زیاد می‌کند؟",
-  "options": [
-   "سلول‌های بینابینی",
-   "سلول‌های پودوسیت",
-   "سلول‌های مزانژیال",
-   "سلول‌های اصلی"
-  ],
-  "correct_option": 4,
-  "explanation": "سلول اصلی مجرای جمع‌کننده محل جای‌گیری آکواپورین ۲ است.",
-  "tags": [
-   "مجرای جمع‌کننده"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-009",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 21,
-  "topic": "بیضه",
-  "difficulty": 1,
-  "question": "سلول پشتیبان لوله منی‌ساز کدام است؟",
-  "options": [
-   "لیدیگ",
-   "میوئید",
-   "سرتولی",
-   "کلیار"
-  ],
-  "correct_option": 3,
-  "explanation": "سلول سرتولی اسپرم‌ها را تغذیه و سد خونی بیضه را می‌سازد.",
-  "tags": [
-   "بیضه"
-  ]
- },
- {
-  "id": "GPT-histology-gap100-010",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 22,
-  "topic": "رحم",
-  "difficulty": 1,
-  "question": "کدام لایه آندومتر در قاعدگی ریزش می‌کند؟",
-  "options": [
-   "لایه قاعده‌ای",
-   "لایه عضلانی",
-   "لایه عملکردی",
-   "لایه سروزی"
-  ],
-  "correct_option": 3,
-  "explanation": "لایه عملکردی می‌ریزد و از لایه قاعده‌ای دوباره ساخته می‌شود.",
-  "tags": [
-   "رحم"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 2,
-  "topic": "میوز",
-  "difficulty": 2,
-  "question": "جدا نشدن کروموزوم‌ها در میوز چه نتیجه‌ای دارد؟",
-  "options": [
-   "آنوپلوئیدی",
-   "پلی‌اسپرمی",
-   "موزائیسم",
-   "جابه‌جایی"
-  ],
-  "correct_option": 1,
-  "explanation": "این خطا گامت‌هایی با تعداد غیرطبیعی کروموزوم می‌سازد.",
-  "tags": [
-   "میوز"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-002",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 3,
-  "topic": "لقاح",
-  "difficulty": 2,
-  "question": "واکنش قشری تخمک چه چیزی را جلوگیری می‌کند؟",
-  "options": [
-   "ادامه میوز دوم",
-   "ورود اسپرم دوم",
-   "آغاز تسهیم سلولی",
-   "ادغام پیش‌هسته‌ها"
-  ],
-  "correct_option": 2,
-  "explanation": "آنزیم‌های گرانول قشری زونا پلوسیدا را تغییر می‌دهند.",
-  "tags": [
-   "لقاح"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-003",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 4,
-  "topic": "لانه‌گزینی",
-  "difficulty": 1,
-  "question": "لایه تهاجمی تروفوبلاست کدام است؟",
-  "options": [
-   "سیتوتروفوبلاست",
-   "مزودرم خارج رویانی",
-   "هیپوبلاست اولیه",
-   "سنسیشیوتروفوبلاست"
-  ],
-  "correct_option": 4,
-  "explanation": "سنسیشیوتروفوبلاست به آندومتر نفوذ می‌کند و hCG می‌سازد.",
-  "tags": [
-   "لانه‌گزینی"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-004",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 5,
-  "topic": "خط اولیه",
-  "difficulty": 2,
-  "question": "باقی ماندن بقایای خط اولیه بیشتر چه توموری می‌دهد؟",
-  "options": [
-   "تراتوم خاجی",
-   "کوردوم قاعده",
-   "تومور ویلمز",
-   "نوروبلاستوم"
-  ],
-  "correct_option": 1,
-  "explanation": "سلول‌های پرتوان باقی‌مانده می‌توانند تراتوم ساکروکوکسیژیال بسازند.",
-  "tags": [
-   "خط اولیه"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-005",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 8,
-  "topic": "دوقلویی",
-  "difficulty": 3,
-  "question": "جدا شدن توده سلولی داخلی پیش از ساخت آمنیون چه می‌دهد؟",
-  "options": [
-   "دو کوریون و دو آمنیون",
-   "یک کوریون و یک آمنیون",
-   "دو کوریون و یک آمنیون",
-   "یک کوریون و دو آمنیون"
-  ],
-  "correct_option": 4,
-  "explanation": "در این زمان کوریون ساخته شده اما هر رویان آمنیون جداگانه می‌سازد.",
-  "tags": [
-   "دوقلویی"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-006",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 12,
-  "topic": "ناهنجاری اندام",
-  "difficulty": 3,
-  "question": "چسبیدن انگشتان به یکدیگر چه نام دارد؟",
-  "options": [
-   "سین‌داکتیلی",
-   "پلی‌داکتیلی",
-   "براکی‌داکتیلی",
-   "اکتروداکتیلی"
-  ],
-  "correct_option": 1,
-  "explanation": "سین‌داکتیلی اغلب از ناکامی آپوپتوز بافت بین انگشتی است.",
-  "tags": [
-   "ناهنجاری اندام"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-007",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 13,
-  "topic": "دیواره دهلیزی",
-  "difficulty": 3,
-  "question": "سوراخ دوم دیواره دهلیزی در کدام تیغه ایجاد می‌شود؟",
-  "options": [
-   "سپتوم اولیه",
-   "سپتوم ثانویه",
-   "سپتوم میانی بطن",
-   "بالشتک اندوکارد"
-  ],
-  "correct_option": 1,
-  "explanation": "پیش از بسته شدن سوراخ اول، مرگ سلولی در سپتوم اولیه سوراخ دوم را می‌سازد.",
-  "tags": [
-   "دیواره دهلیزی"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-008",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 15,
-  "topic": "کبد",
-  "difficulty": 1,
-  "question": "جوانه کبدی از کدام بخش لوله گوارش منشأ می‌گیرد؟",
-  "options": [
-   "روده میانی",
-   "روده قدامی",
-   "روده خلفی",
-   "کیسه آلانتوئیس"
-  ],
-  "correct_option": 2,
-  "explanation": "دیورتیکول کبدی از انتهای دیستال روده قدامی برمی‌خیزد.",
-  "tags": [
-   "کبد"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-009",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 16,
-  "topic": "پیشابراه",
-  "difficulty": 3,
-  "question": "هیپوسپادیاس بیشتر ناشی از کدام نقص است؟",
-  "options": [
-   "تحلیل نرفتن مجرای مولرین",
-   "باز ماندن مجرای آلانتوئیس",
-   "پایین نیامدن بیضه به اسکروتوم",
-   "بسته نشدن چین‌های پیشابراه"
-  ],
-  "correct_option": 4,
-  "explanation": "جوش نخوردن چین‌ها دهانه پیشابراه را در سطح شکمی باقی می‌گذارد.",
-  "tags": [
-   "پیشابراه"
-  ]
- },
- {
-  "id": "GPT-embryology-gap100-010",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 18,
-  "topic": "لوله عصبی",
-  "difficulty": 1,
-  "question": "مصرف کدام ماده پیش از بارداری خطر نقص لوله عصبی را کم می‌کند؟",
-  "options": [
-   "اسید فولیک",
-   "ویتامین K",
-   "عنصر روی",
-   "ویتامین E"
-  ],
-  "correct_option": 1,
-  "explanation": "فولات کافی پیش و اوایل بارداری خطر این نقص‌ها را کاهش می‌دهد.",
-  "tags": [
-   "لوله عصبی"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-001",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 11,
-  "topic": "تاژک",
-  "difficulty": 1,
-  "question": "اندام اصلی حرکت باکتری کدام است؟",
-  "options": [
-   "پیلی",
-   "کپسول",
-   "مزوزوم",
-   "تاژک"
-  ],
-  "correct_option": 4,
-  "explanation": "تاژک با چرخش خود باکتری را حرکت می‌دهد.",
-  "tags": [
-   "تاژک"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-002",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 12,
-  "topic": "پلاسمید",
-  "difficulty": 3,
-  "question": "انتقال ژن مقاومت با پیلی جنسی چه نام دارد؟",
-  "options": [
-   "ترانسداکشن",
-   "کونژوگاسیون",
-   "ترانسپوزیشن",
-   "ترانسفورماسیون"
-  ],
-  "correct_option": 2,
-  "explanation": "کونژوگاسیون انتقال DNA با تماس مستقیم دو باکتری است.",
-  "tags": [
-   "پلاسمید"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-003",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 13,
-  "topic": "اندوتوکسین",
-  "difficulty": 2,
-  "question": "کدام سیتوکین‌ها واسطه اصلی شوک اندوتوکسینی هستند؟",
-  "options": [
-   "IL-4 و IL-5",
-   "TNF و IL-1",
-   "IL-10 و TGF",
-   "IL-2 و IL-7"
-  ],
-  "correct_option": 2,
-  "explanation": "لیپید A ماکروفاژها را به ترشح TNF و IL-1 وامی‌دارد.",
-  "tags": [
-   "اندوتوکسین"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-004",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 16,
-  "topic": "مهارکننده دیواره",
-  "difficulty": 2,
-  "question": "کدام دارو بتالاکتامازها را مهار می‌کند؟",
-  "options": [
-   "نالیدیکسیک اسید",
-   "فوسیدیک اسید",
-   "موپیروسینیک اسید",
-   "کلاوولانیک اسید"
-  ],
-  "correct_option": 4,
-  "explanation": "کلاوولانات آنزیم را غیرفعال و اثر بتالاکتام همراه را حفظ می‌کند.",
-  "tags": [
-   "مهارکننده دیواره"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-005",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 17,
-  "topic": "مسمومیت غذایی",
-  "difficulty": 1,
-  "question": "مسمومیت غذایی سریع استافیلوکوکی ناشی از چیست؟",
-  "options": [
-   "تهاجم به مخاط روده",
-   "تکثیر در خون بیمار",
-   "تشکیل اسپور در روده",
-   "انتروتوکسین آماده"
-  ],
-  "correct_option": 4,
-  "explanation": "سم مقاوم به حرارت از پیش در غذا ساخته شده و طی چند ساعت علامت می‌دهد.",
-  "tags": [
-   "مسمومیت غذایی"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-006",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 18,
-  "topic": "انتروکوک",
-  "difficulty": 3,
-  "question": "کدام ویژگی انتروکوک را از بیشتر استرپتوکوک‌ها جدا می‌کند؟",
-  "options": [
-   "داشتن آنزیم کاتالاز",
-   "رشد در نمک ۶٫۵ درصد",
-   "تشکیل اسپور مقاوم",
-   "حساسیت به اپتوچین"
-  ],
-  "correct_option": 2,
-  "explanation": "انتروکوک در کلرید سدیم ۶٫۵ درصد رشد می‌کند.",
-  "tags": [
-   "انتروکوک"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-007",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 21,
-  "topic": "آزمون توبرکولین",
-  "difficulty": 3,
-  "question": "آزمون توبرکولین کدام نوع ازدیاد حساسیت را نشان می‌دهد؟",
-  "options": [
-   "تیپ یک",
-   "تیپ دو",
-   "تیپ سه",
-   "تیپ چهار"
-  ],
-  "correct_option": 4,
-  "explanation": "واکنش تأخیری با لنفوسیت T و ماکروفاژ ایجاد می‌شود.",
-  "tags": [
-   "آزمون توبرکولین"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-008",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 22,
-  "topic": "مننگوکوک",
-  "difficulty": 2,
-  "question": "مهم‌ترین عامل ضدفاگوسیتوز مننگوکوک کدام است؟",
-  "options": [
-   "کپسول",
-   "تاژک",
-   "اسپور",
-   "کاتالاز"
-  ],
-  "correct_option": 1,
-  "explanation": "کپسول پلی‌ساکاریدی از فاگوسیتوز جلوگیری می‌کند و پایه واکسن است.",
-  "tags": [
-   "مننگوکوک"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-009",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 24,
-  "topic": "پروتئوس",
-  "difficulty": 1,
-  "question": "کدام باکتری با اوره‌آز خود سنگ استروویت می‌سازد؟",
-  "options": [
-   "شیگلا",
-   "پروتئوس",
-   "سالمونلا",
-   "یرسینیا"
-  ],
-  "correct_option": 2,
-  "explanation": "تجزیه اوره ادرار را قلیایی و رسوب استروویت را آسان می‌کند.",
-  "tags": [
-   "پروتئوس"
-  ]
- },
- {
-  "id": "GPT-bacteriology-gap100-010",
-  "subject": "bacteriology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 29,
-  "topic": "اسپور",
-  "difficulty": 1,
-  "question": "توانایی اصلی که کلستریدیوم را ماندگار می‌کند چیست؟",
-  "options": [
-   "داشتن کپسول",
-   "حرکت با تاژک",
-   "تشکیل اسپور",
-   "ساخت رنگدانه"
-  ],
-  "correct_option": 3,
-  "explanation": "اسپور در برابر حرارت و خشکی مقاوم است.",
-  "tags": [
-   "اسپور"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-001",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 35,
-  "topic": "آسیب ویروسی",
-  "difficulty": 2,
-  "question": "آزاد شدن ویروس پوشش‌دار معمولاً با چه فرایندی است؟",
-  "options": [
-   "تقسیم دوتایی",
-   "اسپورسازی",
-   "جوانه زدن",
-   "اگزوتوکسین"
-  ],
-  "correct_option": 3,
-  "explanation": "ویروس هنگام جوانه زدن پوشش خود را از غشای سلول می‌گیرد.",
-  "tags": [
-   "آسیب ویروسی"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-002",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 36,
-  "topic": "تغییر سلولی",
-  "difficulty": 2,
-  "question": "اجسام نگری مشخصه عفونت با کدام ویروس است؟",
-  "options": [
-   "ویروس سرخک",
-   "ویروس آبله",
-   "ویروس هاری",
-   "ویروس زوستر"
-  ],
-  "correct_option": 3,
-  "explanation": "اجسام نگری انکلوزیون‌های سیتوپلاسمی نورون در هاری‌اند.",
-  "tags": [
-   "تغییر سلولی"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-003",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 38,
-  "topic": "سنجش عفونت‌زایی",
-  "difficulty": 3,
-  "question": "سنجش پلاک در آزمایشگاه چه چیزی را اندازه می‌گیرد؟",
-  "options": [
-   "کل ذرات ویروسی",
-   "ذرات عفونت‌زا",
-   "آنتی‌بادی سرمی",
-   "مقدار کل پروتئین"
-  ],
-  "correct_option": 2,
-  "explanation": "هر پلاک معمولاً از یک ذره عفونت‌زا روی لایه سلولی پدید می‌آید.",
-  "tags": [
-   "سنجش عفونت‌زایی"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-004",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 39,
-  "topic": "داروی HIV",
-  "difficulty": 3,
-  "question": "زیدوودین پس از فعال شدن چگونه اثر می‌کند؟",
-  "options": [
-   "مهار پروتئاز ویروس",
-   "خاتمه زنجیره DNA",
-   "مهار ادغام ژنوم",
-   "مهار ورود به سلول"
-  ],
-  "correct_option": 2,
-  "explanation": "این آنالوگ تیمیدین گروه ۳ هیدروکسیل ندارد و رونویسی معکوس را متوقف می‌کند.",
-  "tags": [
-   "داروی HIV"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-005",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 40,
-  "topic": "زگیل",
-  "difficulty": 1,
-  "question": "پاپیلوماویروس انسانی بیشتر کدام سلول را آلوده می‌کند؟",
-  "options": [
-   "لنفوسیت",
-   "اپیتلیال",
-   "عضلانی",
-   "گلبول قرمز"
-  ],
-  "correct_option": 2,
-  "explanation": "HPV در اپیتلیوم سنگفرشی تکثیر می‌شود.",
-  "tags": [
-   "زگیل"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-006",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 42,
-  "topic": "هرپس سیمپلکس",
-  "difficulty": 3,
-  "question": "درگیری کدام لوب در انسفالیت هرپسی شاخص است؟",
-  "options": [
-   "پس‌سری",
-   "آهیانه",
-   "تمپورال",
-   "مخچه‌ای"
-  ],
-  "correct_option": 3,
-  "explanation": "انسفالیت HSV تمایل ویژه‌ای به لوب تمپورال دارد.",
-  "tags": [
-   "هرپس سیمپلکس"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-007",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 45,
-  "topic": "سرماخوردگی",
-  "difficulty": 1,
-  "question": "شایع‌ترین عامل ویروسی سرماخوردگی کدام است؟",
-  "options": [
-   "رینوویروس",
-   "روتاویروس",
-   "پاپیلوماویروس",
-   "هپاتوویروس"
-  ],
-  "correct_option": 1,
-  "explanation": "رینوویروس در دمای پایین‌تر بینی خوب تکثیر می‌شود.",
-  "tags": [
-   "سرماخوردگی"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-008",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 48,
-  "topic": "سرخک",
-  "difficulty": 1,
-  "question": "کدام ویتامین شدت سرخک کودکان را کاهش می‌دهد؟",
-  "options": [
-   "ویتامین K",
-   "ویتامین E",
-   "ویتامین A",
-   "ویتامین B1"
-  ],
-  "correct_option": 3,
-  "explanation": "مکمل ویتامین A عوارض و مرگ ناشی از سرخک را کم می‌کند.",
-  "tags": [
-   "سرخک"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-009",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 54,
-  "topic": "رتروویروس",
-  "difficulty": 1,
-  "question": "آنزیم ساخت DNA از روی RNA در رتروویروس چیست؟",
-  "options": [
-   "پلیمراز وابسته به DNA",
-   "هلیکاز وابسته به RNA",
-   "ترانس‌کریپتاز معکوس",
-   "توپوایزومراز نوع دو"
-  ],
-  "correct_option": 3,
-  "explanation": "این آنزیم ژنوم RNA را به DNA تبدیل می‌کند.",
-  "tags": [
-   "رتروویروس"
-  ]
- },
- {
-  "id": "GPT-virology-gap100-010",
-  "subject": "virology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 55,
-  "topic": "هپاتیت A",
-  "difficulty": 2,
-  "question": "راه اصلی انتقال هپاتیت A کدام است؟",
-  "options": [
-   "مدفوعی دهانی",
-   "خونی و سوزنی",
-   "تنفسی و ریزقطره",
-   "مادر به جنین"
-  ],
-  "correct_option": 1,
-  "explanation": "HAV از راه آب و غذای آلوده منتقل می‌شود.",
-  "tags": [
-   "هپاتیت A"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-001",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 57,
-  "topic": "تولیدمثل",
-  "difficulty": 2,
-  "question": "اسپور غیرجنسی تشکیل‌شده روی هیف چه نام دارد؟",
-  "options": [
-   "کونیدی",
-   "زیگوسپور",
-   "آسکوسپور",
-   "بازیدیوسپور"
-  ],
-  "correct_option": 1,
-  "explanation": "کونیدی بدون آمیزش و روی ساختارهای هیفی ساخته می‌شود.",
-  "tags": [
-   "تولیدمثل"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-002",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 57,
-  "topic": "طبقه‌بندی",
-  "difficulty": 3,
-  "question": "هیف بدون دیواره عرضی منظم مشخصه کدام گروه است؟",
-  "options": [
-   "درماتوفیت‌ها",
-   "موکورال‌ها",
-   "گونه آسپرژیلوس",
-   "گونه پنی‌سیلیوم"
-  ],
-  "correct_option": 2,
-  "explanation": "هیف موکورال‌ها پهن و کم‌دیواره است.",
-  "tags": [
-   "طبقه‌بندی"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-003",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 59,
-  "topic": "عفونت فرصت‌طلب",
-  "difficulty": 1,
-  "question": "پوشک طولانی و مرطوب بیشتر زمینه کدام عفونت است؟",
-  "options": [
-   "کاندیدیازیس",
-   "کریپتوکوکوز",
-   "هیستوپلاسموز",
-   "اسپوروتریکوز"
-  ],
-  "correct_option": 1,
-  "explanation": "رطوبت و گرما رشد کاندیدا را در ناحیه پوشک آسان می‌کند.",
-  "tags": [
-   "عفونت فرصت‌طلب"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-004",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 59,
-  "topic": "آلرژی قارچی",
-  "difficulty": 2,
-  "question": "آسپرژیلوز برونکوپولمونر آلرژیک بیشتر در کدام بیمار است؟",
-  "options": [
-   "مبتلا به آسم",
-   "مبتلا به نقرس",
-   "مبتلا به سلیاک",
-   "مبتلا به میگرن"
-  ],
-  "correct_option": 1,
-  "explanation": "این واکنش افزایش حساسیت در آسم و فیبروز کیستیک دیده می‌شود.",
-  "tags": [
-   "آلرژی قارچی"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-005",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 60,
-  "topic": "کشت کاندیدا",
-  "difficulty": 1,
-  "question": "کدام محیط رنگی برای افتراق گونه‌های کاندیدا است؟",
-  "options": [
-   "مک‌کانکی آگار",
-   "تیوسولفات آگار",
-   "کروم آگار",
-   "لونشتاین جانسن"
-  ],
-  "correct_option": 3,
-  "explanation": "رنگ کلنی در کروم آگار به شناسایی احتمالی گونه کمک می‌کند.",
-  "tags": [
-   "کشت کاندیدا"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-006",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 60,
-  "topic": "بتاگلوکان",
-  "difficulty": 3,
-  "question": "کدام قارچ معمولاً آزمون بتا-دی-گلوکان سرم را مثبت نمی‌کند؟",
-  "options": [
-   "کاندیدا",
-   "آسپرژیلوس",
-   "موکورال‌ها",
-   "پنوموسیستیس"
-  ],
-  "correct_option": 3,
-  "explanation": "دیواره موکورال‌ها مقدار بسیار کمی بتا ۱و۳ گلوکان دارد.",
-  "tags": [
-   "بتاگلوکان"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-007",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 61,
-  "topic": "تعامل دارویی",
-  "difficulty": 3,
-  "question": "تداخل دارویی مهم آزول‌ها بیشتر از چه راهی است؟",
-  "options": [
-   "القای دفع کلیوی دارو",
-   "مهار جذب آهن روده‌ای",
-   "اتصال به کلسیم خوراکی",
-   "مهار سیتوکروم کبدی"
-  ],
-  "correct_option": 4,
-  "explanation": "مهار CYP3A4 غلظت بسیاری از داروها را بالا می‌برد.",
-  "tags": [
-   "تعامل دارویی"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-008",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 61,
-  "topic": "داروی پوستی",
-  "difficulty": 2,
-  "question": "تربینافین کدام آنزیم قارچ را مهار می‌کند؟",
-  "options": [
-   "بتاگلوکان سنتاز",
-   "تیمیدیلات سنتاز",
-   "اسکوالن اپوکسیداز",
-   "کیتین دآستیلاز"
-  ],
-  "correct_option": 3,
-  "explanation": "مهار این آنزیم ساخت ارگوسترول را متوقف و اسکوالن را انباشته می‌کند.",
-  "tags": [
-   "داروی پوستی"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-009",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 65,
-  "topic": "کریپتوکوک",
-  "difficulty": 1,
-  "question": "شایع‌ترین تظاهر خطرناک کریپتوکوک در ایدز کدام است؟",
-  "options": [
-   "سیستیت",
-   "آرتریت",
-   "مننژیت",
-   "پریکاردیت"
-  ],
-  "correct_option": 3,
-  "explanation": "کریپتوکوک از ریه منتشر می‌شود و مننگوانسفالیت می‌دهد.",
-  "tags": [
-   "کریپتوکوک"
-  ]
- },
- {
-  "id": "GPT-mycology-gap100-010",
-  "subject": "mycology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 65,
-  "topic": "کاندیدمی",
-  "difficulty": 1,
-  "question": "کدام زمینه خطر کاندیدمی را بیشتر می‌کند؟",
-  "options": [
-   "عینک طبی روزانه",
-   "گچ‌گیری اندام بسته",
-   "مصرف مکمل ویتامین",
-   "کاتتر ورید مرکزی"
-  ],
-  "correct_option": 4,
-  "explanation": "کاتتر راه ورود و محل تشکیل بیوفیلم کاندیدا است.",
-  "tags": [
-   "کاندیدمی"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-001",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 72,
-  "topic": "تریکوموناس",
-  "difficulty": 1,
-  "question": "راه اصلی انتقال تریکوموناس واژینالیس چیست؟",
-  "options": [
-   "تماس جنسی",
-   "آب آشامیدنی",
-   "گزش حشرات",
-   "گوشت خام"
-  ],
-  "correct_option": 1,
-  "explanation": "این تک‌یاخته کیست ندارد و عمدتاً با تماس جنسی منتقل می‌شود.",
-  "tags": [
-   "تریکوموناس"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-002",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 72,
-  "topic": "کلر و کیست",
-  "difficulty": 3,
-  "question": "کدام تک‌یاخته به کلر آب بسیار مقاوم است؟",
-  "options": [
-   "کریپتوسپوریدیوم",
-   "تریکوموناس واژن",
-   "لیشمانیا تروپیکا",
-   "تریپانوزوما کروزی"
-  ],
-  "correct_option": 1,
-  "explanation": "اووسیست کریپتوسپوریدیوم در برابر کلر معمول زنده می‌ماند.",
-  "tags": [
-   "کلر و کیست"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-003",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 73,
-  "topic": "کالاآزار",
-  "difficulty": 2,
-  "question": "عامل شاخص لیشمانیوز احشایی کدام است؟",
-  "options": [
-   "لیشمانیا ماژور",
-   "لیشمانیا اینفانتوم",
-   "لیشمانیا تروپیکا",
-   "لیشمانیا مکزیکانا"
-  ],
-  "correct_option": 2,
-  "explanation": "لیشمانیا اینفانتوم و دونوانی اندام‌های رتیکولواندوتلیال را درگیر می‌کنند.",
-  "tags": [
-   "کالاآزار"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-004",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 73,
-  "topic": "مالاریا",
-  "difficulty": 3,
-  "question": "افراد فاقد آنتی‌ژن دافی به کدام انگل مقاوم‌ترند؟",
-  "options": [
-   "پلاسمودیوم مالاریه",
-   "پلاسمودیوم ویواکس",
-   "توکسوپلاسما گوندی",
-   "بابزیا میکروتی"
-  ],
-  "correct_option": 2,
-  "explanation": "ویواکس برای ورود به گلبول قرمز عمدتاً از گیرنده دافی استفاده می‌کند.",
-  "tags": [
-   "مالاریا"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-005",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 74,
-  "topic": "کرم قلابدار",
-  "difficulty": 2,
-  "question": "تظاهر اصلی آلودگی مزمن و شدید کرم قلابدار چیست؟",
-  "options": [
-   "انسداد مجرای صفرا",
-   "کیست بزرگ کبدی",
-   "کم‌خونی فقر آهن",
-   "خونریزی مثانه"
-  ],
-  "correct_option": 3,
-  "explanation": "خون‌خواری کرم و خونریزی مخاط ذخایر آهن را تخلیه می‌کند.",
-  "tags": [
-   "کرم قلابدار"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-006",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 74,
-  "topic": "پیوک",
-  "difficulty": 3,
-  "question": "راه ابتلا به کرم پیوک (دراکونکولوس) کدام است؟",
-  "options": [
-   "خوردن ماهی خام",
-   "نفوذ لارو خاک",
-   "گزش پشه خاکی",
-   "نوشیدن آب آلوده"
-  ],
-  "correct_option": 4,
-  "explanation": "لارو آلوده درون سخت‌پوست کوچک سیکلوپس وارد بدن می‌شود.",
-  "tags": [
-   "پیوک"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-007",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 69,
-  "topic": "توکسوکارا",
-  "difficulty": 1,
-  "question": "عامل اصلی لارو مهاجر احشایی در کودکان کدام است؟",
-  "options": [
-   "انتروبیوس",
-   "تریکوریس",
-   "توکسوکارا",
-   "هیمنولپیس"
-  ],
-  "correct_option": 3,
-  "explanation": "خوردن تخم توکسوکارای سگ یا گربه لارو سرگردان ایجاد می‌کند.",
-  "tags": [
-   "توکسوکارا"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-008",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 77,
-  "topic": "بندپایان",
-  "difficulty": 1,
-  "question": "عقرب در کدام رده بندپایان قرار دارد؟",
-  "options": [
-   "عنکبوتیان",
-   "حشرات",
-   "سخت‌پوستان",
-   "هزارپایان"
-  ],
-  "correct_option": 1,
-  "explanation": "عقرب مانند عنکبوت و کنه چهار جفت پا دارد.",
-  "tags": [
-   "بندپایان"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-009",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 67,
-  "topic": "چرخه زندگی",
-  "difficulty": 2,
-  "question": "مرحله فعال و تغذیه‌کننده تک‌یاخته چه نام دارد؟",
-  "options": [
-   "کیست بالغ",
-   "تروفوزوئیت",
-   "اووسیست",
-   "اسپوروسیست"
-  ],
-  "correct_option": 2,
-  "explanation": "تروفوزوئیت مرحله متحرک، تغذیه‌کننده و تکثیرشونده است.",
-  "tags": [
-   "چرخه زندگی"
-  ]
- },
- {
-  "id": "GPT-parasitology-gap100-010",
-  "subject": "parasitology",
-  "book": "Murray Medical Microbiology (10th ed.)",
-  "chapter_no": 70,
-  "topic": "مالاریا",
-  "difficulty": 2,
-  "question": "کاربرد اصلی گسترش ضخیم خون در مالاریا چیست؟",
-  "options": [
-   "تعیین دقیق نوع گونه",
-   "سنجش آنتی‌بادی سرم",
-   "غربالگری حساس انگل",
-   "کشت انگل زنده خون"
-  ],
-  "correct_option": 3,
-  "explanation": "گسترش ضخیم حجم بیشتری از خون را بررسی می‌کند و حساس‌تر است.",
-  "tags": [
-   "مالاریا"
-  ]
- }
+  {
+    "id": "GPT-physiology-gap100-001",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 5,
+    "topic": "پتانسیل عمل",
+    "difficulty": 3,
+    "question": "چرا در دوره تحریک‌ناپذیری مطلق، حتی محرک بسیار قوی پتانسیل عمل تازه نمی‌سازد؟",
+    "options": [
+      "دریچه فعال‌ساز کانال پتاسیم هنوز بسته است",
+      "ذخیره‌ی سدیم بیرون سلول به پایان رسیده است",
+      "پمپ سدیم-پتاسیم غشا هنوز غیرفعال مانده است",
+      "دریچه غیرفعال‌ساز کانال سدیم هنوز بسته است"
+    ],
+    "correct_option": 4,
+    "explanation": "کانال سدیم تا بازقطبش غشا از حالت غیرفعال خارج نمی‌شود.",
+    "tags": [
+      "پتانسیل عمل"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-002",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 6,
+    "topic": "سارکومر",
+    "difficulty": 3,
+    "question": "در انقباض ایزوتونیک کوتاه‌شونده، کدام مجموعه تغییر درست است؟",
+    "options": [
+      "نوار I و نوار A کوتاه و ناحیه H ثابت",
+      "رشته‌های نازک و ضخیم هر دو کوتاه می‌شوند",
+      "نوار I و ناحیه H کوتاه و نوار A ثابت",
+      "نوار A و ناحیه H کوتاه و نوار I ثابت"
+    ],
+    "correct_option": 3,
+    "explanation": "رشته‌ها روی هم می‌لغزند و طول خودشان ثابت می‌ماند.",
+    "tags": [
+      "سارکومر"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-003",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 10,
+    "topic": "گره دهلیزی بطنی",
+    "difficulty": 3,
+    "question": "راه فرعی‌ای تحریک دهلیز را بدون تأخیر به بطن می‌رساند. کدام یافته ECG مورد انتظار است؟",
+    "options": [
+      "کوتاه شدن QT و حذف کامل موج P",
+      "کوتاه شدن PR و آغاز تدریجی QRS",
+      "بلند شدن PR و باریک شدن موج QRS",
+      "بلند شدن PR و آغاز تدریجی QRS"
+    ],
+    "correct_option": 2,
+    "explanation": "پیش‌تحریک (WPW) تأخیر گره AV را دور می‌زند و موج دلتا می‌سازد.",
+    "tags": [
+      "گره دهلیزی بطنی"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-004",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 18,
+    "topic": "رفلکس کوشینگ",
+    "difficulty": 3,
+    "question": "در واکنش کوشینگ، برادی‌کاردی از کجا ناشی می‌شود؟",
+    "options": [
+      "کاهش فشار شریانی پیش از فعالیت سمپاتیک",
+      "خاموش شدن کامل مرکز وازوموتور بصل‌النخاع",
+      "اثر مستقیم خون کم بر گره سینوسی قلب",
+      "بازتاب بارورسپتور به پرفشاری ایجادشده"
+    ],
+    "correct_option": 4,
+    "explanation": "ایسکمی مغز سمپاتیک و فشار را بالا می‌برد و بارورسپتورها واگ را فعال می‌کنند.",
+    "tags": [
+      "رفلکس کوشینگ"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-005",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 27,
+    "topic": "فیلتراسیون گلومرولی",
+    "difficulty": 3,
+    "question": "سنگی حالب را مسدود کرده است. کدام نیرو مستقیماً فیلتراسیون خالص را کم می‌کند؟",
+    "options": [
+      "افزایش فشار هیدرواستاتیک کپسول بومن",
+      "افزایش فشار هیدرواستاتیک گلومرولی",
+      "کاهش فشار انکوتیک پلاسمای گلومرول",
+      "کاهش فشار هیدرواستاتیک درون کپسول بومن"
+    ],
+    "correct_option": 1,
+    "explanation": "فشار پس‌زننده فضای بومن با فیلتراسیون مخالفت می‌کند.",
+    "tags": [
+      "فیلتراسیون گلومرولی"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-006",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 31,
+    "topic": "اسید و باز",
+    "difficulty": 3,
+    "question": "استفراغ مکرر باعث آلکالوز می‌شود. کدام عامل آن را پایدار نگه می‌دارد؟",
+    "options": [
+      "کم‌شدن ترشح هیدروژن در نفرون انتهایی",
+      "افزایش حجم و کلر و مهار آلدوسترون",
+      "دفع فراوان بی‌کربنات از لوله پروگزیمال",
+      "کمبود حجم و کلر و فعالیت آلدوسترون"
+    ],
+    "correct_option": 4,
+    "explanation": "کمبود کلر و حجم دفع بی‌کربنات را محدود می‌کند.",
+    "tags": [
+      "اسید و باز"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-007",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 41,
+    "topic": "منحنی اکسیژن",
+    "difficulty": 3,
+    "question": "عضله در حال ورزش CO2، اسید و گرمای زیادی دارد. اثر بر P50 و تحویل اکسیژن چیست؟",
+    "options": [
+      "P50 پایین می‌آید و اکسیژن کمتر آزاد می‌شود",
+      "P50 بالا می‌رود و اکسیژن کمتر آزاد می‌شود",
+      "P50 بالا می‌رود و اکسیژن بیشتر آزاد می‌شود",
+      "P50 پایین می‌آید و اکسیژن بیشتر آزاد می‌شود"
+    ],
+    "correct_option": 3,
+    "explanation": "جابه‌جایی به راست تمایل هموگلوبین را کم و تخلیه را بیشتر می‌کند.",
+    "tags": [
+      "منحنی اکسیژن"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-008",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 55,
+    "topic": "رفلکس تاندونی",
+    "difficulty": 3,
+    "question": "در انقباض ایزومتریک شدید، گیرنده گلژی چه می‌سنجد و خروجی‌اش چیست؟",
+    "options": [
+      "تنش تاندون؛ مهار نورون حرکتی عضله",
+      "تنش تاندون؛ تحریک نورون حرکتی عضله",
+      "طول عضله؛ تحریک نورون حرکتی عضله",
+      "طول عضله؛ مهار نورون حرکتی مخالف"
+    ],
+    "correct_option": 1,
+    "explanation": "گلژی به نیرو حساس است و با نورون واسطه مهاری عمل می‌کند.",
+    "tags": [
+      "رفلکس تاندونی"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-009",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 79,
+    "topic": "گلوکاگون",
+    "difficulty": 3,
+    "question": "چرا گلوکاگون در گرسنگی طولانی و تخلیه گلیکوژن کبد هنوز اهمیت دارد؟",
+    "options": [
+      "برداشت گلوکز عضله را مستقیم بالا می‌برد",
+      "ذخیره تری‌گلیسرید بافت چربی را بیشتر می‌کند",
+      "گلوکونئوژنز و کتوژنز کبدی را تقویت می‌کند",
+      "گلیکولیز و لیپوژنز کبدی را تقویت می‌کند"
+    ],
+    "correct_option": 3,
+    "explanation": "کبد از پیش‌سازهای غیرکربوهیدراتی گلوکز و اجسام کتونی می‌سازد.",
+    "tags": [
+      "گلوکاگون"
+    ]
+  },
+  {
+    "id": "GPT-physiology-gap100-010",
+    "subject": "physiology",
+    "book": "Guyton & Hall (14th ed.)",
+    "chapter_no": 82,
+    "topic": "چرخه قاعدگی",
+    "difficulty": 3,
+    "question": "اگر لقاح رخ ندهد، چرا قاعدگی آغاز می‌شود؟",
+    "options": [
+      "افزایش hCG و تخریب مستقیم آندومتر رحم",
+      "تحلیل جسم زرد و افت پروژسترون و استروژن",
+      "جهش دوباره LH و ترشح بسیار بیشتر پروژسترون",
+      "بقای جسم زرد و رشد پروژسترون و استروژن"
+    ],
+    "correct_option": 2,
+    "explanation": "قطع حمایت هورمونی رگ‌های آندومتر را منقبض می‌کند.",
+    "tags": [
+      "چرخه قاعدگی"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 1,
+    "topic": "اصطلاحات جهت",
+    "difficulty": 2,
+    "question": "در سی‌تی‌اسکن، ساختار A نسبت به B به صفحه میانی نزدیک‌تر و به سطح شکم نزدیک‌تر است. A نسبت به B چیست؟",
+    "options": [
+      "داخلی‌تر و خلفی‌تر",
+      "خارجی‌تر و قدامی‌تر",
+      "داخلی‌تر و قدامی‌تر",
+      "خارجی‌تر و خلفی‌تر"
+    ],
+    "correct_option": 3,
+    "explanation": "نزدیکی به خط وسط داخلی و به جلو قدامی است.",
+    "tags": [
+      "اصطلاحات جهت"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-002",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 11,
+    "topic": "فتق اینگوینال",
+    "difficulty": 3,
+    "question": "فتقی از حلقه عمقی وارد کانال اینگوینال شده است. گردن آن نسبت به عروق اپی‌گاستریک تحتانی کجاست؟",
+    "options": [
+      "داخلی‌تر، از نوع مستقیم",
+      "داخلی‌تر، از نوع غیرمستقیم",
+      "خارجی‌تر، از نوع مستقیم",
+      "خارجی‌تر، از نوع غیرمستقیم"
+    ],
+    "correct_option": 4,
+    "explanation": "حلقه عمقی خارج از عروق اپی‌گاستریک تحتانی است.",
+    "tags": [
+      "فتق اینگوینال"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-003",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 12,
+    "topic": "صفاق",
+    "difficulty": 3,
+    "question": "در سونوگرافی زنی که به پشت خوابیده و مختصری مایع آزاد در لگن دارد، مایع ابتدا در کدام محل بیشتر دیده می‌شود؟",
+    "options": [
+      "میان مثانه و پیش رحم",
+      "میان مثانه و پشت پوبیس",
+      "میان کبد و زیر دیافراگم",
+      "میان راست‌روده و رحم"
+    ],
+    "correct_option": 4,
+    "explanation": "عمیق‌ترین نقطه‌ی صفاق لگنی زن، بن‌بست راست‌روده‌ای رحمی است.",
+    "tags": [
+      "صفاق"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-004",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 16,
+    "topic": "دهانه لگن",
+    "difficulty": 3,
+    "question": "ماما قطر مورب لگن را ۱۲٫۵ سانتی‌متر اندازه می‌گیرد. کونژوگه‌ی مامایی تقریباً چقدر است؟",
+    "options": [
+      "۱۰ تا ۱۱ سانتی‌متر",
+      "۱۲ تا ۱۳ سانتی‌متر",
+      "۸ تا ۸٫۵ سانتی‌متر",
+      "۱۴ تا ۱۵ سانتی‌متر"
+    ],
+    "correct_option": 1,
+    "explanation": "کونژوگه‌ی مامایی حدود ۱٫۵ تا ۲ سانتی‌متر کوتاه‌تر از قطر مورب است.",
+    "tags": [
+      "دهانه لگن"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-005",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 20,
+    "topic": "تزریق عضلانی",
+    "difficulty": 3,
+    "question": "در تزریق سرینی، چرا ربع فوقانی خارجی انتخاب می‌شود؟",
+    "options": [
+      "از مسیر عصب سیاتیک دور است",
+      "عروق سرینی در آن وجود ندارند",
+      "عصب گلوتئال فوقانی از آن نمی‌گذرد",
+      "هیچ عضله‌ای زیر آن نیست"
+    ],
+    "correct_option": 1,
+    "explanation": "عصب سیاتیک از ربع‌های تحتانی و داخلی عبور می‌کند.",
+    "tags": [
+      "تزریق عضلانی"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-006",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 24,
+    "topic": "کف پا",
+    "difficulty": 3,
+    "question": "فردی با پای صاف، سر تالوس رو به پایین و داخل جابه‌جا شده است. ضعف کدام رباط بیشتر دخیل است؟",
+    "options": [
+      "دوشاخه‌ی پشت پای سمت خارج",
+      "کالکانئوناویکولار کف پایی",
+      "تالوفیبولار قدامی سمت خارج",
+      "کالکانئوکوبوئید کف پایی"
+    ],
+    "correct_option": 2,
+    "explanation": "رباط فنری از زیر سر تالوس را نگه می‌دارد.",
+    "tags": [
+      "کف پا"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-007",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 30,
+    "topic": "پتریون",
+    "difficulty": 3,
+    "question": "ضربه به شقیقه، پتریون را شکسته و بیمار پس از دوره‌ای هوشیاری بدحال شده است. خون کجا جمع می‌شود؟",
+    "options": [
+      "درون بطن طرفی همان سمت",
+      "میان استخوان و سخت‌شامه",
+      "میان عنکبوتیه و نرم‌شامه",
+      "میان سخت‌شامه و عنکبوتیه"
+    ],
+    "correct_option": 2,
+    "explanation": "پارگی شاخه‌ی قدامی شریان مننژی میانی هماتوم اپیدورال می‌سازد.",
+    "tags": [
+      "پتریون"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-008",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 31,
+    "topic": "مننژ",
+    "difficulty": 3,
+    "question": "سینوس‌های وریدی سخت‌شامه در کجا تشکیل شده‌اند؟",
+    "options": [
+      "درون ضخامت نرم‌شامه",
+      "میان عنکبوتیه و نرم‌شامه",
+      "میان دو لایه‌ی سخت‌شامه",
+      "میان سخت‌شامه و عنکبوتیه"
+    ],
+    "correct_option": 3,
+    "explanation": "لایه‌های پریوستی و مننژی در محل سینوس‌ها از هم جدا می‌شوند.",
+    "tags": [
+      "مننژ"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-009",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 33,
+    "topic": "حس صورت",
+    "difficulty": 3,
+    "question": "بیماری در ناحیه‌ی زاویه‌ی فک پایین حس طبیعی دارد ولی بقیه‌ی همان نیمه‌ی صورت بی‌حس است. توضیح کدام است؟",
+    "options": [
+      "آن ناحیه از شبکه‌ی گردنی حس می‌گیرد",
+      "آن ناحیه از عصب فک پایین حس می‌گیرد",
+      "آن ناحیه از عصب صورتی حس می‌گیرد",
+      "آن ناحیه از عصب زبانی‌حلقی حس می‌گیرد"
+    ],
+    "correct_option": 1,
+    "explanation": "پوست زاویه‌ی فک از عصب گوشی بزرگ (C2 و C3) است.",
+    "tags": [
+      "حس صورت"
+    ]
+  },
+  {
+    "id": "GPT-anatomy-gap100-010",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 36,
+    "topic": "مفصل فکی",
+    "difficulty": 3,
+    "question": "در شکستگی قوس زایگوماتیک، کدام عضله‌ی بالابرنده‌ی فک محل مبدأ خود را از دست می‌دهد؟",
+    "options": [
+      "پتریگوئید داخلی",
+      "ماضغه",
+      "پتریگوئید خارجی",
+      "گیجگاهی"
+    ],
+    "correct_option": 2,
+    "explanation": "عضله‌ی ماستر از قوس زایگوماتیک مبدأ می‌گیرد.",
+    "tags": [
+      "مفصل فکی"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 1,
+    "topic": "مبانی متابولیسم",
+    "difficulty": 3,
+    "question": "هپاتوسیتی پس از غذا از استیل‌کوآ و NADPH اسید چرب می‌سازد. این فرایند از نظر متابولیک چگونه توصیف می‌شود؟",
+    "options": [
+      "آنابولیک، احیایی و مصرف‌کننده‌ی ATP",
+      "کاتابولیک، اکسیدان و تولیدکننده‌ی ATP",
+      "کاتابولیک، احیایی و مصرف‌کننده‌ی ATP",
+      "آنابولیک، اکسیدان و تولیدکننده‌ی ATP"
+    ],
+    "correct_option": 1,
+    "explanation": "مسیرهای ساختنی انرژی و معمولاً توان احیایی NADPH مصرف می‌کنند.",
+    "tags": [
+      "مبانی متابولیسم"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-002",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 7,
+    "topic": "کوآنزیم",
+    "difficulty": 3,
+    "question": "بیماری با مصرف ایزونیازید فعالیت ALT و AST آزمایشگاهی‌اش کم می‌شود. کمبود کدام کوآنزیم محتمل است؟",
+    "options": [
+      "فلاوین آدنین دی‌نوکلئوتید",
+      "تیامین پیروفسفات",
+      "نیکوتین‌آمید دی‌نوکلئوتید",
+      "پیریدوکسال فسفات"
+    ],
+    "correct_option": 4,
+    "explanation": "ایزونیازید ویتامین B6 را غیرفعال می‌کند.",
+    "tags": [
+      "کوآنزیم"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-003",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 12,
+    "topic": "اکسیداز",
+    "difficulty": 3,
+    "question": "کدام آنزیم H2O2 را بدون نیاز به گلوتاتیون تجزیه می‌کند و در پراکسی‌زوم فراوان است؟",
+    "options": [
+      "کاتالاز",
+      "میلوپراکسیداز",
+      "سوپراکسید دیسموتاز",
+      "گلوتاتیون پراکسیداز"
+    ],
+    "correct_option": 1,
+    "explanation": "کاتالاز دو مولکول پراکسید را به آب و اکسیژن تبدیل می‌کند.",
+    "tags": [
+      "اکسیداز"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-004",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 14,
+    "topic": "سیری و گرسنگی",
+    "difficulty": 3,
+    "question": "پس از غذای پرکربوهیدرات، کدام تغییر هماهنگ در کبد رخ می‌دهد؟",
+    "options": [
+      "مهار استیل‌کوآ کربوکسیلاز با فسفریلاسیون",
+      "افزایش کارنیتین پالمیتوئیل یک با کاهش مالونیل",
+      "فعال شدن گلیکوژن سنتاز با دفسفریلاسیون",
+      "فعال شدن گلیکوژن فسفریلاز با فسفریلاسیون"
+    ],
+    "correct_option": 3,
+    "explanation": "انسولین فسفاتازها را فعال می‌کند.",
+    "tags": [
+      "سیری و گرسنگی"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-005",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 15,
+    "topic": "پلی‌ساکاریدها",
+    "difficulty": 3,
+    "question": "چرا ذخیره‌ی گلوکز به شکل گلیکوژن پرشاخه برای بسیج سریع مناسب است؟",
+    "options": [
+      "انتهاهای احیاکننده‌ی بسیار زیادی دارد",
+      "پیوندهای بتا ۱ و ۴ بسیار فراوانی دارد",
+      "فشار اسمزی سلول را بسیار بالا می‌برد",
+      "انتهاهای غیراحیاکننده‌ی فراوانی دارد"
+    ],
+    "correct_option": 4,
+    "explanation": "آنزیم‌ها هم‌زمان روی انتهاهای متعدد کار می‌کنند.",
+    "tags": [
+      "پلی‌ساکاریدها"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-006",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 21,
+    "topic": "فسفولیپید",
+    "difficulty": 3,
+    "question": "نوزاد نارس دچار زجر تنفسی است. نقش ماده‌ی کم‌شده‌ی سورفاکتانت چیست؟",
+    "options": [
+      "افزایش کشش سطحی در پایان بازدم",
+      "تجزیه‌ی موکوس در مجاری بزرگ",
+      "افزایش انتشار CO2 با حمل فعال",
+      "کاهش کشش سطحی در پایان بازدم"
+    ],
+    "correct_option": 4,
+    "explanation": "دی‌پالمیتویل فسفاتیدیل کولین مانع روی هم خوابیدن آلوئول می‌شود.",
+    "tags": [
+      "فسفولیپید"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-007",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 24,
+    "topic": "اسفنگولیپید",
+    "difficulty": 3,
+    "question": "بیماری با طحال بزرگ، درد استخوان و ماکروفاژهای چروک‌خورده، کدام آنزیم را کم دارد؟",
+    "options": [
+      "اسفنگومیلیناز",
+      "آلفاگالاکتوزیداز A",
+      "هگزوزآمینیداز A",
+      "بتاگلوکوسربروزیداز"
+    ],
+    "correct_option": 4,
+    "explanation": "بیماری گوشه گلوکوسربروزید را انباشته می‌کند.",
+    "tags": [
+      "اسفنگولیپید"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-008",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 25,
+    "topic": "لیپوپروتئین",
+    "difficulty": 3,
+    "question": "تری‌گلیسرید ناشتای بسیار بالا با شیلومیکرون‌های مانده، با نقص کدام جفت سازگار است؟",
+    "options": [
+      "گیرنده‌ی LDL کبدی یا آپو B-100",
+      "لیپاز تری‌گلیسرید کبد یا آپو A-I",
+      "لیپوپروتئین لیپاز یا آپو C-II",
+      "آنزیم LCAT پلاسمایی یا آپو A-II"
+    ],
+    "correct_option": 3,
+    "explanation": "بدون این دو، تری‌گلیسرید شیلومیکرون هیدرولیز نمی‌شود.",
+    "tags": [
+      "لیپوپروتئین"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-009",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 29,
+    "topic": "کاتابولیسم اسیدآمینه",
+    "difficulty": 3,
+    "question": "ادرار بیماری در هوا تیره می‌شود و مفاصلش درگیر است. چه ماده‌ای انباشته شده؟",
+    "options": [
+      "فنیل‌پیروویک اسید",
+      "هموجنتیسیک اسید",
+      "هموسیستئین",
+      "متیل‌مالونیک اسید"
+    ],
+    "correct_option": 2,
+    "explanation": "در آلکاپتونوری هموجنتیسات اکسید و پلیمر می‌شود.",
+    "tags": [
+      "کاتابولیسم اسیدآمینه"
+    ]
+  },
+  {
+    "id": "GPT-biochemistry-gap100-010",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 30,
+    "topic": "مشتقات اسیدآمینه",
+    "difficulty": 3,
+    "question": "همراه با نیتریک اکسید، نیتریک اکسید سنتاز از آرژینین چه می‌سازد؟",
+    "options": [
+      "کراتین",
+      "اوره",
+      "اورنیتین",
+      "سیترولین"
+    ],
+    "correct_option": 4,
+    "explanation": "گروه گوانیدینی اکسید می‌شود و سیترولین باقی می‌ماند.",
+    "tags": [
+      "مشتقات اسیدآمینه"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 2,
+    "topic": "لیزوزوم",
+    "difficulty": 3,
+    "question": "کمبود آنزیم‌های هیدرولاز اسیدی سبب تجمع مواد در کدام وضعیت می‌شود؟",
+    "options": [
+      "لیزوزوم‌های انباشته و متورم",
+      "پروتئازوم‌های فعال و پرشمار",
+      "اندوزوم‌های دارای pH قلیایی",
+      "پراکسی‌زوم‌های کوچک و خالی"
+    ],
+    "correct_option": 1,
+    "explanation": "در بیماری‌های ذخیره‌ای، سوبسترای هضم‌نشده در لیزوزوم می‌ماند.",
+    "tags": [
+      "لیزوزوم"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-002",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 3,
+    "topic": "غشای هسته",
+    "difficulty": 3,
+    "question": "پروتئینی بزرگ دارای توالی جایابی هسته‌ای است. ورود آن از منفذ هسته چگونه است؟",
+    "options": [
+      "انتقال فعال با کمک ایمپورتین",
+      "انتقال فعال با کمک اکسپورتین",
+      "انتقال با وزیکول از پوشش هسته",
+      "انتشار ساده از مرکز منفذ هسته"
+    ],
+    "correct_option": 1,
+    "explanation": "ایمپورتین توالی NLS را می‌شناسد و با چرخه Ran مولکول را وارد می‌کند.",
+    "tags": [
+      "غشای هسته"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-003",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 5,
+    "topic": "رشته ارتجاعی",
+    "difficulty": 3,
+    "question": "بیماری قد بلند، دررفتگی عدسی و اتساع آئورت دارد. کدام جزء رشته الاستیک معیوب است؟",
+    "options": [
+      "هسته بی‌شکل الاستین بالغ",
+      "میکروفیبریل‌های فیبریلین",
+      "رشته‌های رتیکولر نوع سه",
+      "پیوندهای دسموزین الاستین"
+    ],
+    "correct_option": 2,
+    "explanation": "در مارفان ژن FBN1 جهش دارد.",
+    "tags": [
+      "رشته ارتجاعی"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-004",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 12,
+    "topic": "بازوفیل",
+    "difficulty": 3,
+    "question": "در واکنش آنافیلاکسی، گلبولی با گرانول‌های درشت بازی‌دوست دگرانوله می‌شود. کدام ماده از این گرانول‌ها آزاد می‌گردد؟",
+    "options": [
+      "اینترفرون",
+      "هیستامین",
+      "لیزوزیم",
+      "ترومبین"
+    ],
+    "correct_option": 2,
+    "explanation": "گرانول بازوفیل هیستامین و هپارین دارد.",
+    "tags": [
+      "بازوفیل"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-005",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 15,
+    "topic": "معده",
+    "difficulty": 3,
+    "question": "در گاستریت خودایمنی، بیمار هم‌زمان کم‌اسیدی و کمبود ویتامین B12 دارد. کدام سلول غده معده تخریب شده است؟",
+    "options": [
+      "سلول پپتیک",
+      "سلول جداری",
+      "سلول G معده",
+      "سلول گردنی"
+    ],
+    "correct_option": 2,
+    "explanation": "سلول جداری هم اسید و هم فاکتور داخلی ترشح می‌کند.",
+    "tags": [
+      "معده"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-006",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 16,
+    "topic": "صفرا",
+    "difficulty": 3,
+    "question": "داروی سمی از کانالیکول صفراوی نشت می‌کند، زیرا اتصالات محکم آن باز شده است. این اتصالات میان کدام سلول‌هاست؟",
+    "options": [
+      "دو هپاتوسیت مجاور",
+      "دو سلول مجرای صفرا",
+      "هپاتوسیت و کوپفر",
+      "دو سلول سینوزوئید"
+    ],
+    "correct_option": 1,
+    "explanation": "دیواره کانالیکول را غشای دو هپاتوسیت مجاور می‌سازد.",
+    "tags": [
+      "صفرا"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-007",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 17,
+    "topic": "برونشیول",
+    "difficulty": 3,
+    "question": "سلول‌هایی گنبدی و بدون مژک که پروتئین‌های محافظ ترشح و اپیتلیوم را ترمیم می‌کنند، بیشتر کجا یافت می‌شوند؟",
+    "options": [
+      "مجرای آلوئول دور",
+      "برونش لوبی اصلی",
+      "بخش فوقانی نای",
+      "برونشیول انتهایی"
+    ],
+    "correct_option": 4,
+    "explanation": "سلول کلاب در برونشیول‌های انتهایی فراوان است.",
+    "tags": [
+      "برونشیول"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-008",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 19,
+    "topic": "مجرای جمع‌کننده",
+    "difficulty": 3,
+    "question": "بیماری با جهش آکواپورین ۲ ادرار رقیق فراوان دارد. کدام سلول کلیه او به وازوپرسین پاسخ مؤثر نمی‌دهد؟",
+    "options": [
+      "سلول رابط",
+      "سلول اصلی",
+      "سلول مزانژ",
+      "سلول پایی"
+    ],
+    "correct_option": 2,
+    "explanation": "آکواپورین ۲ در سلول‌های اصلی مجرای جمع‌کننده قرار می‌گیرد.",
+    "tags": [
+      "مجرای جمع‌کننده"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-009",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 21,
+    "topic": "بیضه",
+    "difficulty": 3,
+    "question": "در لوله منی‌ساز، اتصالات محکم میان دو سلول، سد خونی‌بیضه‌ای را می‌سازد. این سلول‌ها کدام‌اند؟",
+    "options": [
+      "سلول‌های سرتولی",
+      "اسپرماتوگونی‌ها",
+      "سلول‌های میوئید",
+      "سلول‌های لیدیگ"
+    ],
+    "correct_option": 1,
+    "explanation": "سد خونی‌بیضه‌ای از اتصالات محکم سلول‌های سرتولی مجاور ساخته می‌شود.",
+    "tags": [
+      "بیضه"
+    ]
+  },
+  {
+    "id": "GPT-histology-gap100-010",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 22,
+    "topic": "رحم",
+    "difficulty": 3,
+    "question": "پس از قاعدگی، اپیتلیوم رحم از غدد باقی‌مانده ترمیم می‌شود. این غدد در کدام لایه مانده‌اند؟",
+    "options": [
+      "لایه متراکم",
+      "لایه اسفنجی",
+      "لایه قاعده‌ای",
+      "لایه ماهیچه‌ای"
+    ],
+    "correct_option": 3,
+    "explanation": "لایه قاعده‌ای ریزش نمی‌کند و منشأ بازسازی است.",
+    "tags": [
+      "رحم"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 2,
+    "topic": "میوز",
+    "difficulty": 3,
+    "question": "در میوز یک، یک جفت همولوگ جدا نمی‌شود و میوز دو طبیعی است. کروموزوم آن جفت در چهار گامت چگونه است؟",
+    "options": [
+      "سه گامت دارای یک و یک گامت فاقد",
+      "یک گامت دارای دو و سه گامت عادی",
+      "دو گامت عادی و دو گامت دارای دو",
+      "دو گامت دارای دو و دو گامت فاقد"
+    ],
+    "correct_option": 4,
+    "explanation": "جدا نشدن در میوز اول همه گامت‌ها را غیرطبیعی می‌کند.",
+    "tags": [
+      "میوز"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-002",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 3,
+    "topic": "لقاح",
+    "difficulty": 3,
+    "question": "تخمکی آزمایشگاهی پس از ورود اسپرم گرانول‌های قشری آزاد نمی‌کند. محتمل‌ترین پیامد کدام است؟",
+    "options": [
+      "توقف میوز دوم",
+      "ماندن در متافاز",
+      "نبود پیش‌هسته نر",
+      "ورود چند اسپرم"
+    ],
+    "correct_option": 4,
+    "explanation": "واکنش قشری مانع پلی‌اسپرمی است.",
+    "tags": [
+      "لقاح"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-003",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 4,
+    "topic": "لانه‌گزینی",
+    "difficulty": 3,
+    "question": "بخشی از تروفوبلاست بی‌مرز سلولی است و در آندومتر پیش می‌رود. سلول‌های تازه آن از کجا تأمین می‌شوند؟",
+    "options": [
+      "هیپوبلاست رویان",
+      "توده درون‌سلولی",
+      "سیتوتروفوبلاست",
+      "دسیدوای مادری"
+    ],
+    "correct_option": 3,
+    "explanation": "سنسیشیوتروفوبلاست تقسیم نمی‌شود و از سیتوتروفوبلاست تغذیه می‌شود.",
+    "tags": [
+      "لانه‌گزینی"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-004",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 5,
+    "topic": "خط اولیه",
+    "difficulty": 3,
+    "question": "نوزادی توده‌ای در ناحیه دنبالچه با دندان و مو دارد. بقای کدام ساختار رویانی علت محتمل است؟",
+    "options": [
+      "طناب نوتوکورد",
+      "رگه ابتدایی",
+      "کیسه زرده‌ای",
+      "ستیغ عصبی دم"
+    ],
+    "correct_option": 2,
+    "explanation": "بقایای خط اولیه تراتوم ساکروکوکسیژئال می‌دهد.",
+    "tags": [
+      "خط اولیه"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-005",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 8,
+    "topic": "دوقلویی",
+    "difficulty": 3,
+    "question": "توده سلولی داخلی در روز ششم دو نیم می‌شود. آرایش جفت و پرده‌های دوقلوها چگونه خواهد بود؟",
+    "options": [
+      "یک کوریون و دو آمنیون",
+      "یک کوریون و یک آمنیون",
+      "دو کوریون و یک آمنیون",
+      "دو کوریون و دو آمنیون"
+    ],
+    "correct_option": 1,
+    "explanation": "جدایی در مرحله بلاستوسیست و پیش از آمنیون، مونوکوریون دی‌آمنیون می‌دهد.",
+    "tags": [
+      "دوقلویی"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-006",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 12,
+    "topic": "ناهنجاری اندام",
+    "difficulty": 3,
+    "question": "نوزادی انگشت سوم و چهارم به‌هم‌چسبیده دارد. این ناهنجاری چه نام دارد و سازوکار آن چیست؟",
+    "options": [
+      "پلی‌داکتیلی؛ تکثیر اضافی",
+      "سین‌داکتیلی؛ نقص آپوپتوز",
+      "سین‌داکتیلی؛ تکثیر اضافی",
+      "پلی‌داکتیلی؛ نقص آپوپتوز"
+    ],
+    "correct_option": 2,
+    "explanation": "باقی ماندن بافت بین انگشتی سین‌داکتیلی می‌دهد.",
+    "tags": [
+      "ناهنجاری اندام"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-007",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 13,
+    "topic": "دیواره دهلیزی",
+    "difficulty": 3,
+    "question": "پیش از بسته شدن سوراخ اول دهلیزی، منافذی ناشی از مرگ سلولی به هم می‌پیوندند. این در کدام تیغه است؟",
+    "options": [
+      "سپتوم آئورتی",
+      "سپتوم ثانویه",
+      "سپتوم اولیه",
+      "سپتوم عرضی"
+    ],
+    "correct_option": 3,
+    "explanation": "سوراخ دوم در سپتوم اولیه پدید می‌آید.",
+    "tags": [
+      "دیواره دهلیزی"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-008",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 15,
+    "topic": "کبد",
+    "difficulty": 3,
+    "question": "در هفته چهارم، جوانه‌ای از انتهای دیستال روده قدامی به سپتوم عرضی می‌روید. کدام اندام از آن پدید می‌آید؟",
+    "options": [
+      "طحال",
+      "قلب",
+      "کلیه",
+      "کبد"
+    ],
+    "correct_option": 4,
+    "explanation": "جوانه کبدی از دیستال روده قدامی منشأ می‌گیرد.",
+    "tags": [
+      "کبد"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-009",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 16,
+    "topic": "پیشابراه",
+    "difficulty": 3,
+    "question": "نوزاد پسری مجرای ادرار را در سطح شکمی آلت دارد. بسته‌نشدن کدام ساختار علت است؟",
+    "options": [
+      "برآمدگی تناسلی",
+      "چین‌های پیشابراه",
+      "مجرای آلانتوئیس",
+      "غشای کلوآکی دمی"
+    ],
+    "correct_option": 2,
+    "explanation": "هیپوسپادیاس از جوش نخوردن چین‌های پیشابراه است.",
+    "tags": [
+      "پیشابراه"
+    ]
+  },
+  {
+    "id": "GPT-embryology-gap100-010",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 18,
+    "topic": "لوله عصبی",
+    "difficulty": 3,
+    "question": "زنی با سابقه جنین آنانسفال قصد بارداری دارد. کدام مکمل را باید پیش از لقاح آغاز کند؟",
+    "options": [
+      "اسید فولیک",
+      "مکمل کلسیم",
+      "ویتامین B6",
+      "ویتامین K2"
+    ],
+    "correct_option": 1,
+    "explanation": "اسید فولیک خطر نقص لوله عصبی را کم می‌کند.",
+    "tags": [
+      "لوله عصبی"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-001",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 11,
+    "topic": "تاژک",
+    "difficulty": 3,
+    "question": "باکتری‌ای در محیط کشت به سوی ماده‌ی غذایی شنا می‌کند. تاژک آن انرژی را از چه می‌گیرد؟",
+    "options": [
+      "شیب پروتونی غشا",
+      "اکسیداسیون پپتیدوگلیکان",
+      "هیدرولیز ATP در رشته",
+      "هیدرولیز GTP میکروتوبول"
+    ],
+    "correct_option": 1,
+    "explanation": "موتور تاژک باکتری با جریان پروتون می‌چرخد.",
+    "tags": [
+      "تاژک"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-002",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 12,
+    "topic": "پلاسمید",
+    "difficulty": 3,
+    "question": "انتقال مقاومت میان دو سویه با افزودن DNAز ادامه دارد ولی با فیلتر جداکننده قطع می‌شود. سازوکار کدام است؟",
+    "options": [
+      "کونژوگاسیون",
+      "جهش خودبه‌خودی",
+      "ترانسفورماسیون",
+      "ترانسداکشن"
+    ],
+    "correct_option": 1,
+    "explanation": "نیاز به تماس سلولی ویژه‌ی کونژوگاسیون است.",
+    "tags": [
+      "پلاسمید"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-003",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 13,
+    "topic": "اندوتوکسین",
+    "difficulty": 3,
+    "question": "کدام گیرنده و پیامد، آغاز شوک اندوتوکسینی است؟",
+    "options": [
+      "TLR4 و ترشح TNF از ماکروفاژ",
+      "MHC II و تکثیر گسترده‌ی T",
+      "TLR2 و ترشح IL-4 از لنفوسیت",
+      "گیرنده‌ی Fc و دگرانولاسیون ماست‌سل"
+    ],
+    "correct_option": 1,
+    "explanation": "LPS با CD14 به TLR4 پیام می‌دهد.",
+    "tags": [
+      "اندوتوکسین"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-004",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 16,
+    "topic": "مهارکننده دیواره",
+    "difficulty": 3,
+    "question": "چرا کلاوولانیک اسید به آموکسی‌سیلین افزوده می‌شود؟",
+    "options": [
+      "افزایش میل دارو به PBP2a",
+      "مهار سنتز پروتئین 30S",
+      "مهار پمپ خروج دارو",
+      "مهار خودکشی بتالاکتاماز"
+    ],
+    "correct_option": 4,
+    "explanation": "این ماده بتالاکتاماز را برگشت‌ناپذیر می‌بندد.",
+    "tags": [
+      "مهارکننده دیواره"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-005",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 17,
+    "topic": "مسمومیت غذایی",
+    "difficulty": 3,
+    "question": "چند ساعت پس از شیرینی خامه‌ای استفراغ آغاز می‌شود. چرا گرم کردن غذا پیشگیر نیست؟",
+    "options": [
+      "باکتری اسپور مقاوم می‌سازد",
+      "انتروتوکسین مقاوم به گرما است",
+      "بیماری با تکثیر روده‌ای رخ می‌دهد",
+      "توکسین با گرما فعال‌تر می‌شود"
+    ],
+    "correct_option": 2,
+    "explanation": "توکسین از پیش ساخته است.",
+    "tags": [
+      "مسمومیت غذایی"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-006",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 18,
+    "topic": "انتروکوک",
+    "difficulty": 3,
+    "question": "کوکسی گرم مثبت PYR مثبت و روی بایل‌اسکولین رشد می‌کند و در نمک ۶٫۵ درصد هم. کدام است؟",
+    "options": [
+      "انتروکوک",
+      "استرپتوکوک پنومونیه",
+      "استرپتوکوک گالولیتیکوس",
+      "استرپتوکوک آگالاکتیه"
+    ],
+    "correct_option": 1,
+    "explanation": "گالولیتیکوس در نمک بالا رشد نمی‌کند.",
+    "tags": [
+      "انتروکوک"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-007",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 21,
+    "topic": "آزمون توبرکولین",
+    "difficulty": 3,
+    "question": "آزمون توبرکولین پس از چه زمانی و بر اساس چه خوانده می‌شود؟",
+    "options": [
+      "۱۵ تا ۳۰ دقیقه؛ کهیر پوست",
+      "۶ تا ۸ ساعت؛ قرمزی پوست",
+      "۴۸ تا ۷۲ ساعت؛ سفتی پوست",
+      "۷ تا ۱۰ روز؛ زخم پوست"
+    ],
+    "correct_option": 3,
+    "explanation": "واکنش تأخیری با لنفوسیت T است.",
+    "tags": [
+      "آزمون توبرکولین"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-008",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 22,
+    "topic": "مننگوکوک",
+    "difficulty": 3,
+    "question": "سویه‌ای از مننگوکوک توانایی ساخت کپسول را از دست داده است. مهم‌ترین پیامد آن در خون کدام است؟",
+    "options": [
+      "از دست رفتن کامل اندوتوکسین",
+      "پاک‌سازی سریع‌تر با فاگوسیتوز",
+      "ناتوانی در اتصال به نازوفارنکس",
+      "افزایش مقاومت در برابر کمپلمان"
+    ],
+    "correct_option": 2,
+    "explanation": "کپسول مانع اپسونیزاسیون و فاگوسیتوز است و بقا در خون به آن وابسته است.",
+    "tags": [
+      "مننگوکوک"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-009",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 24,
+    "topic": "پروتئوس",
+    "difficulty": 3,
+    "question": "بیماری با سنگ شاخ‌گوزنی کلیه، ادرار قلیایی دارد. سازوکار باکتری مسئول کدام است؟",
+    "options": [
+      "ترشح کواگولاز و لخته‌شدن ادرار",
+      "تخمیر لاکتوز و تولید اسید زیاد",
+      "احیای نیترات و رسوب اورات‌ها",
+      "تجزیهٔ اوره و آزادشدن آمونیاک"
+    ],
+    "correct_option": 4,
+    "explanation": "اوره‌آز پروتئوس pH را بالا می‌برد و استروویت رسوب می‌کند.",
+    "tags": [
+      "پروتئوس"
+    ]
+  },
+  {
+    "id": "GPT-bacteriology-gap100-010",
+    "subject": "bacteriology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 29,
+    "topic": "اسپور",
+    "difficulty": 3,
+    "question": "کدام ویژگی توضیح می‌دهد که الکل دست، آلودگی کلستریدیوئیدس دیفیسیل را کافی پاک نمی‌کند؟",
+    "options": [
+      "مقاومت اسپورها در برابر الکل",
+      "حرکت سریع باکتری به کمک تاژک",
+      "وجود کپسول ضخیم از جنس قند",
+      "زندگی درون گلبول‌های سفید خون"
+    ],
+    "correct_option": 1,
+    "explanation": "شست‌وشو با آب و صابون اسپورها را به‌طور مکانیکی می‌زداید.",
+    "tags": [
+      "اسپور"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-001",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 35,
+    "topic": "آسیب ویروسی",
+    "difficulty": 3,
+    "question": "ذرات عفونی تازهٔ یک ویروس پوشش‌دار در محیط کشت جمع می‌شوند ولی سلول هنوز زنده است. سازوکار کدام است؟",
+    "options": [
+      "پاره‌شدن کامل غشای سلول",
+      "جوانه‌زدن از غشای سلولی",
+      "تقسیم دوتایی ذرات ویروس",
+      "تشکیل اسپور درون هسته"
+    ],
+    "correct_option": 2,
+    "explanation": "جوانه‌زدن می‌تواند بدون لیز فوری سلول ادامه یابد.",
+    "tags": [
+      "آسیب ویروسی"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-002",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 36,
+    "topic": "تغییر سلولی",
+    "difficulty": 3,
+    "question": "در نمونهٔ مغز فردی با هیدروفوبیا، انکلوزیون سیتوپلاسمی ائوزینوفیل دیده می‌شود. این یافته چیست؟",
+    "options": [
+      "جسم کاودری در هسته‌ها",
+      "چشم جغدی در کلیه‌ها",
+      "جسم نگری در نورون‌ها",
+      "جسم گوارنیری در پوست"
+    ],
+    "correct_option": 3,
+    "explanation": "اجسام نگری مشخصهٔ هاری‌اند.",
+    "tags": [
+      "تغییر سلولی"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-003",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 38,
+    "topic": "سنجش عفونت‌زایی",
+    "difficulty": 3,
+    "question": "در سنجش پلاک، ۵۰ پلاک از ۰٫۱ میلی‌لیتر رقت ۱ به ۱۰۰۰ به دست آمده است. این آزمون چه چیزی را می‌سنجد؟",
+    "options": [
+      "تعداد کل ذرات ویروسی در نمونه",
+      "مقدار آنتی‌بادی خنثی‌کنندهٔ سرم",
+      "تعداد واحدهای عفونت‌زای ویروس",
+      "غلظت کل پروتئین‌های کپسید آن"
+    ],
+    "correct_option": 3,
+    "explanation": "هر پلاک از یک واحد عفونت‌زا پدید می‌آید و ذرات معیوب شمرده نمی‌شوند.",
+    "tags": [
+      "سنجش عفونت‌زایی"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-004",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 39,
+    "topic": "داروی HIV",
+    "difficulty": 3,
+    "question": "زیدوودین تری‌فسفات به زنجیرهٔ در حال ساخت افزوده می‌شود. چرا سنتز متوقف می‌شود؟",
+    "options": [
+      "تخریب آنزیم پروتئاز ویروسی",
+      "نبود گروه ۵ پریم فسفات قند",
+      "نبود گروه ۳ پریم هیدروکسیل",
+      "اتصال متقاطع دو رشتهٔ الگو"
+    ],
+    "correct_option": 3,
+    "explanation": "AZT به‌جای 3′-OH گروه آزیدو دارد و پیوند فسفودی‌استر بعدی ساخته نمی‌شود.",
+    "tags": [
+      "داروی HIV"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-005",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 40,
+    "topic": "زگیل",
+    "difficulty": 3,
+    "question": "چرا تکثیر کامل HPV در پوست به تمایز سلول آلوده وابسته است؟",
+    "options": [
+      "تولید ویریون در فیبروبلاست درم",
+      "تولید ویریون در سلول عصبی پوست",
+      "تولید ویریون در لنفوسیت‌های پوست",
+      "تولید ویریون در کراتینوسیت بالغ"
+    ],
+    "correct_option": 4,
+    "explanation": "ژن‌های دیررس کپسید فقط در لایه‌های متمایز اپیتلیوم بیان می‌شوند.",
+    "tags": [
+      "زگیل"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-006",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 42,
+    "topic": "هرپس سیمپلکس",
+    "difficulty": 3,
+    "question": "بیماری تب، تغییر رفتار و تشنج دارد و LCR گلبول قرمز دارد. کدام یافتهٔ تصویربرداری مورد انتظار است؟",
+    "options": [
+      "درگیری نیمکره‌های مخچه",
+      "درگیری لوب تمپورال مغز",
+      "درگیری محدود پل مغزی",
+      "درگیری لوب پس‌سری مغز"
+    ],
+    "correct_option": 2,
+    "explanation": "انسفالیت HSV تمایل به لوب تمپورال دارد و باید فوراً آسیکلوویر داده شود.",
+    "tags": [
+      "هرپس سیمپلکس"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-007",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 45,
+    "topic": "سرماخوردگی",
+    "difficulty": 3,
+    "question": "رینوویروس در مخاط بینی بهتر از ریه تکثیر می‌شود. کدام ویژگی آن این را توضیح می‌دهد؟",
+    "options": [
+      "تکثیر بهتر در دمای حدود ۴۱ درجه",
+      "وابستگی به ناقل بندپای تنفسی",
+      "تکثیر بهتر در دمای حدود ۳۳ درجه",
+      "نیاز به محیط بسیار اسیدی مخاط"
+    ],
+    "correct_option": 3,
+    "explanation": "دمای پایین‌تر مجاری فوقانی برای رینوویروس مناسب است.",
+    "tags": [
+      "سرماخوردگی"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-008",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 48,
+    "topic": "سرخک",
+    "difficulty": 3,
+    "question": "کودک سوءتغذیه‌ای مبتلا به سرخک است. کدام مکمل خطر عوارض و مرگ را کاهش می‌دهد؟",
+    "options": [
+      "ویتامین A با دوز درمانی",
+      "ویتامین E با دوز درمانی",
+      "ویتامین K با دوز درمانی",
+      "ویتامین B1 با دوز درمانی"
+    ],
+    "correct_option": 1,
+    "explanation": "سازمان جهانی بهداشت تجویز ویتامین A را توصیه می‌کند.",
+    "tags": [
+      "سرخک"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-009",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 54,
+    "topic": "رتروویروس",
+    "difficulty": 3,
+    "question": "پس از ورود رتروویروس به سلول، کدام آنزیم همراه ویریون نخست ژنوم را به DNA تبدیل می‌کند؟",
+    "options": [
+      "پروتئاز همراه ویریون",
+      "ترانس‌کریپتاز معکوس",
+      "RNA پلیمراز II میزبان",
+      "اینتگراز همراه ویریون"
+    ],
+    "correct_option": 2,
+    "explanation": "رونویسی معکوس پیش از ادغام رخ می‌دهد.",
+    "tags": [
+      "رتروویروس"
+    ]
+  },
+  {
+    "id": "GPT-virology-gap100-010",
+    "subject": "virology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 55,
+    "topic": "هپاتیت A",
+    "difficulty": 3,
+    "question": "چند نفر پس از خوردن صدف خام دچار زردی حاد شده‌اند و بیماری مزمن نشده است. عامل محتمل کدام است؟",
+    "options": [
+      "ویروس هپاتیت A",
+      "ویروس هپاتیت C",
+      "ویروس هپاتیت D",
+      "ویروس هپاتیت B"
+    ],
+    "correct_option": 1,
+    "explanation": "هپاتیت A از راه مدفوعی-دهانی منتقل و مزمن نمی‌شود.",
+    "tags": [
+      "هپاتیت A"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-001",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 57,
+    "topic": "تولیدمثل",
+    "difficulty": 3,
+    "question": "در کشت قارچ، اسپورهایی بدون آمیزش در انتهای هیف تخصص‌یافته ساخته شده‌اند. این‌ها چه هستند؟",
+    "options": [
+      "کونیدی‌های غیرجنسی",
+      "آسکوسپورهای جنسی",
+      "زیگوسپورهای جنسی",
+      "بازیدیوسپورهای جنسی"
+    ],
+    "correct_option": 1,
+    "explanation": "کونیدی اسپور غیرجنسی حاصل میتوز است.",
+    "tags": [
+      "تولیدمثل"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-002",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 57,
+    "topic": "طبقه‌بندی",
+    "difficulty": 3,
+    "question": "در بافت، هیف پهن و روبان‌مانند با دیوارهٔ عرضی بسیار کم و انشعاب زاویه‌قائم دیده می‌شود. عامل کدام است؟",
+    "options": [
+      "قارچ راستهٔ موکورال‌ها",
+      "قارچ جنس فوزاریوم‌ها",
+      "قارچ درماتوفیت‌های جلدی",
+      "قارچ جنس آسپرژیلوس‌ها"
+    ],
+    "correct_option": 1,
+    "explanation": "هیف سنوسیتیک و پهن ویژهٔ موکورال‌هاست.",
+    "tags": [
+      "طبقه‌بندی"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-003",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 59,
+    "topic": "عفونت فرصت‌طلب",
+    "difficulty": 3,
+    "question": "شیرخواری راش قرمز در چین‌های کشاله با ضایعات اقماری دارد. کدام عامل محتمل است؟",
+    "options": [
+      "گونهٔ هیستوپلاسما",
+      "گونهٔ کریپتوکوکوس",
+      "گونهٔ اسپوروتریکس",
+      "گونهٔ کاندیدا"
+    ],
+    "correct_option": 4,
+    "explanation": "ضایعات اقماری ویژهٔ کاندیدیاز پوشکی‌اند.",
+    "tags": [
+      "عفونت فرصت‌طلب"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-004",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 59,
+    "topic": "آلرژی قارچی",
+    "difficulty": 3,
+    "question": "بیمار آسمی با ائوزینوفیلی، IgE بسیار بالا و برونشکتازی مرکزی دارد. سازوکار کدام است؟",
+    "options": [
+      "ازدیادحساسیت به آسپرژیلوس",
+      "تهاجم آسپرژیلوس به عروق ریه",
+      "تشکیل توپ قارچی در حفرهٔ سل",
+      "عفونت مخمری منتشر آلوئول‌ها"
+    ],
+    "correct_option": 1,
+    "explanation": "ABPA واکنش ازدیادحساسیت نوع I و III است.",
+    "tags": [
+      "آلرژی قارچی"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-005",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 60,
+    "topic": "کشت کاندیدا",
+    "difficulty": 3,
+    "question": "در یک سواب واژن احتمال آلودگی چندگونه‌ای کاندیدا هست. کدام محیط تشخیص اولیهٔ گونه‌ها را ساده‌تر می‌کند؟",
+    "options": [
+      "لوون‌اشتاین جنسن",
+      "مک‌کانکی آگار",
+      "کروم‌آگار رنگ‌زا",
+      "تایر-مارتین آگار"
+    ],
+    "correct_option": 3,
+    "explanation": "کروم‌آگار گونه‌ها را با رنگ کلنی متمایز می‌کند.",
+    "tags": [
+      "کشت کاندیدا"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-006",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 60,
+    "topic": "بتاگلوکان",
+    "difficulty": 3,
+    "question": "بیماری با عفونت قارچی مهاجم، بتا-دی-گلوکان منفی دارد. کدام عامل با این نتیجه سازگارتر است؟",
+    "options": [
+      "کاندیدا آلبیکانس",
+      "قارچ راستهٔ موکورال",
+      "آسپرژیلوس فومیگاتوس",
+      "پنوموسیستیس ریه"
+    ],
+    "correct_option": 2,
+    "explanation": "موکورال‌ها گلوکان بتای ناچیزی در دیواره دارند.",
+    "tags": [
+      "بتاگلوکان"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-007",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 61,
+    "topic": "تعامل دارویی",
+    "difficulty": 3,
+    "question": "بیمار دریافت‌کنندهٔ سیکلوسپورین با ووریکونازول دچار سمیت کلیه می‌شود. سازوکار کدام است؟",
+    "options": [
+      "القای متابولیسم CYP3A4",
+      "مهار متابولیسم CYP3A4",
+      "مهار جذب سیکلوسپورین",
+      "اتصال دو دارو در ادرار"
+    ],
+    "correct_option": 2,
+    "explanation": "آزول‌ها سیتوکروم را مهار و سطح سیکلوسپورین را بالا می‌برند.",
+    "tags": [
+      "تعامل دارویی"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-008",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 61,
+    "topic": "داروی پوستی",
+    "difficulty": 3,
+    "question": "تربینافین موجب تجمع اسکوالن و کمبود ارگوسترول می‌شود. آنزیم هدف کدام است؟",
+    "options": [
+      "اسکوالن اپوکسیداز",
+      "تیمیدیلات سنتاز",
+      "بتاگلوکان سنتاز",
+      "لانوسترول دمتیلاز"
+    ],
+    "correct_option": 1,
+    "explanation": "مهار اسکوالن اپوکسیداز سبب تجمع سمی اسکوالن می‌شود.",
+    "tags": [
+      "داروی پوستی"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-009",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 65,
+    "topic": "کریپتوکوک",
+    "difficulty": 3,
+    "question": "بیماری با CD4 برابر ۴۰ دچار سردرد تدریجی و تب شده و فشار مایع مغزی بالاست. محتمل‌ترین تشخیص چیست؟",
+    "options": [
+      "مننژیت پنوموکوکی",
+      "آبسهٔ آسپرژیلوسی",
+      "آنسفالیت هرپسی‌ای",
+      "مننژیت کریپتوکوکی"
+    ],
+    "correct_option": 4,
+    "explanation": "سیر تحت‌حاد و فشار بالا در ایدز پیشرفته به نفع کریپتوکوک است.",
+    "tags": [
+      "کریپتوکوک"
+    ]
+  },
+  {
+    "id": "GPT-mycology-gap100-010",
+    "subject": "mycology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 65,
+    "topic": "کاندیدمی",
+    "difficulty": 3,
+    "question": "کدام بیمار بستری بیشترین زمینه را برای ورود کاندیدا به خون و بروز کاندیدمی دارد؟",
+    "options": [
+      "سوند بینی برای مدتی کوتاه",
+      "کاتتر مرکزی و تغذیهٔ وریدی",
+      "رژیم کم‌نمک و داروی فشار",
+      "گچ اندام همراه داروی ضددرد"
+    ],
+    "correct_option": 2,
+    "explanation": "کاتتر مرکزی و تغذیهٔ وریدی راه مستقیم ورود و رشد مخمرند.",
+    "tags": [
+      "کاندیدمی"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-001",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 72,
+    "topic": "تریکوموناس",
+    "difficulty": 3,
+    "question": "کدام ویژگی تریکوموناس واژینالیس توضیح می‌دهد چرا عمدتاً از تماس جنسی منتقل می‌شود؟",
+    "options": [
+      "کیست ندارد و بیرون بدن کم‌دوام است",
+      "تخم ریز دارد و در هوا پخش می‌شود",
+      "کیست مقاوم دارد و در آب زنده است",
+      "درون سلول است و با خون منتقل می‌شود"
+    ],
+    "correct_option": 1,
+    "explanation": "تروفوزوئیت تنها شکل انگل است و تماس مستقیم لازم دارد.",
+    "tags": [
+      "تریکوموناس"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-002",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 72,
+    "topic": "کلر و کیست",
+    "difficulty": 3,
+    "question": "طغیان اسهال در شهری با آب کلرزده رخ داده و اووسیست‌های ریز اسیدفست دیده شده است. عامل چیست؟",
+    "options": [
+      "تریپانوزوما کروزی",
+      "کریپتوسپوریدیوم",
+      "لیشمانیا تروپیکا",
+      "تریکوموناس واژن"
+    ],
+    "correct_option": 2,
+    "explanation": "اووسیست کریپتوسپوریدیوم به کلر بسیار مقاوم است.",
+    "tags": [
+      "کلر و کیست"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-003",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 73,
+    "topic": "کالاآزار",
+    "difficulty": 3,
+    "question": "کودکی در اردبیل تب طولانی، طحال بزرگ و پان‌سیتوپنی دارد. گونهٔ محتمل لیشمانیا کدام است؟",
+    "options": [
+      "لیشمانیا تروپیکا",
+      "لیشمانیا آمازونسیس",
+      "لیشمانیا مکزیکانا",
+      "لیشمانیا اینفانتوم"
+    ],
+    "correct_option": 4,
+    "explanation": "در ایران و مدیترانه، کالاآزار بیشتر از L. infantum است.",
+    "tags": [
+      "کالاآزار"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-004",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 73,
+    "topic": "مالاریا",
+    "difficulty": 3,
+    "question": "فقدان آنتی‌ژن دافی روی گلبول قرمز، ورود مروزوئیت کدام گونه را بیشتر محدود می‌کند؟",
+    "options": [
+      "پلاسمودیوم اوال",
+      "پلاسمودیوم مالاریه",
+      "پلاسمودیوم ویواکس",
+      "پلاسمودیوم نولزی"
+    ],
+    "correct_option": 3,
+    "explanation": "ویواکس برای ورود عمدتاً به گیرندهٔ دافی نیاز دارد.",
+    "tags": [
+      "مالاریا"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-005",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 74,
+    "topic": "کرم قلابدار",
+    "difficulty": 3,
+    "question": "کارگر مزرعه‌ای با آلودگی سنگین و قدیمی کرم قلابدار دچار خستگی شده است. کدام الگوی آزمایش محتمل‌تر است؟",
+    "options": [
+      "کوبالامین کم و گلبول قرمز بزرگ",
+      "فریتین پایین و گلبول قرمز کوچک",
+      "فریتین بالا و گلبول قرمز کوچک",
+      "فولات پایین و گلبول قرمز بزرگ"
+    ],
+    "correct_option": 2,
+    "explanation": "خون‌خواری کرم کم‌خونی فقر آهن میکروسیتیک می‌دهد.",
+    "tags": [
+      "کرم قلابدار"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-006",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 74,
+    "topic": "پیوک",
+    "difficulty": 3,
+    "question": "کدام مداخله به‌طور مستقیم‌تر زنجیره انتقال کرم پیوک (دراکونکولوس) را قطع می‌کند؟",
+    "options": [
+      "پوشیدن کفش جهت منع نفوذ لارو",
+      "استفاده از پشه‌بند هنگام خواب",
+      "پختن ماهی برای حذف متاسرکر",
+      "صاف‌کردن آب برای حذف سیکلوپس"
+    ],
+    "correct_option": 4,
+    "explanation": "انسان با نوشیدن آب حاوی سیکلوپس آلوده مبتلا می‌شود.",
+    "tags": [
+      "پیوک"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-007",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 69,
+    "topic": "توکسوکارا",
+    "difficulty": 3,
+    "question": "کودک دارای سابقهٔ خاک‌خواری، تب، بزرگی کبد و ائوزینوفیلی شدید دارد. عامل محتمل چیست؟",
+    "options": [
+      "تریکوریس تریکیورا",
+      "استرونژیلوئیدس",
+      "هیمنولپیس نانا",
+      "توکسوکارا کانیس"
+    ],
+    "correct_option": 4,
+    "explanation": "لارو توکسوکارا در احشا مهاجرت می‌کند ولی بالغ نمی‌شود.",
+    "tags": [
+      "توکسوکارا"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-008",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 77,
+    "topic": "بندپایان",
+    "difficulty": 3,
+    "question": "بندپایی با چهار جفت پا، بدون شاخک و با نیش انتهای دم، در کدام رده است؟",
+    "options": [
+      "دوبال‌داران",
+      "سخت‌پوستان",
+      "عنکبوتیان",
+      "هزارپایان"
+    ],
+    "correct_option": 3,
+    "explanation": "عقرب مانند کنه و عنکبوت از عنکبوتیان است.",
+    "tags": [
+      "بندپایان"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-009",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 67,
+    "topic": "چرخه زندگی",
+    "difficulty": 3,
+    "question": "در اسهال آبکی تازه، شکلی متحرک از تک‌یاخته دیده می‌شود که تغذیه و تکثیر می‌کند. نام آن چیست؟",
+    "options": [
+      "اووسیست مقاوم",
+      "کیست بالغ ریز",
+      "اسپوروسیست بالغ",
+      "تروفوزوئیت فعال"
+    ],
+    "correct_option": 4,
+    "explanation": "تروفوزوئیت شکل فعال تغذیه‌کننده است.",
+    "tags": [
+      "چرخه زندگی"
+    ]
+  },
+  {
+    "id": "GPT-parasitology-gap100-010",
+    "subject": "parasitology",
+    "book": "Murray Medical Microbiology (10th ed.)",
+    "chapter_no": 70,
+    "topic": "مالاریا",
+    "difficulty": 3,
+    "question": "پزشک در تب مشکوک به مالاریا با پارازیتمی پایین، گسترش ضخیم می‌خواهد. مزیت آن چیست؟",
+    "options": [
+      "رشد انگل و آزمون مقاومت دارویی",
+      "حفظ شکل گلبول و تعیین بهتر گونه",
+      "بررسی خون بیشتر و حساسیت بالاتر",
+      "یافتن آنتی‌بادی‌های عفونت پیشین"
+    ],
+    "correct_option": 3,
+    "explanation": "در گسترش ضخیم حجم بیشتری خون بررسی می‌شود.",
+    "tags": [
+      "مالاریا"
+    ]
+  }
 ]

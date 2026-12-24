@@ -50,7 +50,8 @@ def call(payload: dict) -> dict:
                 500: "خطای سایت؛ لاگ EXAMSYNC را ببین"}.get(e.code, "")
         raise ExportError(f"خطای HTTP {e.code} {hint}".strip())
     except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise ExportError(f"سایت در دسترس نیست ({type(e).__name__})")
+        reason = getattr(e, "reason", e)      # علت واقعی: مهلت، رد اتصال، DNS، گواهی …
+        raise ExportError(f"سایت در دسترس نیست ({type(e).__name__}: {str(reason)[:120]})")
     if not hmac.compare_digest(sign.encode(), _mac(f"res.{nonce}.".encode() + raw).encode()):
         raise ExportError("امضای پاسخ سایت معتبر نیست (آیا فایل‌های جدید سایت آپلود شده‌اند؟)")
     return json.loads(raw)

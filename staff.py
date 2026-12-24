@@ -44,7 +44,7 @@ _BUTTONS = {
     "stats": ("global_stats",),
     "broadcast": ("broadcast", "promo"),
     "settings": ("menu_settings", "set_channel", "remove_channel", "set_report_window",
-                 "set_backup_interval"),
+                 "set_backup_interval", "button_visibility"),
     "backup": ("menu_backup", "export_excel", "backup_tests"),
     "membership": ("membership",),
     "factory": ("bot_manage", "bot_settings"),
@@ -68,6 +68,7 @@ _COMMANDS = {
 
 _CALLBACKS = {
     "groups": ("tone",),
+    "settings": ("bv",),
     ANY: ("back_to_admin", "noop"),
     "users": ("uc", "udel", "bg", "nk"),
     "bans": ("ub", "bu", "unbanallask", "unbanall", "unban", "bdur", "bpage", "ubstage", "ubsend"),

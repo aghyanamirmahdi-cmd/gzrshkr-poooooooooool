@@ -8,6 +8,7 @@
 import hashlib
 import hmac
 import json
+import os
 import secrets
 import threading
 import time
@@ -23,6 +24,31 @@ MAX_BACKOFF = 300
 RETRY_AFTER = 600      # تحویلِ ناموفقِ موقت زودتر از این دوباره تلاش نمی‌شود (پیام تکراری نرود)
 _tried = {}
 _ack = set()
+_links = {}             # order_id -> لینکی که هنوز سایت ذخیره‌اش را تأیید نکرده
+_warned_at = 0.0
+
+
+def group_problem() -> str:
+    """متن مشکل تنظیمات گروه؛ خالی یعنی همه‌چیز آماده است."""
+    chat = os.getenv("STUDY_GROUP_CHAT_ID", "").strip()
+    if not chat:
+        return "STUDY_GROUP_CHAT_ID تنظیم نشده."
+    try:
+        me = bc.bot.get_chat_member(int(chat), bc.bot.get_me().id)
+    except Exception as e:
+        return f"دسترسی به گروه ممکن نیست: {bf.redact(e)}"
+    if me.status != "administrator" or not me.can_invite_users:
+        return "ربات باید ادمین گروه با دسترسی «دعوت کاربر با لینک» باشد."
+    return ""
+
+
+def warn_owner(reason: str):
+    """حداکثر ساعتی یک‌بار، تا خریدارِ منتظر بی‌خبر نماند."""
+    global _warned_at
+    if time.time() - _warned_at >= 3600:
+        _warned_at = time.time()
+        for a in bc.ADMIN_IDS:
+            bf._tell_owner(a, "⚠️ لینک گروه برای خریدار ساخته نشد: " + bf._esc(reason))
 
 
 def _key() -> bytes:
@@ -65,15 +91,33 @@ def handle(item: dict):
         _ack.add(pid)
 
 
+def make_invites(invites: dict):
+    """لینک یک‌بارمصرف: تلگرام بعد از اولین عضویت (member_limit=1) خودش باطلش می‌کند."""
+    for oid in invites.get("saved", []):
+        _links.pop(oid, None)
+    chat = os.getenv("STUDY_GROUP_CHAT_ID", "").strip()
+    wanted = [oid for oid in invites.get("wanted", []) if oid not in _links]
+    if wanted and not chat:
+        warn_owner("STUDY_GROUP_CHAT_ID تنظیم نشده.")
+        return
+    for oid in wanted:
+        try:
+            link = bc.bot.create_chat_invite_link(int(chat), name=f"site-{oid}", member_limit=1)
+            _links[oid] = link.invite_link
+        except Exception as e:
+            warn_owner(f"سفارش {oid}: {bf.redact(e)}")
+
+
 def sync_once():
     sent = sorted(_ack)[:50]
-    data = call({"ack": sent})
+    data = call({"ack": sent, "links": [{"order_id": k, "link": v} for k, v in list(_links.items())[:20]]})
     _ack.difference_update(sent)
     for item in data.get("paid", []):
         try:
             handle(item)
         except Exception as e:
             print(f"❌ تحویل خودکار: {bf.redact(e)}")
+    make_invites(data.get("invites") or {})
 
 
 def _describe(e: Exception) -> str:
@@ -114,6 +158,10 @@ def register(bot_instance):
             data = call({"ack": []})
             text = (f"✅ اتصال به سایت برقرار است ({time.time() - began:.1f} ثانیه).\n"
                     f"پرداخت در صف تحویل: {len(data.get('paid', []))}")
+            problem = group_problem()
+            text += "\n" + (f"❌ گروه: {bf._esc(problem)}" if problem else "✅ لینک گروه آماده است.")
+            if "invites" not in data:
+                text += "\n❌ فایل‌های جدید سایت آپلود نشده."
         except Exception as e:
             code = getattr(e, "code", 0)
             hint = {401: "کلید ربات و سایت یکی نیست یا ساعت سرور اشتباه است.",

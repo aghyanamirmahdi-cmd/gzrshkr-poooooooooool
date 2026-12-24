@@ -1,0 +1,2332 @@
+[
+ {
+  "old_hash": "5ac99a4e483381948e031c70b86feb64667b201a",
+  "question": {
+   "id": "G14-C01-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "محیط داخلی",
+   "difficulty": 3,
+   "question": "بیماری دچار اسهال شدید مایع ایزوتونیک از دست داده است. کدام تغییر فوری محیط داخلی محتمل‌تر است؟",
+   "options": [
+    "کاهش برابر هر دو بخش همراه با افت اسمولاریته",
+    "کاهش حجم مایع خارج‌سلولی، بی تغییر داخل‌سلولی",
+    "کاهش خارج‌سلولی همراه با ورود آب به سلول‌ها",
+    "کاهش حجم مایع داخل‌سلولی، بی تغییر خارج‌سلولی"
+   ],
+   "correct_option": 2,
+   "explanation": "دفع مایع ایزوتونیک اسمولاریته را تغییر نمی‌دهد، پس آبی بین دو بخش جابه‌جا نمی‌شود.",
+   "tags": [
+    "محیط داخلی"
+   ]
+  }
+ },
+ {
+  "old_hash": "43930e2f0544bf79ebee8cae4bd2f0e44c1fd497",
+  "question": {
+   "id": "G14-C01-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "هموستاز",
+   "difficulty": 3,
+   "question": "در فردی دمای محیط ناگهان بالا می‌رود اما دمای مرکزی او تقریباً ثابت می‌ماند. کدام تفسیر دقیق‌تر است؟",
+   "options": [
+    "بدن با محیط به تعادل رسیده و دیگر گرما مبادله نمی‌کند",
+    "سازوکارهای فعال با صرف انرژی خطا را محدود کرده‌اند",
+    "نقطه تنظیم همراه دمای محیط پیوسته جابه‌جا شده است",
+    "گیرنده‌های دما خاموش شده‌اند تا خطایی ثبت نشود"
+   ],
+   "correct_option": 2,
+   "explanation": "هموستاز حالت پایدار فعال است، نه تعادل غیرفعال با محیط.",
+   "tags": [
+    "هموستاز"
+   ]
+  }
+ },
+ {
+  "old_hash": "bc00ccc45d40b624ff37ff63787e31646c267613",
+  "question": {
+   "id": "G14-C01-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "مایعات بدن",
+   "difficulty": 2,
+   "question": "مردی ۷۰ کیلوگرمی و زنی هم‌وزن با چربی بیشتر را مقایسه می‌کنیم. درصد آب کل بدن زن چگونه و چرا است؟",
+   "options": [
+    "برابر، چون درصد آب فقط تابع وزن بدن است",
+    "بیشتر، چون بافت چربی آب فراوان نگه می‌دارد",
+    "بیشتر، چون توده عضلانی او نسبتاً کمتر است",
+    "کمتر، چون بافت چربی آب اندکی در خود دارد"
+   ],
+   "correct_option": 4,
+   "explanation": "بافت چربی کم‌آب است و با افزایش آن درصد آب بدن کم می‌شود.",
+   "tags": [
+    "مایعات بدن"
+   ]
+  }
+ },
+ {
+  "old_hash": "a70a4c73fa3148bb879124d129fb0fa444cbb372",
+  "question": {
+   "id": "G14-C01-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "مایعات بدن",
+   "difficulty": 3,
+   "question": "در مردی ۷۰ کیلوگرمی، با تزریق ماده‌ای که وارد همه بخش‌ها می‌شود و ماده‌ای که از غشای سلول نمی‌گذرد، چه چیزی از تفاضل حجم توزیع آن‌ها به دست می‌آید؟",
+   "options": [
+    "حجم مایع داخل‌سلولی، حدود ۲۸ لیتر",
+    "حجم پلاسمای در گردش، حدود ۳ لیتر",
+    "حجم مایع میان‌بافتی، حدود ۱۱ لیتر",
+    "حجم مایع خارج‌سلولی، حدود ۱۴ لیتر"
+   ],
+   "correct_option": 1,
+   "explanation": "آب کل (حدود ۴۲ لیتر) منهای خارج‌سلولی (حدود ۱۴ لیتر) برابر داخل‌سلولی است.",
+   "tags": [
+    "مایعات بدن"
+   ]
+  }
+ },
+ {
+  "old_hash": "df7ae2e904af89dec71a749080dc24bd227fbbd3",
+  "question": {
+   "id": "G14-C01-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "مایعات بدن",
+   "difficulty": 3,
+   "question": "حجم پلاسمای فردی ۳ لیتر و هماتوکریت او ۴۰ درصد است. حجم خون تقریبی او چقدر است؟",
+   "options": [
+    "حدود ۴ لیتر خون کامل",
+    "حدود ۶ لیتر خون کامل",
+    "حدود ۵ لیتر خون کامل",
+    "حدود ۷ لیتر خون کامل"
+   ],
+   "correct_option": 3,
+   "explanation": "حجم خون برابر پلاسما تقسیم بر یک منهای هماتوکریت است: ۳÷۰٫۶=۵.",
+   "tags": [
+    "مایعات بدن"
+   ]
+  }
+ },
+ {
+  "old_hash": "b835cce071d747a94c8dd313abc1789febc1282d",
+  "question": {
+   "id": "G14-C01-006",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "ترکیب مایعات",
+   "difficulty": 2,
+   "question": "مایعی پتاسیم زیاد، سدیم کم و پروتئین فراوان دارد. این مایع با کدام بخش سازگارتر است؟",
+   "options": [
+    "مایع میان‌بافتی عضلانی",
+    "مایع درون سلول عضلانی",
+    "مایع مغزی‌نخاعی بطن‌ها",
+    "پلاسمای درون مویرگ‌ها"
+   ],
+   "correct_option": 2,
+   "explanation": "مایع داخل‌سلولی غنی از پتاسیم و پروتئین و فقیر از سدیم است.",
+   "tags": [
+    "ترکیب مایعات"
+   ]
+  }
+ },
+ {
+  "old_hash": "83236d194c41787be52a17aa3d076ace4a709c47",
+  "question": {
+   "id": "G14-C01-007",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "بازخورد",
+   "difficulty": 3,
+   "question": "کدام رویداد بازخورد مثبت است و چرا در حالت طبیعی مهار می‌شود؟",
+   "options": [
+    "ترشح انسولین پس از غذا؛ افت گلوکز آن را می‌بُرد",
+    "اوج LH پیش از تخمک‌گذاری؛ رویداد پایان‌بخش دارد",
+    "افزایش تهویه با بالا رفتن CO2؛ دفع گاز آن را می‌بُرد",
+    "بازتاب فشارخون هنگام ایستادن؛ فشار آن را می‌بُرد"
+   ],
+   "correct_option": 2,
+   "explanation": "اثر استروژن بر LH خودتقویت‌شونده است و با تخمک‌گذاری پایان می‌یابد.",
+   "tags": [
+    "بازخورد"
+   ]
+  }
+ },
+ {
+  "old_hash": "3e4260aaffeb109f4aee589a4d2b94329973c215",
+  "question": {
+   "id": "G14-C01-008",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 1,
+   "chapter_title": "سازمان عملکردی بدن انسان و کنترل «محیط داخلی»",
+   "topic": "بازخورد",
+   "difficulty": 3,
+   "question": "اختلالی فشار را ۵۰ mmHg بالا می‌برد، اما با سیستم کنترل، افزایش نهایی فقط ۱۰ mmHg است. بهره سیستم چقدر است؟",
+   "options": [
+    "منفی یک",
+    "منفی چهار",
+    "منفی شش",
+    "منفی پنج"
+   ],
+   "correct_option": 2,
+   "explanation": "بهره برابر اصلاح (۴۰-) تقسیم بر خطای باقی‌مانده (۱۰) است.",
+   "tags": [
+    "بازخورد"
+   ]
+  }
+ },
+ {
+  "old_hash": "9c515415e18a20d5f19e8830e902be317874d565",
+  "question": {
+   "id": "G14-C02-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "غشای سلول",
+   "difficulty": 2,
+   "question": "در غشای سلول، تعداد مولکول‌های لیپید بسیار بیشتر از پروتئین است، ولی سهم وزنی پروتئین بالاست. دلیل چیست؟",
+   "options": [
+    "لیپیدها در وزن‌کشی غشا به حساب نمی‌آیند",
+    "هر لیپید بسیار سنگین‌تر از یک پروتئین است",
+    "هر پروتئین بسیار سنگین‌تر از یک لیپید است",
+    "پروتئین‌ها آب بیشتری درون دولایه می‌کشند"
+   ],
+   "correct_option": 3,
+   "explanation": "جرم مولکولی پروتئین‌ها چند ده تا چند صد برابر لیپیدهاست.",
+   "tags": [
+    "غشای سلول"
+   ]
+  }
+ },
+ {
+  "old_hash": "9decadc8e61a450c169b180cab61319357161aad",
+  "question": {
+   "id": "G14-C02-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "غشای سلول",
+   "difficulty": 2,
+   "question": "چرا فسفولیپیدها در آب خودبه‌خود دولایه می‌سازند؟",
+   "options": [
+    "پیوند کووالان دُم‌ها لایه‌ها را به هم می‌دوزد",
+    "دُم‌ها از آب دور و سرها رو به آب می‌مانند",
+    "سرها از آب دور و دُم‌ها رو به آب می‌مانند",
+    "مصرف ATP مولکول‌ها را در جای خود می‌چیند"
+   ],
+   "correct_option": 2,
+   "explanation": "اثر آب‌گریزی دُم‌ها را به داخل و سرهای قطبی را به سمت آب می‌برد.",
+   "tags": [
+    "غشای سلول"
+   ]
+  }
+ },
+ {
+  "old_hash": "73d5ca9c41458223c1e185bbdd23bb7935b3cc2f",
+  "question": {
+   "id": "G14-C02-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "غشای سلول",
+   "difficulty": 3,
+   "question": "برداشتن آنزیمی گلیکوکالیکس سلول‌ها را از بین می‌برد. کدام پیامد مستقیم‌تر است؟",
+   "options": [
+    "قطع تولید ATP درون میتوکندری",
+    "توقف ساخت پروتئین روی ریبوزوم‌ها",
+    "اختلال در شناسایی و چسبندگی سلولی",
+    "از بین رفتن دولایه لیپیدی زیرین"
+   ],
+   "correct_option": 3,
+   "explanation": "گلیکوکالیکس در شناسایی، چسبندگی و اتصال لیگاندها نقش دارد.",
+   "tags": [
+    "غشای سلول"
+   ]
+  }
+ },
+ {
+  "old_hash": "64ea2781de3d3e67ccc4a7e5cb25badf3ddc468e",
+  "question": {
+   "id": "G14-C02-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "اندامک‌ها",
+   "difficulty": 3,
+   "question": "سلولی پس از دریافت دارویی به‌شدت سم‌زدایی دارو می‌کند. گسترش کدام ساختار مورد انتظار است؟",
+   "options": [
+    "شبکه آندوپلاسمی صاف",
+    "هستک‌های درون هسته",
+    "رشته‌های دوک تقسیم",
+    "شبکه آندوپلاسمی زبر"
+   ],
+   "correct_option": 1,
+   "explanation": "آنزیم‌های سیتوکروم P450 در شبکه آندوپلاسمی صاف قرار دارند.",
+   "tags": [
+    "اندامک‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "c11247274399539c0781e554c3e65e235c678323",
+  "question": {
+   "id": "G14-C02-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "اندامک‌ها",
+   "difficulty": 3,
+   "question": "اگر پمپ پروتون غشای لیزوزوم مهار شود، کدام نتیجه محتمل‌تر است؟",
+   "options": [
+    "پاره شدن فوری همه غشاهای سلولی",
+    "انباشت مواد هضم‌نشده درون لیزوزوم",
+    "افزایش ساخت پروتئین‌های ترشحی",
+    "تشدید فعالیت هیدرولازهای لیزوزومی"
+   ],
+   "correct_option": 2,
+   "explanation": "هیدرولازهای اسیدی برای فعالیت به pH حدود ۵ نیاز دارند.",
+   "tags": [
+    "اندامک‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "87465f216115a9e64f0f2c5c21dfd9e91359089e",
+  "question": {
+   "id": "G14-C02-006",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "اندامک‌ها",
+   "difficulty": 3,
+   "question": "نقص کاتالاز پراکسی‌زومی بیش از همه تجزیه کدام محصول اکسیداسیون را مختل می‌کند؟",
+   "options": [
+    "دی‌اکسید گوگرد",
+    "هیدروژن پراکسید",
+    "آمونیاک محلول",
+    "مونوکسید کربن"
+   ],
+   "correct_option": 2,
+   "explanation": "کاتالاز H₂O₂ را به آب و اکسیژن تبدیل می‌کند.",
+   "tags": [
+    "اندامک‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "751b22542eabbfb8a02cbc1b659af0ec8bd077fd",
+  "question": {
+   "id": "G14-C02-007",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 2,
+   "chapter_title": "سلول و اعمال آن",
+   "topic": "اندامک‌ها",
+   "difficulty": 3,
+   "question": "یک بیماری از طریق مادر به همه فرزندان می‌رسد و بیشتر عضله و مغز را درگیر می‌کند. اندامک معیوب کدام است؟",
+   "options": [
+    "میتوکندری",
+    "دستگاه گلژی",
+    "لیزوزوم‌ها",
+    "پراکسی‌زوم"
+   ],
+   "correct_option": 1,
+   "explanation": "DNA میتوکندری مادری است و بافت‌های پرمصرف انرژی بیشتر آسیب می‌بینند.",
+   "tags": [
+    "اندامک‌ها"
+   ]
+  }
+ },
+ {
+  "old_hash": "ab59e6bf676c630da5e811303c06ae61b050f1fa",
+  "question": {
+   "id": "G14-C03-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 3,
+   "chapter_title": "کنترل ژنتیکی سنتز پروتئین، عمل سلول و تکثیر سلول",
+   "topic": "DNA و RNA",
+   "difficulty": 2,
+   "question": "رشته الگوی DNA به صورت ۳′-TAC-۵′ است. توالی mRNA ساخته‌شده کدام است؟",
+   "options": [
+    "۵′-GUA-۳′",
+    "۵′-AUG-۳′",
+    "۵′-ATG-۳′",
+    "۵′-UAC-۳′"
+   ],
+   "correct_option": 2,
+   "explanation": "mRNA مکمل و ناهمسوی رشته الگوست و به جای T، باز U دارد.",
+   "tags": [
+    "DNA و RNA"
+   ]
+  }
+ },
+ {
+  "old_hash": "a43218c343eee0d71778d7f3b500554b6cdc4e26",
+  "question": {
+   "id": "G14-C03-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 3,
+   "chapter_title": "کنترل ژنتیکی سنتز پروتئین، عمل سلول و تکثیر سلول",
+   "topic": "بیان ژن",
+   "difficulty": 3,
+   "question": "دارویی RNA پلیمراز II را مهار می‌کند. نخست ساخت کدام مولکول کاهش می‌یابد؟",
+   "options": [
+    "rRNA",
+    "DNA",
+    "mRNA",
+    "tRNA"
+   ],
+   "correct_option": 3,
+   "explanation": "RNA پلیمراز II ژن‌های کدکننده پروتئین را رونویسی می‌کند.",
+   "tags": [
+    "بیان ژن"
+   ]
+  }
+ },
+ {
+  "old_hash": "7c494d0481c9e21e88ef6c29236e1406408251c1",
+  "question": {
+   "id": "G14-C03-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 3,
+   "chapter_title": "کنترل ژنتیکی سنتز پروتئین، عمل سلول و تکثیر سلول",
+   "topic": "کد ژنتیکی",
+   "difficulty": 3,
+   "question": "حذف سه نوکلئوتید پشت‌سرهم در ناحیه کدکننده، معمولاً چه اثری دارد؟",
+   "options": [
+    "حذف یک آمینواسید بدون تغییر قالب خواندن",
+    "تبدیل همه کدون‌های بعدی به کدون پایان",
+    "توقف رونویسی ژن پیش از رسیدن به آن محل",
+    "جابه‌جایی قالب خواندن از محل حذف به بعد"
+   ],
+   "correct_option": 1,
+   "explanation": "کدون سه‌تایی است، پس حذف مضرب سه قالب را حفظ می‌کند.",
+   "tags": [
+    "کد ژنتیکی"
+   ]
+  }
+ },
+ {
+  "old_hash": "3ed1a500ad074e79777ebab70c88511a92e8ea0b",
+  "question": {
+   "id": "G14-C03-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 3,
+   "chapter_title": "کنترل ژنتیکی سنتز پروتئین، عمل سلول و تکثیر سلول",
+   "topic": "ترجمه",
+   "difficulty": 3,
+   "question": "آنتی‌کدون ۵′-CAU-۳′ با کدام کدون به‌صورت ناهمسو جفت می‌شود؟",
+   "options": [
+    "۵′-AUG-۳′",
+    "۵′-GUA-۳′",
+    "۵′-UAC-۳′",
+    "۵′-CAU-۳′"
+   ],
+   "correct_option": 1,
+   "explanation": "جفت‌شدن ناهمسو است: C با G، A با U و U با A.",
+   "tags": [
+    "ترجمه"
+   ]
+  }
+ },
+ {
+  "old_hash": "d3c34dc3101b7260e43b513cfa2fa4e8087b1e1f",
+  "question": {
+   "id": "G14-C03-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 3,
+   "chapter_title": "کنترل ژنتیکی سنتز پروتئین، عمل سلول و تکثیر سلول",
+   "topic": "هسته",
+   "difficulty": 2,
+   "question": "سلولی با هستک‌های بزرگ و برجسته، به احتمال زیاد مشغول کدام کار است؟",
+   "options": [
+    "هضم اجسام بیگانه",
+    "ذخیره فراوان چربی",
+    "دفع فراوان سدیم",
+    "ساخت فراوان پروتئین"
+   ],
+   "correct_option": 4,
+   "explanation": "هستک بزرگ نشانه ساخت زیاد ریبوزوم برای پروتئین‌سازی است.",
+   "tags": [
+    "هسته"
+   ]
+  }
+ },
+ {
+  "old_hash": "04f294b82bd4bc1419be3161079bee46e8ffd51f",
+  "question": {
+   "id": "G14-C04-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "انتشار",
+   "difficulty": 3,
+   "question": "دو ماده هم‌اندازه‌اند؛ ضریب توزیع روغن به آب ماده اول ده برابر دومی است. در انتشار از دولایه چه انتظاری داریم؟",
+   "options": [
+    "ماده دوم سریع‌تر از دولایه می‌گذرد",
+    "ماده اول فقط با کمک حامل می‌گذرد",
+    "هر دو با سرعتی برابر عبور می‌کنند",
+    "ماده اول سریع‌تر از دولایه می‌گذرد"
+   ],
+   "correct_option": 4,
+   "explanation": "نفوذپذیری دولایه با انحلال در چربی متناسب است.",
+   "tags": [
+    "انتشار"
+   ]
+  }
+ },
+ {
+  "old_hash": "ef02c301018b8e4310fffb0cd37fd005d45be526",
+  "question": {
+   "id": "G14-C04-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "انتشار تسهیل‌شده",
+   "difficulty": 3,
+   "question": "با افزایش تدریجی غلظت ماده‌ای، سرعت ورود آن ابتدا بالا می‌رود و سپس ثابت می‌شود، بی آنکه ATP لازم باشد. سازوکار چیست؟",
+   "options": [
+    "انتقال فعال اولیه",
+    "اسمز از میان غشا",
+    "انتشار تسهیل‌شده",
+    "انتشار ساده غشایی"
+   ],
+   "correct_option": 3,
+   "explanation": "اشباع‌پذیری نشانه حامل و بی‌نیازی از انرژی نشانه انتقال غیرفعال است.",
+   "tags": [
+    "انتشار تسهیل‌شده"
+   ]
+  }
+ },
+ {
+  "old_hash": "5e8ff7de5f99864bf2995e1e2e1916ca445a2075",
+  "question": {
+   "id": "G14-C04-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "انتشار تسهیل‌شده",
+   "difficulty": 3,
+   "question": "در دیابت وابسته به انسولینِ درمان‌نشده، چرا ورود گلوکز به عضله در حال استراحت کم است؟",
+   "options": [
+    "شیب غلظت گلوکز به سمت بیرون وارون می‌شود",
+    "هم‌انتقال سدیم و گلوکز در عضله مهار می‌شود",
+    "پمپ گلوکز در غشا از کمبود ATP می‌ایستد",
+    "حامل‌های GLUT4 کمتر در غشا قرار می‌گیرند"
+   ],
+   "correct_option": 4,
+   "explanation": "انسولین GLUT4 را از وزیکول‌ها به غشا منتقل می‌کند.",
+   "tags": [
+    "انتشار تسهیل‌شده"
+   ]
+  }
+ },
+ {
+  "old_hash": "fe5d3bc612c2db144977df08599dba75c82c467e",
+  "question": {
+   "id": "G14-C04-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "انتقال فعال",
+   "difficulty": 2,
+   "question": "چرا پمپ سدیم-پتاسیم به‌طور مستقیم به پتانسیل منفی درون سلول کمک می‌کند؟",
+   "options": [
+    "در هر چرخه دو بار مثبت خالص وارد می‌کند",
+    "در هر چرخه بار الکتریکی را جابه‌جا نمی‌کند",
+    "در هر چرخه یک بار مثبت خالص خارج می‌کند",
+    "در هر چرخه یک بار منفی خالص وارد می‌کند"
+   ],
+   "correct_option": 3,
+   "explanation": "خروج ۳ سدیم در برابر ورود ۲ پتاسیم الکتروژنیک است.",
+   "tags": [
+    "انتقال فعال"
+   ]
+  }
+ },
+ {
+  "old_hash": "27d1201b6cb9e6da3efc94a9ec6a2d143594f2d2",
+  "question": {
+   "id": "G14-C04-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "انتقال فعال",
+   "difficulty": 3,
+   "question": "مصرف اوآبائین کدام انتقال را به‌طور ثانویه در انتروسیت کم می‌کند؟",
+   "options": [
+    "اسمز آب از آکواپورین",
+    "انتشار اکسیژن از غشا",
+    "جذب گلوکز همراه سدیم",
+    "ورود چربی محلول از غشا"
+   ],
+   "correct_option": 3,
+   "explanation": "با از بین رفتن شیب سدیم، هم‌انتقال SGLT1 ضعیف می‌شود.",
+   "tags": [
+    "انتقال فعال"
+   ]
+  }
+ },
+ {
+  "old_hash": "d3bc1eb93a155374e2c4bdaba56448a7ff9b97ea",
+  "question": {
+   "id": "G14-C04-006",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "انتقال فعال ثانویه",
+   "difficulty": 3,
+   "question": "در انتقال گلوکز از لومن روده به خون، کدام ترتیب درست است؟",
+   "options": [
+    "SGLT1 در رأس و GLUT2 در قاعده سلول",
+    "SGLT1 در رأس و پمپ گلوکز در قاعده",
+    "GLUT4 در رأس و SGLT1 در قاعده سلول",
+    "GLUT2 در رأس و SGLT1 در قاعده سلول"
+   ],
+   "correct_option": 1,
+   "explanation": "ورود رأسی فعال ثانویه و خروج قاعده‌ای انتشار تسهیل‌شده است.",
+   "tags": [
+    "انتقال فعال ثانویه"
+   ]
+  }
+ },
+ {
+  "old_hash": "156b6a2ad367cd5b49be498fcea35c125b5d52ee",
+  "question": {
+   "id": "G14-C04-007",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "اسمز",
+   "difficulty": 3,
+   "question": "دو محلول در دو سوی غشای نیمه‌تراوا ۱۰ میلی‌اسمول اختلاف دارند. فشار لازم برای توقف اسمز تقریباً چقدر است؟",
+   "options": [
+    "۱۰۰ میلی‌متر جیوه",
+    "۱۹ میلی‌متر جیوه",
+    "۱۹۳ میلی‌متر جیوه",
+    "۳۸۶ میلی‌متر جیوه"
+   ],
+   "correct_option": 3,
+   "explanation": "هر میلی‌اسمول حدود ۱۹٫۳ mmHg فشار اسمزی دارد.",
+   "tags": [
+    "اسمز"
+   ]
+  }
+ },
+ {
+  "old_hash": "be5ace960cd4b10ddf1fcfca5651174b37535f55",
+  "question": {
+   "id": "G14-C04-008",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "اسمز",
+   "difficulty": 3,
+   "question": "بیماری گیرنده V2 سالم دارد اما آکواپورین ۲ معیوب است. پاسخ او به دسموپرسین چیست؟",
+   "options": [
+    "ادرار رقیق باقی می‌ماند",
+    "ادرار بسیار غلیظ می‌شود",
+    "دفع آب آزاد متوقف می‌شود",
+    "حجم ادرار نزدیک صفر است"
+   ],
+   "correct_option": 1,
+   "explanation": "بدون کانال آب، پیام ADH به افزایش نفوذپذیری نمی‌انجامد.",
+   "tags": [
+    "اسمز"
+   ]
+  }
+ },
+ {
+  "old_hash": "eb7f1f793896b411e633b03a8a24c9c5a9d243e8",
+  "question": {
+   "id": "G14-C04-009",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "اسمز",
+   "difficulty": 2,
+   "question": "گلبول قرمز را در NaCl با غلظت ۰٫۴۵ درصد قرار می‌دهیم. تغییر اولیه حجم و محتوای مواد حل‌شده آن چیست؟",
+   "options": [
+    "متورم می‌شود و مواد حل‌شده تقریباً ثابت است",
+    "چروکیده می‌شود و مواد حل‌شده ثابت می‌ماند",
+    "حجمش ثابت می‌ماند و سدیم فراوان وارد می‌شود",
+    "متورم می‌شود و مواد حل‌شده بسیار زیاد می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "در محلول هیپوتونیک آب وارد سلول می‌شود، نه مقدار زیادی ماده حل‌شده.",
+   "tags": [
+    "اسمز"
+   ]
+  }
+ },
+ {
+  "old_hash": "c6cc115823a32a8366360266d502d7dd55bd3a44",
+  "question": {
+   "id": "G14-C04-010",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 4,
+   "chapter_title": "انتقال مواد از غشای سلول",
+   "topic": "حجم سلول",
+   "difficulty": 3,
+   "question": "چرا با مهار پمپ سدیم-پتاسیم، سلول به‌تدریج آب جذب می‌کند؟",
+   "options": [
+    "پتاسیم انباشته و اسمز آب را به درون می‌کشد",
+    "پروتئین‌های درون سلول ناگهان دو برابر می‌شوند",
+    "سدیم و کلر انباشته و اسمز آب را می‌کشند",
+    "آکواپورین‌ها به پمپ آب فعال تبدیل می‌شوند"
+   ],
+   "correct_option": 3,
+   "explanation": "پمپ با بیرون راندن سدیم از تورم ناشی از اثر دونان جلوگیری می‌کند.",
+   "tags": [
+    "حجم سلول"
+   ]
+  }
+ },
+ {
+  "old_hash": "2683d0bce9e96a77e435a1da8fca72a3d675ccd7",
+  "question": {
+   "id": "GPT-physiology-gap101-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 4,
+   "topic": "دیگوکسین",
+   "difficulty": 3,
+   "question": "زنجیره اثر دیگوکسین بر قلب کدام است؟",
+   "options": [
+    "سدیم سلول کم و خروج کلسیم زیاد می‌شود",
+    "سدیم سلول زیاد و خروج کلسیم کم می‌شود",
+    "پتاسیم سلول زیاد و ورود کلسیم کم می‌شود",
+    "سدیم سلول زیاد و خروج کلسیم زیاد می‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "افزایش سدیم شیب محرک مبادله‌گر NCX را کم می‌کند.",
+   "tags": [
+    "دیگوکسین"
+   ]
+  }
+ },
+ {
+  "old_hash": "a56e67170d7fa89adbd1d5f1e210efd6b35e1a45",
+  "question": {
+   "id": "GPT-physiology-gap102-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 4,
+   "topic": "اسمز",
+   "difficulty": 3,
+   "question": "محلولی ۳۰۰ میلی‌اسمول اوره دارد. چرا برای گلبول قرمز هیپوتونیک به‌شمار می‌آید؟",
+   "options": [
+    "اوره پمپ سدیم غشا را فوراً از کار می‌اندازد",
+    "اوره از غشا می‌گذرد و آب را همراه می‌برد",
+    "اوره پروتئین غشا را به کانال سدیم بدل می‌کند",
+    "اوره بیرون می‌ماند و آب را بیرون می‌کشد"
+   ],
+   "correct_option": 2,
+   "explanation": "تونیسیته فقط به حل‌شونده‌های نفوذناپذیر بستگی دارد.",
+   "tags": [
+    "اسمز"
+   ]
+  }
+ },
+ {
+  "old_hash": "71add85f0beb366fd843d81fe0b28e2bd5108bfd",
+  "question": {
+   "id": "G14-C05-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 5,
+   "topic": "پتانسیل عمل",
+   "difficulty": 3,
+   "question": "کاهش سدیم خارج‌سلولی به نصف، کدام ویژگی پتانسیل عمل عصب را بیش از همه تغییر می‌دهد؟",
+   "options": [
+    "پتانسیل استراحت بسیار مثبت می‌شود",
+    "آستانه تحریک بسیار منفی‌تر می‌شود",
+    "قله پتانسیل عمل پایین‌تر می‌آید",
+    "مدت تحریک‌ناپذیری بسیار کم می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "قله وابسته به پتانسیل تعادلی سدیم است، ولی استراحت بیشتر تابع پتاسیم است.",
+   "tags": [
+    "پتانسیل عمل"
+   ]
+  }
+ },
+ {
+  "old_hash": "dea9d7b37a3a43ed5c665f7c67b6eabf8b126dd2",
+  "question": {
+   "id": "GPT-physiology-gap100-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 5,
+   "topic": "پتانسیل عمل",
+   "difficulty": 3,
+   "question": "چرا در دوره تحریک‌ناپذیری مطلق، حتی محرک بسیار قوی پتانسیل عمل تازه نمی‌سازد؟",
+   "options": [
+    "دریچه فعال‌ساز کانال پتاسیم هنوز بسته است",
+    "ذخیره سدیم خارج سلول به پایان رسیده است",
+    "پمپ سدیم-پتاسیم هنوز غیرفعال مانده است",
+    "دریچه غیرفعال‌ساز کانال سدیم هنوز بسته است"
+   ],
+   "correct_option": 4,
+   "explanation": "کانال سدیم تا بازقطبش غشا از حالت غیرفعال خارج نمی‌شود.",
+   "tags": [
+    "پتانسیل عمل"
+   ]
+  }
+ },
+ {
+  "old_hash": "06105274e3eaebf966b27d3765d43cb306ba709c",
+  "question": {
+   "id": "GPT-physiology-gap101-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 5,
+   "topic": "هیپرکالمی",
+   "difficulty": 3,
+   "question": "در هیپرکالمی شدید، غشا دپلاریزه است ولی عضله ضعیف می‌شود. توضیح درست کدام است؟",
+   "options": [
+    "دپلاریزاسیون پایدار کانال سدیم را غیرفعال می‌کند",
+    "کلسیم شبکه سارکوپلاسمی به‌طور کامل تخلیه می‌شود",
+    "دپلاریزاسیون پایدار کانال سدیم را آماده‌تر می‌کند",
+    "پتانسیل غشا از آستانه بسیار دورتر و منفی می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "دپلاریزاسیون طولانی فرصت بازیابی کانال‌های سدیم را نمی‌دهد.",
+   "tags": [
+    "هیپرکالمی"
+   ]
+  }
+ },
+ {
+  "old_hash": "88ec08f82cbff81017e6f15f87c46278d33dbcf4",
+  "question": {
+   "id": "G14-C06-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 6,
+   "topic": "انقباض",
+   "difficulty": 3,
+   "question": "جهشی تمایل تروپونین C به کلسیم را کم می‌کند. در یک غلظت معین کلسیم چه رخ می‌دهد؟",
+   "options": [
+    "پل‌های عرضی بیشتر و نیرو بیشتر می‌شود",
+    "انقباض بدون نیاز به ATP ادامه می‌یابد",
+    "پل‌های عرضی کمتر و نیرو کمتر می‌شود",
+    "آزادسازی کلسیم از شبکه متوقف می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "با اتصال کمتر کلسیم، تروپومیوزین جایگاه‌های اکتین را کمتر آشکار می‌کند.",
+   "tags": [
+    "انقباض"
+   ]
+  }
+ },
+ {
+  "old_hash": "eb8a0ba9e5e367a46662cf5735ef3ffb0c900820",
+  "question": {
+   "id": "GPT-physiology-gap100-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 6,
+   "topic": "سارکومر",
+   "difficulty": 3,
+   "question": "در انقباض ایزوتونیک کوتاه‌شونده، کدام مجموعه تغییر درست است؟",
+   "options": [
+    "نوار I و نوار A کوتاه و ناحیه H ثابت",
+    "رشته‌های نازک و ضخیم هر دو کوتاه می‌شوند",
+    "نوار I و ناحیه H کوتاه و نوار A ثابت",
+    "نوار A و ناحیه H کوتاه و نوار I ثابت"
+   ],
+   "correct_option": 3,
+   "explanation": "رشته‌ها روی هم می‌لغزند و طول خودشان ثابت می‌ماند.",
+   "tags": [
+    "سارکومر"
+   ]
+  }
+ },
+ {
+  "old_hash": "1861c10ac83c7520835bd1596ca2080ce2508e74",
+  "question": {
+   "id": "GPT-physiology-gap102-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 6,
+   "topic": "طول و تنش",
+   "difficulty": 3,
+   "question": "عضله‌ای آن‌قدر کشیده شده که رشته‌های نازک و ضخیم هم‌پوشانی ندارند. با تحریک چه می‌شود؟",
+   "options": [
+    "تنش فعال و غیرفعال هر دو صفر می‌شوند",
+    "تنش فعال بالا و تنش غیرفعال پایین است",
+    "تنش فعال بیشینه و تنش غیرفعال صفر است",
+    "تنش فعال صفر و تنش غیرفعال بالاست"
+   ],
+   "correct_option": 4,
+   "explanation": "بدون هم‌پوشانی پل عرضی نیست، ولی اجزای کشسان مانند تیتین تنش دارند.",
+   "tags": [
+    "طول و تنش"
+   ]
+  }
+ },
+ {
+  "old_hash": "86c757d7a15ae9011b8786157a57bf7020955922",
+  "question": {
+   "id": "G14-C07-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 7,
+   "topic": "سیناپس عصب‌عضله",
+   "difficulty": 2,
+   "question": "داروی مهارکننده استیل‌کولین‌استراز در محل اتصال عصب و عضله چه می‌کند؟",
+   "options": [
+    "ساخت کولین درون پایانه عصبی را متوقف می‌کند",
+    "ماندگاری استیل‌کولین در شکاف را زیاد می‌کند",
+    "رهاسازی استیل‌کولین از پایانه را قطع می‌کند",
+    "گیرنده نیکوتینی صفحه انتهایی را می‌بندد"
+   ],
+   "correct_option": 2,
+   "explanation": "با مهار تجزیه، استیل‌کولین مدت بیشتری بر گیرنده اثر می‌کند.",
+   "tags": [
+    "سیناپس عصب‌عضله"
+   ]
+  }
+ },
+ {
+  "old_hash": "95eae2b56cabce440b2035060e58d2be45aab2a1",
+  "question": {
+   "id": "GPT-physiology-gap104-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 7,
+   "topic": "اتصال عصبی‌عضلانی",
+   "difficulty": 3,
+   "question": "در مسمومیت بوتولینوم، تزریق مستقیم استیل‌کولین به صفحه انتهایی چه نتیجه‌ای دارد؟",
+   "options": [
+    "عضله فقط با تحریک عصب حرکتی پاسخ می‌دهد",
+    "عضله پاسخ می‌دهد چون گیرنده سالم است",
+    "عضله پاسخ نمی‌دهد چون کلسیم آن تمام است",
+    "عضله پاسخ نمی‌دهد چون گیرنده تخریب شده"
+   ],
+   "correct_option": 2,
+   "explanation": "سم بوتولینوم رهایش پیش‌سیناپسی را مهار می‌کند، نه گیرنده را.",
+   "tags": [
+    "اتصال عصبی‌عضلانی"
+   ]
+  }
+ },
+ {
+  "old_hash": "ac18405c54cd1d3cc8b36aa12ae9fc67a47a2aa9",
+  "question": {
+   "id": "G14-C08-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 8,
+   "topic": "عضله صاف",
+   "difficulty": 3,
+   "question": "دارویی کالمودولین را مهار می‌کند. کدام مرحله انقباض عضله صاف مستقیماً آسیب می‌بیند؟",
+   "options": [
+    "فعال شدن کیناز زنجیره سبک میوزین",
+    "باز شدن کانال سدیم صفحه انتهایی",
+    "اتصال کلسیم به مولکول تروپونین C",
+    "لغزش کلسیم درون توبول‌های عرضی"
+   ],
+   "correct_option": 1,
+   "explanation": "کمپلکس کلسیم-کالمودولین MLCK را فعال می‌کند.",
+   "tags": [
+    "عضله صاف"
+   ]
+  }
+ },
+ {
+  "old_hash": "78eed1398c46f05a58562acfee16eef04bfdc3cd",
+  "question": {
+   "id": "GPT-physiology-gap103-001",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 8,
+   "topic": "عضله صاف",
+   "difficulty": 3,
+   "question": "مهار Rho کیناز در عضله صاف عروقی چه اثری دارد؟",
+   "options": [
+    "کیناز میوزین فعال‌تر و رگ تنگ‌تر می‌شود",
+    "تروپونین حساس‌تر و انقباض بیشتر می‌شود",
+    "فسفاتاز مهارتر و انقباض بیشتر می‌شود",
+    "فسفاتاز فعال‌تر و انقباض کمتر می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "Rho کیناز میوزین فسفاتاز را مهار می‌کند؛ مهار آن انقباض را کم می‌کند.",
+   "tags": [
+    "عضله صاف"
+   ]
+  }
+ },
+ {
+  "old_hash": "ec64fdaa79fedc28f08dbdd7cbc5e352127b6734",
+  "question": {
+   "id": "G14-C09-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 9,
+   "topic": "عضله قلب",
+   "difficulty": 3,
+   "question": "مسدودکننده کانال کلسیم نوع L بر کدام بخش پتانسیل عمل بطن بیشترین اثر را دارد؟",
+   "options": [
+    "فاز ۴ به‌سرعت خودبه‌خود دپلاریزه می‌شود",
+    "فاز صفر به‌طور کامل از میان می‌رود",
+    "فاز ۲ کوتاه‌تر و کم‌ارتفاع‌تر می‌شود",
+    "فاز ۳ و ۴ کاملاً از منحنی حذف می‌شوند"
+   ],
+   "correct_option": 3,
+   "explanation": "کفه حاصل توازن ورود کلسیم و خروج پتاسیم است.",
+   "tags": [
+    "عضله قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "c8bfa4432f5779c12b335889790f21694f733ff4",
+  "question": {
+   "id": "GPT-physiology-gap99-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 9,
+   "topic": "قانون فرانک استارلینگ",
+   "difficulty": 3,
+   "question": "با افزایش بازگشت وریدی، قلب پیوندی بدون عصب نیز حجم ضربه‌ای را بالا می‌برد. علت چیست؟",
+   "options": [
+    "کشش فیبر حساسیت و هم‌پوشانی مؤثر را بهتر می‌کند",
+    "کشش فیبر پس‌بار بطن چپ را تقریباً صفر می‌کند",
+    "کشش فیبر تحریک سمپاتیک مستقیم قلب را بالا می‌برد",
+    "کشش فیبر دوره پرشدگی بطن را بسیار کوتاه می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "این سازوکار ذاتی فرانک-استارلینگ است.",
+   "tags": [
+    "قانون فرانک استارلینگ"
+   ]
+  }
+ },
+ {
+  "old_hash": "81685a460da96cdfdc1f5b216d1b2ae895b3cafa",
+  "question": {
+   "id": "G14-C10-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 10,
+   "topic": "گره SA",
+   "difficulty": 3,
+   "question": "اگر گره سینوسی از کار بیفتد و گره AV سالم باشد، چرا ریتم کندتر می‌شود؟",
+   "options": [
+    "دوره پتانسیل عمل بطن چند برابر می‌شود",
+    "شیب فاز ۴ سلول‌های گره AV بیشتر است",
+    "سلول‌های گره AV خودکاری ذاتی ندارند",
+    "شیب فاز ۴ سلول‌های گره AV کم‌تر است"
+   ],
+   "correct_option": 4,
+   "explanation": "ضربان‌ساز غالب آن است که سریع‌تر به آستانه می‌رسد.",
+   "tags": [
+    "گره SA"
+   ]
+  }
+ },
+ {
+  "old_hash": "6300594551086044fe2719cde5e60f9e6d1d35ef",
+  "question": {
+   "id": "GPT-physiology-gap100-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 10,
+   "topic": "گره دهلیزی بطنی",
+   "difficulty": 3,
+   "question": "راه فرعی‌ای تحریک دهلیز را بدون تأخیر به بطن می‌رساند. کدام یافته ECG مورد انتظار است؟",
+   "options": [
+    "کوتاه شدن QT و حذف کامل موج P",
+    "کوتاه شدن PR و آغاز تدریجی QRS",
+    "بلند شدن PR و باریک شدن QRS",
+    "بلند شدن PR و آغاز تدریجی QRS"
+   ],
+   "correct_option": 2,
+   "explanation": "پیش‌تحریک (WPW) تأخیر گره AV را دور می‌زند و موج دلتا می‌سازد.",
+   "tags": [
+    "گره دهلیزی بطنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "7fb187356051ed976b08df2fd1b0d7305af14f80",
+  "question": {
+   "id": "GPT-physiology-gap101-006",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 10,
+   "topic": "عصب واگ",
+   "difficulty": 3,
+   "question": "استیل‌کولین واگ چگونه ضربان گره سینوسی را کم می‌کند؟",
+   "options": [
+    "غشا دپلاریزه و شیب فاز ۴ زیاد می‌شود",
+    "ورود سدیم فانی زیاد و آستانه منفی می‌شود",
+    "ورود کلسیم زیاد و کفه طولانی‌تر می‌شود",
+    "غشا هیپرپلاریزه و شیب فاز ۴ کم می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "گیرنده M2 خروج پتاسیم را زیاد و cAMP را کم می‌کند.",
+   "tags": [
+    "عصب واگ"
+   ]
+  }
+ },
+ {
+  "old_hash": "81a36a35f114d135cfda4438a71253b8f4358bd3",
+  "question": {
+   "id": "G14-C11-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 11,
+   "topic": "ECG",
+   "difficulty": 3,
+   "question": "در بلوک کامل دهلیزی‌بطنی، رابطه موج P و QRS چگونه است؟",
+   "options": [
+    "PR کم‌کم بلند و سپس یک QRS حذف می‌شود",
+    "هر P با تأخیر ثابت QRS را در پی دارد",
+    "هر دو نامنظم‌اند و موج P ناپدید می‌شود",
+    "هر دو منظم‌اند ولی مستقل از هم ثبت می‌شوند"
+   ],
+   "correct_option": 4,
+   "explanation": "دهلیز با گره سینوسی و بطن با کانون فرار مستقل می‌زند.",
+   "tags": [
+    "ECG"
+   ]
+  }
+ },
+ {
+  "old_hash": "04c1d5779761ada8ab98f59ed8ca6bc78f08eb18",
+  "question": {
+   "id": "GPT-physiology-gap99-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 11,
+   "topic": "فاصله PR",
+   "difficulty": 3,
+   "question": "PR برابر ۰٫۲۸ ثانیه و ثابت است و هر P با QRS همراه است. اختلال در کدام سطح محتمل‌تر است؟",
+   "options": [
+    "هدایت کند دهلیز به بطن، بلوک درجه یک",
+    "قطع کامل هدایت دهلیز به بطن، درجه سه",
+    "هدایت فرعی سریع دهلیز به بطن، پیش‌تحریک",
+    "قطع متناوب هدایت با PR ثابت، موبیتز دو"
+   ],
+   "correct_option": 1,
+   "explanation": "PR بیش از ۰٫۲۰ ثانیه بدون حذف QRS بلوک درجه یک است.",
+   "tags": [
+    "فاصله PR"
+   ]
+  }
+ },
+ {
+  "old_hash": "ac9da46ee9b1aba8a7db106f363c41e273a4a47d",
+  "question": {
+   "id": "G14-C12-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 12,
+   "topic": "محور قلب",
+   "difficulty": 3,
+   "question": "QRS در لید I مثبت و در aVF و II منفی است. محور در کدام محدوده قرار دارد؟",
+   "options": [
+    "انحراف شدید شمال‌غرب",
+    "انحراف محور به راست",
+    "انحراف محور به چپ",
+    "محور طبیعی قلب است"
+   ],
+   "correct_option": 3,
+   "explanation": "I مثبت و II منفی نشانه محور منفی‌تر از ۳۰- درجه است.",
+   "tags": [
+    "محور قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "5ef45bbe4485af2eeb4ac165366436ca3ca0e426",
+  "question": {
+   "id": "G14-C13-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 13,
+   "topic": "آریتمی",
+   "difficulty": 3,
+   "question": "بیماری فیبریلاسیون دهلیزی دارد. چرا پاسخ بطنی نامنظم است؟",
+   "options": [
+    "شاخه‌های هیس به‌نوبت کاملاً قطع و وصل می‌شوند",
+    "تکانه‌های آشفته به‌طور متغیر از گره AV می‌گذرند",
+    "کانون بطنی منفرد با دوره متغیر شلیک می‌کند",
+    "گره سینوسی با سرعت متغیر به بطن تکانه می‌دهد"
+   ],
+   "correct_option": 2,
+   "explanation": "دوره تحریک‌ناپذیری گره AV بخشی از تکانه‌ها را نامنظم فیلتر می‌کند.",
+   "tags": [
+    "آریتمی"
+   ]
+  }
+ },
+ {
+  "old_hash": "254590e273cbdb1d63f42621663db024568eab88",
+  "question": {
+   "id": "G14-C14-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 14,
+   "topic": "همودینامیک",
+   "difficulty": 3,
+   "question": "در جریان لایه‌ای و فشار ثابت، شعاع رگ ۲۰ درصد زیاد می‌شود. جریان تقریباً چند برابر می‌شود؟",
+   "options": [
+    "حدود ۱٫۲ برابر",
+    "حدود ۱٫۷ برابر",
+    "حدود ۲٫۱ برابر",
+    "حدود ۱٫۴ برابر"
+   ],
+   "correct_option": 3,
+   "explanation": "جریان با توان چهارم شعاع متناسب است: ۱٫۲ به توان ۴ حدود ۲٫۰۷ است.",
+   "tags": [
+    "همودینامیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "ea6fe5ad563c75a93851155863c4a2b09ac6e857",
+  "question": {
+   "id": "GPT-physiology-gap104-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 14,
+   "topic": "همودینامیک",
+   "difficulty": 3,
+   "question": "سه بستر عروقی با مقاومت برابر R موازی‌اند. اگر یکی حذف شود، مقاومت کل چه می‌شود؟",
+   "options": [
+    "از R/3 به R/4 کاهش می‌یابد",
+    "از R/2 به R/3 کاهش می‌یابد",
+    "از R/3 به R/2 افزایش می‌یابد",
+    "از 3R به 2R کاهش پیدا می‌کند"
+   ],
+   "correct_option": 3,
+   "explanation": "در مدار موازی حذف یک مسیر رسانایی کل را کم و مقاومت را زیاد می‌کند.",
+   "tags": [
+    "همودینامیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "803b9162ac4802607afaca0d8df35c1ebb980460",
+  "question": {
+   "id": "G14-C15-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 15,
+   "topic": "کمپلیانس",
+   "difficulty": 3,
+   "question": "تحریک سمپاتیک وریدها چگونه برون‌ده قلب را بالا می‌برد؟",
+   "options": [
+    "مقاومت مویرگی زیاد و پیش‌بار بطن کم می‌شود",
+    "حجم کل خون در چند ثانیه چند لیتر زیاد می‌شود",
+    "ظرفیت وریدی زیاد و بازگشت خون کم می‌شود",
+    "ظرفیت وریدی کم و بازگشت خون زیاد می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "انقباض وریدها خون ذخیره را به سمت قلب می‌راند.",
+   "tags": [
+    "کمپلیانس"
+   ]
+  }
+ },
+ {
+  "old_hash": "55f77c19304863fa10347a465db2de9db3f1854c",
+  "question": {
+   "id": "G14-C16-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 16,
+   "topic": "تبادل مویرگی",
+   "difficulty": 3,
+   "question": "در سیروز با افت آلبومین، کدام نیرو تغییر می‌کند و نتیجه چیست؟",
+   "options": [
+    "انکوتیک پلاسما کم و خروج مایع زیاد می‌شود",
+    "انکوتیک میان‌بافت صفر و مایع جذب می‌شود",
+    "هیدرواستاتیک مویرگ صفر و مایع جذب می‌شود",
+    "انکوتیک پلاسما زیاد و خروج مایع کم می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "آلبومین عامل اصلی فشار انکوتیک پلاسماست.",
+   "tags": [
+    "تبادل مویرگی"
+   ]
+  }
+ },
+ {
+  "old_hash": "66f0b71c2ad4a2a9d7264a8ab370b9d004c2fe44",
+  "question": {
+   "id": "GPT-physiology-gap103-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 16,
+   "topic": "لنف",
+   "difficulty": 3,
+   "question": "چرا ادم ناشی از انسداد لنفاوی پروتئین زیادی دارد؟",
+   "options": [
+    "پروتئین نشت‌کرده راه بازگشت به خون ندارد",
+    "مویرگ‌ها گلبول قرمز فراوان ترشح می‌کنند",
+    "کبد آلبومین را مستقیم در بافت می‌ریزد",
+    "فشار انکوتیک پلاسما چند برابر می‌شود"
+   ],
+   "correct_option": 1,
+   "explanation": "لنف مسیر اصلی برداشت پروتئین از فضای میان‌بافتی است.",
+   "tags": [
+    "لنف"
+   ]
+  }
+ },
+ {
+  "old_hash": "dbfa99b2bedd14bb4ec22220c5a7d480298b23bd",
+  "question": {
+   "id": "G14-C17-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 17,
+   "topic": "کنترل موضعی",
+   "difficulty": 3,
+   "question": "با برداشتن اندوتلیوم یک شریان، استیل‌کولین موجب انقباض می‌شود نه گشادی. چرا؟",
+   "options": [
+    "منبع نیتریک اکسید حذف شده و اثر مستقیم می‌ماند",
+    "استیل‌کولین بدون اندوتلیوم تجزیه‌ناپذیر است",
+    "گیرنده عضله صاف به گیرنده بتا تبدیل شده است",
+    "نیتریک اکسید اکنون مستقیم رگ را منقبض می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "گشادی وابسته به NO اندوتلیال است و گیرنده عضله صاف انقباض می‌دهد.",
+   "tags": [
+    "کنترل موضعی"
+   ]
+  }
+ },
+ {
+  "old_hash": "efcb91ceef93a960b4bd603ccd7fd5253a7889b6",
+  "question": {
+   "id": "G14-C18-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 18,
+   "topic": "بارورسپتور",
+   "difficulty": 3,
+   "question": "فشردن ملایم سینوس کاروتید در فرد سالم چه پاسخی ایجاد می‌کند؟",
+   "options": [
+    "هر دو شاخه خودمختار کاملاً خاموش می‌شوند",
+    "واگ کم‌فعال‌تر و سمپاتیک فعال‌تر می‌شود",
+    "مقاومت محیطی و ضربان هر دو بالا می‌روند",
+    "واگ فعال‌تر و سمپاتیک کم‌فعال‌تر می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "کشش دیواره به‌صورت افزایش فشار تعبیر و ضربان و فشار کم می‌شود.",
+   "tags": [
+    "بارورسپتور"
+   ]
+  }
+ },
+ {
+  "old_hash": "00ad25ccd3cd2a72643da05d1d87b2f5de6ee4e2",
+  "question": {
+   "id": "GPT-physiology-gap100-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 18,
+   "topic": "رفلکس کوشینگ",
+   "difficulty": 3,
+   "question": "در واکنش کوشینگ، برادی‌کاردی از کجا ناشی می‌شود؟",
+   "options": [
+    "کاهش فشار شریانی پیش از فعالیت سمپاتیک",
+    "خاموش شدن کامل مرکز وازوموتور بصل‌النخاع",
+    "اثر مستقیم خون کم بر گره سینوسی قلب",
+    "بازتاب بارورسپتور به پرفشاری ایجادشده"
+   ],
+   "correct_option": 4,
+   "explanation": "ایسکمی مغز سمپاتیک و فشار را بالا می‌برد و بارورسپتورها واگ را فعال می‌کنند.",
+   "tags": [
+    "رفلکس کوشینگ"
+   ]
+  }
+ },
+ {
+  "old_hash": "17e04ccc7bcee1485fcd66acda9aa497afeec1c5",
+  "question": {
+   "id": "G14-C19-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 19,
+   "topic": "فشار درازمدت",
+   "difficulty": 3,
+   "question": "مصرف نمک فرد سالم چند برابر می‌شود ولی فشار تغییر کمی دارد. سازوکار اصلی کدام است؟",
+   "options": [
+    "مهار رنین، دفع نمک را آسان‌تر می‌کند",
+    "تنظیم سریع بارورسپتور، نمک را دفع می‌کند",
+    "افزایش آلدوسترون، نمک را بیشتر دفع می‌کند",
+    "تحریک رنین، دفع نمک را آسان‌تر می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "سرکوب رنین-آنژیوتانسین منحنی ناتریورز فشاری را پرشیب نگه می‌دارد.",
+   "tags": [
+    "فشار درازمدت"
+   ]
+  }
+ },
+ {
+  "old_hash": "825e9608e38cb97fa13fd9d7f3b382a6b5942f48",
+  "question": {
+   "id": "GPT-physiology-gap104-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 19,
+   "topic": "فشار درازمدت",
+   "difficulty": 3,
+   "question": "پس از مهار ACE، سطح کدام مجموعه تغییر می‌کند؟",
+   "options": [
+    "آنژیوتانسین دو زیاد و برادی‌کینین کم",
+    "آنژیوتانسین یک کم و آلدوسترون زیاد",
+    "رنین پلاسما کم و آلدوسترون بسیار زیاد",
+    "آنژیوتانسین دو کم و برادی‌کینین زیاد"
+   ],
+   "correct_option": 4,
+   "explanation": "ACE برادی‌کینین را نیز تجزیه می‌کند.",
+   "tags": [
+    "فشار درازمدت"
+   ]
+  }
+ },
+ {
+  "old_hash": "4dafabf670eaecb85de875e30ae299655f0b4ce1",
+  "question": {
+   "id": "G14-C20-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 20,
+   "topic": "برون‌ده",
+   "difficulty": 3,
+   "question": "ضربان فردی از ۷۰ به ۱۸۰ می‌رسد. چرا ممکن است برون‌ده قلب کم شود؟",
+   "options": [
+    "دیاستول کوتاه و پر شدن بطن ناقص می‌شود",
+    "دیاستول طولانی و پر شدن بطن بیش می‌شود",
+    "سیستول حذف و حجم پایان دیاستول زیاد می‌شود",
+    "پس‌بار به صفر می‌رسد و خون برنمی‌گردد"
+   ],
+   "correct_option": 1,
+   "explanation": "در ضربان بسیار بالا افت حجم ضربه‌ای بر افزایش ضربان غلبه می‌کند.",
+   "tags": [
+    "برون‌ده"
+   ]
+  }
+ },
+ {
+  "old_hash": "fb3eb46ac3f91dde9f5b3779c208d5b6fd8f41b2",
+  "question": {
+   "id": "GPT-physiology-gap101-008",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 20,
+   "topic": "فیستول",
+   "difficulty": 3,
+   "question": "با ایجاد فیستول بزرگ شریانی‌وریدی، کدام ترکیب فوری درست است؟",
+   "options": [
+    "مقاومت محیطی زیاد و برون‌ده قلب کم",
+    "مقاومت محیطی کم و بازگشت وریدی کم",
+    "مقاومت محیطی زیاد و بازگشت وریدی زیاد",
+    "مقاومت محیطی کم و برون‌ده قلب زیاد"
+   ],
+   "correct_option": 4,
+   "explanation": "مسیر کم‌مقاومت خون را سریع‌تر به قلب برمی‌گرداند.",
+   "tags": [
+    "فیستول"
+   ]
+  }
+ },
+ {
+  "old_hash": "e8bc8a2fb5756aa9d9ffb815ebc0ff1ce6a39eb8",
+  "question": {
+   "id": "G14-C21-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 21,
+   "topic": "گردش کرونر",
+   "difficulty": 3,
+   "question": "چرا تاکی‌کاردی شدید خون‌رسانی زیراندوکارد بطن چپ را بیش از همه تهدید می‌کند؟",
+   "options": [
+    "زمان سیستول کم و فشردگی آن لایه ناچیز است",
+    "جریان آن لایه فقط در سیستول برقرار است",
+    "نیاز آن لایه به اکسیژن تقریباً صفر می‌شود",
+    "زمان دیاستول کم و فشردگی آن لایه زیاد است"
+   ],
+   "correct_option": 4,
+   "explanation": "رگ‌های زیراندوکارد در سیستول فشرده و وابسته به دیاستول‌اند.",
+   "tags": [
+    "گردش کرونر"
+   ]
+  }
+ },
+ {
+  "old_hash": "f8ada263c27b72bfece77e3704452d98c686b941",
+  "question": {
+   "id": "G14-C22-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 22,
+   "topic": "نارسایی قلب",
+   "difficulty": 2,
+   "question": "در نارسایی خالص بطن چپ، ادم ریه با کدام تغییر آغاز می‌شود؟",
+   "options": [
+    "پایین آمدن حجم خون ریوی بیمار",
+    "بالا رفتن فشار انکوتیک پلاسما",
+    "پایین آمدن فشار دهلیز چپ قلب",
+    "بالا رفتن فشار مویرگ‌های ریوی"
+   ],
+   "correct_option": 4,
+   "explanation": "خون پشت بطن چپ انباشته و فشار مویرگ ریه بالا می‌رود.",
+   "tags": [
+    "نارسایی قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "af257be98c93cd52c0756413e1f64b473d1b543f",
+  "question": {
+   "id": "GPT-physiology-gap104-006",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 22,
+   "topic": "نارسایی قلب",
+   "difficulty": 3,
+   "question": "چرا تنگی نفس بیمار نارسایی قلب چند ساعت پس از دراز کشیدن رخ می‌دهد؟",
+   "options": [
+    "پایین آمدن حجم خون ریه‌ها",
+    "بالا رفتن فشار انکوتیک خون",
+    "بالا رفتن فشار مویرگ‌های ریوی",
+    "پایین آمدن فشار دهلیز چپ قلب"
+   ],
+   "correct_option": 3,
+   "explanation": "بازجذب تدریجی ادم محیطی بار حجمی قلب نارسا را زیاد می‌کند.",
+   "tags": [
+    "نارسایی قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "0d8fd5670e606b08b435ab38d918a0d2ea7a9ddc",
+  "question": {
+   "id": "G14-C23-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 23,
+   "topic": "صداهای قلب",
+   "difficulty": 3,
+   "question": "صدای اول قلب هم‌زمان با کدام رویداد چرخه قلبی است؟",
+   "options": [
+    "آغاز انقباض هم‌حجم بطن",
+    "آغاز پر شدن سریع بطن",
+    "آغاز شلی هم‌حجم بطن",
+    "میانه انقباض دهلیزها"
+   ],
+   "correct_option": 1,
+   "explanation": "بسته شدن دریچه‌های دهلیزی‌بطنی آغاز انقباض هم‌حجم است.",
+   "tags": [
+    "صداهای قلب"
+   ]
+  }
+ },
+ {
+  "old_hash": "0ca3b8f010ec4d83651ea2dc8ba66fd11662580e",
+  "question": {
+   "id": "GPT-physiology-gap102-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 23,
+   "topic": "تنگی آئورت",
+   "difficulty": 3,
+   "question": "در تنگی آئورت، رابطه فشار بطن چپ و آئورت در سیستول چگونه است؟",
+   "options": [
+    "فشار بطن و آئورت کاملاً برابر می‌ماند",
+    "فشار بطن بسیار بالاتر از آئورت است",
+    "فشار بطن بسیار پایین‌تر از آئورت است",
+    "فشار آئورت چند برابر فشار بطن می‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "دریچه تنگ گرادیان فشار و سوفل سیستولی تخلیه‌ای می‌سازد.",
+   "tags": [
+    "تنگی آئورت"
+   ]
+  }
+ },
+ {
+  "old_hash": "a8ea96772a28d6991981ba2dea18abe7cd80d577",
+  "question": {
+   "id": "G14-C24-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 24,
+   "topic": "شوک",
+   "difficulty": 3,
+   "question": "بیماری تب‌دار، کم‌فشار و با دست‌های گرم است. الگوی همودینامیک محتمل کدام است؟",
+   "options": [
+    "فشار دهلیز بالا و برون‌ده بسیار کم",
+    "مقاومت محیطی کم و برون‌ده بالا",
+    "مقاومت محیطی بالا و برون‌ده بالا",
+    "مقاومت محیطی بالا و برون‌ده کم"
+   ],
+   "correct_option": 2,
+   "explanation": "در سپسیس اولیه گشادی فراگیر عروق غالب است.",
+   "tags": [
+    "شوک"
+   ]
+  }
+ },
+ {
+  "old_hash": "87684dbad24f35eeba0e9bc806f0cee751029823",
+  "question": {
+   "id": "GPT-physiology-gap99-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 24,
+   "topic": "شوک خونریزی",
+   "difficulty": 3,
+   "question": "در ساعت نخست پس از خونریزی، چرا هماتوکریت ممکن است هنوز طبیعی باشد؟",
+   "options": [
+    "مغز استخوان گلبول‌ها را فوراً جایگزین کرده",
+    "پلاسما و گلبول به یک نسبت از دست رفته‌اند",
+    "فقط پلاسما از دست رفته و گلبول مانده است",
+    "کلیه‌ها پلاسمای ازدست‌رفته را فوراً ساخته‌اند"
+   ],
+   "correct_option": 2,
+   "explanation": "افت هماتوکریت پس از ورود مایع میان‌بافتی به عروق ظاهر می‌شود.",
+   "tags": [
+    "شوک خونریزی"
+   ]
+  }
+ },
+ {
+  "old_hash": "b52d44ced3f34921edcd9d95f0df17c3f7500ad1",
+  "question": {
+   "id": "G14-C25-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 25,
+   "topic": "مایعات",
+   "difficulty": 3,
+   "question": "به فردی ۲ لیتر آب خالص (پس از جذب) می‌رسد. پیش از دفع کلیوی، آب عمدتاً کجا می‌رود؟",
+   "options": [
+    "حدود دو سوم خارج سلول‌ها می‌ماند",
+    "همه آن در فضای میان‌بافتی می‌ماند",
+    "حدود دو سوم وارد سلول‌ها می‌شود",
+    "همه آن درون پلاسمای خون می‌ماند"
+   ],
+   "correct_option": 3,
+   "explanation": "آب آزاد به نسبت حجم بخش‌ها توزیع می‌شود.",
+   "tags": [
+    "مایعات"
+   ]
+  }
+ },
+ {
+  "old_hash": "d714370d756024da1a1de30a975b27253cc39c61",
+  "question": {
+   "id": "GPT-physiology-gap103-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 25,
+   "topic": "مایعات بدن",
+   "difficulty": 3,
+   "question": "پس از تزریق سالین هیپرتونیک، حجم دو بخش مایع چگونه تغییر می‌کند؟",
+   "options": [
+    "خارج‌سلولی زیاد و داخل‌سلولی ثابت است",
+    "خارج‌سلولی کم و داخل‌سلولی زیاد می‌شود",
+    "هر دو بخش به یک اندازه زیاد می‌شوند",
+    "خارج‌سلولی زیاد و داخل‌سلولی کم می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "سدیم خارج سلول می‌ماند و آب را از سلول‌ها بیرون می‌کشد.",
+   "tags": [
+    "مایعات بدن"
+   ]
+  }
+ },
+ {
+  "old_hash": "aef1c2943c9ea81340c1e51a16b4d15d5fabefd3",
+  "question": {
+   "id": "G14-C26-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 26,
+   "topic": "ادرار",
+   "difficulty": 2,
+   "question": "فردی نیمی از نفرون‌های فعال خود را از دست داده است. نفرون‌های باقی‌مانده معمولاً چه می‌کنند؟",
+   "options": [
+    "بازجذب و ترشح را کاملاً متوقف می‌کنند",
+    "هر یک فیلتراسیون بیشتری انجام می‌دهد",
+    "نفرون‌های تازه به‌سرعت جایگزین می‌شوند",
+    "هر یک فیلتراسیون کمتری انجام می‌دهد"
+   ],
+   "correct_option": 2,
+   "explanation": "کلیه نفرون جدید نمی‌سازد و نفرون‌های باقی‌مانده هیپرفیلتراسیون می‌کنند.",
+   "tags": [
+    "ادرار"
+   ]
+  }
+ },
+ {
+  "old_hash": "520c02d2d030426390bafde797e10945b7542d81",
+  "question": {
+   "id": "G14-C27-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 27,
+   "topic": "GFR",
+   "difficulty": 3,
+   "question": "انقباض ملایم آرتریول وابران چه اثری بر GFR و جریان خون کلیه دارد؟",
+   "options": [
+    "GFR کم و جریان خون کلیه زیاد می‌شود",
+    "GFR زیاد و جریان خون کلیه کم می‌شود",
+    "GFR و جریان خون کلیه هر دو ثابت می‌مانند",
+    "GFR و جریان خون کلیه هر دو زیاد می‌شوند"
+   ],
+   "correct_option": 2,
+   "explanation": "فشار گلومرول بالا می‌رود ولی مقاومت کل کلیه زیاد می‌شود.",
+   "tags": [
+    "GFR"
+   ]
+  }
+ },
+ {
+  "old_hash": "a41ec5761aadb25af06ea48d3d87fa60c8297575",
+  "question": {
+   "id": "GPT-physiology-gap100-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 27,
+   "topic": "فیلتراسیون گلومرولی",
+   "difficulty": 3,
+   "question": "سنگی حالب را مسدود کرده است. کدام نیرو مستقیماً فیلتراسیون خالص را کم می‌کند؟",
+   "options": [
+    "افزایش فشار هیدرواستاتیک کپسول بومن",
+    "افزایش فشار هیدرواستاتیک گلومرول",
+    "کاهش فشار انکوتیک درون گلومرول",
+    "کاهش فشار هیدرواستاتیک کپسول بومن"
+   ],
+   "correct_option": 1,
+   "explanation": "فشار پس‌زننده فضای بومن با فیلتراسیون مخالفت می‌کند.",
+   "tags": [
+    "فیلتراسیون گلومرولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "8ff64fb0b91544ddbb1ed971c4281ee51e8e4b4f",
+  "question": {
+   "id": "GPT-physiology-gap101-003",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 27,
+   "topic": "تنگی دو طرفه",
+   "difficulty": 3,
+   "question": "در تنگی دوطرفه شریان کلیه، مهار ACE چرا ممکن است کراتینین را بالا ببرد؟",
+   "options": [
+    "آوران تنگ و جریان گلومرول زیاد می‌شود",
+    "کپسول بومن مسدود و فشار آن زیاد می‌شود",
+    "وابران تنگ و فشار گلومرول زیاد می‌شود",
+    "وابران گشاد و فشار گلومرول کم می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "در فشار پرفیوژن کم، GFR به انقباض وابران توسط آنژیوتانسین دو وابسته است.",
+   "tags": [
+    "تنگی دو طرفه"
+   ]
+  }
+ },
+ {
+  "old_hash": "fa3fa8b59636c947dba1070658f0006826214dc5",
+  "question": {
+   "id": "G14-C28-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 28,
+   "topic": "بازجذب",
+   "difficulty": 2,
+   "question": "در کدام ویژگی، بازجذب توبول پروگزیمال را «ایزواسمولار» می‌نامیم؟",
+   "options": [
+    "آب و مواد حل‌شده تقریباً متناسب برمی‌گردند",
+    "آب بسیار کمتر از مواد حل‌شده برمی‌گردد",
+    "فقط آب برمی‌گردد و مواد حل‌شده می‌مانند",
+    "فقط سدیم برمی‌گردد و آب جا می‌ماند"
+   ],
+   "correct_option": 1,
+   "explanation": "نفوذپذیری بالا به آب اسمولاریته مایع را نزدیک پلاسما نگه می‌دارد.",
+   "tags": [
+    "بازجذب"
+   ]
+  }
+ },
+ {
+  "old_hash": "75451d01a3e68e6cf411404e6f5134562852286e",
+  "question": {
+   "id": "GPT-physiology-gap101-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 28,
+   "topic": "توبول پروگزیمال",
+   "difficulty": 3,
+   "question": "چرا غلظت کلر در طول توبول پروگزیمال از پلاسما بیشتر می‌شود؟",
+   "options": [
+    "کلر به‌طور فعال و فراوان به لومن ترشح می‌شود",
+    "آب بیشتر از کلر در ابتدای توبول بازجذب می‌شود",
+    "آب در این قطعه وارد لومن توبول می‌شود",
+    "کلر بیشتر از آب در ابتدای توبول بازجذب می‌شود"
+   ],
+   "correct_option": 2,
+   "explanation": "در ابتدا سدیم با بی‌کربنات و مواد آلی جذب می‌شود و کلر تغلیظ می‌گردد.",
+   "tags": [
+    "توبول پروگزیمال"
+   ]
+  }
+ },
+ {
+  "old_hash": "370a789c0d4e35a1776843141c71919a92ed9387",
+  "question": {
+   "id": "GPT-physiology-gap104-007",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 28,
+   "topic": "بازجذب توبولی",
+   "difficulty": 3,
+   "question": "گلوکز پلاسما بسیار بالا رفته و در ادرار ظاهر شده است. علت اصلی چیست؟",
+   "options": [
+    "انسولین حامل‌های توبولی را مسدود کرده است",
+    "گلومرول گلوکز را تازه اکنون فیلتر می‌کند",
+    "بار فیلترشده از ظرفیت حامل‌ها فراتر رفته است",
+    "حامل‌های گلوکز به ترشح فعال آن رو آورده‌اند"
+   ],
+   "correct_option": 3,
+   "explanation": "با اشباع SGLTها مازاد گلوکز دفع می‌شود.",
+   "tags": [
+    "بازجذب توبولی"
+   ]
+  }
+ },
+ {
+  "old_hash": "33db42f05cc6efcc253a53ba80260cf383fffac9",
+  "question": {
+   "id": "G14-C29-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 29,
+   "topic": "ADH",
+   "difficulty": 3,
+   "question": "ADH زیاد است ولی دیورتیک حلقه‌ای انباشت نمک مدولا را کم کرده است. ادرار چگونه می‌شود؟",
+   "options": [
+    "مجرای جمع‌کننده به آب نفوذناپذیر می‌شود",
+    "ادرار همواره غلیظ‌تر از مدولا می‌شود",
+    "توان تغلیظ ادرار آشکارا کم می‌شود",
+    "توان تغلیظ ادرار بسیار زیاد می‌شود"
+   ],
+   "correct_option": 3,
+   "explanation": "ADH نفوذپذیری می‌دهد، ولی نیروی اسمزی مدولا هم لازم است.",
+   "tags": [
+    "ADH"
+   ]
+  }
+ },
+ {
+  "old_hash": "ec08c4a17ce9ac539d30b5feb92c33df9dbea720",
+  "question": {
+   "id": "GPT-physiology-gap102-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 29,
+   "topic": "دیابت بی‌مزه",
+   "difficulty": 3,
+   "question": "پس از محرومیت از آب ادرار رقیق است و با دسموپرسین آشکارا غلیظ می‌شود. تشخیص کدام است؟",
+   "options": [
+    "ترشح نابجای ADH",
+    "دیابت بی‌مزه مرکزی",
+    "پرنوشی روانی اولیه",
+    "دیابت بی‌مزه کلیوی"
+   ],
+   "correct_option": 2,
+   "explanation": "پاسخ به ADH صناعی نشان می‌دهد کلیه سالم و ترشح هورمون ناکافی است.",
+   "tags": [
+    "دیابت بی‌مزه"
+   ]
+  }
+ },
+ {
+  "old_hash": "d16e67138310dc3ab321fe082ac3daa1461ec291",
+  "question": {
+   "id": "GPT-physiology-gap104-008",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 29,
+   "topic": "ADH",
+   "difficulty": 3,
+   "question": "پیام ADH در سلول اصلی مجرای جمع‌کننده با کدام زنجیره ادامه می‌یابد؟",
+   "options": [
+    "V2، کاهش cAMP، ورود AQP1 به غشا",
+    "V1، افزایش IP3، ورود AQP2 به غشا",
+    "V2، افزایش cAMP، ورود AQP2 به غشا",
+    "V1، افزایش cGMP، ورود AQP4 به غشا"
+   ],
+   "correct_option": 3,
+   "explanation": "گیرنده V2 متصل به Gs است و AQP2 را به غشای رأسی می‌فرستد.",
+   "tags": [
+    "ADH"
+   ]
+  }
+ },
+ {
+  "old_hash": "b432f5d6873e0af2db4f3ebbe646e9f2353fcaf6",
+  "question": {
+   "id": "G14-C30-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 30,
+   "topic": "پتاسیم",
+   "difficulty": 3,
+   "question": "آلدوسترون چگونه ترشح پتاسیم را در سلول اصلی آسان می‌کند؟",
+   "options": [
+    "کانال سدیم رأسی و پمپ قاعده‌ای را زیاد می‌کند",
+    "کانال سدیم رأسی و پمپ قاعده‌ای را کم می‌کند",
+    "پمپ پتاسیم رأسی سلول بینابینی را زیاد می‌کند",
+    "هم‌انتقال Na-K-2Cl حلقه هنله را مهار می‌کند"
+   ],
+   "correct_option": 1,
+   "explanation": "ورود سدیم لومن را منفی‌تر و پتاسیم سلول را بیشتر می‌کند.",
+   "tags": [
+    "پتاسیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "2ebbec8dcb299f9d349d2300911461f0019f831d",
+  "question": {
+   "id": "GPT-physiology-gap102-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 30,
+   "topic": "هورمون و پتاسیم",
+   "difficulty": 3,
+   "question": "مسدودکننده غیرانتخابی گیرنده بتا چه اثری بر توزیع پتاسیم پس از غذا دارد؟",
+   "options": [
+    "دفع مدفوعی همه پتاسیم فوری می‌شود",
+    "ورود پتاسیم به سلول‌ها کندتر می‌شود",
+    "ورود پتاسیم به سلول‌ها تندتر می‌شود",
+    "پتاسیم پلاسما بلافاصله به صفر می‌رسد"
+   ],
+   "correct_option": 2,
+   "explanation": "تحریک بتا-۲ پمپ سدیم-پتاسیم را فعال می‌کند.",
+   "tags": [
+    "هورمون و پتاسیم"
+   ]
+  }
+ },
+ {
+  "old_hash": "a0425264391d3c98655a42aaeb48afbedcc8a0ed",
+  "question": {
+   "id": "G14-C31-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 31,
+   "topic": "اسید و باز",
+   "difficulty": 3,
+   "question": "pH برابر ۷٫۲۵، PCO2 برابر ۷۰ و بی‌کربنات ۳۰ است. تفسیر درست کدام است؟",
+   "options": [
+    "آلکالوز تنفسی با جبران کلیوی نسبی",
+    "اسیدوز متابولیک با جبران تنفسی نسبی",
+    "آلکالوز متابولیک با جبران تنفسی نسبی",
+    "اسیدوز تنفسی با جبران کلیوی نسبی"
+   ],
+   "correct_option": 4,
+   "explanation": "PCO2 بالا عامل اسیدمی و بی‌کربنات بالا پاسخ جبرانی است.",
+   "tags": [
+    "اسید و باز"
+   ]
+  }
+ },
+ {
+  "old_hash": "6284a576d5e7d5d9fc785c2d309ffa6475612fe3",
+  "question": {
+   "id": "GPT-physiology-gap100-006",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 31,
+   "topic": "اسید و باز",
+   "difficulty": 3,
+   "question": "استفراغ مکرر باعث آلکالوز می‌شود. کدام عامل آن را پایدار نگه می‌دارد؟",
+   "options": [
+    "کم‌شدن ترشح هیدروژن در نفرون انتهایی",
+    "افزایش حجم و کلر و مهار آلدوسترون",
+    "دفع فراوان بی‌کربنات از لوله پروگزیمال",
+    "کمبود حجم و کلر و فعالیت آلدوسترون"
+   ],
+   "correct_option": 4,
+   "explanation": "کمبود کلر و حجم دفع بی‌کربنات را محدود می‌کند.",
+   "tags": [
+    "اسید و باز"
+   ]
+  }
+ },
+ {
+  "old_hash": "5f3c8f3fd16803e28a2f478ce9d41340a2793fdf",
+  "question": {
+   "id": "GPT-physiology-gap104-009",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 31,
+   "topic": "اسید و باز",
+   "difficulty": 3,
+   "question": "pH برابر ۷٫۲۸ و بی‌کربنات ۱۲ است. PCO2 مورد انتظار با جبران مناسب تقریباً چقدر است؟",
+   "options": [
+    "حدود ۲۶ میلی‌متر جیوه",
+    "حدود ۵۲ میلی‌متر جیوه",
+    "حدود ۴۰ میلی‌متر جیوه",
+    "حدود ۱۲ میلی‌متر جیوه"
+   ],
+   "correct_option": 1,
+   "explanation": "فرمول وینتر: ۱٫۵×۱۲+۸=۲۶ (±۲).",
+   "tags": [
+    "اسید و باز"
+   ]
+  }
+ },
+ {
+  "old_hash": "fc3012b42c6f2f2e122c519807d3dfa1f536809e",
+  "question": {
+   "id": "G14-C32-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 32,
+   "topic": "دیورتیک",
+   "difficulty": 3,
+   "question": "فوروزماید دفع کلسیم را زیاد می‌کند. دلیل اصلی چیست؟",
+   "options": [
+    "ولتاژ مثبت لومن در شاخه صعودی زیاد می‌شود",
+    "ترشح فعال کلسیم در پروگزیمال آغاز می‌شود",
+    "کانال کلسیم توبول دیستال مستقیم بسته می‌شود",
+    "ولتاژ مثبت لومن در شاخه صعودی کم می‌شود"
+   ],
+   "correct_option": 4,
+   "explanation": "مهار NKCC2 بازگشت پتاسیم و ولتاژ مثبت محرک جذب کلسیم را کم می‌کند.",
+   "tags": [
+    "دیورتیک"
+   ]
+  }
+ },
+ {
+  "old_hash": "e40b38ad79c639cad95609b83d9152cb92e8de69",
+  "question": {
+   "id": "GPT-physiology-gap103-004",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 32,
+   "topic": "بیماری کلیه",
+   "difficulty": 3,
+   "question": "در سندرم نفروتیک کدام زنجیره به ادم کمک می‌کند؟",
+   "options": [
+    "دفع پروتئین، افت انکوتیک، خروج مایع از مویرگ",
+    "حبس پروتئین، رشد انکوتیک، خروج مایع از مویرگ",
+    "حبس پروتئین، افت فشار مویرگ، جذب مایع بافت",
+    "دفع پروتئین، رشد انکوتیک، جذب مایع به مویرگ"
+   ],
+   "correct_option": 1,
+   "explanation": "پروتئینوری آلبومین را کم می‌کند؛ احتباس سدیم کلیوی نیز نقش دارد.",
+   "tags": [
+    "بیماری کلیه"
+   ]
+  }
+ },
+ {
+  "old_hash": "b9ed526155c6ffd18f71ac4d81e32e1e2e063839",
+  "question": {
+   "id": "G14-C33-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 33,
+   "topic": "اریتروپویتین",
+   "difficulty": 3,
+   "question": "فردی با اشباع هموگلوبین طبیعی و PaO2 طبیعی دچار کم‌خونی شدید است. چرا EPO بالا می‌رود؟",
+   "options": [
+    "فشار اکسیژن شریانی بسیار پایین آمده است",
+    "جریان خون کلیه به‌طور کامل قطع شده است",
+    "اشباع هموگلوبین شریانی نزدیک صفر است",
+    "محتوای اکسیژن خون رسیده به کلیه کم است"
+   ],
+   "correct_option": 4,
+   "explanation": "محتوای O2 بیشتر به غلظت هموگلوبین وابسته است.",
+   "tags": [
+    "اریتروپویتین"
+   ]
+  }
+ },
+ {
+  "old_hash": "f947bfd4ba49505e83be9609417ac1e51b1fbf45",
+  "question": {
+   "id": "GPT-physiology-gap104-010",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 33,
+   "topic": "اریتروپویتین",
+   "difficulty": 2,
+   "question": "چرا کم‌خونی در نارسایی مزمن کلیه اغلب با شمار رتیکولوسیت پایین همراه است؟",
+   "options": [
+    "طحال همه رتیکولوسیت‌ها را می‌سازد",
+    "اریتروپویتین بیش از حد ساخته می‌شود",
+    "اریتروپویتین کافی ساخته نمی‌شود",
+    "کبد ساخت هموگلوبین را بر عهده دارد"
+   ],
+   "correct_option": 3,
+   "explanation": "منبع اصلی EPO فیبروبلاست‌های میان‌بافتی اطراف توبول در کلیه است.",
+   "tags": [
+    "اریتروپویتین"
+   ]
+  }
+ },
+ {
+  "old_hash": "44f1cdcc6f29e6911307a0e83d57fa4e56b95bc3",
+  "question": {
+   "id": "G14-C34-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 34,
+   "topic": "التهاب",
+   "difficulty": 3,
+   "question": "در نقص چسبندگی لکوسیت (فقدان اینتگرین)، کدام یافته مورد انتظار است؟",
+   "options": [
+    "نوتروفیل خون پایین و چرک موضعی اندک",
+    "نوتروفیل خون پایین و چرک موضعی فراوان",
+    "نوتروفیل خون بالا و چرک موضعی اندک",
+    "نوتروفیل خون بالا و چرک موضعی فراوان"
+   ],
+   "correct_option": 3,
+   "explanation": "نوتروفیل‌ها نمی‌توانند محکم به اندوتلیوم بچسبند و خارج شوند.",
+   "tags": [
+    "التهاب"
+   ]
+  }
+ },
+ {
+  "old_hash": "fcf30151c3aee13e5f90ed32e6e5c1744ef5d787",
+  "question": {
+   "id": "G14-C35-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 35,
+   "topic": "ایمنی",
+   "difficulty": 3,
+   "question": "کودکی لنفوسیت T دارد ولی پلاسماسل ندارد. در برابر کدام عامل آسیب‌پذیرتر است؟",
+   "options": [
+    "باکتری‌های کپسول‌دار خارج‌سلولی",
+    "ویروس‌های نهفته درون سلول میزبان",
+    "قارچ‌های درون ماکروفاژ فعال‌شده",
+    "یاخته‌های توموری درون بافت‌ها"
+   ],
+   "correct_option": 1,
+   "explanation": "کپسول‌دارها برای اپسونیزاسیون به آنتی‌بادی نیاز دارند.",
+   "tags": [
+    "ایمنی"
+   ]
+  }
+ },
+ {
+  "old_hash": "2bd80658e817cc081c2852cbd32ce6ee6cd1d583",
+  "question": {
+   "id": "GPT-physiology-gap103-005",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 35,
+   "topic": "حساسیت تأخیری",
+   "difficulty": 3,
+   "question": "واکنش توبرکولین پس از ۴۸ ساعت ظاهر می‌شود. علت تأخیر چیست؟",
+   "options": [
+    "فراخوانی و فعال‌سازی لنفوسیت T زمان می‌برد",
+    "رسوب کمپلمان روی گلبول قرمز زمان می‌برد",
+    "ترشح هیستامین از بازوفیل‌ها زمان می‌برد",
+    "ساخت IgE تازه روی ماست‌سل‌ها زمان می‌برد"
+   ],
+   "correct_option": 1,
+   "explanation": "ازدیاد حساسیت نوع چهار با سلول T خاطره و ماکروفاژ انجام می‌شود.",
+   "tags": [
+    "حساسیت تأخیری"
+   ]
+  }
+ },
+ {
+  "old_hash": "774410935cd34e3e55601dfebfb3aec8f9b91a1a",
+  "question": {
+   "id": "G14-C36-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 36,
+   "topic": "گروه خونی",
+   "difficulty": 3,
+   "question": "برای فردی با گروه AB منفی در کمبود خون، کدام گلبول فشرده سازگار است؟",
+   "options": [
+    "O مثبت",
+    "O منفی",
+    "AB مثبت",
+    "A مثبت"
+   ],
+   "correct_option": 2,
+   "explanation": "گیرنده Rh منفی بهتر است فقط Rh منفی بگیرد و O آنتی‌ژن A و B ندارد.",
+   "tags": [
+    "گروه خونی"
+   ]
+  }
+ },
+ {
+  "old_hash": "a737746766eb9c48a1c7b5be9126833b112ab113",
+  "question": {
+   "id": "G14-C37-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 37,
+   "topic": "هموستاز",
+   "difficulty": 3,
+   "question": "داروی مهارکننده مستقیم ترومبین، علاوه بر تشکیل فیبرین، کدام فرایند را کم می‌کند؟",
+   "options": [
+    "تجزیه لخته توسط آنزیم پلاسمین خون",
+    "ساخت کبدی فاکتورهای وابسته به ویتامین K",
+    "فعال‌شدن پلاکت و فاکتورهای پنج و هشت",
+    "جذب روده‌ای کلسیم لازم برای انعقاد"
+   ],
+   "correct_option": 3,
+   "explanation": "ترومبین بازخورد مثبت انعقاد و فعال‌کننده قوی پلاکت است.",
+   "tags": [
+    "هموستاز"
+   ]
+  }
+ },
+ {
+  "old_hash": "7ecd4698da239d80005ce24e70fa73a9a8815df1",
+  "question": {
+   "id": "G14-C38-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 38,
+   "topic": "حجم ریه",
+   "difficulty": 3,
+   "question": "کدام کمیت را نمی‌توان مستقیماً با اسپیرومتری ساده اندازه گرفت و چرا؟",
+   "options": [
+    "VC؛ چون حجم ذخیره دمی را در بر دارد",
+    "IC؛ چون حجم جاری را در خود دارد",
+    "ERV؛ چون با بازدم عمیق خارج می‌شود",
+    "FRC؛ چون حجم باقی‌مانده را در بر دارد"
+   ],
+   "correct_option": 4,
+   "explanation": "اسپیرومتر حجم هوایی را که هرگز خارج نمی‌شود نمی‌سنجد.",
+   "tags": [
+    "حجم ریه"
+   ]
+  }
+ },
+ {
+  "old_hash": "c7a247fdb73e443b68f4f36fadc6059f0c1c35f7",
+  "question": {
+   "id": "GPT-physiology-gap101-009",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 38,
+   "topic": "مکانیک تنفس",
+   "difficulty": 3,
+   "question": "در میانه دم آرام، فشار آلوئولی و پلور نسبت به جو چگونه‌اند؟",
+   "options": [
+    "هر دو مثبت و آلوئول مثبت‌تر است",
+    "آلوئول مثبت و پلور منفی است",
+    "هر دو منفی و پلور منفی‌تر است",
+    "آلوئول صفر و پلور مثبت است"
+   ],
+   "correct_option": 3,
+   "explanation": "برای ورود هوا آلوئول کمی منفی و پلور حدود ۶- تا ۸- سانتی‌متر آب است.",
+   "tags": [
+    "مکانیک تنفس"
+   ]
+  }
+ },
+ {
+  "old_hash": "b619d5bd6ad9be12e034e4eaac6ce8d0b96cc6a3",
+  "question": {
+   "id": "GPT-physiology-gap104-002",
+   "subject": "physiology",
+   "book": "Guyton & Hall (14th ed.)",
+   "chapter_no": 38,
+   "topic": "فضای مرده",
+   "difficulty": 3,
+   "question": "حجم جاری ۵۰۰، فضای مرده ۱۵۰ و تعداد تنفس ۲۰ است. تهویه آلوئولی چند لیتر در دقیقه است؟",
+   "options": [
+    "۳ لیتر",
+    "۵ لیتر",
+    "۱۰ لیتر",
+    "۷ لیتر"
+   ],
+   "correct_option": 4,
+   "explanation": "(۵۰۰-۱۵۰)×۲۰=۷۰۰۰ میلی‌لیتر در دقیقه.",
+   "tags": [
+    "فضای مرده"
+   ]
+  }
+ },
+ {
+  "old_hash": "22db46503149bca24aefca0276d09ed7baa6164b",
+  "question": {
+   "id": "G14-C39-101",
+   "subject": "physiology",
+   "book": "Guyton & Hall Textbook of Medical Physiology (14th ed.)",
+   "chapter_no": 39,
+   "topic": "گردش ریوی",
+   "difficulty": 3,
+   "question": "یک لوب ریه مسدود و کم‌اکسیژن شده است. پاسخ عروقی آن و فایده‌اش چیست؟",
+   "options": [
+    "تنگی سراسری و توقف کامل جریان ریه",
+    "تنگی موضعی و هدایت خون به آلوئول بهتر",
+    "گشادی سراسری و افت فشار شریان ریوی",
+    "گشادی موضعی و هدایت خون به آلوئول بدتر"
+   ],
+   "correct_option": 2,
+   "explanation": "برخلاف عروق سیستمیک، عروق ریه در هیپوکسی تنگ می‌شوند.",
+   "tags": [
+    "گردش ریوی"
+   ]
+  }
+ }
+]

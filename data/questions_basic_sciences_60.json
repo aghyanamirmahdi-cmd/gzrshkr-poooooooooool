@@ -1,1202 +1,1202 @@
 [
- {
-  "id": "GRAY5-C03-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 3,
-  "topic": "مهره‌ها",
-  "difficulty": 1,
-  "question": "مهره اطلس کدام مهره گردنی است؟",
-  "options": [
-   "مهره دوم",
-   "مهره اول",
-   "مهره ششم",
-   "مهره هفتم"
-  ],
-  "correct_option": 2,
-  "explanation": "اطلس (C1) جسم و زائده‌ی خاری ندارد و جمجمه روی آن قرار می‌گیرد. مهره‌ی دوم آکسیس است.",
-  "tags": [
-   "مهره‌ها"
-  ]
- },
- {
-  "id": "GRAY5-C07-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 7,
-  "topic": "دیافراگم",
-  "difficulty": 1,
-  "question": "عصب حرکتی دیافراگم کدام است؟",
-  "options": [
-   "عصب واگ",
-   "عصب بین‌دنده",
-   "عصب فرعی",
-   "عصب فرنیک"
-  ],
-  "correct_option": 4,
-  "explanation": "عصب فرنیک از C3 تا C5 منشأ می‌گیرد و تنها عصب حرکتی دیافراگم است.",
-  "tags": [
-   "دیافراگم"
-  ]
- },
- {
-  "id": "GRAY5-C09-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 9,
-  "topic": "قلب",
-  "difficulty": 2,
-  "question": "گره سینوسی دهلیزی در کجا قرار دارد؟",
-  "options": [
-   "دهلیز راست",
-   "دهلیز چپ",
-   "بطن راست",
-   "بطن چپ"
-  ],
-  "correct_option": 1,
-  "explanation": "گره SA در دیواره‌ی دهلیز راست، نزدیک محل ورود ورید اجوف فوقانی است.",
-  "tags": [
-   "قلب"
-  ]
- },
- {
-  "id": "GRAY5-C08-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 8,
-  "topic": "ریه",
-  "difficulty": 2,
-  "question": "جسم خارجی استنشاقی بیشتر وارد کدام برونش می‌شود؟",
-  "options": [
-   "برونش اصلی چپ",
-   "برونش لوبی بالا",
-   "برونش اصلی راست",
-   "برونش زبانه‌ای"
-  ],
-  "correct_option": 3,
-  "explanation": "برونش اصلی راست پهن‌تر، کوتاه‌تر و عمودی‌تر است.",
-  "tags": [
-   "ریه"
-  ]
- },
- {
-  "id": "GRAY5-C11-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 11,
-  "topic": "کانال اینگوینال",
-  "difficulty": 3,
-  "question": "حلقه عمقی کانال اینگوینال سوراخی در کدام است؟",
-  "options": [
-   "نیام مایل خارجی",
-   "عضله مایل داخلی",
-   "فاسیای عرضی",
-   "صفاق جداری شکم"
-  ],
-  "correct_option": 3,
-  "explanation": "حلقه‌ی عمقی در فاسیای عرضی و حلقه‌ی سطحی در آپونوروز مایل خارجی است.",
-  "tags": [
-   "کانال اینگوینال"
-  ]
- },
- {
-  "id": "GRAY5-C14-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 14,
-  "topic": "صفرا",
-  "difficulty": 2,
-  "question": "مجرای صفراوی مشترک از اتحاد چه ساخته می‌شود؟",
-  "options": [
-   "مجرای کبدی و کیستیک",
-   "مجرای کبدی و پانکراس",
-   "دو مجرای کبدی لوبی",
-   "مجرای کیستیک و معده"
-  ],
-  "correct_option": 1,
-  "explanation": "مجرای کبدی مشترک با مجرای کیستیک یکی می‌شود و مجرای صفراوی مشترک را می‌سازد.",
-  "tags": [
-   "صفرا"
-  ]
- },
- {
-  "id": "GRAY5-C17-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 17,
-  "topic": "لگن",
-  "difficulty": 3,
-  "question": "پایین‌ترین بخش حفره صفاقی زن در حالت ایستاده کدام است؟",
-  "options": [
-   "حفره وزیکویوترین",
-   "فضای رتروپوبیک",
-   "حفره پاراکولیک",
-   "حفره رکتویوترین"
-  ],
-  "correct_option": 4,
-  "explanation": "حفره‌ی رکتویوترین (دوگلاس) گودترین بخش است و مایع در آن جمع می‌شود.",
-  "tags": [
-   "لگن"
-  ]
- },
- {
-  "id": "GRAY5-C20-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 20,
-  "topic": "سرین",
-  "difficulty": 2,
-  "question": "آسیب عصب گلوتئال فوقانی چه علامتی می‌دهد؟",
-  "options": [
-   "افتادگی مچ پا",
-   "علامت ترندلنبرگ",
-   "ناتوانی در نشستن",
-   "قفل شدن زانو"
-  ],
-  "correct_option": 2,
-  "explanation": "ضعف گلوتئوس مدیوس و مینیموس باعث افتادن لگن در سمت مقابل هنگام ایستادن روی پای آسیب‌دیده می‌شود.",
-  "tags": [
-   "سرین"
-  ]
- },
- {
-  "id": "GRAY5-C23-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 23,
-  "topic": "ساق",
-  "difficulty": 3,
-  "question": "آسیب عصب پرونئال مشترک در گردن فیبولا چه می‌دهد؟",
-  "options": [
-   "ضعف خم کردن ران",
-   "افتادگی مچ پا",
-   "ناتوانی پلانتار",
-   "قفل شدن مفصل ران"
-  ],
-  "correct_option": 2,
-  "explanation": "عضلات دورسی‌فلکسور و اورتور فلج می‌شوند و مچ پا می‌افتد.",
-  "tags": [
-   "ساق"
-  ]
- },
- {
-  "id": "GRAY5-C26-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 26,
-  "topic": "شبکه بازویی",
-  "difficulty": 1,
-  "question": "شبکه بازویی از کدام ریشه‌ها تشکیل می‌شود؟",
-  "options": [
-   "از C1 تا C4",
-   "از T2 تا T6",
-   "از L1 تا L4",
-   "از C5 تا T1"
-  ],
-  "correct_option": 4,
-  "explanation": "شاخه‌های قدامی C5 تا C8 و T1 شبکه‌ی بازویی را می‌سازند.",
-  "tags": [
-   "شبکه بازویی"
-  ]
- },
- {
-  "id": "GRAY5-C29-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 29,
-  "topic": "دست",
-  "difficulty": 1,
-  "question": "کدام عصب در سندرم تونل کارپ فشرده می‌شود؟",
-  "options": [
-   "عصب مدیان",
-   "عصب اولنار",
-   "عصب رادیال",
-   "عصب آگزیلاری"
-  ],
-  "correct_option": 1,
-  "explanation": "عصب مدیان از عمق رتیناکولوم فلکسور می‌گذرد.",
-  "tags": [
-   "دست"
-  ]
- },
- {
-  "id": "GRAY5-C32-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 32,
-  "topic": "اعصاب جمجمه‌ای",
-  "difficulty": 2,
-  "question": "عضله مایل فوقانی چشم را کدام عصب عصب‌دهی می‌کند؟",
-  "options": [
-   "عصب ابدوسنس",
-   "عصب اکولوموتور",
-   "عصب تروکلئار",
-   "عصب بینایی"
-  ],
-  "correct_option": 3,
-  "explanation": "عصب IV عضله‌ی مایل فوقانی، عصب VI رکتوس خارجی و عصب III بیشتر عضلات دیگر را عصب می‌دهد.",
-  "tags": [
-   "اعصاب جمجمه‌ای"
-  ]
- },
- {
-  "id": "GRAY5-C39-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 39,
-  "topic": "حنجره",
-  "difficulty": 3,
-  "question": "تنها عضله بازکننده تارهای صوتی کدام است؟",
-  "options": [
-   "کریکوآریتنوئید جانبی",
-   "تیروآریتنوئید داخلی",
-   "کریکوآریتنوئید خلفی",
-   "کریکوتیروئید قدامی"
-  ],
-  "correct_option": 3,
-  "explanation": "کریکوآریتنوئید خلفی تنها ابداکتور است و عصب آن راجعه‌ی حنجره است.",
-  "tags": [
-   "حنجره"
-  ]
- },
- {
-  "id": "GRAY5-C44-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 44,
-  "topic": "ساقه مغز",
-  "difficulty": 1,
-  "question": "مراکز اصلی تنظیم تنفس در کدام بخش‌اند؟",
-  "options": [
-   "پل و بصل‌النخاع",
-   "مخچه و تالاموس",
-   "قشر لوب پس‌سری",
-   "هسته‌های قاعده‌ای"
-  ],
-  "correct_option": 1,
-  "explanation": "گروه‌های تنفسی در بصل‌النخاع و پل قرار دارند.",
-  "tags": [
-   "ساقه مغز"
-  ]
- },
- {
-  "id": "GRAY5-C51-001",
-  "subject": "anatomy",
-  "book": "Gray's Anatomy for Students (5th ed.)",
-  "chapter_no": 51,
-  "topic": "عروق مغز",
-  "difficulty": 3,
-  "question": "شریان مغزی میانی شاخه مستقیم کدام است؟",
-  "options": [
-   "شریان بازیلار",
-   "کاروتید خارجی",
-   "شریان مهره‌ای",
-   "کاروتید داخلی"
-  ],
-  "correct_option": 4,
-  "explanation": "کاروتید داخلی به شریان‌های مغزی قدامی و میانی ختم می‌شود.",
-  "tags": [
-   "عروق مغز"
-  ]
- },
- {
-  "id": "HARP32-C02-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 2,
-  "topic": "pH",
-  "difficulty": 1,
-  "question": "محدوده طبیعی pH خون سرخرگی کدام است؟",
-  "options": [
-   "۶٫۸۰ تا ۷٫۰۰",
-   "۷٫۳۵ تا ۷٫۴۵",
-   "۷٫۰۵ تا ۷٫۲۰",
-   "۷٫۶۰ تا ۷٫۷۵"
-  ],
-  "correct_option": 2,
-  "explanation": "pH کمتر از ۷٫۳۵ اسیدمی و بیشتر از ۷٫۴۵ آلکالمی است.",
-  "tags": [
-   "pH"
-  ]
- },
- {
-  "id": "HARP32-C03-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 3,
-  "topic": "اسید آمینه",
-  "difficulty": 1,
-  "question": "کدام اسید آمینه کربن نامتقارن ندارد؟",
-  "options": [
-   "آلانین",
-   "گلیسین",
-   "سرین",
-   "والین"
-  ],
-  "correct_option": 2,
-  "explanation": "زنجیره‌ی جانبی گلیسین یک اتم هیدروژن است، پس کربن آلفا کایرال نیست.",
-  "tags": [
-   "اسید آمینه"
-  ]
- },
- {
-  "id": "HARP32-C05-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 5,
-  "topic": "ساختار پروتئین",
-  "difficulty": 2,
-  "question": "مارپیچ آلفا عمدتاً با کدام پیوند پایدار می‌شود؟",
-  "options": [
-   "پیوند دی‌سولفید",
-   "پیوند گلیکوزیدی",
-   "پیوند فسفودی‌استر",
-   "پیوند هیدروژنی"
-  ],
-  "correct_option": 4,
-  "explanation": "پیوند هیدروژنی بین C=O و N–H اسکلت پپتیدی، با فاصله‌ی چهار ریشه، مارپیچ را پایدار می‌کند.",
-  "tags": [
-   "ساختار پروتئین"
-  ]
- },
- {
-  "id": "HARP32-C06-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 6,
-  "topic": "هموگلوبین",
-  "difficulty": 2,
-  "question": "افزایش کدام عامل میل هموگلوبین به اکسیژن را کم می‌کند؟",
-  "options": [
-   "۲،۳-بیس‌فسفوگلیسرات",
-   "هموگلوبین جنینی خون",
-   "کاهش دمای بافت محیطی",
-   "کاهش فشار دی‌اکسیدکربن"
-  ],
-  "correct_option": 1,
-  "explanation": "2,3-BPG شکل T را پایدار می‌کند و منحنی تفکیک را به راست می‌برد.",
-  "tags": [
-   "هموگلوبین"
-  ]
- },
- {
-  "id": "HARP32-C08-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 8,
-  "topic": "سینتیک",
-  "difficulty": 2,
-  "question": "مهارکننده رقابتی چه تغییری در سینتیک ایجاد می‌کند؟",
-  "options": [
-   "کاهش Km ظاهری",
-   "افزایش Vmax اصلی",
-   "افزایش Km ظاهری",
-   "کاهش Vmax اصلی"
-  ],
-  "correct_option": 3,
-  "explanation": "مهارکننده‌ی رقابتی Km ظاهری را زیاد می‌کند و Vmax ثابت می‌ماند، چون غلظت زیاد سوبسترا بر مهار غلبه می‌کند.",
-  "tags": [
-   "سینتیک"
-  ]
- },
- {
-  "id": "HARP32-C13-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 13,
-  "topic": "زنجیره تنفسی",
-  "difficulty": 3,
-  "question": "سیانید کدام کمپلکس زنجیره تنفسی را مهار می‌کند؟",
-  "options": [
-   "کمپلکس اول",
-   "کمپلکس دوم",
-   "کمپلکس چهارم",
-   "کمپلکس سوم"
-  ],
-  "correct_option": 3,
-  "explanation": "سیانید به آهن هِم در سیتوکروم اکسیداز متصل می‌شود و انتقال الکترون به اکسیژن را متوقف می‌کند.",
-  "tags": [
-   "زنجیره تنفسی"
-  ]
- },
- {
-  "id": "HARP32-C17-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 17,
-  "topic": "گلیکولیز",
-  "difficulty": 2,
-  "question": "آنزیم اصلی تنظیم‌کننده گلیکولیز کدام است؟",
-  "options": [
-   "فسفوفروکتوکیناز-۱",
-   "فسفوگلیسرات کیناز",
-   "تریوزفسفات ایزومراز",
-   "فسفوگلوکوایزومراز"
-  ],
-  "correct_option": 1,
-  "explanation": "PFK-1 مهم‌ترین نقطه‌ی تنظیم است؛ AMP و فروکتوز ۲،۶-بیس‌فسفات فعال و ATP و سیترات مهارش می‌کنند.",
-  "tags": [
-   "گلیکولیز"
-  ]
- },
- {
-  "id": "HARP32-C18-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 18,
-  "topic": "گلیکوژن",
-  "difficulty": 3,
-  "question": "کمبود گلوکز-۶-فسفاتاز کبدی کدام بیماری است؟",
-  "options": [
-   "مک‌آردل",
-   "پومپه",
-   "کوری",
-   "فون ژیرکه"
-  ],
-  "correct_option": 4,
-  "explanation": "بیماری فون ژیرکه (نوع I) هیپوگلیسمی ناشتا، هپاتومگالی و لاکتیک اسیدوز می‌دهد.",
-  "tags": [
-   "گلیکوژن"
-  ]
- },
- {
-  "id": "HARP32-C20-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 20,
-  "topic": "پنتوز فسفات",
-  "difficulty": 2,
-  "question": "محصول کاهنده مهم مسیر پنتوز فسفات کدام است؟",
-  "options": [
-   "NADH",
-   "NADPH",
-   "FADH2",
-   "FMNH2"
-  ],
-  "correct_option": 2,
-  "explanation": "NADPH برای بیوسنتز کاهشی و بازسازی گلوتاتیون لازم است.",
-  "tags": [
-   "پنتوز فسفات"
-  ]
- },
- {
-  "id": "HARP32-C22-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 22,
-  "topic": "اسید چرب",
-  "difficulty": 3,
-  "question": "انتقال آسیل بلندزنجیر به میتوکندری با چیست؟",
-  "options": [
-   "بیوتین",
-   "کارنیتین",
-   "کراتین",
-   "کولین"
-  ],
-  "correct_option": 2,
-  "explanation": "کارنیتین پالمیتوئیل‌ترانسفراز I و II و ترانسلوکاز این شاتل را می‌سازند.",
-  "tags": [
-   "اسید چرب"
-  ]
- },
- {
-  "id": "HARP32-C26-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 26,
-  "topic": "کلسترول",
-  "difficulty": 1,
-  "question": "آنزیم محدودکننده سرعت ساخت کلسترول کدام است؟",
-  "options": [
-   "HMG-CoA سنتاز",
-   "موالونات کیناز",
-   "اسکوالن سنتاز",
-   "HMG-CoA ردوکتاز"
-  ],
-  "correct_option": 4,
-  "explanation": "HMG-CoA ردوکتاز هدف داروهای استاتین است.",
-  "tags": [
-   "کلسترول"
-  ]
- },
- {
-  "id": "HARP32-C28-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 28,
-  "topic": "نیتروژن",
-  "difficulty": 1,
-  "question": "چرخه اوره عمدتاً در کدام اندام انجام می‌شود؟",
-  "options": [
-   "کبد",
-   "کلیه",
-   "طحال",
-   "عضله"
-  ],
-  "correct_option": 1,
-  "explanation": "کبد آمونیاک را به اوره تبدیل می‌کند و کلیه آن را دفع می‌کند.",
-  "tags": [
-   "نیتروژن"
-  ]
- },
- {
-  "id": "HARP32-C29-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 29,
-  "topic": "خطای متابولیک",
-  "difficulty": 3,
-  "question": "نقص کدام آنزیم شایع‌ترین علت فنیل‌کتونوری است؟",
-  "options": [
-   "تیروزین آمینوترانسفراز",
-   "هموجنتیسات دی‌اکسیژناز",
-   "فنیل‌آلانین هیدروکسیلاز",
-   "دهیدروژناز کتواسید شاخه‌دار"
-  ],
-  "correct_option": 3,
-  "explanation": "کمبود این آنزیم (یا کمتر، کوفاکتور BH4) باعث تجمع فنیل‌آلانین می‌شود.",
-  "tags": [
-   "خطای متابولیک"
-  ]
- },
- {
-  "id": "HARP32-C33-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 33,
-  "topic": "پورین",
-  "difficulty": 3,
-  "question": "داروی آلوپورینول کدام آنزیم را مهار می‌کند؟",
-  "options": [
-   "آدنوزین دآمیناز",
-   "اوروتات ترانسفراز",
-   "گزانتین اکسیداز",
-   "تیمیدیلات سنتاز"
-  ],
-  "correct_option": 3,
-  "explanation": "با مهار گزانتین اکسیداز ساخت اسید اوریک کم می‌شود.",
-  "tags": [
-   "پورین"
-  ]
- },
- {
-  "id": "HARP32-C44-001",
-  "subject": "biochemistry",
-  "book": "Harper's Illustrated Biochemistry (32nd ed.)",
-  "chapter_no": 44,
-  "topic": "ویتامین",
-  "difficulty": 1,
-  "question": "کمبود کدام ویتامین باعث اسکوروی می‌شود؟",
-  "options": [
-   "ویتامین C",
-   "ویتامین A",
-   "ویتامین D",
-   "ویتامین K"
-  ],
-  "correct_option": 1,
-  "explanation": "ویتامین C برای هیدروکسیلاسیون پرولین و لیزین کلاژن لازم است.",
-  "tags": [
-   "ویتامین"
-  ]
- },
- {
-  "id": "JUNQ17-C02-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 2,
-  "topic": "اندامک",
-  "difficulty": 1,
-  "question": "محل اصلی فسفریلاسیون اکسیداتیو کدام است؟",
-  "options": [
-   "لیزوزوم",
-   "پراکسیزوم",
-   "ریبوزوم",
-   "میتوکندری"
-  ],
-  "correct_option": 4,
-  "explanation": "غشای داخلی میتوکندری زنجیره‌ی تنفسی و ATP سنتاز دارد.",
-  "tags": [
-   "اندامک"
-  ]
- },
- {
-  "id": "JUNQ17-C03-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 3,
-  "topic": "هسته",
-  "difficulty": 1,
-  "question": "محل ساخت RNA ریبوزومی در هسته کجاست؟",
-  "options": [
-   "غشای هسته",
-   "هستک هسته",
-   "منفذ هسته",
-   "لامینا هسته"
-  ],
-  "correct_option": 2,
-  "explanation": "هستک محل رونویسی rRNA و سرهم شدن زیرواحدهای ریبوزوم است.",
-  "tags": [
-   "هسته"
-  ]
- },
- {
-  "id": "JUNQ17-C04-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 4,
-  "topic": "پوششی",
-  "difficulty": 1,
-  "question": "اپیتلیوم پوشاننده آلوئول ریه عمدتاً چیست؟",
-  "options": [
-   "مکعبی ساده",
-   "سنگفرشی ساده",
-   "استوانه‌ای ساده",
-   "سنگفرشی مطبق"
-  ],
-  "correct_option": 2,
-  "explanation": "پنوموسیت نوع یک سنگفرشی نازک است و تبادل گاز را آسان می‌کند.",
-  "tags": [
-   "پوششی"
-  ]
- },
- {
-  "id": "JUNQ17-C04-002",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 4,
-  "topic": "اتصالات",
-  "difficulty": 3,
-  "question": "کدام اتصال سلولی عبور مواد بین سلول‌ها را می‌بندد؟",
-  "options": [
-   "اتصال شکافدار",
-   "اتصال دسموزوم",
-   "اتصال چسبنده",
-   "اتصال محکم"
-  ],
-  "correct_option": 4,
-  "explanation": "اتصال محکم (zonula occludens) مسیر بین‌سلولی را سد می‌کند.",
-  "tags": [
-   "اتصالات"
-  ]
- },
- {
-  "id": "JUNQ17-C05-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 5,
-  "topic": "همبند",
-  "difficulty": 2,
-  "question": "سلول اصلی سازنده کلاژن در بافت همبند کدام است؟",
-  "options": [
-   "فیبروبلاست",
-   "ماکروفاژ",
-   "پلاسماسل",
-   "ماست‌سل"
-  ],
-  "correct_option": 1,
-  "explanation": "فیبروبلاست رشته‌ها و ماده‌ی زمینه‌ای را می‌سازد.",
-  "tags": [
-   "همبند"
-  ]
- },
- {
-  "id": "JUNQ17-C07-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 7,
-  "topic": "غضروف",
-  "difficulty": 2,
-  "question": "غضروف مفصلی از کدام نوع است؟",
-  "options": [
-   "غضروف کشسان",
-   "غضروف رشته‌ای",
-   "غضروف شفاف",
-   "غضروف مخلوط"
-  ],
-  "correct_option": 3,
-  "explanation": "غضروف مفصلی شفاف است و پریکندریوم ندارد.",
-  "tags": [
-   "غضروف"
-  ]
- },
- {
-  "id": "JUNQ17-C08-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 8,
-  "topic": "استخوان",
-  "difficulty": 2,
-  "question": "سلول بازجذب‌کننده استخوان کدام است؟",
-  "options": [
-   "استئوبلاست",
-   "استئوسیت",
-   "استئوکلاست",
-   "کندروسیت"
-  ],
-  "correct_option": 3,
-  "explanation": "استئوکلاست سلولی چندهسته‌ای با منشأ رده‌ی مونوسیتی است.",
-  "tags": [
-   "استخوان"
-  ]
- },
- {
-  "id": "JUNQ17-C09-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 9,
-  "topic": "عصبی",
-  "difficulty": 2,
-  "question": "میلین‌سازی در دستگاه عصبی مرکزی بر عهده کیست؟",
-  "options": [
-   "الیگودندروسیت",
-   "سلول شوان",
-   "آستروسیت",
-   "میکروگلیا"
-  ],
-  "correct_option": 1,
-  "explanation": "هر الیگودندروسیت چند آکسون را میلین‌دار می‌کند؛ سلول شوان در محیطی است.",
-  "tags": [
-   "عصبی"
-  ]
- },
- {
-  "id": "JUNQ17-C10-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 10,
-  "topic": "عضله",
-  "difficulty": 2,
-  "question": "صفحات بینابینی ویژه کدام بافت عضلانی است؟",
-  "options": [
-   "عضله اسکلتی",
-   "عضله صاف",
-   "میواپیتلیال",
-   "عضله قلبی"
-  ],
-  "correct_option": 4,
-  "explanation": "صفحات بینابینی اتصال مکانیکی و الکتریکی سلول‌های قلبی را فراهم می‌کنند.",
-  "tags": [
-   "عضله"
-  ]
- },
- {
-  "id": "JUNQ17-C12-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 12,
-  "topic": "خون",
-  "difficulty": 1,
-  "question": "فراوان‌ترین گلبول سفید خون بزرگسال کدام است؟",
-  "options": [
-   "لنفوسیت",
-   "نوتروفیل",
-   "مونوسیت",
-   "بازوفیل"
-  ],
-  "correct_option": 2,
-  "explanation": "نوتروفیل معمولاً حدود ۵۰ تا ۷۰ درصد لکوسیت‌هاست.",
-  "tags": [
-   "خون"
-  ]
- },
- {
-  "id": "JUNQ17-C14-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 14,
-  "topic": "ایمنی",
-  "difficulty": 3,
-  "question": "اجسام هاسال در کدام اندام دیده می‌شوند؟",
-  "options": [
-   "طحال",
-   "تیموس",
-   "گره لنفی",
-   "لوزه کامی"
-  ],
-  "correct_option": 2,
-  "explanation": "اجسام هاسال در مدولای تیموس قرار دارند.",
-  "tags": [
-   "ایمنی"
-  ]
- },
- {
-  "id": "JUNQ17-C15-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 15,
-  "topic": "گوارش",
-  "difficulty": 3,
-  "question": "سلول‌های پانت عمدتاً در کجا قرار دارند؟",
-  "options": [
-   "نوک پرز روده",
-   "گردن غده معده",
-   "سطح مخاط مری",
-   "ته کریپت روده"
-  ],
-  "correct_option": 4,
-  "explanation": "سلول پانت لیزوزیم و دیفنسین ترشح می‌کند.",
-  "tags": [
-   "گوارش"
-  ]
- },
- {
-  "id": "JUNQ17-C17-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 17,
-  "topic": "تنفس",
-  "difficulty": 3,
-  "question": "سلول سازنده سورفاکتانت آلوئول کدام است؟",
-  "options": [
-   "پنوموسیت نوع دو",
-   "پنوموسیت نوع یک",
-   "سلول جامی برونش",
-   "ماکروفاژ آلوئول"
-  ],
-  "correct_option": 1,
-  "explanation": "پنوموسیت نوع دو سورفاکتانت را در اجسام لایه‌ای ذخیره می‌کند.",
-  "tags": [
-   "تنفس"
-  ]
- },
- {
-  "id": "JUNQ17-C19-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 19,
-  "topic": "کلیه",
-  "difficulty": 3,
-  "question": "سلول‌های پودوسیت بخشی از کدام ساختارند؟",
-  "options": [
-   "لایه جداری بومن",
-   "لوله پیچیده دور",
-   "لایه احشایی بومن",
-   "مجرای جمع‌کننده"
-  ],
-  "correct_option": 3,
-  "explanation": "پایک‌های پودوسیت روی مویرگ گلومرول شکاف‌های فیلتراسیون می‌سازند.",
-  "tags": [
-   "کلیه"
-  ]
- },
- {
-  "id": "JUNQ17-C22-001",
-  "subject": "histology",
-  "book": "Junqueira's Basic Histology (17th ed.)",
-  "chapter_no": 22,
-  "topic": "تناسلی",
-  "difficulty": 1,
-  "question": "جسم زرد بیشتر کدام هورمون را ترشح می‌کند؟",
-  "options": [
-   "تستوسترون",
-   "پرولاکتین",
-   "پروژسترون",
-   "اکسی‌توسین"
-  ],
-  "correct_option": 3,
-  "explanation": "جسم زرد پروژسترون و نیز استروژن ترشح می‌کند.",
-  "tags": [
-   "تناسلی"
-  ]
- },
- {
-  "id": "LANG15-C02-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 2,
-  "topic": "گامتوژنز",
-  "difficulty": 1,
-  "question": "اووسیت ثانویه در کدام مرحله متوقف می‌ماند؟",
-  "options": [
-   "متافاز میوز دو",
-   "پروفاز میوز یک",
-   "متافاز میوز یک",
-   "آنافاز میوز دو"
-  ],
-  "correct_option": 1,
-  "explanation": "تکمیل میوز دوم فقط پس از لقاح رخ می‌دهد.",
-  "tags": [
-   "گامتوژنز"
-  ]
- },
- {
-  "id": "LANG15-C03-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 3,
-  "topic": "لقاح",
-  "difficulty": 1,
-  "question": "محل معمول لقاح در لوله رحمی کجاست؟",
-  "options": [
-   "ناحیه تنگه",
-   "بخش داخل‌رحمی",
-   "ناحیه فیمبریا",
-   "ناحیه آمپول"
-  ],
-  "correct_option": 4,
-  "explanation": "لقاح معمولاً در آمپول، پهن‌ترین بخش لوله، انجام می‌شود.",
-  "tags": [
-   "لقاح"
-  ]
- },
- {
-  "id": "LANG15-C03-002",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 3,
-  "topic": "لانه‌گزینی",
-  "difficulty": 2,
-  "question": "لانه‌گزینی بلاستوسیست حدود کدام روز آغاز می‌شود؟",
-  "options": [
-   "روز دوم",
-   "روز ششم",
-   "روز دهم",
-   "روز چهاردهم"
-  ],
-  "correct_option": 2,
-  "explanation": "بلاستوسیست حدود روز ششم به مخاط رحم می‌چسبد.",
-  "tags": [
-   "لانه‌گزینی"
-  ]
- },
- {
-  "id": "LANG15-C04-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 4,
-  "topic": "هفته دوم",
-  "difficulty": 2,
-  "question": "اپی‌بلاست و هیپوبلاست از کدام منشأ می‌گیرند؟",
-  "options": [
-   "لایه سیتوتروفوبلاست",
-   "توده سلولی داخلی",
-   "لایه سنسیشیال جفت",
-   "دسیدوای مخاط رحم"
-  ],
-  "correct_option": 2,
-  "explanation": "امبریوبلاست در هفته‌ی دوم به دو لایه‌ی اپی‌بلاست و هیپوبلاست تمایز می‌یابد.",
-  "tags": [
-   "هفته دوم"
-  ]
- },
- {
-  "id": "LANG15-C05-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 5,
-  "topic": "گاستروله",
-  "difficulty": 1,
-  "question": "اولین نشانه گاستروله شدن کدام است؟",
-  "options": [
-   "لوله عصبی",
-   "جوانه اندام",
-   "قوس حلقی",
-   "خط اولیه"
-  ],
-  "correct_option": 4,
-  "explanation": "خط اولیه در ابتدای هفته‌ی سوم روی اپی‌بلاست ظاهر می‌شود.",
-  "tags": [
-   "گاستروله"
-  ]
- },
- {
-  "id": "LANG15-C06-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 6,
-  "topic": "مشتقات",
-  "difficulty": 1,
-  "question": "دستگاه عصبی مرکزی از کدام لایه منشأ می‌گیرد؟",
-  "options": [
-   "اکتودرم",
-   "مزودرم",
-   "اندودرم",
-   "تروفوبلاست"
-  ],
-  "correct_option": 1,
-  "explanation": "صفحه‌ی عصبی از اکتودرم زیر اثر القایی نوتوکورد تشکیل می‌شود.",
-  "tags": [
-   "مشتقات"
-  ]
- },
- {
-  "id": "LANG15-C08-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 8,
-  "topic": "جفت",
-  "difficulty": 2,
-  "question": "بخش مادری جفت از کدام ساخته می‌شود؟",
-  "options": [
-   "کوریون پرزدار",
-   "دسیدوای کپسولی",
-   "دسیدوای قاعده‌ای",
-   "آمنیون رویانی"
-  ],
-  "correct_option": 3,
-  "explanation": "جفت از کوریون پرزدار (جنینی) و دسیدوای قاعده‌ای (مادری) تشکیل می‌شود.",
-  "tags": [
-   "جفت"
-  ]
- },
- {
-  "id": "LANG15-C10-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 10,
-  "topic": "سومیت",
-  "difficulty": 3,
-  "question": "هر مهره از سلول‌های کدام بخش سومیت‌ها می‌آید؟",
-  "options": [
-   "میوتوم",
-   "درماتوم",
-   "اسکلروتوم",
-   "نفروتوم"
-  ],
-  "correct_option": 3,
-  "explanation": "اسکلروتوم مهره‌ها را می‌سازد و با قطعه‌بندی مجدد از دو سومیت مجاور سهم می‌گیرد.",
-  "tags": [
-   "سومیت"
-  ]
- },
- {
-  "id": "LANG15-C13-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 13,
-  "topic": "قلب",
-  "difficulty": 2,
-  "question": "مجرای شریانی پس از تولد به چه تبدیل می‌شود؟",
-  "options": [
-   "رباط شریانی",
-   "رباط وریدی",
-   "رباط گرد کبد",
-   "حفره بیضی"
-  ],
-  "correct_option": 1,
-  "explanation": "مجرای وریدی به رباط وریدی و ورید نافی به رباط گرد کبد تبدیل می‌شود.",
-  "tags": [
-   "قلب"
-  ]
- },
- {
-  "id": "LANG15-C13-002",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 13,
-  "topic": "تترالوژی",
-  "difficulty": 3,
-  "question": "علت اصلی تترالوژی فالو جابه‌جایی کدام است؟",
-  "options": [
-   "دیواره بین‌دهلیزی",
-   "بالشتک اندوکاردی",
-   "دریچه سوراخ بیضی",
-   "دیواره کونوترونکال"
-  ],
-  "correct_option": 4,
-  "explanation": "جابه‌جایی قدامی دیواره‌ی خروجی، تنگی ریوی، نقص بین‌بطنی و آئورت سوار بر دیواره را ایجاد می‌کند.",
-  "tags": [
-   "تترالوژی"
-  ]
- },
- {
-  "id": "LANG15-C15-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 15,
-  "topic": "روده",
-  "difficulty": 2,
-  "question": "دیورتیکول مکل باقی‌مانده کدام ساختار است؟",
-  "options": [
-   "مجرای آلانتوئیس",
-   "مجرای ویتلین",
-   "مجرای مزونفریک",
-   "مجرای تیروگلوسال"
-  ],
-  "correct_option": 2,
-  "explanation": "باقی ماندن بخشی از مجرای ویتلین (زرده) دیورتیکول مکل می‌سازد.",
-  "tags": [
-   "روده"
-  ]
- },
- {
-  "id": "LANG15-C16-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 16,
-  "topic": "تناسلی",
-  "difficulty": 3,
-  "question": "لوله‌های رحمی از کدام مجرا منشأ می‌گیرند؟",
-  "options": [
-   "مجرای ولفین",
-   "مجرای مولرین",
-   "مجرای ویتلین",
-   "مجرای اوراکوس"
-  ],
-  "correct_option": 2,
-  "explanation": "مجرای مولرین لوله‌ها، رحم و بخش فوقانی واژن را می‌سازد.",
-  "tags": [
-   "تناسلی"
-  ]
- },
- {
-  "id": "LANG15-C17-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 17,
-  "topic": "حلق",
-  "difficulty": 3,
-  "question": "غده پاراتیروئید تحتانی از کدام بن‌بست است؟",
-  "options": [
-   "بن‌بست اول",
-   "بن‌بست دوم",
-   "بن‌بست چهارم",
-   "بن‌بست سوم"
-  ],
-  "correct_option": 4,
-  "explanation": "بن‌بست سوم پاراتیروئید تحتانی و تیموس را می‌سازد؛ چهارم پاراتیروئید فوقانی را.",
-  "tags": [
-   "حلق"
-  ]
- },
- {
-  "id": "LANG15-C18-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 18,
-  "topic": "لوله عصبی",
-  "difficulty": 3,
-  "question": "بسته نشدن سوراخ عصبی قدامی چه ایجاد می‌کند؟",
-  "options": [
-   "آنانسفالی",
-   "اسپینابیفیدا",
-   "هیدروسفالی",
-   "میکروسفالی"
-  ],
-  "correct_option": 1,
-  "explanation": "نقص بسته شدن انتهای قدامی آنانسفالی و انتهای خلفی اسپینابیفیدا می‌دهد.",
-  "tags": [
-   "لوله عصبی"
-  ]
- },
- {
-  "id": "LANG15-C12-001",
-  "subject": "embryology",
-  "book": "Langman's Medical Embryology (15th ed.)",
-  "chapter_no": 12,
-  "topic": "اندام",
-  "difficulty": 1,
-  "question": "برآمدگی اکتودرمی نوک جوانه اندام چه نام دارد؟",
-  "options": [
-   "ستیغ عصبی تنه",
-   "ستیغ تناسلی",
-   "ستیغ اکتودرمی",
-   "ستیغ ادراری"
-  ],
-  "correct_option": 3,
-  "explanation": "ستیغ اکتودرمی راسی (AER) رشد اندام در محور نزدیک به دور را هدایت می‌کند.",
-  "tags": [
-   "اندام"
-  ]
- }
+  {
+    "id": "GRAY5-C03-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 3,
+    "topic": "مهره‌ها",
+    "difficulty": 3,
+    "question": "حرکت «نه» گفتن با سر عمدتاً در کدام مفصل و حول چه ساختاری رخ می‌دهد؟",
+    "options": [
+      "اطلس و پس‌سر، حول دیسک مهره‌ای",
+      "اطلس و آسه، حول تنه مهره اطلس",
+      "آسه و مهره سوم، حول زائده خاری",
+      "اطلس و آسه، حول زائده دندانی"
+    ],
+    "correct_option": 4,
+    "explanation": "مفصل اطلانتوآگزیال میانی مفصل چرخشی است و اطلس تنه ندارد.",
+    "tags": [
+      "مهره‌ها"
+    ]
+  },
+  {
+    "id": "GRAY5-C07-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 7,
+    "topic": "دیافراگم",
+    "difficulty": 3,
+    "question": "در عکس سینه، نیمه راست دیافراگم بالا رفته و در دم حرکت متناقض دارد. کدام آسیب محتمل‌تر است؟",
+    "options": [
+      "عصب فرنیک راست با ریشه‌های C3 تا C5",
+      "عصب بین‌دنده‌ای راست با ریشه‌ی T1",
+      "عصب واگ راست با شاخه‌های ساقه‌ی مغز",
+      "عصب فرنیک چپ با ریشه‌های C3 تا C5"
+    ],
+    "correct_option": 1,
+    "explanation": "دیافراگم فلج در دم با فشار شکم به بالا می‌رود.",
+    "tags": [
+      "دیافراگم"
+    ]
+  },
+  {
+    "id": "GRAY5-C09-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 9,
+    "topic": "قلب",
+    "difficulty": 3,
+    "question": "گره سینوسی دهلیزی را روی قلب کجا باید محافظت کرد؟",
+    "options": [
+      "بالای کریستا ترمینالیس، کنار SVC",
+      "سپتوم بین دهلیزی، کنار سینوس کرونر",
+      "بالای سپتوم بین بطنی، کنار آئورت",
+      "دیواره دهلیز چپ، کنار ورید ریوی"
+    ],
+    "correct_option": 1,
+    "explanation": "گره SA در محل پیوستن ورید اجوف بالایی به دهلیز راست است.",
+    "tags": [
+      "قلب"
+    ]
+  },
+  {
+    "id": "GRAY5-C08-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 8,
+    "topic": "ریه",
+    "difficulty": 3,
+    "question": "کودکی در حالت ایستاده بادام‌زمینی استنشاق کرده است. محتمل‌ترین مسیر و دلیل آن کدام است؟",
+    "options": [
+      "برونش چپ؛ پهن‌تر و عمودی‌تر است",
+      "برونش چپ؛ بلندتر و عمودی‌تر است",
+      "برونش راست؛ پهن‌تر و عمودی‌تر است",
+      "برونش راست؛ باریک‌تر و افقی‌تر است"
+    ],
+    "correct_option": 3,
+    "explanation": "زاویه و قطر برونش اصلی راست ورود جسم را آسان می‌کند.",
+    "tags": [
+      "ریه"
+    ]
+  },
+  {
+    "id": "GRAY5-C11-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 11,
+    "topic": "کانال اینگوینال",
+    "difficulty": 3,
+    "question": "حلقه عمقی کانال اینگوینال در کدام لایه و حدوداً کجا قرار دارد؟",
+    "options": [
+      "صفاق جداری، کنار خط سفید در زیر ناف شکم",
+      "فاسیای عرضی، بالای میانه رباط اینگوینال",
+      "فاسیای عرضی، درست بالای تکمه استخوان عانه",
+      "آپونوروز مایل خارجی، بالای تکمه‌ی عانه‌ای"
+    ],
+    "correct_option": 2,
+    "explanation": "حلقه عمقی سوراخ فاسیای عرضی و حلقه سطحی در مایل خارجی است.",
+    "tags": [
+      "کانال اینگوینال"
+    ]
+  },
+  {
+    "id": "GRAY5-C14-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 14,
+    "topic": "صفرا",
+    "difficulty": 3,
+    "question": "سنگی مجرای سیستیک را به‌طور کامل بسته و مجاری دیگر سالم‌اند. کدام پیامد محتمل‌تر است؟",
+    "options": [
+      "کیسه صفرا آسیب می‌بیند ولی زردی نیست",
+      "زردی شدید همراه اتساع مجاری داخل کبد",
+      "قطع کامل ورود صفرای کبد به دوازدهه",
+      "انسداد همزمان مجرای پانکراس و پانکراتیت"
+    ],
+    "correct_option": 1,
+    "explanation": "صفرای کبد از راه مجرای کبدی مشترک و صفراوی مشترک همچنان به دوازدهه می‌رسد.",
+    "tags": [
+      "صفرا"
+    ]
+  },
+  {
+    "id": "GRAY5-C17-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 17,
+    "topic": "لگن",
+    "difficulty": 3,
+    "question": "برای نمونه‌گیری مایع از بن‌بست رکتویوترین، سوزن از راه کدام ساختار وارد می‌شود؟",
+    "options": [
+      "کانال گردن رحم",
+      "فورنیکس خلفی واژن",
+      "دیواره‌ی قدامی مثانه",
+      "فورنیکس قدامی واژن"
+    ],
+    "correct_option": 2,
+    "explanation": "دیواره‌ی فورنیکس خلفی فقط با لایه‌ای نازک از این بن‌بست جدا است.",
+    "tags": [
+      "لگن"
+    ]
+  },
+  {
+    "id": "GRAY5-C20-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 20,
+    "topic": "سرین",
+    "difficulty": 3,
+    "question": "بیماری وقتی روی پای راست می‌ایستد، لگن سمت چپ پایین می‌افتد. کدام آسیب محتمل‌تر است؟",
+    "options": [
+      "عصب سرینی تحتانی چپ",
+      "عصب سرینی فوقانی راست",
+      "عصب سرینی فوقانی چپ",
+      "عصب سرینی تحتانی راست"
+    ],
+    "correct_option": 2,
+    "explanation": "گلوتئوس مدیوس و مینیموس سمت تکیه‌گاه، لگن مقابل را نگه می‌دارند.",
+    "tags": [
+      "سرین"
+    ]
+  },
+  {
+    "id": "GRAY5-C23-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 23,
+    "topic": "ساق",
+    "difficulty": 3,
+    "question": "ضربه به گردن فیبولا عصب پرونئال مشترک را قطع کرده است. کدام حرکت سالم می‌ماند؟",
+    "options": [
+      "باز کردن انگشتان پا",
+      "پلانتارفلکشن مچ پا",
+      "دورسی‌فلکشن مچ پا",
+      "برگرداندن کف پا به خارج"
+    ],
+    "correct_option": 2,
+    "explanation": "پلانتارفلکسورها از عصب تیبیال عصب می‌گیرند.",
+    "tags": [
+      "ساق"
+    ]
+  },
+  {
+    "id": "GRAY5-C26-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 26,
+    "topic": "شبکه بازویی",
+    "difficulty": 3,
+    "question": "آسیب کدام تنه‌ی شبکه‌ی بازویی از پیوستن ریشه‌های C8 و T1 را درگیر می‌کند؟",
+    "options": [
+      "تنه‌ی میانی",
+      "تنه‌ی فوقانی",
+      "تنه‌ی تحتانی",
+      "طناب خارجی"
+    ],
+    "correct_option": 3,
+    "explanation": "C8 و T1 تنه‌ی تحتانی را می‌سازند.",
+    "tags": [
+      "شبکه بازویی"
+    ]
+  },
+  {
+    "id": "GRAY5-C29-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 29,
+    "topic": "دست",
+    "difficulty": 3,
+    "question": "چرا در سندرم تونل کارپ حس مرکز کف دست معمولاً سالم می‌ماند؟",
+    "options": [
+      "شاخه‌ی راجعه پیش از تونل به آن ناحیه حس می‌دهد",
+      "این ناحیه همه‌ی حس خود را از عصب اولنار می‌گیرد",
+      "این ناحیه همه‌ی حس خود را از عصب رادیال می‌گیرد",
+      "شاخه‌ی پوستی کف دستی از روی رتیناکولوم می‌رود"
+    ],
+    "correct_option": 4,
+    "explanation": "شاخه‌ی پوستی کف دستی پیش از تونل جدا و از سطح آن عبور می‌کند.",
+    "tags": [
+      "دست"
+    ]
+  },
+  {
+    "id": "GRAY5-C32-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 32,
+    "topic": "اعصاب جمجمه‌ای",
+    "difficulty": 3,
+    "question": "برای آزمودن عضله‌ی مایل فوقانی در معاینه، از بیمار می‌خواهید چگونه نگاه کند؟",
+    "options": [
+      "اول به داخل و سپس به پایین",
+      "اول به داخل و سپس به بالا",
+      "اول به خارج و سپس به بالا",
+      "اول به خارج و سپس به پایین"
+    ],
+    "correct_option": 1,
+    "explanation": "در حالت نزدیک‌شده، محور چشم با کشش مایل فوقانی هم‌راستا است و پایین‌بردن را می‌سنجد.",
+    "tags": [
+      "اعصاب جمجمه‌ای"
+    ]
+  },
+  {
+    "id": "GRAY5-C39-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 39,
+    "topic": "حنجره",
+    "difficulty": 3,
+    "question": "عضله‌ی کریکوآریتنوئید خلفی چگونه گلوت را باز می‌کند؟",
+    "options": [
+      "دو غضروف آریتنوئید را نزدیک می‌کند",
+      "غضروف تیروئید را به جلو خم می‌کند",
+      "زائده‌ی صوتی را به خارج می‌چرخاند",
+      "زائده‌ی صوتی را به داخل می‌چرخاند"
+    ],
+    "correct_option": 3,
+    "explanation": "کشیدن زائده‌ی عضلانی به عقب، زائده‌ی صوتی را دور می‌کند.",
+    "tags": [
+      "حنجره"
+    ]
+  },
+  {
+    "id": "GRAY5-C44-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 44,
+    "topic": "ساقه مغز",
+    "difficulty": 3,
+    "question": "برش ساقه‌ی مغز درست زیر بصل‌النخاع، نسبت به برش بالای پل، چه اثری بر تنفس دارد؟",
+    "options": [
+      "تنفس طبیعی ادامه می‌یابد",
+      "تنفس خودکار متوقف می‌شود",
+      "تنها تنفس ارادی متوقف می‌شود",
+      "فقط عمق تنفس بیشتر می‌شود"
+    ],
+    "correct_option": 2,
+    "explanation": "مولد ریتم در بصل‌النخاع است و ارتباط آن با نخاع قطع می‌شود.",
+    "tags": [
+      "ساقه مغز"
+    ]
+  },
+  {
+    "id": "GRAY5-C51-001",
+    "subject": "anatomy",
+    "book": "Gray's Anatomy for Students (5th ed.)",
+    "chapter_no": 51,
+    "topic": "عروق مغز",
+    "difficulty": 3,
+    "question": "انسداد شریان مغزی میانی چپ کدام ترکیب را محتمل‌تر می‌کند؟",
+    "options": [
+      "ضعف پای راست بیشتر از دست و صورت",
+      "کوری قشری دو طرف بدون ضعف",
+      "ضعف صورت و دست چپ و غفلت فضایی",
+      "ضعف صورت و دست راست و آفازی"
+    ],
+    "correct_option": 4,
+    "explanation": "این شریان سطح خارجی نیمکره، شامل نواحی دست، صورت و زبان، را خون می‌دهد.",
+    "tags": [
+      "عروق مغز"
+    ]
+  },
+  {
+    "id": "HARP32-C02-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 2,
+    "topic": "pH",
+    "difficulty": 3,
+    "question": "در خون سرخرگی pH برابر ۷٫۲۵، HCO3 برابر ۱۵ و PCO2 کاهش‌یافته است. تفسیر درست کدام است؟",
+    "options": [
+      "آلکالوز متابولیک با جبران تنفسی",
+      "اسیدوز متابولیک با جبران تنفسی",
+      "آلکالوز تنفسی با جبران کلیوی",
+      "اسیدوز تنفسی با جبران کلیوی"
+    ],
+    "correct_option": 2,
+    "explanation": "کاهش بی‌کربنات علت اولیه است و افت PCO2 پاسخ جبرانی است.",
+    "tags": [
+      "pH"
+    ]
+  },
+  {
+    "id": "HARP32-C03-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 3,
+    "topic": "اسید آمینه",
+    "difficulty": 3,
+    "question": "کدام اسید آمینه فعالیت نوری ندارد و کوچکی زنجیره‌اش آن را در پیچ‌های فشرده‌ی کلاژن مناسب می‌کند؟",
+    "options": [
+      "آلانین",
+      "گلیسین",
+      "پرولین",
+      "سرین"
+    ],
+    "correct_option": 2,
+    "explanation": "زنجیره‌ی جانبی گلیسین یک هیدروژن است و کربن آلفای آن نامتقارن نیست.",
+    "tags": [
+      "اسید آمینه"
+    ]
+  },
+  {
+    "id": "HARP32-C05-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 5,
+    "topic": "ساختار پروتئین",
+    "difficulty": 3,
+    "question": "چرا قرارگرفتن پرولین در میانه‌ی مارپیچ آلفا آن را ناپایدار می‌کند؟",
+    "options": [
+      "زنجیره‌ی جانبی آن بار مثبت قوی و بزرگی دارد",
+      "نیتروژن پیوندی آن هیدروژن برای پیوند ندارد",
+      "با سیستئین مجاور خود پیوند دی‌سولفید می‌سازد",
+      "کربن آلفای آن هیچ‌گونه حالت نامتقارنی ندارد"
+    ],
+    "correct_option": 2,
+    "explanation": "حلقه‌ی پرولین چرخش را محدود و پیوند هیدروژنی را مختل می‌کند.",
+    "tags": [
+      "ساختار پروتئین"
+    ]
+  },
+  {
+    "id": "HARP32-C06-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 6,
+    "topic": "هموگلوبین",
+    "difficulty": 3,
+    "question": "در عضله‌ی در حال ورزش، کدام مجموعه آزاد شدن اکسیژن از هموگلوبین را بیشتر می‌کند؟",
+    "options": [
+      "افت pH، کاهش CO2 و دما",
+      "افزایش pH، کاهش CO2 و دما",
+      "افت pH، افزایش CO2 و دما",
+      "افزایش pH، افزایش CO2 و کاهش دما"
+    ],
+    "correct_option": 3,
+    "explanation": "اثر بور و دما میل هموگلوبین به اکسیژن را کاهش می‌دهند.",
+    "tags": [
+      "هموگلوبین"
+    ]
+  },
+  {
+    "id": "HARP32-C08-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 8,
+    "topic": "سینتیک",
+    "difficulty": 3,
+    "question": "مهار آنزیمی با افزایش بسیار زیاد سوبسترا برطرف می‌شود. در لاینویور-برک چه دیده می‌شود؟",
+    "options": [
+      "خطوط روی محور افقی هم را قطع می‌کنند",
+      "خطوط روی محور عمودی هم را قطع می‌کنند",
+      "خطوط با هم کاملاً موازی باقی می‌مانند",
+      "خطوط در مبدأ مختصات هم را قطع می‌کنند"
+    ],
+    "correct_option": 2,
+    "explanation": "در مهار رقابتی Vmax ثابت و Km ظاهری بیشتر است.",
+    "tags": [
+      "سینتیک"
+    ]
+  },
+  {
+    "id": "HARP32-C13-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 13,
+    "topic": "زنجیره تنفسی",
+    "difficulty": 3,
+    "question": "بیمار مسموم با سیانید را با نیتریت درمان می‌کنند. منطق این درمان چیست؟",
+    "options": [
+      "جداسازی تنفس از فسفریلاسیون",
+      "ساخت مت‌هموگلوبین برای جذب سیانید",
+      "احیای آهن کمپلکس سوم زنجیره",
+      "ساخت کربوکسی‌هموگلوبین برای دفع سیانید"
+    ],
+    "correct_option": 2,
+    "explanation": "آهن فریک مت‌هموگلوبین سیانید را از سیتوکروم اکسیداز دور می‌کند.",
+    "tags": [
+      "زنجیره تنفسی"
+    ]
+  },
+  {
+    "id": "HARP32-C17-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 17,
+    "topic": "گلیکولیز",
+    "difficulty": 3,
+    "question": "کدام ترکیب اثر، PFK-1 کبدی را بیشتر فعال می‌کند؟",
+    "options": [
+      "افزایش AMP و فروکتوز ۲ و ۶ بیس‌فسفات",
+      "کاهش AMP و افزایش سیترات درون سیتوزول",
+      "افزایش ATP و افزایش سیترات درون سیتوزول",
+      "افزایش ATP و کاهش فروکتوز بیس‌فسفات"
+    ],
+    "correct_option": 1,
+    "explanation": "AMP و F2,6BP فعال‌کننده و ATP و سیترات مهارکننده‌اند.",
+    "tags": [
+      "گلیکولیز"
+    ]
+  },
+  {
+    "id": "HARP32-C18-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 18,
+    "topic": "گلیکوژن",
+    "difficulty": 3,
+    "question": "کودکی با هیپوگلیسمی، لاکتات بالا، اوریک اسید بالا و کبد بزرگ کدام کمبود را دارد؟",
+    "options": [
+      "آنزیم شاخه‌شکن کبدی",
+      "گلوکز ۶ فسفاتاز",
+      "آلفاگلوکوزیداز لیزوزومی",
+      "میوفسفریلاز عضله"
+    ],
+    "correct_option": 2,
+    "explanation": "بیماری فون ژیرکه خروج گلوکز کبد را می‌بندد.",
+    "tags": [
+      "گلیکوژن"
+    ]
+  },
+  {
+    "id": "HARP32-C20-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 20,
+    "topic": "پنتوز فسفات",
+    "difficulty": 3,
+    "question": "NADPH در گلبول قرمز مستقیماً برای احیای کدام ماده به کار می‌رود؟",
+    "options": [
+      "پیرووات سیتوزولی",
+      "گلوتاتیون اکسیدشده",
+      "هیدروژن پراکسید",
+      "هموگلوبین اکسیژن‌دار"
+    ],
+    "correct_option": 2,
+    "explanation": "گلوتاتیون ردوکتاز GSSG را به GSH برمی‌گرداند.",
+    "tags": [
+      "پنتوز فسفات"
+    ]
+  },
+  {
+    "id": "HARP32-C22-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 22,
+    "topic": "اسید چرب",
+    "difficulty": 3,
+    "question": "کدام اسید چرب بدون وابستگی عمده به شاتل کارنیتین وارد میتوکندری می‌شود؟",
+    "options": [
+      "اسید هگزادکانوئیک",
+      "اسید استئاریک",
+      "اسید آراشیدیک",
+      "اسید اکتانوئیک"
+    ],
+    "correct_option": 4,
+    "explanation": "اسیدهای چرب زنجیره‌متوسط مستقیماً وارد می‌شوند.",
+    "tags": [
+      "اسید چرب"
+    ]
+  },
+  {
+    "id": "HARP32-C26-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 26,
+    "topic": "کلسترول",
+    "difficulty": 3,
+    "question": "کدام تغییر HMG-CoA ردوکتاز را کم‌فعال می‌کند؟",
+    "options": [
+      "دفسفریلاسیون با انسولین",
+      "کاهش کلسترول درون سلول",
+      "فسفریلاسیون با AMPK",
+      "افزایش تیروکسین خون"
+    ],
+    "correct_option": 3,
+    "explanation": "AMPK مسیرهای مصرف انرژی را خاموش می‌کند.",
+    "tags": [
+      "کلسترول"
+    ]
+  },
+  {
+    "id": "HARP32-C28-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 28,
+    "topic": "نیتروژن",
+    "difficulty": 3,
+    "question": "دو اتم نیتروژن اوره مستقیماً از کدام منابع می‌آیند؟",
+    "options": [
+      "گلوتامات و اورنیتین",
+      "آسپارتات و آرژینین آزاد",
+      "آمونیاک آزاد و گلوتامین",
+      "آمونیاک آزاد و آسپارتات"
+    ],
+    "correct_option": 4,
+    "explanation": "یکی از NH4 و دیگری از آسپارتات وارد می‌شود.",
+    "tags": [
+      "نیتروژن"
+    ]
+  },
+  {
+    "id": "HARP32-C29-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 29,
+    "topic": "خطای متابولیک",
+    "difficulty": 3,
+    "question": "نوزادی در غربالگری فنیل‌آلانین بالا دارد. کدام نسبت معمول فنیل‌کتونوری کلاسیک است؟",
+    "options": [
+      "هر دو اسیدآمینه پایین‌تر از طبیعی",
+      "فنیل‌آلانین بالا و تیروزین پایین",
+      "فنیل‌آلانین پایین و تیروزین بالا",
+      "فنیل‌آلانین بالا و تیروزین بسیار بالا"
+    ],
+    "correct_option": 2,
+    "explanation": "مسیر تبدیل فنیل‌آلانین به تیروزین بسته است.",
+    "tags": [
+      "خطای متابولیک"
+    ]
+  },
+  {
+    "id": "HARP32-C33-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 33,
+    "topic": "پورین",
+    "difficulty": 3,
+    "question": "چرا با آلوپورینول باید دوز مرکاپتوپورین را کم کرد؟",
+    "options": [
+      "جذب روده‌ای آن به‌طور کامل متوقف می‌شود",
+      "فعال شدن آن با آنزیم HGPRT مهار می‌شود",
+      "دفع کلیوی آن به‌شدت و بسیار افزایش می‌یابد",
+      "تجزیه‌ی آن با گزانتین اکسیداز مهار می‌شود"
+    ],
+    "correct_option": 4,
+    "explanation": "داروی فعال بیشتر می‌ماند و سمیت مغز استخوان می‌دهد.",
+    "tags": [
+      "پورین"
+    ]
+  },
+  {
+    "id": "HARP32-C44-001",
+    "subject": "biochemistry",
+    "book": "Harper's Illustrated Biochemistry (32nd ed.)",
+    "chapter_no": 44,
+    "topic": "ویتامین",
+    "difficulty": 3,
+    "question": "خونریزی لثه در اسکوروی بیشتر از نقص کدام واکنش است؟",
+    "options": [
+      "کربوکسیلاسیون گلوتامات فاکتورها",
+      "اکسیداسیون لیزین با مس",
+      "هیدروکسیلاسیون پرولین و لیزین",
+      "آمیناسیون گلوتامین بافتی"
+    ],
+    "correct_option": 3,
+    "explanation": "ویتامین C آهن هیدروکسیلازها را احیا نگه می‌دارد.",
+    "tags": [
+      "ویتامین"
+    ]
+  },
+  {
+    "id": "JUNQ17-C02-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 2,
+    "topic": "اندامک",
+    "difficulty": 3,
+    "question": "دارویی غشای داخلی میتوکندری را به پروتون نفوذپذیر می‌کند. پیامد مستقیم کدام است؟",
+    "options": [
+      "مصرف اکسیژن زیاد و ATP وافر",
+      "مصرف اکسیژن کم و ATP اندک",
+      "مصرف اکسیژن کم و ATP زیاد",
+      "مصرف اکسیژن زیاد و ATP کم"
+    ],
+    "correct_option": 4,
+    "explanation": "جداکننده شیب پروتون را از بین می‌برد؛ زنجیره تندتر کار می‌کند ولی ATP کم ساخته می‌شود.",
+    "tags": [
+      "اندامک"
+    ]
+  },
+  {
+    "id": "JUNQ17-C03-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 3,
+    "topic": "هسته",
+    "difficulty": 3,
+    "question": "در هستک، بخش دانه‌ای (granular) عمدتاً محل کدام رویداد است؟",
+    "options": [
+      "رونویسی آغازین ژن‌های rRNA",
+      "همانندسازی DNA در کل هسته",
+      "ترجمه mRNA به پروتئین‌ها",
+      "بلوغ و تجمع پیش‌ریبوزوم‌ها"
+    ],
+    "correct_option": 4,
+    "explanation": "رونویسی در بخش رشته‌ای و بلوغ ذرات ریبوزومی در بخش دانه‌ای است.",
+    "tags": [
+      "هسته"
+    ]
+  },
+  {
+    "id": "JUNQ17-C04-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 4,
+    "topic": "پوششی",
+    "difficulty": 3,
+    "question": "کدام ویژگی پنوموسیت نوع یک، نقش آن در تبادل گاز را بهتر توضیح می‌دهد؟",
+    "options": [
+      "سیتوپلاسم بسیار نازک و گسترده",
+      "اجسام لایه‌ای پر از سورفاکتانت",
+      "توان تقسیم و ترمیم پوشش آلوئول",
+      "مژک‌های فراوان در سطح رأس سلول"
+    ],
+    "correct_option": 1,
+    "explanation": "سلول سنگفرشی نوع یک فاصله انتشار را کم می‌کند.",
+    "tags": [
+      "پوششی"
+    ]
+  },
+  {
+    "id": "JUNQ17-C04-002",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 4,
+    "topic": "اتصالات",
+    "difficulty": 3,
+    "question": "کدام پروتئین‌ها سد پاراسلولی رأس اپیتلیوم روده را می‌سازند؟",
+    "options": [
+      "کادهرین و کاتنین",
+      "کانکسین و پانکسین",
+      "کلودین و اکلودین",
+      "اینتگرین و لامینین"
+    ],
+    "correct_option": 3,
+    "explanation": "اتصال محکم از کلودین و اکلودین تشکیل می‌شود.",
+    "tags": [
+      "اتصالات"
+    ]
+  },
+  {
+    "id": "JUNQ17-C05-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 5,
+    "topic": "همبند",
+    "difficulty": 3,
+    "question": "کدام مرحله ساخت کلاژن توسط فیبروبلاست، بیرون از سلول انجام می‌شود؟",
+    "options": [
+      "هیدروکسیل‌دار شدن پرولین",
+      "تشکیل مارپیچ سه‌رشته‌ای",
+      "برش پیش‌پپتیدهای انتهایی",
+      "گلیکوزیل‌دار شدن لیزین"
+    ],
+    "correct_option": 3,
+    "explanation": "پروکلاژن پس از ترشح بریده می‌شود و سپس فیبریل می‌سازد.",
+    "tags": [
+      "همبند"
+    ]
+  },
+  {
+    "id": "JUNQ17-C07-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 7,
+    "topic": "غضروف",
+    "difficulty": 3,
+    "question": "کدام سطح اسکلتی در حالت طبیعی با غضروف شفاف بدون پریکندریوم پوشیده شده است؟",
+    "options": [
+      "محل اتصال دو استخوان عانه",
+      "سطح مفصلی سر استخوان ران",
+      "دیسک میان دو مهره‌ی کمری",
+      "مینیسک داخلی در مفصل زانو"
+    ],
+    "correct_option": 2,
+    "explanation": "سطوح مفصلی سینوویال غضروف شفاف دارند و بقیه غضروف رشته‌ای‌اند.",
+    "tags": [
+      "غضروف"
+    ]
+  },
+  {
+    "id": "JUNQ17-C08-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 8,
+    "topic": "استخوان",
+    "difficulty": 3,
+    "question": "کدام سازوکار به استئوکلاست امکان حل‌کردن بخش معدنی استخوان را می‌دهد؟",
+    "options": [
+      "ترشح کلاژن نوع یک به حفره جذب",
+      "ترشح فسفاتاز قلیایی به استئوئید",
+      "رسوب کلسیم درون وزیکول ماتریکس",
+      "پمپ‌کردن پروتون به حفره بازجذب"
+    ],
+    "correct_option": 4,
+    "explanation": "محیط اسیدی هیدروکسی‌آپاتیت را حل می‌کند و سپس کاتپسین K کلاژن را می‌شکند.",
+    "tags": [
+      "استخوان"
+    ]
+  },
+  {
+    "id": "JUNQ17-C09-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 9,
+    "topic": "عصبی",
+    "difficulty": 3,
+    "question": "در بیماری‌ای میلین مغز و نخاع تخریب شده ولی اعصاب محیطی سالم‌اند. سلول هدف کدام است؟",
+    "options": [
+      "آستروسیت فیبری",
+      "سلول ماهواره‌ای",
+      "الیگودندروسیت",
+      "سلول اپاندیمی"
+    ],
+    "correct_option": 3,
+    "explanation": "میلین مرکزی را الیگودندروسیت می‌سازد.",
+    "tags": [
+      "عصبی"
+    ]
+  },
+  {
+    "id": "JUNQ17-C10-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 10,
+    "topic": "عضله",
+    "difficulty": 3,
+    "question": "رشته‌ای مخطط، منشعب و با هسته مرکزی دیده می‌شود. کدام ساختار تشخیص آن را قطعی‌تر می‌کند؟",
+    "options": [
+      "صفحات بینابینی پلکانی",
+      "سه‌تایی در مرز نوار A-I",
+      "اجسام متراکم سیتوپلاسم",
+      "سلول ماهواره‌ای مجاور"
+    ],
+    "correct_option": 1,
+    "explanation": "صفحات بینابینی ویژه عضله قلبی است.",
+    "tags": [
+      "عضله"
+    ]
+  },
+  {
+    "id": "JUNQ17-C12-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 12,
+    "topic": "خون",
+    "difficulty": 3,
+    "question": "در شمارش افتراقی فرد سالم بزرگسال، یک گلبول سفید حدود ۶۰ درصد سلول‌ها را می‌سازد. هسته آن چه ظاهری دارد؟",
+    "options": [
+      "گرد و فشرده با لبه کم",
+      "لوبیایی با کروماتین ریز",
+      "دوقطعه با دانه‌های درشت",
+      "چندقطعه‌ای با رشته نازک"
+    ],
+    "correct_option": 4,
+    "explanation": "نوتروفیل فراوان‌ترین لکوسیت است و هسته ۳ تا ۵ قطعه‌ای دارد.",
+    "tags": [
+      "خون"
+    ]
+  },
+  {
+    "id": "JUNQ17-C14-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 14,
+    "topic": "ایمنی",
+    "difficulty": 3,
+    "question": "در برش اندامی لنفاوی، اجسام متحدالمرکز از سلول‌های اپیتلیالی شاخی‌شده دیده می‌شود. این اجسام در کجا قرار دارند؟",
+    "options": [
+      "کورتکس تیموس",
+      "مدولای آدرنال",
+      "مدولای تیموس",
+      "مدولای عقده‌ها"
+    ],
+    "correct_option": 3,
+    "explanation": "جسمک‌های هاسال شاخص مدولای تیموس هستند.",
+    "tags": [
+      "ایمنی"
+    ]
+  },
+  {
+    "id": "JUNQ17-C15-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 15,
+    "topic": "گوارش",
+    "difficulty": 3,
+    "question": "در برش روده باریک، سلول‌هایی هرمی با دانه‌های درشت اسیددوست و لیزوزیم دیده می‌شوند. جای معمول آن‌ها کجاست؟",
+    "options": [
+      "کنار پرز",
+      "ته کریپت",
+      "نوک پرزها",
+      "گردن غده"
+    ],
+    "correct_option": 2,
+    "explanation": "سلول‌های پانت در قاعده کریپت‌های لیبرکون قرار دارند.",
+    "tags": [
+      "گوارش"
+    ]
+  },
+  {
+    "id": "JUNQ17-C17-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 17,
+    "topic": "تنفس",
+    "difficulty": 3,
+    "question": "نوزاد نارس دچار روی‌هم‌خوابیدن آلوئول‌ها شده است. کدام اندامک سلول سازنده ماده ناکافی، آن را ذخیره می‌کند؟",
+    "options": [
+      "دانه‌های موکوس",
+      "اجسام متراکم",
+      "وزیکول‌های ریز",
+      "اجسام لایه‌ای"
+    ],
+    "correct_option": 4,
+    "explanation": "سورفاکتانت در اجسام لایه‌ای پنوموسیت نوع دو ذخیره می‌شود.",
+    "tags": [
+      "تنفس"
+    ]
+  },
+  {
+    "id": "JUNQ17-C19-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 19,
+    "topic": "کلیه",
+    "difficulty": 3,
+    "question": "در سندرم نفروتیک، زوائد پایی سلول‌های دور مویرگ گلومرول محو شده‌اند. این سلول‌ها متعلق به کدام بخش‌اند؟",
+    "options": [
+      "ماکولای لوله دور",
+      "لایه احشایی بومن",
+      "مزانژیوم عروقی",
+      "لایه جداری بومن"
+    ],
+    "correct_option": 2,
+    "explanation": "پودوسیت‌ها لایه احشایی کپسول بومن را می‌سازند.",
+    "tags": [
+      "کلیه"
+    ]
+  },
+  {
+    "id": "JUNQ17-C22-001",
+    "subject": "histology",
+    "book": "Junqueira's Basic Histology (17th ed.)",
+    "chapter_no": 22,
+    "topic": "تناسلی",
+    "difficulty": 3,
+    "question": "در اوایل بارداری، برداشتن ساختار زردرنگ تخمدان موجب سقط می‌شود. بقای این ساختار را کدام حفظ می‌کند؟",
+    "options": [
+      "هورمون FSH مادر",
+      "هورمون LH مادر",
+      "هورمون hCG جفت",
+      "پرولاکتین جنین"
+    ],
+    "correct_option": 3,
+    "explanation": "hCG جسم زرد را حفظ می‌کند تا پروژسترون ترشح کند.",
+    "tags": [
+      "تناسلی"
+    ]
+  },
+  {
+    "id": "LANG15-C02-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 2,
+    "topic": "گامتوژنز",
+    "difficulty": 3,
+    "question": "اووسیت آزادشده در تخمک‌گذاری لقاح نمی‌یابد. این سلول هنگام تخریب در کدام مرحله است؟",
+    "options": [
+      "متافاز میوز اول",
+      "پروفاز میوز اول",
+      "متافاز میوز دوم",
+      "آنافاز میوز دوم"
+    ],
+    "correct_option": 3,
+    "explanation": "اووسیت ثانویه تا لقاح در متافاز دوم می‌ماند.",
+    "tags": [
+      "گامتوژنز"
+    ]
+  },
+  {
+    "id": "LANG15-C03-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 3,
+    "topic": "لقاح",
+    "difficulty": 3,
+    "question": "زنی با چسبندگی آمپول لوله رحم نابارور است. کدام رویداد طبیعی بیش از همه در آن ناحیه مختل می‌شود؟",
+    "options": [
+      "تکمیل میوز اول",
+      "ساخت بلاستوسل",
+      "جایگیری رویان",
+      "ترکیب دو گامت"
+    ],
+    "correct_option": 4,
+    "explanation": "لقاح معمولاً در آمپول لوله رحم رخ می‌دهد.",
+    "tags": [
+      "لقاح"
+    ]
+  },
+  {
+    "id": "LANG15-C03-002",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 3,
+    "topic": "لانه‌گزینی",
+    "difficulty": 3,
+    "question": "بلاستوسیست پیش از چسبیدن به آندومتر باید یک پوشش را از دست بدهد. زمان آغاز اتصال پس از آن کدام است؟",
+    "options": [
+      "حدود روز نهم",
+      "حدود روز ششم",
+      "حدود روز سوم",
+      "حدود روز دهم"
+    ],
+    "correct_option": 2,
+    "explanation": "پس از خروج از زونا، لانه‌گزینی حدود روز ششم آغاز می‌شود.",
+    "tags": [
+      "لانه‌گزینی"
+    ]
+  },
+  {
+    "id": "LANG15-C04-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 4,
+    "topic": "هفته دوم",
+    "difficulty": 3,
+    "question": "رده سلولی برداشته‌شده از اپی‌بلاست هر سه لایه زایا را می‌سازد. خود اپی‌بلاست از کدام منشأ گرفته است؟",
+    "options": [
+      "توده سلولی داخلی",
+      "مزودرم برون رویان",
+      "لایه تروفوبلاست",
+      "دسیدوای رحم مادر"
+    ],
+    "correct_option": 1,
+    "explanation": "اپی‌بلاست و هیپوبلاست از امبریوبلاست هستند.",
+    "tags": [
+      "هفته دوم"
+    ]
+  },
+  {
+    "id": "LANG15-C05-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 5,
+    "topic": "گاستروله",
+    "difficulty": 3,
+    "question": "در هفته سوم، سلول‌های اپی‌بلاست از شیاری فرو می‌روند. نخستین گروه فرورفته کدام لایه را می‌سازد؟",
+    "options": [
+      "مزودرم صفحه‌ای",
+      "مزودرم محوری",
+      "اکتودرم سطحی",
+      "اندودرم نهایی"
+    ],
+    "correct_option": 4,
+    "explanation": "اولین سلول‌ها هیپوبلاست را جابه‌جا و اندودرم نهایی می‌سازند.",
+    "tags": [
+      "گاستروله"
+    ]
+  },
+  {
+    "id": "LANG15-C06-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 6,
+    "topic": "مشتقات",
+    "difficulty": 3,
+    "question": "ماده‌ای سمی اختصاصاً نورواکتودرم را در هفته سوم از بین می‌برد. ساخت کدام ساختار مختل می‌شود؟",
+    "options": [
+      "شبکیه چشم",
+      "مینای دندان",
+      "مخاط دهان",
+      "عدسی دو چشم"
+    ],
+    "correct_option": 1,
+    "explanation": "شبکیه از دیانسفال و نورواکتودرم است؛ بقیه از اکتودرم سطحی‌اند.",
+    "tags": [
+      "مشتقات"
+    ]
+  },
+  {
+    "id": "LANG15-C08-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 8,
+    "topic": "جفت",
+    "difficulty": 3,
+    "question": "پس از زایمان، در سطح مادری جفت کوتیلدون‌ها دیده می‌شوند. بافت مادری این سطح از کدام است؟",
+    "options": [
+      "دسیدوای دورجنینی",
+      "دسیدوای قاعده‌ای",
+      "کوریون شاخه‌دار",
+      "دسیدوای کپسولی"
+    ],
+    "correct_option": 2,
+    "explanation": "دسیدوای بازالیس بخش مادری جفت است.",
+    "tags": [
+      "جفت"
+    ]
+  },
+  {
+    "id": "LANG15-C10-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 10,
+    "topic": "سومیت",
+    "difficulty": 3,
+    "question": "در جنینی، مهاجرت سلول‌ها به دور نوتوکورد مختل شده و جسم مهره‌ها ساخته نمی‌شود. منشأ این سلول‌ها چیست؟",
+    "options": [
+      "اسکلروتوم",
+      "آلانتوئیس",
+      "پره‌کوردال",
+      "صفحه جانبی"
+    ],
+    "correct_option": 1,
+    "explanation": "اسکلروتوم دور نوتوکورد مهره‌ها را می‌سازد.",
+    "tags": [
+      "سومیت"
+    ]
+  },
+  {
+    "id": "LANG15-C13-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 13,
+    "topic": "قلب",
+    "difficulty": 3,
+    "question": "پس از تولد، افت پروستاگلاندین رگی جنینی را می‌بندد. باقی‌مانده فیبری آن در بزرگسال چیست؟",
+    "options": [
+      "رباط وریدی",
+      "رباط پهن رحم",
+      "رباط گرد کبد",
+      "رباط شریانی"
+    ],
+    "correct_option": 4,
+    "explanation": "مجرای شریانی به لیگامنتوم آرتریوزوم تبدیل می‌شود.",
+    "tags": [
+      "قلب"
+    ]
+  },
+  {
+    "id": "LANG15-C13-002",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 13,
+    "topic": "تترالوژی",
+    "difficulty": 3,
+    "question": "کودکی تنگی ریوی، آئورت سوارشده و نقص بطنی دارد. خطای اولیه رویانی کدام است؟",
+    "options": [
+      "نبود پیچش سپتوم خروجی قلبی",
+      "جابه‌جایی قدامی سپتوم خروجی",
+      "کم‌رشدی بالشتک‌های اندوکارد",
+      "جذب بیش از حد سپتوم اولیه"
+    ],
+    "correct_option": 2,
+    "explanation": "تترالوژی فالو از جابه‌جایی قدامی سپتوم کونوترونکال است.",
+    "tags": [
+      "تترالوژی"
+    ]
+  },
+  {
+    "id": "LANG15-C15-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 15,
+    "topic": "روده",
+    "difficulty": 3,
+    "question": "کودکی خونریزی بدون درد از مقعد دارد و در ایلئوم کیسه‌ای با مخاط معده دیده می‌شود. منشأ آن چیست؟",
+    "options": [
+      "کیسه پانکراسی",
+      "مجرای ویتلین",
+      "مجرای وریدی",
+      "مجرای اوراکوس"
+    ],
+    "correct_option": 2,
+    "explanation": "دیورتیکول مکل بازمانده مجرای ویتلین است.",
+    "tags": [
+      "روده"
+    ]
+  },
+  {
+    "id": "LANG15-C16-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 16,
+    "topic": "تناسلی",
+    "difficulty": 3,
+    "question": "زنی فاقد رحم و لوله‌های رحمی است ولی تخمدان طبیعی دارد. کدام ساختار رویانی رشد نکرده است؟",
+    "options": [
+      "مجرای پارامزونفریک",
+      "مجرای مزونفریک چپ",
+      "طناب‌های جنسی قشری",
+      "سینوس ادراری تناسلی"
+    ],
+    "correct_option": 1,
+    "explanation": "مجاری مولرین لوله و رحم را می‌سازند.",
+    "tags": [
+      "تناسلی"
+    ]
+  },
+  {
+    "id": "LANG15-C17-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 17,
+    "topic": "حلق",
+    "difficulty": 3,
+    "question": "در جراحی، غده پاراتیروئید تحتانی همراه تیموس پایین رفته است. منشأ هر دو کدام بن‌بست حلقی است؟",
+    "options": [
+      "چهارم",
+      "اول",
+      "دوم",
+      "سوم"
+    ],
+    "correct_option": 4,
+    "explanation": "بن‌بست سوم پاراتیروئید تحتانی و تیموس را می‌سازد.",
+    "tags": [
+      "حلق"
+    ]
+  },
+  {
+    "id": "LANG15-C18-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 18,
+    "topic": "لوله عصبی",
+    "difficulty": 3,
+    "question": "جنینی فاقد سقف جمجمه و بخش بزرگی از مغز قدامی است. کدام بسته‌نشدن رخ داده است؟",
+    "options": [
+      "نوروپور خلفی",
+      "سوراخ بیضی قلب",
+      "نوروپور قدامی",
+      "غشای حلقی دهان"
+    ],
+    "correct_option": 3,
+    "explanation": "باز ماندن نوروپور قدامی آنانسفالی می‌دهد.",
+    "tags": [
+      "لوله عصبی"
+    ]
+  },
+  {
+    "id": "LANG15-C12-001",
+    "subject": "embryology",
+    "book": "Langman's Medical Embryology (15th ed.)",
+    "chapter_no": 12,
+    "topic": "اندام",
+    "difficulty": 3,
+    "question": "برداشتن برآمدگی اکتودرمی نوک جوانه اندام در اوایل رشد، کدام نقص را می‌دهد؟",
+    "options": [
+      "قطع بخش‌های دوردست",
+      "قرینگی آینه‌ای دست",
+      "دو برابر شدن شست",
+      "چسبیدن پرده انگشتی"
+    ],
+    "correct_option": 1,
+    "explanation": "ستیغ اکتودرمی رأسی رشد پروگزیمودیستال را حفظ می‌کند.",
+    "tags": [
+      "اندام"
+    ]
+  }
 ]

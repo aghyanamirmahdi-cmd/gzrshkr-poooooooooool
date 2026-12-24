@@ -289,6 +289,27 @@ def card_holder() -> str:
     return get_setting("bot_card_holder", "").strip()
 
 
+# روش‌های پرداخت خرید/تمدید که ادمین می‌تواند مخفی کند (کلید → نام)
+PAY_METHODS = {"online": "پرداخت آنلاین", "card": "کارت‌به‌کارت", "wallet": "کیف پول"}
+
+
+def hidden_pay_methods() -> set:
+    return set(get_setting("bot_pay_hidden", "").split(",")) & set(PAY_METHODS)
+
+
+def pay_visible(method: str) -> bool:
+    return method not in hidden_pay_methods()
+
+
+def toggle_pay_method(method: str):
+    set_setting("bot_pay_hidden", ",".join(sorted(hidden_pay_methods() ^ {method})))
+
+
+def _card_ready() -> bool:
+    """کارت‌به‌کارت فقط وقتی پیشنهاد می‌شود که کارت ثبت شده و روش مخفی نباشد."""
+    return bool(card_number()) and pay_visible("card")
+
+
 def _fmt_card(c: str) -> str:
     d = re.sub(r"\D", "", c)
     if len(d) == 16:
@@ -1106,7 +1127,11 @@ def _settings_text() -> str:
         f"• وضعیت فروش: <b>{'فعال ✅' if sales_enabled() else 'غیرفعال ⛔'}</b>\n"
         f"{prices}\n"
         f"• شماره کارت: <code>{_esc(_fmt_card(card_number())) or '— تنظیم نشده —'}</code>\n"
-        f"• نام صاحب کارت: <b>{_esc(card_holder()) or '— تنظیم نشده —'}</b>"
+        f"• نام صاحب کارت: <b>{_esc(card_holder()) or '— تنظیم نشده —'}</b>\n\n"
+        "<b>روش‌های پرداخت</b> (برای مخفی/نمایان کردن دکمه‌اش را بزن):\n"
+        + "\n".join(f"• {name}: {'✅ نمایان' if pay_visible(m) else '🙈 مخفی'}" for m, name in PAY_METHODS.items())
+        + ("\n\n⚠️ همه‌ی روش‌ها مخفی‌اند؛ کاربران نمی‌توانند پرداخت کنند."
+           if len(hidden_pay_methods()) == len(PAY_METHODS) else "")
     )
 
 
@@ -1116,6 +1141,9 @@ def _settings_kb():
         kb.add(types.InlineKeyboardButton(f"💰 تغییر قیمت {pr['emoji']} {pr['title']}", callback_data=f"bs:price:{pid}"))
     kb.row(types.InlineKeyboardButton("💳 شماره کارت", callback_data="bs:card"),
            types.InlineKeyboardButton("👤 نام صاحب کارت", callback_data="bs:holder"))
+    for m, name in PAY_METHODS.items():
+        kb.add(types.InlineKeyboardButton(f"🙈 مخفی کردن {name}" if pay_visible(m) else f"👁 نمایش {name}",
+                                          callback_data=f"bs:pm:{m}"))
     kb.add(types.InlineKeyboardButton("⛔ قطع فروش" if sales_enabled() else "✅ فعال‌سازی فروش", callback_data="bs:toggle"))
     return kb
 
@@ -1205,7 +1233,7 @@ def _begin(chat_id: int, uid: int, pid: str = DEFAULT_PRODUCT):
     if not sales_enabled():
         bot.send_message(chat_id, "⛔ فعلاً ثبت سفارش ربات جدید غیرفعال است. بعداً سر بزن.")
         return
-    if not card_number() and not _online_enabled():
+    if not _can_pay(uid, pid):
         bot.send_message(chat_id, "⚠️ هنوز اطلاعات پرداخت توسط ادمین تنظیم نشده. کمی بعد دوباره تلاش کن"
                          + (f" یا به {_esc(_support())} پیام بده." if _support() else "."))
         return
@@ -1270,7 +1298,7 @@ def _begin_renew(chat_id: int, uid: int, cid: int):
     if not ch:
         bot.send_message(chat_id, "❌ این ربات پیدا نشد.")
         return
-    if not sales_enabled() or not (card_number() or _online_enabled()):
+    if not sales_enabled() or not _can_pay(uid):
         bot.send_message(chat_id, "⚠️ فعلاً امکان ثبت سفارش نیست. کمی بعد دوباره تلاش کن.")
         return
     if db_exec("SELECT 1 FROM bot_orders WHERE user_id=? AND status='pending'", (uid,), fetchone=True):
@@ -1281,7 +1309,8 @@ def _begin_renew(chat_id: int, uid: int, cid: int):
         if not legal_terms.accepted(uid):
             legal_terms.ask(bot, chat_id, str(cid))
             return
-    set_state(uid, "mybot_renew", {"child_id": cid})
+    # card: آیا شماره کارت به این کاربر نشان داده شد؟ (برای پذیرش فیش)
+    set_state(uid, "mybot_renew", {"child_id": cid, "card": _card_ready()})
     pid = _row_product(ch)
     bot.send_message(
         chat_id,
@@ -1315,7 +1344,8 @@ def _handle_token(message, st):
         online_pay.activate(chat_id, message.from_user, token, info, code_id)
         return
     pid = _pid((st.get("data") or {}).get("product"))
-    set_state(uid, "mybot_receipt", {"token": token, "bot_id": info["id"], "bot_username": info.get("username", ""), "product": pid})
+    set_state(uid, "mybot_receipt", {"token": token, "bot_id": info["id"], "bot_username": info.get("username", ""), "product": pid,
+                                    "card": _card_ready()})
     bot.send_message(
         chat_id,
         f"✅ ربات <b>@{_esc(info.get('username'))}</b> شناسایی شد.\n\n"
@@ -1327,7 +1357,20 @@ def _handle_token(message, st):
 
 def _online_enabled() -> bool:
     import online_pay
-    return online_pay.enabled()
+    return online_pay.enabled() and pay_visible("online")
+
+
+def _can_pay(uid: int, pid: Optional[str] = None) -> bool:
+    """دست‌کم یک راه برای تکمیل سفارش هست؟"""
+    if _online_enabled() or _card_ready():
+        return True
+    # کیف پول تنها وقتی کافی است که ادمین عمداً روشی را مخفی کرده باشد
+    if hidden_pay_methods() and pay_visible("wallet"):
+        return True
+    if pid:
+        import gifts
+        return bool(gifts.voucher_count(uid, pid))
+    return False
 
 
 def _pay_text(amount: int, extra: str = "") -> str:
@@ -1335,12 +1378,14 @@ def _pay_text(amount: int, extra: str = "") -> str:
     head = f"مبلغ: <b>{_money(amount)} تومان</b> {extra}\n\n"
     if _online_enabled():
         head += "💳 با دکمه‌ی <b>پرداخت آنلاین</b> بلافاصله تحویل می‌گیری.\n"
-    if card_number():
+    if _card_ready():
         holder = card_holder()
         head += (("یا " if _online_enabled() else "") + "کارت‌به‌کارت کن و <b>عکس فیش</b> را همین‌جا بفرست:\n"
                  f"<code>{_esc(_fmt_card(card_number()))}</code>\n"
                  + (f"به نام: <b>{_esc(holder)}</b>\n" if holder else ""))
-    return head + "\nاز <b>موجودی کیف پول</b> هم می‌توانی پرداخت کنی.\nبرای لغو: /cancel"
+    if pay_visible("wallet"):
+        head += "\nاز <b>موجودی کیف پول</b> هم می‌توانی پرداخت کنی."
+    return head + "\nبرای لغو: /cancel"
 
 
 def _pay_kb(uid: int, pid: Optional[str] = None, voucher: bool = False):
@@ -1361,7 +1406,8 @@ def _pay_kb(uid: int, pid: Optional[str] = None, voucher: bool = False):
             nv = 0
         if nv:
             kb.add(types.InlineKeyboardButton(f"🎟 ساخت با ربات رایگان هدیه ({_fa(nv)} عدد)", callback_data="mybot:vpay"))
-    kb.add(types.InlineKeyboardButton(f"💰 پرداخت از کیف پول (موجودی {_money(bal)} تومان)", callback_data="mybot:wpay"))
+    if pay_visible("wallet"):
+        kb.add(types.InlineKeyboardButton(f"💰 پرداخت از کیف پول (موجودی {_money(bal)} تومان)", callback_data="mybot:wpay"))
     return kb
 
 
@@ -1384,6 +1430,9 @@ def _wallet_pay(chat_id: int, uid: int, u):
         st = get_state(uid)
         if not st or st["state"] not in ("mybot_receipt", "mybot_renew"):
             bot.send_message(chat_id, "⌛ این مرحله منقضی شده؛ دوباره از /mybot شروع کن.")
+            return
+        if not pay_visible("wallet"):
+            bot.send_message(chat_id, "⛔ پرداخت از کیف پول فعلاً در دسترس نیست.")
             return
         d = st["data"]
         renew_id = int(d["child_id"]) if st["state"] == "mybot_renew" else None
@@ -1412,13 +1461,15 @@ def _wallet_pay(chat_id: int, uid: int, u):
         bal = wallet.get_balance(uid)
         if bal < amount:
             kb = types.InlineKeyboardMarkup()
-            kb.add(types.InlineKeyboardButton("➕ افزایش موجودی کیف پول", callback_data="wl:add"))
+            tip = ""
+            if _card_ready():
+                kb.add(types.InlineKeyboardButton("➕ افزایش موجودی کیف پول", callback_data="wl:add"))
+                tip = ("\n\nمی‌توانی همین‌جا <b>عکس فیش واریز مستقیم</b> بفرستی، یا کیف پولت را شارژ کنی "
+                       "(بعد از شارژ، برای ادامه دوباره /mybot بزن).")
             bot.send_message(
                 chat_id,
                 f"❌ موجودی کیف پولت کافی نیست.\n\n💵 موجودی: <b>{_money(bal)}</b> تومان\n"
-                f"💰 مبلغ: <b>{_money(amount)}</b> تومان\n📉 کمبود: <b>{_money(amount - bal)}</b> تومان\n\n"
-                "می‌توانی همین‌جا <b>عکس فیش واریز مستقیم</b> بفرستی، یا کیف پولت را شارژ کنی "
-                "(بعد از شارژ، برای ادامه دوباره /mybot بزن).",
+                f"💰 مبلغ: <b>{_money(amount)}</b> تومان\n📉 کمبود: <b>{_money(amount - bal)}</b> تومان" + tip,
                 reply_markup=kb)
             return
         with db_lock:
@@ -1575,6 +1626,10 @@ def _handle_receipt(message, st):
         bot.send_message(chat_id, "❌ لطفاً <b>عکس فیش</b> را بفرست (به‌صورت تصویر).\nبرای لغو: /cancel")
         return
     d = st["data"]
+    # کسی که قبل از مخفی‌شدن، شماره کارت را دیده شاید واریز کرده باشد؛ فیشش پذیرفته می‌شود
+    if not d.get("card", True) and not _card_ready():
+        bot.send_message(chat_id, "⛔ پرداخت کارت‌به‌کارت فعلاً در دسترس نیست. از دکمه‌های پرداخت استفاده کن.\nبرای لغو: /cancel")
+        return
     renew_id = int(d["child_id"]) if st["state"] == "mybot_renew" else None
     pid = _pid(d.get("product"))
     if renew_id:
@@ -1728,7 +1783,9 @@ def register_factory_handlers(bot_instance):
             if state == "mybot_token":
                 _handle_token(message, st); return
             if state in ("mybot_receipt", "mybot_renew"):
-                bot_instance.send_message(chat_id, "📸 لطفاً <b>عکس فیش</b> را بفرست.\nبرای لغو: /cancel"); return
+                ask = ("📸 لطفاً <b>عکس فیش</b> را بفرست." if (st.get("data") or {}).get("card", True) or _card_ready()
+                       else "👆 از دکمه‌های پرداخت استفاده کن.")
+                bot_instance.send_message(chat_id, ask + "\nبرای لغو: /cancel"); return
             if state.startswith("mybotadm_"):
                 _handle_admin_state(message, st); return
             if text == _BUY_BTN:
@@ -1932,6 +1989,13 @@ def register_factory_handlers(bot_instance):
                 bot_instance.edit_message_text(_settings_text(), chat_id, call.message.message_id, reply_markup=_settings_kb())
                 return
             parts = call.data.split(":")
+            if act == "pm":
+                if len(parts) > 2 and parts[2] in PAY_METHODS:
+                    toggle_pay_method(parts[2])
+                    audit(uid, "bot_pay_methods", None, ",".join(sorted(hidden_pay_methods())))
+                    bot_instance.edit_message_text(_settings_text(), chat_id, call.message.message_id,
+                                                   reply_markup=_settings_kb())
+                return
             pid = _pid(parts[2]) if len(parts) > 2 else DEFAULT_PRODUCT
             prompts = {
                 "price": ("mybotadm_price", f"💰 قیمت جدید <b>{_ptitle(pid)}</b> را به <b>تومان</b> بفرست. مثال: {_prod(pid)['default_price']}"),

@@ -43,6 +43,12 @@ register_membership_handlers(bot)
 # ادمین‌های کمکی و دسترسی بخش‌به‌بخش
 import staff
 staff.register(bot)
+# دکمه‌های مخفی‌شده توسط ادمین: باید قبل از هندلرهای بخش‌ها باشد
+import button_visibility
+button_visibility.register(bot)
+# حامی مطالعاتی (والدین): قبل از /start عمومی و هندلرهای دیگرِ مخاطب
+import parent_support
+parent_support.register(bot)
 
 # بخش «ساخت ربات من» (فقط در ربات اصلی؛ قبل از هندلرهای عمومی ثبت می‌شود تا اولویت داشته باشد)
 if not IS_CHILD_BOT:
