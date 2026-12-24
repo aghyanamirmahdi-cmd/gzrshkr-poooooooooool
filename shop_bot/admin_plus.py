@@ -431,7 +431,8 @@ def register(bot, db, is_admin, types, svc, owners):
         elif act == "daily":
             on = db.setting("daily_report") == "0"
             db.set_setting("daily_report", "1" if on else "0")
-            say(chat_id, "✅ گزارش شبانه روشن شد؛ هر شب بعد از ساعت ۲۲ می‌رسد." if on else "⛔ گزارش شبانه خاموش شد.")
+            say(chat_id, "✅ گزارش شبانه روشن شد؛ هر شب بعد از ساعت ۲۲ می‌رسد." if on else "⛔ گزارش شبانه خاموش شد.",
+                kb(("↩️ برگشت", "sh:a:menu:reports")))
         elif act == "block":
             db.set_state(uid, "ap_block", {})
             listed = "، ".join(map(str, sorted(ids(db, "blocked_ids")))) or "هیچ‌کس"
@@ -470,7 +471,7 @@ def register(bot, db, is_admin, types, svc, owners):
                 except Exception:          # فیش PDF است
                     bot.send_document(chat_id, r["file_id"], caption=cap, reply_markup=k, parse_mode="")
         elif act == "report":
-            say(chat_id, report(db))
+            say(chat_id, report(db), kb(("↩️ برگشت", "sh:a:menu:reports")))
         elif act == "search":
             db.set_state(uid, "ap_search", {})
             say(chat_id, "🔎 شماره‌ی سفارش، موبایل یا نام گیرنده را بفرست. لغو: /cancel")
@@ -481,10 +482,11 @@ def register(bot, db, is_admin, types, svc, owners):
             st = db.get_state(uid) or {}
             data = st.get("data") or {}
             count = apply_prices(db, uid, int(data.get("percent", 0)), data.get("only"))
-            say(chat_id, "⌛ این درخواست منقضی شده." if count is None else f"✅ قیمت {fa(count)} محصول تغییر کرد.")
+            say(chat_id, "⌛ این درخواست منقضی شده." if count is None else f"✅ قیمت {fa(count)} محصول تغییر کرد.",
+                kb(("↩️ برگشت", "sh:a:menu:products")))
         elif act == "cancel":
             db.clear_state(uid)
-            say(chat_id, "لغو شد.")
+            say(chat_id, "لغو شد.", kb(("↩️ پنل مدیریت", "sh:a:home")))
         elif act == "unpaid":
             r = unpaid_summary(db)
             text = f"⏳ سفارش‌های آماده‌ی یادآوری: {fa(r['c'])}"
@@ -527,13 +529,14 @@ def register(bot, db, is_admin, types, svc, owners):
         if state == "ap_code":
             oid = db.get_state(uid)["data"]["oid"]
             db.clear_state(uid)
-            say(chat_id, save_tracking(bot, db, types, oid, message.text))
+            say(chat_id, save_tracking(bot, db, types, oid, message.text), kb(("↩️ برگشت", "sh:a:menu:orders")))
             return
         if state == "ap_stock":
             db.clear_state(uid)
             done, bad = set_stock(db, uid, message.text)
             say(chat_id, f"✅ موجودی {fa(done)} محصول تغییر کرد." +
-                (f"\nانجام نشد (خط اشتباه، نام تنوع نامشخص یا موجودی منفی): {html.escape(' | '.join(bad[:15]))}" if bad else ""))
+                (f"\nانجام نشد (خط اشتباه، نام تنوع نامشخص یا موجودی منفی): {html.escape(' | '.join(bad[:15]))}" if bad else ""),
+                kb(("↩️ برگشت", "sh:a:menu:products")))
             return
         if state == "ap_find":
             found = customers(db, message.text)
@@ -553,7 +556,8 @@ def register(bot, db, is_admin, types, svc, owners):
             db.clear_state(uid)
             added = toggle_id(db, "blocked_ids" if state == "ap_block" else "staff_ids", int(raw))
             what = "مسدود" if state == "ap_block" else "ادمین کمکی"
-            say(chat_id, f"✅ {raw} " + (f"{what} شد." if added else f"از فهرست {what} حذف شد."))
+            say(chat_id, f"✅ {raw} " + (f"{what} شد." if added else f"از فهرست {what} حذف شد."),
+                kb(("↩️ برگشت", "sh:a:menu:customers" if state == "ap_block" else "sh:a:menu:settings")))
             return
         if state == "ap_search":
             db.clear_state(uid)

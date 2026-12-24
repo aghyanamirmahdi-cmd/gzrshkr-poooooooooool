@@ -1,0 +1,902 @@
+[
+ {
+  "id": "KT-math-12-01",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "حاصل log₂32 کدام است؟",
+  "options": [
+   "۸",
+   "۴",
+   "۶",
+   "۵"
+  ],
+  "correct_option": 4,
+  "explanation": "۲⁵=۳۲"
+ },
+ {
+  "id": "KT-math-12-02",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "اگر log₃x=4 باشد، x کدام است؟",
+  "options": [
+   "۶۴",
+   "۸۱",
+   "۲۷",
+   "۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "x=3⁴"
+ },
+ {
+  "id": "KT-math-12-03",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "حاصل log 4 + log 25 در پایه‌ی ۱۰ کدام است؟",
+  "options": [
+   "۳",
+   "۲",
+   "۴",
+   "۱"
+  ],
+  "correct_option": 2,
+  "explanation": "log 100 = 2"
+ },
+ {
+  "id": "KT-math-12-04",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "جواب معادله‌ی 2^(x+1)=16 کدام است؟",
+  "options": [
+   "۵",
+   "۴",
+   "۳",
+   "۲"
+  ],
+  "correct_option": 3,
+  "explanation": "x+1=4"
+ },
+ {
+  "id": "KT-math-12-05",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "حاصل log₅75 − log₅3 کدام است؟",
+  "options": [
+   "۲",
+   "۴",
+   "۵",
+   "۳"
+  ],
+  "correct_option": 1,
+  "explanation": "log₅25 = 2"
+ },
+ {
+  "id": "KT-math-12-06",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "اگر log 2=0.3 باشد، log 8 کدام است؟",
+  "options": [
+   "۰٫۹",
+   "۱٫۲",
+   "۰٫۶",
+   "۲٫۴"
+  ],
+  "correct_option": 1,
+  "explanation": "۳×۰٫۳"
+ },
+ {
+  "id": "KT-math-12-07",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "حاصل log₄8 کدام است؟",
+  "options": [
+   "۱٫۵",
+   "۲٫۵",
+   "۰٫۵",
+   "۳٫۵"
+  ],
+  "correct_option": 1,
+  "explanation": "4^(1.5)=8"
+ },
+ {
+  "id": "KT-math-12-08",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "جواب معادله‌ی log₂(x−1)=3 کدام است؟",
+  "options": [
+   "۷",
+   "۶",
+   "۹",
+   "۸"
+  ],
+  "correct_option": 3,
+  "explanation": "x−1=8"
+ },
+ {
+  "id": "KT-math-12-09",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "دامنه‌ی تابع y=log(x−2) کدام است؟",
+  "options": [
+   "x≥2",
+   "x≠2",
+   "x>2",
+   "x<2"
+  ],
+  "correct_option": 3,
+  "explanation": "عبارت داخل لگاریتم باید مثبت باشد."
+ },
+ {
+  "id": "KT-math-12-10",
+  "subject": "k_math",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "نمودار y=3ˣ از کدام نقطه می‌گذرد؟",
+  "options": [
+   "(1,0)",
+   "(1,1)",
+   "(0,3)",
+   "(0,1)"
+  ],
+  "correct_option": 4,
+  "explanation": "3⁰=1"
+ },
+ {
+  "id": "KT-phys-06-01",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "از سیمی در ۱۰ ثانیه ۲۰ کولن بار می‌گذرد. جریان چند آمپر است؟",
+  "options": [
+   "۱۰",
+   "۴",
+   "۵",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "I=q/t"
+ },
+ {
+  "id": "KT-phys-06-02",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "دو سر مقاومت ۶ اهمی ولتاژ ۱۲ ولت است. جریان چند آمپر است؟",
+  "options": [
+   "۴",
+   "۲",
+   "۶",
+   "۳"
+  ],
+  "correct_option": 2,
+  "explanation": "I=V/R"
+ },
+ {
+  "id": "KT-phys-06-03",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "معادل دو مقاومت ۶ و ۳ اهمی موازی چند اهم است؟",
+  "options": [
+   "۴",
+   "۳",
+   "۲",
+   "۹"
+  ],
+  "correct_option": 3,
+  "explanation": "(۶×۳)÷۹"
+ },
+ {
+  "id": "KT-phys-06-04",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "معادل سه مقاومت متوالی ۲، ۳ و ۵ اهمی چند اهم است؟",
+  "options": [
+   "۳۰",
+   "۱۵",
+   "۱۰",
+   "۱۲"
+  ],
+  "correct_option": 3,
+  "explanation": "جمع مقاومت‌ها"
+ },
+ {
+  "id": "KT-phys-06-05",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "توان مصرفی مقاومت ۵ اهمی با جریان ۲ آمپر چند وات است؟",
+  "options": [
+   "۱۰",
+   "۴۰",
+   "۲۰",
+   "۵۰"
+  ],
+  "correct_option": 3,
+  "explanation": "P=RI²"
+ },
+ {
+  "id": "KT-phys-06-06",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "اگر طول سیم فلزی دو برابر شود و سطح مقطع ثابت بماند، مقاومت آن چند برابر می‌شود؟",
+  "options": [
+   "۲",
+   "۸",
+   "۴",
+   "۱"
+  ],
+  "correct_option": 1,
+  "explanation": "R=ρL/A"
+ },
+ {
+  "id": "KT-phys-06-07",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "باتری ۱۲ ولتی با مقاومت درونی ۱ اهم به مقاومت ۵ اهمی وصل است. جریان چند آمپر است؟",
+  "options": [
+   "۱۲",
+   "۲",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 2,
+  "explanation": "I=ε/(R+r)"
+ },
+ {
+  "id": "KT-phys-06-08",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "در باتری ۹ ولتی با مقاومت درونی ۰٫۵ اهم و جریان ۲ آمپر، ولتاژ دو سر چند ولت است؟",
+  "options": [
+   "۸",
+   "۹",
+   "۱۰",
+   "۷"
+  ],
+  "correct_option": 1,
+  "explanation": "V=ε−rI"
+ },
+ {
+  "id": "KT-phys-06-09",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "وسیله‌ای ۱۰۰ واتی در ۵ ساعت چند کیلووات‌ساعت انرژی مصرف می‌کند؟",
+  "options": [
+   "۲٫۰",
+   "۰٫۵",
+   "۵٫۰",
+   "۱٫۵"
+  ],
+  "correct_option": 2,
+  "explanation": "۰٫۱×۵"
+ },
+ {
+  "id": "KT-phys-06-10",
+  "subject": "k_phys",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "آمپرسنج آرمانی چگونه در مدار قرار می‌گیرد و مقاومتش چقدر است؟",
+  "options": [
+   "موازی و زیاد",
+   "موازی و صفر",
+   "متوالی و زیاد",
+   "متوالی و صفر"
+  ],
+  "correct_option": 4,
+  "explanation": "نباید جریان مدار را تغییر دهد."
+ },
+ {
+  "id": "KT-chem-05-01",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "گرمای لازم برای افزایش ۱۰ درجه‌ای دمای ۱۰۰ گرم آب چند کیلوژول است؟ c=4.2 J/g·°C",
+  "options": [
+   "۸٫۴",
+   "۴۲٫۰",
+   "۲٫۱",
+   "۴٫۲"
+  ],
+  "correct_option": 4,
+  "explanation": "Q=mcΔθ=۴۲۰۰ J"
+ },
+ {
+  "id": "KT-chem-05-02",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "در واکنش گرماده، علامت ΔH و سطح انرژی فراورده‌ها چگونه است؟",
+  "options": [
+   "منفی و بالاتر",
+   "مثبت و بالاتر",
+   "مثبت و پایین‌تر",
+   "منفی و پایین‌تر"
+  ],
+  "correct_option": 4,
+  "explanation": "انرژی آزاد می‌شود."
+ },
+ {
+  "id": "KT-chem-05-03",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "کدام کمیت معیاری از میانگین تندی ذرات یک ماده است؟",
+  "options": [
+   "حجم ماده",
+   "جرم ماده",
+   "ظرفیت ماده",
+   "دمای ماده"
+  ],
+  "correct_option": 4,
+  "explanation": "دما به میانگین انرژی جنبشی ذرات وابسته است."
+ },
+ {
+  "id": "KT-chem-05-04",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "آنتالپی واکنشی ۱۰۰− کیلوژول است. ΔH وارون آن چند کیلوژول است؟",
+  "options": [
+   "۲۰۰+",
+   "۵۰−",
+   "۱۰۰+",
+   "۱۰۰−"
+  ],
+  "correct_option": 3,
+  "explanation": "علامت ΔH برعکس می‌شود."
+ },
+ {
+  "id": "KT-chem-05-05",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "گروه عاملی موجود در آلدهیدها کدام است؟",
+  "options": [
+   "CHO−",
+   "NH₂−",
+   "COOH−",
+   "OH−"
+  ],
+  "correct_option": 1,
+  "explanation": "مانند بنزآلدهید"
+ },
+ {
+  "id": "KT-chem-05-06",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "کدام عامل سرعت واکنش را بدون مصرف شدن افزایش می‌دهد؟",
+  "options": [
+   "واکنش‌دهنده",
+   "بازدارنده",
+   "کاتالیزگر",
+   "رقیق‌کننده"
+  ],
+  "correct_option": 3,
+  "explanation": "انرژی فعال‌سازی را کم می‌کند."
+ },
+ {
+  "id": "KT-chem-05-07",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "غلظت ماده‌ای در ۲۰ ثانیه از ۰٫۸ به ۰٫۴ مولار می‌رسد. سرعت متوسط مصرف چند M/s است؟",
+  "options": [
+   "۰٫۰۲",
+   "۰٫۰۸",
+   "۰٫۰۴",
+   "۰٫۰۱"
+  ],
+  "correct_option": 1,
+  "explanation": "۰٫۴÷۲۰"
+ },
+ {
+  "id": "KT-chem-05-08",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "در واکنش N₂+3H₂→2NH₃ سرعت مصرف H₂ چند برابر سرعت مصرف N₂ است؟",
+  "options": [
+   "۴",
+   "۳",
+   "۲",
+   "۶"
+  ],
+  "correct_option": 2,
+  "explanation": "نسبت ضرایب"
+ },
+ {
+  "id": "KT-chem-05-09",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "چرا گرد آهن سریع‌تر از تیغه‌ی آهنی با اسید واکنش می‌دهد؟",
+  "options": [
+   "سطح تماس بیشتر",
+   "دمای ذوب بیشتر",
+   "جرم مولی بیشتر",
+   "عدد اتمی بیشتر"
+  ],
+  "correct_option": 1,
+  "explanation": "برخورد ذرات بیشتر می‌شود."
+ },
+ {
+  "id": "KT-chem-05-10",
+  "subject": "k_chem",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "نگهداری غذا در یخچال چگونه فساد آن را کند می‌کند؟",
+  "options": [
+   "با کاهش جرم",
+   "با کاهش دما",
+   "با افزایش نور",
+   "با افزایش دما"
+  ],
+  "correct_option": 2,
+  "explanation": "دمای کمتر، سرعت کمتر"
+ },
+ {
+  "id": "KT-bio-04-01",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "گره پیشاهنگ قلب زیر منفذ کدام رگ قرار دارد؟",
+  "options": [
+   "سرخرگ ششی راست",
+   "سیاهرگ ششی راست",
+   "بزرگ‌سیاهرگ زیرین",
+   "بزرگ‌سیاهرگ زبرین"
+  ],
+  "correct_option": 4,
+  "explanation": "در دیواره‌ی پشتی دهلیز راست، زیر منفذ بزرگ‌سیاهرگ زبرین"
+ },
+ {
+  "id": "KT-bio-04-02",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "دریچه‌ی بین دهلیز چپ و بطن چپ کدام است؟",
+  "options": [
+   "دولختی",
+   "سه‌لختی",
+   "آئورتی",
+   "ریوی"
+  ],
+  "correct_option": 1,
+  "explanation": "دریچه‌ی میترال"
+ },
+ {
+  "id": "KT-bio-04-03",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "صدای اول قلب مربوط به بسته شدن کدام دریچه‌هاست؟",
+  "options": [
+   "سینی آئورتی",
+   "لانه‌کبوتری",
+   "سینی سرخرگی",
+   "دهلیزی‌بطنی"
+  ],
+  "correct_option": 4,
+  "explanation": "در آغاز انقباض بطن‌ها"
+ },
+ {
+  "id": "KT-bio-04-04",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "کدام رگ خون روشن را از شش‌ها به قلب می‌آورد؟",
+  "options": [
+   "سرخرگ کلیه",
+   "سرخرگ ششی",
+   "سیاهرگ ششی",
+   "سیاهرگ کبد"
+  ],
+  "correct_option": 3,
+  "explanation": "به دهلیز چپ می‌ریزد."
+ },
+ {
+  "id": "KT-bio-04-05",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "دیواره‌ی مویرگ‌های خونی از چه ساخته شده است؟",
+  "options": [
+   "ماهیچه‌ی صاف",
+   "پیوندی متراکم",
+   "یک لایه پوششی",
+   "دو لایه پوششی"
+  ],
+  "correct_option": 3,
+  "explanation": "همراه با غشای پایه"
+ },
+ {
+  "id": "KT-bio-04-06",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "هورمون اریتروپویتین تولید کدام یاخته را زیاد می‌کند؟",
+  "options": [
+   "گویچه‌ی سفید",
+   "گویچه‌ی قرمز",
+   "یاخته‌ی چربی",
+   "یاخته‌ی عصبی"
+  ],
+  "correct_option": 2,
+  "explanation": "از کلیه و کبد ترشح می‌شود."
+ },
+ {
+  "id": "KT-bio-04-07",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "منشأ گرده‌ها (پلاکت‌ها) کدام یاخته است؟",
+  "options": [
+   "میلوبلاست",
+   "اریتروبلاست",
+   "لنفوبلاست",
+   "مگاکاریوسیت"
+  ],
+  "correct_option": 4,
+  "explanation": "قطعه‌قطعه شدن مگاکاریوسیت"
+ },
+ {
+  "id": "KT-bio-04-08",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "برای تشکیل لخته، فیبرینوژن به چه ماده‌ای تبدیل می‌شود؟",
+  "options": [
+   "آلبومین",
+   "ترومبین",
+   "فیبرین",
+   "هپارین"
+  ],
+  "correct_option": 3,
+  "explanation": "با اثر ترومبین"
+ },
+ {
+  "id": "KT-bio-04-09",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "بیشترین فشار خون در کدام رگ دیده می‌شود؟",
+  "options": [
+   "سیاهرگ زیرین",
+   "سرخرگ آئورت",
+   "مویرگ عمومی",
+   "سیاهرگ ششی"
+  ],
+  "correct_option": 2,
+  "explanation": "خروجی بطن چپ"
+ },
+ {
+  "id": "KT-bio-04-10",
+  "subject": "k_bio",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "لنف سرانجام به کدام بخش دستگاه گردش خون وارد می‌شود؟",
+  "options": [
+   "سیاهرگ‌ها",
+   "دهلیزها",
+   "سرخرگ‌ها",
+   "مویرگ‌ها"
+  ],
+  "correct_option": 1,
+  "explanation": "به سیاهرگ‌های زیرترقوه‌ای"
+ },
+ {
+  "id": "KT-bio-18-01",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "آنزیم اصلی رونویسی کدام است؟",
+  "options": [
+   "دنابسپاراز",
+   "رنابسپاراز",
+   "نوکلئازها",
+   "پروتئازها"
+  ],
+  "correct_option": 2,
+  "explanation": "RNA پلیمراز"
+ },
+ {
+  "id": "KT-bio-18-02",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "در یوکاریوت‌ها رونویسی ژن‌های هسته‌ای کجا انجام می‌شود؟",
+  "options": [
+   "درون واکوئل",
+   "درون هسته",
+   "روی رناتن",
+   "درون گلژی"
+  ],
+  "correct_option": 2,
+  "explanation": "دنا در هسته است."
+ },
+ {
+  "id": "KT-bio-18-03",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "رمز آغاز ترجمه کدام است؟",
+  "options": [
+   "AUG",
+   "UAA",
+   "UAG",
+   "UGA"
+  ],
+  "correct_option": 1,
+  "explanation": "رمز متیونین"
+ },
+ {
+  "id": "KT-bio-18-04",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "کدام توالی رمزه‌ی پایان است؟",
+  "options": [
+   "GUA",
+   "UAG",
+   "UGG",
+   "AUG"
+  ],
+  "correct_option": 2,
+  "explanation": "سه رمزه‌ی پایان: UAA، UAG، UGA"
+ },
+ {
+  "id": "KT-bio-18-05",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "پادرمزه روی کدام مولکول قرار دارد؟",
+  "options": [
+   "دنای حلقوی",
+   "دنای هسته",
+   "رنای پیک",
+   "رنای ناقل"
+  ],
+  "correct_option": 4,
+  "explanation": "tRNA"
+ },
+ {
+  "id": "KT-bio-18-06",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "رونوشت‌هایی که از رنای پیک بالغ حذف می‌شوند چه نام دارند؟",
+  "options": [
+   "رمزه",
+   "بیانه",
+   "توالی",
+   "میانه"
+  ],
+  "correct_option": 4,
+  "explanation": "رونوشت میانه (اینترون) در پیرایش حذف می‌شود."
+ },
+ {
+  "id": "KT-bio-18-07",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "پیوند پپتیدی در کدام بخش رناتن تشکیل می‌شود؟",
+  "options": [
+   "کانال خروج",
+   "جایگاه E",
+   "جایگاه A",
+   "جایگاه P"
+  ],
+  "correct_option": 3,
+  "explanation": "آمینواسید جایگاه P به آمینواسید جایگاه A متصل می‌شود."
+ },
+ {
+  "id": "KT-bio-18-08",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "توالی راه‌انداز چه نقشی دارد؟",
+  "options": [
+   "تعیین پایان ترجمه",
+   "اتصال آمینواسیدها",
+   "تعیین آغاز رونویسی",
+   "حذف رونوشت میانه"
+  ],
+  "correct_option": 3,
+  "explanation": "محل اتصال رنابسپاراز"
+ },
+ {
+  "id": "KT-bio-18-09",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "در تنظیم منفی رونویسی لاکتوز، مهارکننده به کدام توالی وصل می‌شود؟",
+  "options": [
+   "راه‌انداز",
+   "افزاینده",
+   "اپراتور",
+   "رمز آغاز"
+  ],
+  "correct_option": 3,
+  "explanation": "مانع حرکت رنابسپاراز"
+ },
+ {
+  "id": "KT-bio-18-10",
+  "subject": "k_bio",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "اگر رشته‌ی الگو TAC باشد، رمزه‌ی رنای پیک کدام است؟",
+  "options": [
+   "AUG",
+   "ATG",
+   "UAC",
+   "GUA"
+  ],
+  "correct_option": 1,
+  "explanation": "رابطه‌ی مکملی"
+ },
+ {
+  "id": "KT-bio-21-01",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "قندکافت در کدام بخش یاخته انجام می‌شود؟",
+  "options": [
+   "ماده‌ی زمینه‌ای",
+   "کیسه‌های گلژی",
+   "بستره‌ی راکیزه",
+   "غشای سبزدیسه"
+  ],
+  "correct_option": 1,
+  "explanation": "سیتوپلاسم"
+ },
+ {
+  "id": "KT-bio-21-02",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "سود خالص ATP در قندکافت هر گلوکز چند است؟",
+  "options": [
+   "۱",
+   "۲",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 2,
+  "explanation": "۴ تولید و ۲ مصرف"
+ },
+ {
+  "id": "KT-bio-21-03",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "محصول سه‌کربنی پایانی قندکافت کدام است؟",
+  "options": [
+   "لاکتوز",
+   "پیرووات",
+   "استیل",
+   "سیترات"
+  ],
+  "correct_option": 2,
+  "explanation": "دو مولکول از هر گلوکز"
+ },
+ {
+  "id": "KT-bio-21-04",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "چرخه‌ی کربس در کدام بخش انجام می‌شود؟",
+  "options": [
+   "فضای بین غشا",
+   "ماده‌ی زمینه‌ای",
+   "غشای بیرونی",
+   "بستره‌ی راکیزه"
+  ],
+  "correct_option": 4,
+  "explanation": "ماتریکس میتوکندری"
+ },
+ {
+  "id": "KT-bio-21-05",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "زنجیره‌ی انتقال الکترون در تنفس یاخته‌ای کجاست؟",
+  "options": [
+   "بستره‌ی آن",
+   "غشای درونی",
+   "غشای هسته",
+   "غشای بیرونی"
+  ],
+  "correct_option": 2,
+  "explanation": "چین‌خوردگی‌های راکیزه"
+ },
+ {
+  "id": "KT-bio-21-06",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "پذیرنده‌ی نهایی الکترون در تنفس هوازی کدام است؟",
+  "options": [
+   "پیرووات",
+   "نیتروژن",
+   "هیدروژن",
+   "اکسیژن"
+  ],
+  "correct_option": 4,
+  "explanation": "آب ساخته می‌شود."
+ },
+ {
+  "id": "KT-bio-21-07",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "در تخمیر الکلی، پیرووات ابتدا کدام گاز را از دست می‌دهد؟",
+  "options": [
+   "N₂",
+   "H₂",
+   "CO₂",
+   "O₂"
+  ],
+  "correct_option": 3,
+  "explanation": "سپس اتانال به اتانول تبدیل می‌شود."
+ },
+ {
+  "id": "KT-bio-21-08",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "محصول تخمیر در ماهیچه‌ی کم‌اکسیژن کدام است؟",
+  "options": [
+   "سیترات",
+   "اتانول",
+   "لاکتات",
+   "اتانال"
+  ],
+  "correct_option": 3,
+  "explanation": "پیرووات احیا می‌شود."
+ },
+ {
+  "id": "KT-bio-21-09",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "هدف اصلی تخمیر برای ادامه‌ی قندکافت چیست؟",
+  "options": [
+   "بازسازی +NAD",
+   "ساخت گلوکز",
+   "تولید استیل",
+   "مصرف اکسیژن"
+  ],
+  "correct_option": 1,
+  "explanation": "بدون +NAD قندکافت متوقف می‌شود."
+ },
+ {
+  "id": "KT-bio-21-10",
+  "subject": "k_bio",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "آنزیم ATP‌ساز با عبور کدام یون انرژی لازم را می‌گیرد؟",
+  "options": [
+   "کلسیم",
+   "پتاسیم",
+   "پروتون",
+   "سدیم"
+  ],
+  "correct_option": 3,
+  "explanation": "شیب غلظت H⁺"
+ }
+]

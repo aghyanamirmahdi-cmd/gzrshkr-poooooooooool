@@ -25,6 +25,7 @@ from typing import Optional
 from telebot import types
 
 import bot_core
+import staff
 from bot_core import (
     bot, db_exec, db_lock, get_setting, set_setting, set_state, get_state, clear_state,
     is_admin, ADMIN_IDS, dt_str, normalize_text, user_link, audit,
@@ -594,7 +595,7 @@ def _handle_receipt(message, st):
         reply_markup=bot_core.main_menu_kb(uid),
     )
     row = _get_topup(tid)
-    delivered = sum(1 for a in ADMIN_IDS if _send_topup_to_admin(a, row, file_id))
+    delivered = sum(1 for a in staff.recipients("wallet") if _send_topup_to_admin(a, row, file_id))
     if not delivered:
         print(f"⚠️ فیش کیف پول #{tid} به هیچ ادمینی نرسید")
         bot.send_message(chat_id, "⚠️ فیش ثبت شد ولی به ادمین‌ها نرسید؛ لطفاً شماره‌ی درخواست را به "

@@ -39,7 +39,7 @@ def validate_init_data(init_data: str, bot_token: str, max_age: int,
         data[k] = v
 
     received_hash = data.pop("hash", "")
-    data.pop("signature", None)            # امضای Ed25519 (روش third-party) در HMAC شرکت نمی‌کند
+    # «signature» باید در رشته‌ی بررسی بماند؛ در روش توکن ربات فقط hash کنار گذاشته می‌شود
     if not received_hash or len(received_hash) != 64:
         raise AuthError("bad_hash", "hash موجود نیست")
 

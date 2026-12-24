@@ -65,6 +65,41 @@ def init_tables(db_exec):
 
 
 # ---------------- رمزگذاری و شماره ----------------
+def key_problem() -> str:
+    """علت دقیق کار نکردن PHONE_ENC_KEY (خالی = سالم). مقدار کلید هرگز نمایش داده نمی‌شود."""
+    raw = os.environ.get("PHONE_ENC_KEY")
+    key = (raw or "").strip()
+    child = os.getenv("IS_CHILD_BOT") == "1"
+    if not key:
+        why = "متغیر وجود ندارد." if raw is None else "متغیر هست ولی مقدارش خالی است."
+        similar = [n for n in os.environ if n != "PHONE_ENC_KEY"
+                   and "PHONEENC" in n.upper().replace("_", "").replace("-", "").replace(" ", "")]
+        if similar:
+            why += " نام مشابه (اشتباه تایپی/فاصله): " + ", ".join(repr(n) for n in similar)
+    else:
+        try:
+            from cryptography.fernet import Fernet
+        except Exception as e:
+            return f"کتابخانه‌ی cryptography بارگذاری نشد ({type(e).__name__})."
+        try:
+            Fernet(key.encode())
+            return ""
+        except Exception:
+            why = f"مقدار نامعتبر است: طول {len(key)} (باید 44 باشد)."
+            if key[0] in "\"'" or key[-1] in "\"'":
+                why += " دور آن گیومه است."
+            if key.startswith("PHONE_ENC_KEY"):
+                why += " نام متغیر هم داخل مقدار کپی شده."
+            if not key.endswith("="):
+                why += " = آخر آن جا افتاده."
+    if child:
+        why += "\nاین ربات فرزند است: کلید را روی سرویس ربات مادر بگذار و مادر را Redeploy کن."
+    else:
+        service = os.getenv("RENDER_SERVICE_NAME", "نامشخص")
+        why += f"\nاین ربات مادر است. سرویس Render: {service}"
+    return why
+
+
 def _fernet():
     key = os.getenv("PHONE_ENC_KEY", "").strip()
     if not key:
@@ -276,7 +311,7 @@ def warn_before() -> int:
 
 # ---------------- زمان‌بند ----------------
 def _can_receive(uid: int) -> bool:
-    return (core.is_admin(uid) or core.is_allowed(uid)) and not core.is_banned(uid)
+    return (core.is_staff(uid) or core.is_allowed(uid)) and not core.is_banned(uid)
 
 
 def _name(uid: int) -> str:
@@ -330,7 +365,7 @@ def inactive_days(uid: int, since: str, today: date) -> int:
 
 def days_to_ban(uid: int, today: date):
     """(چند روز تا محرومیت خودکار، روزهای بدون گزارش) با همان قواعد محرومیت ربات؛ None = محروم نمی‌شود."""
-    if core.is_admin(uid) or not core.is_allowed(uid) or core.is_banned(uid) or core.access_kind(uid) == "trial":
+    if core.is_staff(uid) or not core.is_allowed(uid) or core.is_banned(uid) or core.access_kind(uid) == "trial":
         return None
     missed = core.missed_days_since_last_report(uid)
     ban_day = today + timedelta(days=core.get_autoban_after_days() - missed)
@@ -476,7 +511,7 @@ def _admin_panel(chat_id: int):
             f"روزهای بدون ارسال: {off}\n\n"
             f"کاربران ثبت‌شده: {count} | پیامک امروز: {_sent_today()} از {daily_limit()}")
     if _fernet() is None:
-        text += "\n\n⚠️ کلید رمزگذاری (PHONE_ENC_KEY) روی سرور تنظیم نشده؛ پیامک کار نمی‌کند."
+        text += "\n\n⚠️ پیامک کار نمی‌کند. علت (PHONE_ENC_KEY):\n" + html.escape(key_problem(), quote=False)
     if warning_on() and not core.autoban_is_enabled():
         text += "\n\n⚠️ محرومیت خودکار خاموش است؛ اخطاری ارسال نمی‌شود."
     if core.autoban_is_enabled() and schedule()[0] >= core.get_autoban_after_days():
@@ -600,7 +635,7 @@ def handle_state(message, st) -> bool:
                 return True
             if not set_api_key(raw):
                 core.clear_state(uid)
-                core.bot.send_message(chat_id, "❌ ذخیره نشد: کلید رمزگذاری سرور (PHONE_ENC_KEY) تنظیم نشده.")
+                core.bot.send_message(chat_id, "❌ ذخیره نشد. علت (PHONE_ENC_KEY):\n" + key_problem())
                 return True
         elif state == "sms_testnum":
             phone = normalize_phone(raw)

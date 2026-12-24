@@ -131,7 +131,7 @@ def register(bot_instance):
             parts = call.data.split(":")[1:]
             if parts[0] == "no":
                 text = "لغو شد."
-            elif not bc.is_allowed(uid) or (bc.is_banned(uid) and not bc.is_admin(uid)):
+            elif not bc.is_allowed(uid) or (bc.is_banned(uid) and not bc.is_staff(uid)):
                 text = "⛔ دسترسی فعال نداری."
             else:
                 text = apply(uid, parts)

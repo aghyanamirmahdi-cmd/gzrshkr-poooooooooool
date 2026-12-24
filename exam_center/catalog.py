@@ -173,6 +173,17 @@ _EMBRYO = [
     ("جنین‌شناسی دستگاه‌ها", 10, ["اسکلت محوری", "دستگاه عضلانی", "اندام‌ها", "دستگاه قلبی‌عروقی", "دستگاه تنفس", "دستگاه گوارش", "دستگاه ادراری‌تناسلی", "سر و گردن", "دستگاه عصبی مرکزی", "گوش", "چشم", "دستگاه پوششی (پوست و ضمائم)"]),
 ]
 
+# ---------- کنکور علوم تجربی: کلید فصل‌ها از ۱۱۰۰ به بالا ----------
+KONKUR_BASE = 1000
+_KONKUR = [
+    ('k_math', 'ریاضی', 7, 1100, [('ریاضی دهم', ['مجموعه، الگو و دنباله', 'مثلثات', 'توان\u200cهای گویا و عبارت\u200cهای جبری', 'معادله\u200cها و نامعادله\u200cها', 'تابع', 'شمارش، بدون شمردن', 'آمار و احتمال']), ('ریاضی یازدهم', ['هندسه\u200cی تحلیلی و جبر', 'هندسه', 'تابع', 'مثلثات', 'توابع نمایی و لگاریتمی', 'حد و پیوستگی', 'آمار و احتمال']), ('ریاضی دوازدهم', ['تابع', 'مثلثات', 'حدهای نامتناهی و حد در بی\u200cنهایت', 'مشتق', 'کاربرد مشتق', 'هندسه', 'احتمال'])]),
+    ('k_chem', 'شیمی', 9, 1200, [('شیمی دهم', ['کیهان زادگاه الفبای هستی', 'ردپای گازها در زندگی', 'آب، آهنگ زندگی']), ('شیمی یازدهم', ['قدر هدایای زمینی را بدانیم', 'در پی غذای سالم', 'پوشاک، نیازی پایان\u200cناپذیر']), ('شیمی دوازدهم', ['مولکول\u200cها در خدمت تندرستی', 'آسایش و رفاه در سایه\u200cی شیمی', 'شیمی جلوه\u200cای از هنر، زیبایی و ماندگاری', 'شیمی، راهی به سوی آینده\u200cای روشن\u200cتر'])]),
+    ('k_phys', 'فیزیک', 7, 1300, [('فیزیک دهم', ['فیزیک و اندازه\u200cگیری', 'ویژگی\u200cهای فیزیکی مواد', 'کار، انرژی و توان', 'دما و گرما']), ('فیزیک یازدهم', ['الکتریسیته\u200cی ساکن', 'جریان الکتریکی و مدارهای جریان مستقیم', 'مغناطیس و القای الکترومغناطیسی']), ('فیزیک دوازدهم', ['حرکت بر خط راست', 'دینامیک', 'نوسان و امواج', 'آشنایی با فیزیک اتمی و هسته\u200cای'])]),
+    ('k_bio', 'زیست\u200cشناسی', 12, 1400, [('زیست\u200cشناسی دهم', ['دنیای زنده', 'گوارش و جذب مواد', 'تبادلات گازی', 'گردش مواد در بدن', 'تنظیم اسمزی و دفع مواد زائد', 'از یاخته تا گیاه', 'جذب و انتقال مواد در گیاهان']), ('زیست\u200cشناسی یازدهم', ['تنظیم عصبی', 'حواس', 'دستگاه حرکتی', 'تنظیم شیمیایی', 'ایمنی', 'تقسیم یاخته', 'تولیدمثل', 'تولیدمثل نهاندانگان', 'پاسخ گیاهان به محرک\u200cها']), ('زیست\u200cشناسی دوازدهم', ['مولکول\u200cهای اطلاعاتی', 'جریان اطلاعات در یاخته', 'انتقال اطلاعات در نسل\u200cها', 'تغییر در اطلاعات وراثتی', 'از ماده به انرژی', 'از انرژی به ماده', 'فناوری\u200cهای نوین زیستی', 'رفتارهای جانوران'])]),
+    ('k_geo', 'زمین\u200cشناسی', 1, 1500, [('زمین\u200cشناسی یازدهم', ['آفرینش کیهان و تکوین زمین', 'منابع معدنی و ذخایر انرژی', 'منابع آب و خاک', 'زمین\u200cشناسی و سازه\u200cهای مهندسی', 'زمین\u200cشناسی و سلامت', 'پویایی زمین', 'زمین\u200cشناسی ایران'])]),
+]
+KONKUR_COEF = {x[0]: x[2] for x in _KONKUR}
+
 # (نام درس، شناسه‌ی انگلیسی، کتاب مرجع، offset کلید، بخش‌ها)
 _COURSES = [
     ("فیزیولوژی", "physiology", "Guyton & Hall، ویرایش ۱۴", 0, _UNITS),
@@ -185,6 +196,7 @@ _COURSES = [
     ("بافت‌شناسی", "histology", "Junqueira's Basic Histology، ویرایش ۱۷", 700, _HISTO),
     ("جنین‌شناسی", "embryology", "Langman's Medical Embryology، ویرایش ۱۵", 800, _EMBRYO),
 ]
+_COURSES += [(name, sid, "کتاب درسی علوم تجربی", off, _numbered(units)) for sid, name, _, off, units in _KONKUR]
 
 COURSES = [{"name": name, "subject": sid, "book": book, "offset": off, "units": [
     {"no": i + 1, "title": t,
@@ -210,7 +222,7 @@ def resolve_chapter(subject: str, no):
     if course is None:
         return None, None
     if no == 99:
-        return course["subject"], 99
+        return course["subject"], None if course["offset"] >= KONKUR_BASE else 99
     keys = [c["no"] for u in course["units"] for c in u["chapters"]]
     if no in keys:
         return course["subject"], no
@@ -218,6 +230,17 @@ def resolve_chapter(subject: str, no):
     return course["subject"], key if key in keys else None
 
 
-def public_catalog() -> dict:
-    return {"contexts": CONTEXTS, "field": "پزشکی",
-            "groups": [{"title": g, "courses": c} for g, c in MEDICINE_COURSES], "subjects": COURSES}
+def track_for(education) -> str:
+    """دانش‌آموز تجربی ← کنکور؛ بقیه ← دانشگاهی."""
+    e = education or {}
+    return "konkur" if (e.get("level"), e.get("major")) == ("school", "experimental") else "university"
+
+
+def public_catalog(track: str = "university") -> dict:
+    konkur = track == "konkur"
+    subjects = [c for c in COURSES if (c["offset"] >= KONKUR_BASE) == konkur]
+    groups = ([("دروس اختصاصی", [c["name"] for c in subjects])] if konkur else MEDICINE_COURSES)
+    return {"track": track, "field": "علوم تجربی" if konkur else "پزشکی",
+            "contexts": [{**c, "active": c["id"] == track} for c in CONTEXTS],
+            "coefficients": {c["name"]: KONKUR_COEF[c["subject"]] for c in subjects} if konkur else {},
+            "groups": [{"title": g, "courses": c} for g, c in groups], "subjects": subjects}

@@ -3,7 +3,7 @@
 سیستم مدال (فقط ربات مادر؛ ربات‌های فرزند این بخش را ندارند)
 
   • مدال‌ها در medals_catalog.py تعریف شده‌اند (۱۷۸ مدال در ۱۴ بخش و ۶ ردیف: برنز تا اسطوره‌ای).
-  • مدال‌ها خودکار و بر پایه‌ی گزارش‌ها، تست‌ها، استریک، اهداف، رتبه‌بندی، کوییز و پروفایل داده می‌شوند.
+  • مدال‌ها خودکار و بر پایه‌ی گزارش‌ها، تست‌ها، استریک، اهداف، رتبه‌بندی و پروفایل داده می‌شوند.
   • هر مدال برای هر کاربر فقط «یک بار» قابل دریافت است؛ حتی اگر بفروشد، دوباره داده نمی‌شود.
   • کاربر تا ۳ مدال را «ویترین» می‌کند؛ کنار اسمش (رتبه‌بندی‌ها و …) و در پروفایل نمایش داده می‌شود.
   • فروش مدال به سیستم ← مبلغ (تومان) به کیف پول اضافه می‌شود (kind = medal_sale).
@@ -375,17 +375,6 @@ def compute_metrics(uid: int) -> Dict[str, float]:
     m["podium_months"] = sum(1 for r in rk if r["rank"] <= 3 and r["participants"] >= RANK_MIN_PARTICIPANTS_PODIUM)
     m["top10_months"] = sum(1 for r in rk if r["rank"] <= 10 and r["participants"] >= RANK_MIN_PARTICIPANTS_TOP10)
 
-    # ---- کوییز
-    q = db_exec(
-        "SELECT COUNT(*) AS n, COALESCE(SUM(correct_count),0) AS c, "
-        "COALESCE(SUM(CASE WHEN total>=5 AND correct_count=total THEN 1 ELSE 0 END),0) AS perfect, "
-        "COALESCE(SUM(CASE WHEN total>=10 AND correct_count*100>=80*total THEN 1 ELSE 0 END),0) AS good "
-        "FROM user_quiz_history WHERE user_id=?", (uid,), fetchone=True)
-    m["quiz_n"] = _i(q["n"]) if q else 0
-    m["quiz_correct"] = _i(q["c"]) if q else 0
-    m["quiz_perfect"] = _i(q["perfect"]) if q else 0
-    m["quiz_good"] = _i(q["good"]) if q else 0
-
     # ---- پروفایل
     pr = db_exec("SELECT * FROM user_profiles WHERE user_id=?", (uid,), fetchone=True)
     filled = 0
@@ -425,7 +414,6 @@ def compute_metrics(uid: int) -> Dict[str, float]:
     m["first_hour"] = 1 if m["hours_total"] >= 1 else 0
     m["first_test"] = 1 if m["tests_total"] >= 1 else 0
     m["first_pages"] = 1 if m["pages_total"] >= 1 else 0
-    m["first_quiz"] = 1 if m["quiz_n"] >= 1 else 0
     pf = db_exec("SELECT featured FROM medal_prefs WHERE user_id=?", (uid,), fetchone=True)
     m["showcase_set"] = 1 if (pf and (pf["featured"] or "").strip()) else 0
     m["collected"] = 0   # در check_user پر می‌شود
@@ -503,7 +491,7 @@ def notify_new(uid: int, keys: List[str]):
 
 
 def on_activity(uid: int):
-    """بعد از ثبت گزارش/تست/کوییز/هدف/پروفایل صدا زده می‌شود؛ بدون مسدود کردن جریان اصلی."""
+    """بعد از ثبت گزارش/تست/هدف/پروفایل صدا زده می‌شود؛ بدون مسدود کردن جریان اصلی."""
     if _is_child() or not uid:
         return
 
@@ -1119,7 +1107,7 @@ def _home_text(uid: int) -> str:
         t += f"💰 فروخته‌شده: {_fa(c['sold'])} مدال\n"
     if sell_enabled() and value:
         t += f"💵 ارزش قابل‌فروشِ الان: <b>{_money(value)}</b> تومان\n"
-    t += "\nمدال‌ها خودکار با مطالعه، تست، استریک، اهداف، کوییز و رتبه‌بندی به دست می‌آیند."
+    t += "\nمدال‌ها خودکار با مطالعه، تست، استریک، اهداف و رتبه‌بندی به دست می‌آیند."
     return t
 
 
@@ -1162,7 +1150,7 @@ def _mine_view(uid: int, page: int):
     rows.sort(key=lambda r: _rank_key(BY_KEY[r["medal_key"]]))
     chunk, page, pages = _page(rows, page, 10)
     if not rows:
-        t = "🗂 <b>مدال‌های من</b>\n\nهنوز مدالی در دست نداری. با ثبت گزارش، تست و کوییز اولین مدالت را بگیر! 🌱"
+        t = "🗂 <b>مدال‌های من</b>\n\nهنوز مدالی در دست نداری. با ثبت گزارش و تست اولین مدالت را بگیر! 🌱"
     else:
         lines = [f"🗂 <b>مدال‌های من</b> ({_fa(len(rows))} مدال)\n"]
         for r in chunk:
@@ -1439,10 +1427,10 @@ def register_medal_handlers(bot_instance):
 
     def _user_ok(call) -> bool:
         uid = call.from_user.id
-        if not (bot_core.is_allowed(uid) or is_admin(uid)):
+        if not (bot_core.is_allowed(uid) or bot_core.is_staff(uid)):
             bot_instance.answer_callback_query(call.id, "⛔ دسترسی ندارید.", show_alert=True)
             return False
-        if bot_core.is_banned(uid) and not is_admin(uid):
+        if bot_core.is_banned(uid) and not bot_core.is_staff(uid):
             bot_instance.answer_callback_query(call.id, "⛔ فعلاً دسترسی نداری.", show_alert=True)
             return False
         return True

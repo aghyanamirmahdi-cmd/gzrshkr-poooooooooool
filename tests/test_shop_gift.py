@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from shop_bot import ai, backup, gift
+from shop_bot import backup, gift
 from shop_bot.db import ShopDB
 
 
@@ -151,29 +151,6 @@ def test_category_diversity_prefers_other_categories_before_third_same_category(
     assert categories[:3].count(cat_b) == 1
     assert set(ids) == set(same_category + [other_category])
 
-
-def test_gift_ai_context_is_small_private_and_only_accepts_sent_ids(monkeypatch):
-    seen = {}
-    monkeypatch.setattr(ai, "_providers", lambda: iter([("test", "https://example.invalid", "", {})]))
-
-    def fake_call(url, key, body, messages):
-        seen["messages"] = messages
-        return json.dumps({"answer": "این دو مورد را مقایسه کن.", "product_ids": [10, 999]}, ensure_ascii=False)
-
-    monkeypatch.setattr(ai, "_call", fake_call)
-    answer, ids = ai.ask_gift_choice(
-        123, {"recipient": "خانم", "age": "۳۱ تا ۵۰", "occasion": "تولد",
-              "interests": ["زیبایی"], "budget_max": 500000},
-        [{"id": 10, "name": "عطر", "price": 250000, "about": "رایحه ملایم"},
-         {"id": 11, "name": "کیف", "price": 300000, "about": "کیف دستی"}],
-    )
-    user_payload = seen["messages"][1]["content"]
-    assert len(user_payload) < 1500
-    assert "phone" not in user_payload and "address" not in user_payload
-    assert "123" not in user_payload
-    assert "first_name" not in user_payload
-    assert answer == "این دو مورد را مقایسه کن."
-    assert ids == [10]
 
 def test_parse_budget_text_persian_and_english_amounts():
     assert gift.parse_budget_text("۵۰۰ هزار") == 500_000

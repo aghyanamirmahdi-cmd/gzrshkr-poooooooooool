@@ -30,37 +30,19 @@ from bot_core import (
     normalize_text,
 )
 
-from quiz_module import QuizManager
 from bot_core import IS_CHILD_BOT
 import bot_factory
 
-# =========================
-# نمونه‌سازی و راه‌اندازی سیستم کوییز
-# =========================
-quiz_mgr = QuizManager(
-    bot=bot,
-    db_exec=db_exec,
-    set_state=set_state,
-    get_state=get_state,
-    clear_state=clear_state,
-    is_admin_func=is_admin,
-    is_allowed_func=is_allowed,
-    user_link_func=user_link,
-    admin_kb_func=admin_kb,
-    main_menu_kb_func=main_menu_kb,
-    today_str_func=today_str,
-    dt_str_func=dt_str,
-    now_func=now,
-    safe_int_func=safe_int,
-    normalize_text_func=normalize_text,
-)
 # محافظ دستورات گروه: باید قبل از ثبت بقیه‌ی هندلرها باشد تا اولویت داشته باشد
-register_group_command_guard(bot, quiz_mgr)
+register_group_command_guard(bot)
 # بعد از آپدیت: تا کاربر استارت نزند، فقط پیام «ربات آپدیت شده» (قبل از بقیه‌ی هندلرها)
 import update_gate
 from config import DB_PATH
 update_gate.install(bot, DB_PATH)
 register_membership_handlers(bot)
+# ادمین‌های کمکی و دسترسی بخش‌به‌بخش
+import staff
+staff.register(bot)
 
 # بخش «ساخت ربات من» (فقط در ربات اصلی؛ قبل از هندلرهای عمومی ثبت می‌شود تا اولویت داشته باشد)
 if not IS_CHILD_BOT:
@@ -94,12 +76,10 @@ if not IS_CHILD_BOT:
 import sms_reminder
 sms_reminder.register_handlers(bot)
 
-quiz_mgr.register_handlers()
-
 # =========================
-# ثبت هندلرهای اصلی (غیر از کوییز)
+# ثبت هندلرهای اصلی 
 # =========================
-register_core_handlers(bot, quiz_mgr)
+register_core_handlers(bot)
 
 # =========================
 # مسیر روت برای وضعیت سرویس
@@ -123,7 +103,7 @@ if __name__ == "__main__":
     from bot_core import ADMIN_IDS
     admin_alert.install(bot, ADMIN_IDS)
 
-    # ایجاد جداول دیتابیس (شامل جداول کوییز)
+    # ایجاد جداول دیتابیس
     init_db()
     if not IS_CHILD_BOT:
         bot_factory.init_tables()

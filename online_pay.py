@@ -223,7 +223,7 @@ def _deliver(chat_id: int, uid: int, oid: int):
         return
     _claim(oid, "online_processing", "approved")
     audit(uid, "bot_order_online", uid, f"order={oid} amount={amount} renew={renew_id or ''}")
-    bot.send_message(chat_id, done, reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or is_admin(uid) else None)
+    bot.send_message(chat_id, done, reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or bot_core.is_staff(uid) else None)
     for a in ADMIN_IDS:
         bf._tell_owner(a, f"💳 سفارش #{bf._fa(oid)} با <b>درگاه آنلاین</b> پرداخت شد ({'تمدید' if renew_id else 'ساخت'})\n"
                           f"🛍 {bf._ptitle(pid)} · @{bf._esc(order['bot_username'])}\n💵 {bf._money(amount)} تومان · <code>{uid}</code>")
@@ -345,7 +345,7 @@ def activate(chat_id: int, u, token: str, info: dict, code_id: str):
             chat_id,
             f"🎉 <b>رباتت ساخته شد!</b>\n{bf._ptitle(pid)}\n\n🔗 https://t.me/{bf._esc(name)}\n📅 اشتراک: <b>۱ سال</b>\n\n"
             "وارد ربات شو و <b>/start</b> بزن.\n" + bf._prod(pid)["after_create"],
-            reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or is_admin(uid) else None)
+            reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or bot_core.is_staff(uid) else None)
         for a in ADMIN_IDS:
             bf._tell_owner(a, f"🌐 خرید سایت فعال شد (کد پیگیری سایت {code_id.split('-')[0]})\n"
                               f"🛍 {bf._ptitle(pid)} · @{bf._esc(name)} · <code>{uid}</code>")

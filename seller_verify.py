@@ -14,7 +14,8 @@ from telebot import types
 import bot_factory as factory
 import suspicious
 import token_crypto as tc
-from bot_core import (ADMIN_IDS, ADMIN_BUTTONS, db_exec, get_setting, set_setting,
+import staff
+from bot_core import (ADMIN_IDS, is_admin, ADMIN_BUTTONS, db_exec, get_setting, set_setting,
                       set_state, get_state, clear_state)
 
 GRACE_DAYS = 7      # مهلت فروشگاه‌های قبلی و احراز دوباره
@@ -627,7 +628,7 @@ def register_handlers(bot):
                          "نگه‌داری می‌شود. اگر موافقی نام و نام خانوادگی‌ات را بفرست؛ وگرنه /cancel")
 
     def cmd_sellers(m):
-        if m.from_user.id in ADMIN_IDS:
+        if is_admin(m.from_user.id):
             clear_state(m.from_user.id)   # دکمه وسط یک مرحله: مرحله بسته شود
             text, kb = panel()
             _tell(m.chat.id, text, reply_markup=kb)
@@ -679,12 +680,12 @@ def register_handlers(bot):
                     submitted_at=_s(_now()))
             clear_state(uid)
             _tell(uid, "✅ ارسال شد. نتیجه همین‌جا خبر داده می‌شود.")
-            for a in ADMIN_IDS:
+            for a in staff.recipients("sellers"):
                 _tell(a, "🛡 درخواست احراز هویت تازه", reply_markup=_kb([("بررسی", f"kv:view:{uid}")]))
                 for old in banned_twins(uid, tc.dec(data["nid"])):
                     _tell(a, "⛔ هشدار: کد ملی این درخواست متعلق به یک فروشنده‌ی مسدود است.",
                           reply_markup=_kb([("حساب مسدود", f"kv:view:{old}")]))
-        elif state == "kycadm_search" and uid in ADMIN_IDS:
+        elif state == "kycadm_search" and is_admin(uid):
             clear_state(uid)
             found = search_products(text)
             if not found:
@@ -693,25 +694,25 @@ def register_handlers(bot):
             owners = dict((owner, name) for owner, name, _ in found)
             _tell(uid, f"🔍 {len(found)} نتیجه (حداکثر ۳۰)\n" + "\n".join(lines),
                   reply_markup=_kb(*[[(f"بررسی @{name}", f"kv:view:{o}")] for o, name in list(owners.items())[:10]]))
-        elif state == "kycadm_msg" and uid in ADMIN_IDS:
+        elif state == "kycadm_msg" and is_admin(uid):
             if not text:
                 return _tell(uid, "فقط متن بفرست.")
             set_state(uid, "kycadm_msgok", {"text": text[:3000]})
             _tell(uid, f"پیش‌نمایش:\n\n{_e(text[:3000])}",
                   reply_markup=_kb([("✅ ارسال", "kv:send"), ("❌ لغو", "kv:abort")]))
-        elif state == "kycadm_words" and uid in ADMIN_IDS:
+        elif state == "kycadm_words" and is_admin(uid):
             if not text:
                 return _tell(uid, "فقط متن بفرست.")
             set_setting("kyc_words", "" if text == "-" else text[:2000])
             clear_state(uid)
             _tell(uid, "✅ ذخیره شد.\n/sellers")
-        elif state == "kycadm_rules" and uid in ADMIN_IDS:
+        elif state == "kycadm_rules" and is_admin(uid):
             if not text:
                 return _tell(uid, "فقط متن بفرست.")
             set_setting("kyc_rules", "" if text == "-" else text[:3000])
             clear_state(uid)
             _tell(uid, "✅ ذخیره شد.\n/sellers")
-        elif state == "kycadm_warn" and uid in ADMIN_IDS:
+        elif state == "kycadm_warn" and is_admin(uid):
             if not text:
                 return _tell(uid, "دلیل را به صورت متن بفرست.")
             target = data["uid"]
@@ -721,7 +722,7 @@ def register_handlers(bot):
             _tell(target, f"⚠️ اخطار شماره {count} از مدیر پلتفرم:\n{_e(text[:300])}")
             _tell(uid, f"✅ ثبت شد. تعداد اخطارها: {count}" + ("\nمی‌توانی مسدودش کنی." if count >= 3 else ""),
                   reply_markup=_kb([("مشاهده‌ی فروشنده", f"kv:view:{target}")]))
-        elif state in ("kycadm_no", "kycadm_ban") and uid in ADMIN_IDS:
+        elif state in ("kycadm_no", "kycadm_ban") and is_admin(uid):
             target, action = data["uid"], state.split("_", 1)[1]
             status = {"no": "rejected", "ban": "suspended"}[action]
             if not text:
@@ -741,7 +742,7 @@ def register_handlers(bot):
     @bot.callback_query_handler(func=lambda c: (c.data or "").startswith("kv:"))
     def on_admin(c):
         uid = c.from_user.id
-        if uid not in ADMIN_IDS:
+        if not is_admin(uid):
             return bot.answer_callback_query(c.id, "دسترسی نداری")
         bot.answer_callback_query(c.id)
         parts = c.data.split(":")

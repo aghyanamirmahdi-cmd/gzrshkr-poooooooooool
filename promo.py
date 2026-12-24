@@ -31,7 +31,7 @@ SECTIONS = {
     # تبلیغ هر ربات فروشی (کلید = bot_ + شناسه‌ی محصول در bot_factory.PRODUCTS)
     "bot_study": ("📚 فروش: ربات مطالعه", None, "گروه درسی‌ت رو حرفه‌ای کن",
                   "ربات مطالعه و رتبه‌بندی اختصاصی، با اسم و توکن خودت.",
-                  ["📝 ثبت گزارش مطالعه", "🏆 رتبه‌بندی و استریک", "🧠 کوییز گروهی",
+                  ["📝 ثبت گزارش مطالعه", "🏆 رتبه‌بندی و استریک", 
                    "👥 گروه‌های مطالعاتی", "🛠 پنل کامل مدیریت"], "ربات مطالعه می‌خوام", True),
     "bot_shop": ("🛍 فروش: ربات فروشگاهی", None, "فروشگاهت رو بیار توی تلگرام",
                  "ربات فروشگاهی + مینی‌اپ، مستقل و مال خودت.",
@@ -64,8 +64,6 @@ SECTIONS.update({
               ["👥 رتبه‌بندی گروهی", "⭐ انتخاب گروه اصلی"], "دیدن گروه من", False),
     "profile": ("👤 پروفایل", None, "پروفایل مطالعه‌ی تو", "اطلاعات و خلاصه‌ی حسابت در یک صفحه.",
                 ["✏️ قابل ویرایش"], "دیدن پروفایل من", False),
-    "quiz": ("❓ کوییز گروهی", None, "گروهتون رو به چالش بکش", "کوییز چندنفره، داخل گروه خودتون.",
-             ["🎲 انتخاب درس و تعداد سؤال", "🏁 اعلام نتیجه در پایان"], "افزودن ربات به گروه", False),
     "gifts": ("🎁 هدیه‌ها", None, "متن جادویی رو بلدی؟", "وقتی کمپین هدیه فعاله، با نوشتن متن اعلام‌شده جایزه بگیر.",
               ["💰 اعتبار، روز رایگان، مدال یا ربات", "⏳ ظرفیت محدود به تعداد کمپین"], "رفتن به ربات", True),
 })
@@ -92,7 +90,6 @@ TRY = {
     "nickname": "اسم دلخواهت رو بفرست.",
     "group": "گروه‌هات رو ببین و اصلی رو انتخاب کن.",
     "profile": "پروفایلت رو باز کن و کاملش کن.",
-    "quiz": "ربات رو به گروه اضافه کن؛ ادمین ربات یا دستیار کوییز /quiz رو بزنه.",
     "exam": "آزمون رو باز کن و اولین سؤال رو جواب بده.",
     "medals": "مدال‌ها و شرط هرکدوم رو ببین.",
     "wallet": "موجودی و تراکنش‌هات رو باز کن.",
@@ -100,14 +97,41 @@ TRY = {
     "gifts": "متن اعلام‌شده رو دقیق، در چت خصوصی ربات بنویس.",
 }
 
-# قالب پیش‌فرض هر بخش (شماره در STYLES)
-DEFAULT_STYLE = {
-    "report": 3, "smart": 13, "add_test": 17, "leaderboard": 11, "stats": 6, "pdf": 2, "reports": 7,
-    "streak": 24, "goals": 9, "reminder": 20, "homework": 18, "nickname": 23, "group": 5, "profile": 1,
-    "quiz": 14, "exam": 15, "medals": 16, "wallet": 8, "mybot": 4, "gifts": 22,
+# جمله‌ی اولِ هر تبلیغ؛ چیزی که انگشت را از اسکرول نگه می‌دارد. اگر بخشی قلاب نداشت، تیتر به‌جایش می‌آید.
+HOOKS = {
+    "home": "گفتی «از شنبه»… چند تا شنبه گذشته؟",
+    "report": "امشب اگه بپرسن امروز چقدر خوندی، عددش رو داری؟",
+    "smart": "فرم پر کردن نداره. فقط بگو چی خوندی.",
+    "add_test": "فکر می‌کنی کدوم درس رو کمتر تست زدی؟",
+    "leaderboard": "وقتی تو استراحت می‌کنی، بقیه چقدر خوندن؟",
+    "stats": "حس می‌کنی زیاد خوندی. عددها چی میگن؟",
+    "pdf": "کل زحمتت، توی یک فایل که میشه نشونش داد.",
+    "reports": "سه‌شنبه‌ی پیش چی خوندی؟ یادته؟",
+    "streak": "چند روز پشت‌سرهم دووم میاری؟",
+    "goals": "هدفی که عدد نداره، فقط آرزوئه.",
+    "reminder": "خوندی ولی ثبتش یادت رفت؟",
+    "homework": "«وای! تحویلش امروز بود؟» دیگه بسه.",
+    "nickname": "رقابت کن، بدون اینکه کسی بفهمه تویی.",
+    "group": "تنها خوندن سخته. با گروهت بخون.",
+    "profile": "کارنامه‌ی تلاشت، یه‌جا.",
+    "exam": "فکر می‌کنی بلدی؟ ثابتش کن.",
+    "medals": "کدوم مدال هنوز مال تو نیست؟",
+    "wallet": "موجودیت چقدره؟ با یه لمس ببین.",
+    "mybot": "یه ربات به اسم خودت، بدون یک خط کد.",
+    "gifts": "یه متن درست، شاید یه جایزه.",
+    "bot_study": "هنوز ساعت مطالعه‌ی بچه‌ها رو دستی جمع می‌زنی؟",
+    "bot_shop": "هنوز سفارش‌ها رو لابه‌لای پیام‌ها گم می‌کنی؟",
+    "bot_uploader": "«اون جزوه رو دوباره می‌فرستی؟» برای آخرین بار.",
 }
 
-NO_ACCESS_NEEDED = {"wallet", "mybot", "quiz", "bot_study", "bot_shop", "bot_uploader"}
+# قالب پیش‌فرض هر بخش (شماره در STYLES)
+DEFAULT_STYLE = {
+    "home": 0, "report": 0, "smart": 2, "add_test": 6, "leaderboard": 5, "stats": 6, "pdf": 1, "reports": 2,
+    "streak": 5, "goals": 8, "reminder": 4, "homework": 4, "nickname": 3, "group": 7, "profile": 1,
+    "exam": 8, "medals": 5, "wallet": 9, "mybot": 3, "gifts": 3, "bot_study": 6, "bot_shop": 6, "bot_uploader": 2,
+}
+
+NO_ACCESS_NEEDED = {"wallet", "mybot", "bot_study", "bot_shop", "bot_uploader"}
 
 
 def available(child: bool) -> dict:
@@ -127,17 +151,16 @@ def build(key: str, bot_username: str, price: str = "", style: int = None):
     """(متن HTML، لینک، متن دکمه)"""
     _, _, title, intro, features, cta, _ = SECTIONS[key]
     link = f"https://t.me/{bot_username}?start={PREFIX}{key}"
-    if key == "quiz":                  # کوییز فقط در گروه است
-        link = f"https://t.me/{bot_username}?startgroup=quiz"
     if key in TRY:
         intro += f"\n\n🧪 امتحانش کن: {TRY[key]}"
     if style is None:
         style = DEFAULT_STYLE.get(key, 0)
-    return card(title, intro, features, link, cta, price, style), link, f"🚀 {cta}"
+    return card(title, intro, features, link, cta, price, style, HOOKS.get(key, "")), link, f"🚀 {cta}"
 
 
 # ---------------------------------------------------------------- قالب‌ها
-# هر قالب: t=تیتر، i=معرفی (ممکن است خالی)، f=ویژگی‌ها، a=لینک آماده، p=قیمت (ممکن است خالی)
+# هر قالب ساختار و لحن خودش را دارد، نه فقط ایموجیِ متفاوت.
+# h=قلاب، t=تیتر، i=معرفی (ممکن است خالی)، f=ویژگی‌ها، a=لینک آماده، p=قیمت (ممکن است خالی)
 # همه‌ی ورودی‌ها از قبل escape شده‌اند.
 
 def _plain(features):
@@ -149,156 +172,85 @@ def _join(*blocks):
     return "\n\n".join(b for b in blocks if b)
 
 
-def _price(p, label="💰"):
-    return f"{label} <b>{p}</b> تومان — اشتراک یک‌ساله" if p else ""
+def _rows(items, mark=""):
+    return "\n".join(f"{mark}{x}" for x in items)
 
 
-def _classic(t, i, f, a, p):
-    return _join(f"✨ <b>{t}</b> ✨", i and f"<blockquote>{i}</blockquote>", "\n".join(f),
-                 _price(p, "💰 فقط"), f"👇 همین حالا امتحان کن\n🚀 {a}")
+def _quote(body, expandable=False):
+    attr = " expandable" if expandable else ""
+    return f"<blockquote{attr}>{body}</blockquote>" if body else ""
 
 
-def _minimal(t, i, f, a, p):
-    return _join(f"<b>{t}</b>", i, " • ".join(_plain(f)), _price(p, "قیمت:"), f"← {a}")
+def _price(p):
+    return f"💳 <b>{p} تومان</b> · اشتراک یک‌ساله" if p else ""
 
 
-def _framed(t, i, f, a, p):
-    line = "━━━━━━━━━━━━"
-    return _join(f"{line}\n💎 <b>{t}</b>\n{line}", i, "\n".join(f"▫️ {x}" for x in _plain(f)),
-                 _price(p), f"{line}\n🔗 {a}")
+def _punch(h, t, i, f, a, p):
+    return _join(f"<b>{h}</b>", i, _quote(f"<b>{t}</b>" + ("\n" + _rows(f) if f else "")),
+                 _price(p), f"👈 {a}")
 
 
-def _curious(t, i, f, a, p):
-    return _join("👀 <b>این رو دیدی؟</b>", f"🔹 <b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f), _price(p), f"خودت ببین 👈 {a}")
+def _magazine(h, t, i, f, a, p):
+    return _join(f"▍<b>{t}</b>\n▍<i>{h}</i>" if h != t else f"▍<b>{t}</b>", i,
+                 _rows(_plain(f), "◆ "), _price(p), f"━━━━━━━━\n{a}  ←")
 
 
-def _news(t, i, f, a, p):
-    return _join(f"📣 <b>معرفی | {t}</b>", i, "🔸 <b>امکانات:</b>\n" + "\n".join(f),
-                 _price(p, "🏷 قیمت:"), f"📲 {a}")
+def _chat(h, t, i, f, a, p):
+    return _join(f"👤 <b>دوستت:</b>\n{_quote(h)}", f"🙋 <b>تو:</b>\n{_quote('یه چیزی پیدا کردم: <b>' + t + '</b>')}",
+                 i, _rows(f), _price(p), f"👤 لینکش؟\n🙋 بفرما: {a}")
 
 
-def _friendly(t, i, f, a, p):
-    return _join("سلام رفیق 👋\nیه چیز به‌دردبخور برات فرستادم:", f"🌱 <b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f), _price(p), f"یه سر بزن 😉\n👉 {a}")
+def _secret(h, t, i, f, a, p):
+    hidden = _rows(f)
+    return _join(f"🤫 <b>این رو دیدی؟</b>\n{h}", hidden and f"روی کادرِ مات بزن 👇\n<tg-spoiler>{hidden}</tg-spoiler>",
+                 f"<b>{t}</b>" + (f"\n{i}" if i else ""), _price(p), f"🔓 {a}")
 
 
-def _checklist(t, i, f, a, p):
-    return _join(f"📋 <b>{t}</b>", i, "<b>چی داره؟</b>\n" + "\n".join(f"✅ {x}" for x in _plain(f)),
-                 _price(p), f"☑️ {a}")
+def _notify(h, t, i, f, a, p):
+    return _join(f"🔔 <b>۱ پیام خوانده‌نشده</b>", _quote(f"<b>{t}</b>\n{h}" if h != t else f"<b>{t}</b>"),
+                 i, _rows(f), _price(p), f"📲 بازش کن: {a}")
 
 
-def _folded(t, i, f, a, p):
-    rows = "\n".join(f)
-    return _join(f"🗂 <b>{t}</b>", i, f"<blockquote expandable>{rows}</blockquote>", _price(p), f"▶️ {a}")
+def _challenge(h, t, i, f, a, p):
+    return _join(f"🔥 <b>چالش امروز</b>\n<u>{h}</u>", i,
+                 f"🎯 <b>{t}</b>" + ("\n" + _rows(_plain(f), "▸ ") if f else ""),
+                 _price(p), f"جرئتش رو داری؟ 👇\n⚔️ {a}")
 
 
-def _tree(t, i, f, a, p):
-    items = _plain(f)
-    rows = [f"├ {x}" for x in items[:-1]] + [f"└ {x}" for x in items[-1:]]
-    return _join(f"🌳 <b>{t}</b>" + ("\n" + "\n".join(rows) if rows else ""), i and f"<i>{i}</i>",
-                 _price(p), f"🌿 {a}")
+def _solution(h, t, i, f, a, p):
+    return _join(f"😩 <b>{h}</b>", "⬇️", f"💡 <b>راه‌حل: {t}</b>" + (f"\n{i}" if i else ""),
+                 _quote(_rows(_plain(f), "✔️ ")), _price(p), f"😌 {a}")
 
 
-def _steps(t, i, f, a, p):
-    return _join(f"🧭 <b>{t}</b>", i, "\n".join(f),
-                 f"<b>شروع در سه قدم:</b>\n۱) بزن روی {a}\n۲) دکمه‌ی Start\n۳) تمام! 🎉", _price(p))
+def _vip(h, t, i, f, a, p):
+    return _join("┏━━━ 🎟 <b>دعوت ویژه</b> ━━━┓", f"<b>{t}</b>\n<i>{h}</i>" if h != t else f"<b>{t}</b>",
+                 i, _rows(_plain(f), "✦ "), _price(p), f"┗━━ {a} ━━┛")
 
 
-def _short(t, i, f, a, p):
-    return _join(f"⚡️ <b>{t}</b>\n{i or ' | '.join(_plain(f)[:3])}", _price(p), f"👈 {a}")
+def _quiz(h, t, i, f, a, p):
+    return _join(f"🤔 <b>{h}</b>", "الف) بعداً بهش فکر می‌کنم 😴\nب) همین الان امتحانش می‌کنم 😎",
+                 f"اگه «ب» رو انتخاب کردی:\n<b>{t}</b>" + (f"\n{i}" if i else ""),
+                 _quote(_rows(f), expandable=True), _price(p), f"✅ {a}")
 
 
-def _energetic(t, i, f, a, p):
-    return _join("🔥 <b>وقتشه شروع کنی!</b>", f"🎯 <b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f"💪 {x}" for x in _plain(f)), _price(p), f"🚀 {a} 🚀")
-
-
-def _invite(t, i, f, a, p):
-    return _join("💌 <b>دعوت‌نامه</b>", f"تو هم دعوتی به <b>«{t}»</b>", i and f"<i>{i}</i>",
-                 "\n".join(f"🔸 {x}" for x in _plain(f)), _price(p), f"🎟 ورود از اینجا: {a}")
-
-
-def _dialog(t, i, f, a, p):
-    return _join("🗣 — یه چیز خوب سراغ داری؟\n💬 — آره، اینو ببین:", f"<b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f), "🗣 — از کجا برم؟\n" + f"💬 — از اینجا: {a}", _price(p))
-
-
-def _faq(t, i, f, a, p):
-    rows = "\n".join(f)
-    return _join(f"❓ <b>{t}</b>", i and f"<b>قضیه چیه؟</b>\n{i}", rows and f"<b>چی داره؟</b>\n{rows}",
-                 _price(p, "<b>قیمتش؟</b>"), f"<b>چطور شروع کنم؟</b>\n{a}")
-
-
-def _ticket(t, i, f, a, p):
-    cut = "✂️ - - - - - - - - - -"
-    return _join(f"🎫 <b>بلیت ورود</b>\n{cut}", f"<b>{t}</b>" + (f"\n{i}" if i else ""), "\n".join(f),
-                 _price(p), f"{cut}\n🚪 {a}")
-
-
-def _poster(t, i, f, a, p):
-    return _join(f"🟦🟦🟦🟦🟦\n<b>{t}</b>\n🟦🟦🟦🟦🟦", i, "\n".join(f), _price(p), f"⬇️⬇️⬇️\n{a}")
-
-
-def _numbered(t, i, f, a, p):
-    keys = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
-    return _join(f"🔢 <b>{t}</b>", i, "\n".join(f"{keys[n % 10]} {x}" for n, x in enumerate(_plain(f))),
-                 _price(p), f"👆 {a}")
-
-
-def _letter(t, i, f, a, p):
-    return _join("✉️ <b>سلام!</b>", f"خواستم <b>«{t}»</b> رو بهت معرفی کنم.", i, "\n".join(f),
-                 _price(p), f"اگر به کارت اومد: {a}\nموفق باشی 🌷")
-
-
-def _quote(t, i, f, a, p):
-    head = f"<blockquote><b>{t}</b>" + (f"\n{i}" if i else "") + "</blockquote>"
-    return _join(head, "\n".join(f"◂ {x}" for x in _plain(f)), _price(p), f"📎 {a}")
-
-
-def _night(t, i, f, a, p):
-    return _join(f"🌙 <b>قبل از خواب یه نگاه بنداز</b>", f"⭐️ <b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f), _price(p), f"🌠 {a}")
-
-
-def _morning(t, i, f, a, p):
-    return _join("☀️ <b>صبح یا شب، هر وقت دیدی:</b>", f"🌼 <b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f), _price(p), f"🌻 {a}")
-
-
-def _gift_box(t, i, f, a, p):
-    return _join(f"🎁 <b>بازش کن ببین چی داره!</b>\n<b>{t}</b>", i,
-                 "\n".join(f"🎀 {x}" for x in _plain(f)), _price(p), f"📦 {a}")
-
-
-def _secret(t, i, f, a, p):
-    hidden = "\n".join(f)
-    return _join(f"🤫 <b>{t}</b>", i, hidden and f"برای دیدن امکانات بزن روی کادر:\n<tg-spoiler>{hidden}</tg-spoiler>",
-                 _price(p), f"🔓 {a}")
-
-
-def _rocket(t, i, f, a, p):
-    return _join("3️⃣… 2️⃣… 1️⃣… 🚀", f"<b>{t}</b>" + (f"\n{i}" if i else ""),
-                 "\n".join(f"🛰 {x}" for x in _plain(f)), _price(p), f"🪐 {a}")
+def _short(h, t, i, f, a, p):
+    return _join(f"⚡️ <b>{h}</b>", t if h != t else " | ".join(_plain(f)[:3]), _price(p), f"👈 {a}")
 
 
 STYLES = [
-    ("کلاسیک", _classic), ("مینیمال", _minimal), ("قاب‌دار", _framed), ("کنجکاوی", _curious),
-    ("خبری", _news), ("دوستانه", _friendly), ("چک‌لیست", _checklist), ("جمع‌شونده", _folded),
-    ("درختی", _tree), ("سه قدم", _steps), ("خیلی کوتاه", _short), ("پرانرژی", _energetic),
-    ("دعوت‌نامه", _invite),
-    ("گفت‌وگو", _dialog), ("پرسش و پاسخ", _faq), ("بلیت", _ticket), ("پوستر", _poster),
-    ("شماره‌دار", _numbered), ("نامه", _letter), ("نقل‌قول", _quote), ("شبانه", _night),
-    ("روزانه", _morning), ("هدیه", _gift_box), ("رازآلود", _secret), ("موشکی", _rocket),
+    ("ضربه‌ای", _punch), ("مجله‌ای", _magazine), ("گفت‌وگو", _chat), ("رازآلود", _secret),
+    ("اعلان", _notify), ("چالش", _challenge), ("مشکل و راه‌حل", _solution), ("دعوت ویژه", _vip),
+    ("دوگزینه‌ای", _quiz), ("خیلی کوتاه", _short),
 ]
 
 
-def card(title: str, intro: str, features: list, link: str, cta: str, price: str = "", style: int = 0) -> str:
+def card(title: str, intro: str, features: list, link: str, cta: str, price: str = "", style: int = 0,
+         hook: str = "") -> str:
     """پیام تبلیغاتی (HTML تلگرام) با قالب شماره‌ی style."""
     e = html.escape
     anchor = f'<a href="{link}"><b>{e(cta)}</b></a>'
     render = STYLES[style % len(STYLES)][1]
-    return render(e(title), e(intro or ""), [e(f) for f in features], anchor, e(price))
+    return render(e(hook or title), e(title), e(intro or ""), [e(f) for f in features], anchor, e(price))
 
 
 def split_style(data: str):

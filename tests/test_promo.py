@@ -9,7 +9,7 @@ def test_every_section_builds_and_parses():
     for key in promo.SECTIONS:
         text, link, _ = promo.build(key, "x_bot")
         assert f'href="{link}"' in text
-        assert key == "quiz" or promo.parse_payload(f"/start p_{key}", False) == key
+        assert promo.parse_payload(f"/start p_{key}", False) == key
     assert promo.parse_payload("/start p_exam", True) is None
 
 

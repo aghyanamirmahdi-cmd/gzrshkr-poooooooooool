@@ -1,0 +1,902 @@
+[
+ {
+  "id": "KT-math-02-01",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "حاصل sin30° + cos60° کدام است؟",
+  "options": [
+   "۰٫۵",
+   "√۳",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 3,
+  "explanation": "هر دو برابر ½ هستند."
+ },
+ {
+  "id": "KT-math-02-02",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "حاصل tan45° × cos60° کدام است؟",
+  "options": [
+   "۱",
+   "۰٫۵",
+   "۲",
+   "۰٫۲۵"
+  ],
+  "correct_option": 2,
+  "explanation": "۱ × ½"
+ },
+ {
+  "id": "KT-math-02-03",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "برای زاویه‌ی حاده‌ی θ با sinθ=0.6، مقدار cosθ کدام است؟",
+  "options": [
+   "۰٫۸",
+   "۰٫۴",
+   "۰٫۷",
+   "۰٫۹"
+  ],
+  "correct_option": 1,
+  "explanation": "cos²θ=1−0.36=0.64"
+ },
+ {
+  "id": "KT-math-02-04",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "برای زاویه‌ی حاده‌ی θ با tanθ=3/4، مقدار sinθ کدام است؟",
+  "options": [
+   "۰٫۸",
+   "۰٫۷",
+   "۰٫۳",
+   "۰٫۶"
+  ],
+  "correct_option": 4,
+  "explanation": "مثلث ۳، ۴، ۵"
+ },
+ {
+  "id": "KT-math-02-05",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "مساحت مثلثی با دو ضلع ۶ و ۸ و زاویه‌ی ۳۰ درجه بین آن‌ها کدام است؟",
+  "options": [
+   "۲۴",
+   "۴۸",
+   "۱۲",
+   "۱۸"
+  ],
+  "correct_option": 3,
+  "explanation": "½×6×8×sin30"
+ },
+ {
+  "id": "KT-math-02-06",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "شیب خطی که با جهت مثبت محور x زاویه‌ی ۶۰ درجه می‌سازد کدام است؟",
+  "options": [
+   "√۳/۳",
+   "√۳",
+   "۱",
+   "√۳/۲"
+  ],
+  "correct_option": 2,
+  "explanation": "شیب = tan60"
+ },
+ {
+  "id": "KT-math-02-07",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "حاصل sin²20° + cos²20° + tan45° کدام است؟",
+  "options": [
+   "۲",
+   "۱",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 1,
+  "explanation": "۱ + ۱"
+ },
+ {
+  "id": "KT-math-02-08",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "نردبانی ۱۰ متری با زمین زاویه‌ی ۶۰ درجه می‌سازد. سر آن در چه ارتفاعی است؟ (متر)",
+  "options": [
+   "۱۰√۳",
+   "۵√۲",
+   "۵",
+   "۵√۳"
+  ],
+  "correct_option": 4,
+  "explanation": "10 sin60"
+ },
+ {
+  "id": "KT-math-02-09",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "اگر θ در ربع دوم و sinθ=5/13 باشد، cosθ کدام است؟",
+  "options": [
+   "مثبت ۱۲/۱۳",
+   "منفی ۵/۱۲",
+   "منفی ۱۲/۱۳",
+   "مثبت ۸/۱۳"
+  ],
+  "correct_option": 3,
+  "explanation": "کسینوس در ربع دوم منفی است."
+ },
+ {
+  "id": "KT-math-02-10",
+  "subject": "k_math",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "اگر sinθ+cosθ=1.2 باشد، sinθ·cosθ کدام است؟",
+  "options": [
+   "۰٫۴۴",
+   "۰٫۲۲",
+   "۰٫۲۰",
+   "۰٫۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "1.44=1+2sinθcosθ"
+ },
+ {
+  "id": "KT-phys-09-01",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "برایند نیروی ۱۲ نیوتونی به جسم ۴ کیلوگرمی وارد می‌شود. شتاب آن در SI کدام است؟",
+  "options": [
+   "۴۸",
+   "۳",
+   "۸",
+   "۱۶"
+  ],
+  "correct_option": 2,
+  "explanation": "a=F/m"
+ },
+ {
+  "id": "KT-phys-09-02",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "وزن جسم ۵ کیلوگرمی با g=10 چند نیوتون است؟",
+  "options": [
+   "۵۰",
+   "۵",
+   "۱۵",
+   "۵۰۰"
+  ],
+  "correct_option": 1,
+  "explanation": "W=mg"
+ },
+ {
+  "id": "KT-phys-09-03",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "شخص ۶۰ کیلوگرمی در آسانسوری با شتاب ۲ رو به بالا ایستاده است. نیروی کف چند نیوتون است؟ (g=10)",
+  "options": [
+   "۶۰۰",
+   "۴۸۰",
+   "۱۲۰",
+   "۷۲۰"
+  ],
+  "correct_option": 4,
+  "explanation": "N=m(g+a)"
+ },
+ {
+  "id": "KT-phys-09-04",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "جسم ۵ کیلوگرمی روی سطح افقی می‌لغزد. با ضریب اصطکاک ۰٫۲ و g=10، اصطکاک چند نیوتون است؟",
+  "options": [
+   "۲۵",
+   "۱۵",
+   "۱۰",
+   "۵۰"
+  ],
+  "correct_option": 3,
+  "explanation": "f=μmg"
+ },
+ {
+  "id": "KT-phys-09-05",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "نیروی افقی ۳۰ نیوتون جسم ۵ کیلوگرمی را با ضریب اصطکاک ۰٫۲ می‌کشد. شتاب آن کدام است؟ (g=10)",
+  "options": [
+   "۶",
+   "۴",
+   "۲",
+   "۸"
+  ],
+  "correct_option": 2,
+  "explanation": "(30−10)/5"
+ },
+ {
+  "id": "KT-phys-09-06",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "جسمی با تندی ۱۰ متر بر ثانیه روی سطحی با ضریب اصطکاک ۰٫۵ می‌لغزد. تا توقف چند متر می‌رود؟ (g=10)",
+  "options": [
+   "۱۰",
+   "۲۰",
+   "۵",
+   "۵۰"
+  ],
+  "correct_option": 1,
+  "explanation": "v²/(2μg)"
+ },
+ {
+  "id": "KT-phys-09-07",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "فنری با ثابت ۲۰۰ نیوتون بر متر ۵ سانتی‌متر کشیده می‌شود. نیروی آن چند نیوتون است؟",
+  "options": [
+   "۱۰۰",
+   "۴۰",
+   "۴",
+   "۱۰"
+  ],
+  "correct_option": 4,
+  "explanation": "F=200×0.05"
+ },
+ {
+  "id": "KT-phys-09-08",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "اندازه‌ی تکانه‌ی جسم ۲ کیلوگرمی با تندی ۶ متر بر ثانیه در SI کدام است؟",
+  "options": [
+   "۳",
+   "۳۶",
+   "۱۲",
+   "۸"
+  ],
+  "correct_option": 3,
+  "explanation": "p=mv"
+ },
+ {
+  "id": "KT-phys-09-09",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "توپ ۰٫۵ کیلوگرمی با تندی ۱۰ به دیوار می‌خورد و با همان تندی برمی‌گردد. اگر تماس ۰٫۱ ثانیه باشد، نیروی متوسط چند نیوتون است؟",
+  "options": [
+   "۵۰",
+   "۱۰۰",
+   "۱۰",
+   "۲۰۰"
+  ],
+  "correct_option": 2,
+  "explanation": "Δp=2mv=10"
+ },
+ {
+  "id": "KT-phys-09-10",
+  "subject": "k_phys",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "شتاب جسمی روی سطح شیب‌دار بدون اصطکاک با زاویه‌ی ۳۰ درجه کدام است؟ (g=10)",
+  "options": [
+   "۵",
+   "۱۰",
+   "۸٫۷",
+   "۲٫۵"
+  ],
+  "correct_option": 1,
+  "explanation": "g sin30"
+ },
+ {
+  "id": "KT-chem-04-01",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "از تجزیه‌ی کامل ۵۰ گرم CaCO₃ چند گرم CaO به دست می‌آید؟ (CaCO₃=100 و CaO=56)",
+  "options": [
+   "۲۸",
+   "۵۶",
+   "۲۲",
+   "۵۰"
+  ],
+  "correct_option": 1,
+  "explanation": "0.5 مول CaO"
+ },
+ {
+  "id": "KT-chem-04-02",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "اگر مقدار نظری فراورده ۴۰ گرم و مقدار عملی ۳۰ گرم باشد، بازده درصدی کدام است؟",
+  "options": [
+   "۲۵",
+   "۱۳۳",
+   "۷۰",
+   "۷۵"
+  ],
+  "correct_option": 4,
+  "explanation": "30/40×100"
+ },
+ {
+  "id": "KT-chem-04-03",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "در ۲۰ گرم نمونه با خلوص ۸۰ درصد، چند گرم ماده‌ی خالص وجود دارد؟",
+  "options": [
+   "۲۵",
+   "۱۴",
+   "۱۶",
+   "۱۸"
+  ],
+  "correct_option": 3,
+  "explanation": "20×0.8"
+ },
+ {
+  "id": "KT-chem-04-04",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "فرمول عمومی آلکان‌های راست‌زنجیر کدام است؟",
+  "options": [
+   "CₙH₂ₙ",
+   "CₙH₂ₙ₊₂",
+   "CₙH₂ₙ₋₂",
+   "CₙH₂ₙ₋₆"
+  ],
+  "correct_option": 2,
+  "explanation": "مانند CH₄ و C₂H₆"
+ },
+ {
+  "id": "KT-chem-04-05",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "کدام ترکیب رنگ محلول برم را از بین می‌برد؟",
+  "options": [
+   "اتن",
+   "اتان",
+   "متان",
+   "پروپان"
+  ],
+  "correct_option": 1,
+  "explanation": "پیوند دوگانه دارد."
+ },
+ {
+  "id": "KT-chem-04-06",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "واکنش‌پذیری کدام فلز بیشتر است؟",
+  "options": [
+   "آهن",
+   "مس",
+   "طلا",
+   "سدیم"
+  ],
+  "correct_option": 4,
+  "explanation": "فلز قلیایی است."
+ },
+ {
+  "id": "KT-chem-04-07",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "از واکنش کامل ۵٫۴ گرم Al با Fe₂O₃ کافی چند گرم آهن به دست می‌آید؟ (Al=27 و Fe=56)",
+  "options": [
+   "۵٫۶",
+   "۲۲٫۴",
+   "۱۱٫۲",
+   "۱۰٫۸"
+  ],
+  "correct_option": 3,
+  "explanation": "نسبت مولی Al به Fe یک به یک است."
+ },
+ {
+  "id": "KT-chem-04-08",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "جرم مولی C₅H₁₂ چند گرم بر مول است؟ (C=12 و H=1)",
+  "options": [
+   "۷۰",
+   "۷۲",
+   "۶۰",
+   "۸۴"
+  ],
+  "correct_option": 2,
+  "explanation": "5×12+12"
+ },
+ {
+  "id": "KT-chem-04-09",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "از تجزیه‌ی ۲۵ گرم CaCO₃ با خلوص ۸۰ درصد چند گرم CO₂ تولید می‌شود؟ (CaCO₃=100 و CO₂=44)",
+  "options": [
+   "۸٫۸",
+   "۱۱٫۰",
+   "۴٫۴",
+   "۲۰٫۰"
+  ],
+  "correct_option": 1,
+  "explanation": "0.2 مول CO₂"
+ },
+ {
+  "id": "KT-chem-04-10",
+  "subject": "k_chem",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "نقطه‌ی جوش کدام آلکان راست‌زنجیر بالاتر است؟",
+  "options": [
+   "هگزان",
+   "بوتان",
+   "متان",
+   "دکان"
+  ],
+  "correct_option": 4,
+  "explanation": "با افزایش کربن، جاذبه‌ها قوی‌تر می‌شوند."
+ },
+ {
+  "id": "KT-bio-11-01",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "کدام هورمون قند خون را کاهش می‌دهد؟",
+  "options": [
+   "گلوکاگون",
+   "کورتیزول",
+   "اپی‌نفرین",
+   "انسولین"
+  ],
+  "correct_option": 4,
+  "explanation": "ورود گلوکز به یاخته‌ها را زیاد می‌کند."
+ },
+ {
+  "id": "KT-bio-11-02",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "هورمون رشد از کدام بخش ترشح می‌شود؟",
+  "options": [
+   "هیپوفیز پسین",
+   "غده‌ی تیروئید",
+   "هیپوفیز پیشین",
+   "غده‌ی فوق‌کلیه"
+  ],
+  "correct_option": 3,
+  "explanation": "از بخش پیشین هیپوفیز"
+ },
+ {
+  "id": "KT-bio-11-03",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "اثر اصلی هورمون ضدادراری کدام است؟",
+  "options": [
+   "افزایش دفع آب",
+   "افزایش بازجذب آب",
+   "کاهش قند خوناب",
+   "افزایش کلسیم خوناب"
+  ],
+  "correct_option": 2,
+  "explanation": "در کلیه اثر می‌کند."
+ },
+ {
+  "id": "KT-bio-11-04",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "اثر هورمون پاراتیروئیدی کدام است؟",
+  "options": [
+   "افزایش کلسیم خوناب",
+   "کاهش کلسیم خوناب",
+   "افزایش قند خوناب",
+   "کاهش سدیم خوناب"
+  ],
+  "correct_option": 1,
+  "explanation": "کلسیم را از استخوان آزاد می‌کند."
+ },
+ {
+  "id": "KT-bio-11-05",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "ساخت هورمون‌های T3 و T4 به کدام عنصر نیاز دارد؟",
+  "options": [
+   "آهن",
+   "کلسیم",
+   "فلوئور",
+   "ید"
+  ],
+  "correct_option": 4,
+  "explanation": "در ساختار آن‌ها ید هست."
+ },
+ {
+  "id": "KT-bio-11-06",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "علت دیابت نوع ۱ کدام است؟",
+  "options": [
+   "افزایش بیش از حد ترشح انسولین",
+   "تخریب یاخته‌های سازنده‌ی گلوکاگون",
+   "تخریب یاخته‌های سازنده‌ی انسولین",
+   "افزایش بازجذب آب در کلیه‌ها"
+  ],
+  "correct_option": 3,
+  "explanation": "دستگاه ایمنی آن‌ها را از بین می‌برد."
+ },
+ {
+  "id": "KT-bio-11-07",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "هورمون‌های ذخیره‌شده در هیپوفیز پسین در کجا ساخته می‌شوند؟",
+  "options": [
+   "تالاموس",
+   "هیپوتالاموس",
+   "مخچه",
+   "بصل‌النخاع"
+  ],
+  "correct_option": 2,
+  "explanation": "یاخته‌های عصبی هیپوتالاموس آن‌ها را می‌سازند."
+ },
+ {
+  "id": "KT-bio-11-08",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "ملاتونین از کدام غده ترشح می‌شود؟",
+  "options": [
+   "اپی‌فیز",
+   "تیموس",
+   "تیروئید",
+   "لوزالمعده"
+  ],
+  "correct_option": 1,
+  "explanation": "در تنظیم ریتم شبانه‌روزی نقش دارد."
+ },
+ {
+  "id": "KT-bio-11-09",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "آلدوسترون بازجذب کدام ماده را در کلیه زیاد می‌کند؟",
+  "options": [
+   "گلوکز",
+   "اوره",
+   "کلسیم",
+   "سدیم"
+  ],
+  "correct_option": 4,
+  "explanation": "در پی آن آب نیز بازجذب می‌شود."
+ },
+ {
+  "id": "KT-bio-11-10",
+  "subject": "k_bio",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "کلسی‌تونین هنگام بالا بودن کلسیم خوناب چه می‌کند؟",
+  "options": [
+   "افزایش برداشت کلسیم از استخوان",
+   "افزایش بازجذب آب در کلیه",
+   "کاهش برداشت کلسیم از استخوان",
+   "کاهش گلوکز خوناب"
+  ],
+  "correct_option": 3,
+  "explanation": "از تیروئید ترشح می‌شود."
+ },
+ {
+  "id": "KT-bio-13-01",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "همانندسازی دنا در کدام مرحله‌ی چرخه‌ی یاخته‌ای انجام می‌شود؟",
+  "options": [
+   "مرحله‌ی G₁",
+   "مرحله‌ی S",
+   "مرحله‌ی G₂",
+   "مرحله‌ی M"
+  ],
+  "correct_option": 2,
+  "explanation": "S مرحله‌ی ساخت دناست."
+ },
+ {
+  "id": "KT-bio-13-02",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "فام‌تن‌ها در کدام مرحله‌ی میتوز در میانه‌ی یاخته ردیف می‌شوند؟",
+  "options": [
+   "متافاز",
+   "پروفاز",
+   "آنافاز",
+   "تلوفاز"
+  ],
+  "correct_option": 1,
+  "explanation": "صفحه‌ی متافازی"
+ },
+ {
+  "id": "KT-bio-13-03",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "دو فامینک خواهری در کدام ناحیه به هم متصل‌اند؟",
+  "options": [
+   "سانتریول",
+   "هستک",
+   "ریزکیسه",
+   "سانترومر"
+  ],
+  "correct_option": 4,
+  "explanation": "ناحیه‌ی سانترومر"
+ },
+ {
+  "id": "KT-bio-13-04",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "یاخته‌ی پیکری انسان سالم چند فام‌تن دارد؟",
+  "options": [
+   "۲۳",
+   "۹۲",
+   "۴۶",
+   "۴۴"
+  ],
+  "correct_option": 3,
+  "explanation": "۲۳ جفت"
+ },
+ {
+  "id": "KT-bio-13-05",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "هر یاخته‌ی حاصل از میوز ۱ در انسان چه محتوایی دارد؟",
+  "options": [
+   "۴۶ فام‌تن دوفامینکی",
+   "۲۳ فام‌تن دوفامینکی",
+   "۲۳ فام‌تن تک‌فامینکی",
+   "۴۶ فام‌تن تک‌فامینکی"
+  ],
+  "correct_option": 2,
+  "explanation": "در میوز ۱ فام‌تن‌های همتا جدا می‌شوند."
+ },
+ {
+  "id": "KT-bio-13-06",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "چلیپایی شدن در کدام مرحله رخ می‌دهد؟",
+  "options": [
+   "پروفاز ۱",
+   "متافاز ۱",
+   "آنافاز ۲",
+   "تلوفاز ۲"
+  ],
+  "correct_option": 1,
+  "explanation": "هنگام تشکیل تترادها"
+ },
+ {
+  "id": "KT-bio-13-07",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "در آنافاز میتوز یاخته‌ای با 2n=8 چند فام‌تن وجود دارد؟",
+  "options": [
+   "۸",
+   "۳۲",
+   "۴",
+   "۱۶"
+  ],
+  "correct_option": 4,
+  "explanation": "فامینک‌ها جدا و هر کدام فام‌تن می‌شوند."
+ },
+ {
+  "id": "KT-bio-13-08",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "در تقسیم سیتوپلاسم یاخته‌ی گیاهی چه چیزی تشکیل می‌شود؟",
+  "options": [
+   "حلقه‌ی انقباضی",
+   "کمربند پروتئینی",
+   "صفحه‌ی یاخته‌ای",
+   "شیار غشایی"
+  ],
+  "correct_option": 3,
+  "explanation": "دیواره‌ی جدید از آن ساخته می‌شود."
+ },
+ {
+  "id": "KT-bio-13-09",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "کدام ویژگی مربوط به تومور خوش‌خیم است؟",
+  "options": [
+   "به سرعت پخش می‌شود",
+   "دگرنشینی ندارد",
+   "با خون منتشر می‌شود",
+   "به بافت‌ها حمله می‌کند"
+  ],
+  "correct_option": 2,
+  "explanation": "در جای خود می‌ماند."
+ },
+ {
+  "id": "KT-bio-13-10",
+  "subject": "k_bio",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "میوز کامل یک یاخته‌ی دولاد چه حاصلی دارد؟",
+  "options": [
+   "چهار یاخته‌ی تک‌لاد",
+   "دو یاخته‌ی دولاد",
+   "چهار یاخته‌ی دولاد",
+   "دو یاخته‌ی تک‌لاد"
+  ],
+  "correct_option": 1,
+  "explanation": "دو تقسیم پی‌درپی"
+ },
+ {
+  "id": "KT-bio-03-01",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "تبادل گازها با خون عمدتاً در کدام بخش انجام می‌شود؟",
+  "options": [
+   "نایژه‌ها",
+   "نایژک‌ها",
+   "حنجره‌ها",
+   "حبابک‌ها"
+  ],
+  "correct_option": 4,
+  "explanation": "دیواره‌ی نازک و مویرگ فراوان دارند."
+ },
+ {
+  "id": "KT-bio-03-02",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "نقش عامل سطح فعال (سورفاکتانت) کدام است؟",
+  "options": [
+   "افزایش کشش سطحی",
+   "کشتن باکتری‌ها",
+   "کاهش کشش سطحی",
+   "گرم کردن هوا"
+  ],
+  "correct_option": 3,
+  "explanation": "باز شدن حبابک‌ها را آسان می‌کند."
+ },
+ {
+  "id": "KT-bio-03-03",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "کدام ماهیچه در دم آرام نقش اصلی دارد؟",
+  "options": [
+   "ماهیچه‌ی شکم",
+   "دیافراگم",
+   "ماهیچه‌ی گردن",
+   "ماهیچه‌ی کمر"
+  ],
+  "correct_option": 2,
+  "explanation": "با انقباض مسطح می‌شود."
+ },
+ {
+  "id": "KT-bio-03-04",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "بیشتر CO₂ در خون به چه صورتی حمل می‌شود؟",
+  "options": [
+   "یون بی‌کربنات",
+   "محلول در خوناب",
+   "همراه هموگلوبین",
+   "همراه آلبومین"
+  ],
+  "correct_option": 1,
+  "explanation": "حدود ۷۰ درصد"
+ },
+ {
+  "id": "KT-bio-03-05",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "کدام آنزیم در گویچه‌ی سرخ، ترکیب CO₂ با آب را سرعت می‌دهد؟",
+  "options": [
+   "آمیلاز",
+   "لیزوزیم",
+   "دنابسپاراز",
+   "کربنیک انیدراز"
+  ],
+  "correct_option": 4,
+  "explanation": "کربنیک اسید می‌سازد."
+ },
+ {
+  "id": "KT-bio-03-06",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "خطر اصلی کربن مونواکسید کدام است؟",
+  "options": [
+   "تخریب دیواره‌ی حبابک‌ها",
+   "بستن کامل مجرای نای",
+   "اتصال محکم به هموگلوبین",
+   "توقف حرکت دیافراگم"
+  ],
+  "correct_option": 3,
+  "explanation": "ظرفیت حمل اکسیژن کم می‌شود."
+ },
+ {
+  "id": "KT-bio-03-07",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "هوایی که پس از بازدم عمیق در شش‌ها می‌ماند چه نام دارد؟",
+  "options": [
+   "جاری",
+   "باقی‌مانده",
+   "ذخیره‌ی دمی",
+   "ذخیره‌ی بازدمی"
+  ],
+  "correct_option": 2,
+  "explanation": "از بسته شدن حبابک‌ها جلوگیری می‌کند."
+ },
+ {
+  "id": "KT-bio-03-08",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "با هوای جاری ۵۰۰، ذخیره‌ی دمی ۳۰۰۰ و ذخیره‌ی بازدمی ۱۳۰۰ میلی‌لیتر، ظرفیت حیاتی کدام است؟",
+  "options": [
+   "۴۸۰۰",
+   "۳۵۰۰",
+   "۱۸۰۰",
+   "۶۰۰۰"
+  ],
+  "correct_option": 1,
+  "explanation": "مجموع سه حجم"
+ },
+ {
+  "id": "KT-bio-03-09",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "در آبشش ماهی، جریان آب و خون تیغه‌ها نسبت به هم چگونه است؟",
+  "options": [
+   "کاملاً هم‌جهت",
+   "عمود بر یکدیگر",
+   "به تناوب هم‌جهت",
+   "خلاف جهت یکدیگر"
+  ],
+  "correct_option": 4,
+  "explanation": "جریان ناهمسو تبادل را کارآمد می‌کند."
+ },
+ {
+  "id": "KT-bio-03-10",
+  "subject": "k_bio",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "تنفس حشرات از چه نوعی است؟",
+  "options": [
+   "ششی",
+   "آبششی",
+   "نایدیسی",
+   "پوستی"
+  ],
+  "correct_option": 3,
+  "explanation": "لوله‌های منشعب هوا را به یاخته‌ها می‌رسانند."
+ }
+]

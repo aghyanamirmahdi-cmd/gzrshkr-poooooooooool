@@ -236,10 +236,12 @@ def sync_exams(conn: sqlite3.Connection) -> int:
     chapters = conn.execute(
         "SELECT chapter_no, MAX(chapter_title) AS t, COUNT(*) AS n FROM questions WHERE is_active=1 "
         "GROUP BY chapter_no ORDER BY chapter_no").fetchall()
-    total = sum(c["n"] for c in chapters)
+    total = sum(c["n"] for c in chapters if c["chapter_no"] < 1000)
 
     for c in chapters:
         sizes = [s for s in SIZES if s <= c["n"]] or ([c["n"]] if c["n"] >= 3 else [])
+        if c["chapter_no"] >= 1000:                     # کنکور: همه‌ی تست‌ها ۱۰ سوالی
+            sizes = [10] if c["n"] >= 10 else []
         label = chapter_label(c["chapter_no"]) + (f": {c['t']}" if c["t"] else "")
         for s in sizes:
             # قالبی که قبلاً بدون نام (یا با نام قدیمی) ساخته شده، نام فعلی فصل را بگیرد

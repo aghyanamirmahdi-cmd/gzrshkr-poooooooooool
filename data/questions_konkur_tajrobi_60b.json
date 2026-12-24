@@ -1,0 +1,902 @@
+[
+ {
+  "id": "KT-math-18-01",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "اگر f(x)=x³−2x باشد، f′(2) کدام است؟",
+  "options": [
+   "۸",
+   "۱۲",
+   "۱۰",
+   "۴"
+  ],
+  "correct_option": 3,
+  "explanation": "f′(x)=3x²−2"
+ },
+ {
+  "id": "KT-math-18-02",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "مشتق تابع f(x)=(2x+1)³ در x=0 کدام است؟",
+  "options": [
+   "۳",
+   "۶",
+   "۱",
+   "۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "f′(x)=6(2x+1)²"
+ },
+ {
+  "id": "KT-math-18-03",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "اگر f(x)=√(x²+9) باشد، f′(4) کدام است؟",
+  "options": [
+   "۰٫۸",
+   "۰٫۴",
+   "۱٫۶",
+   "۰٫۶"
+  ],
+  "correct_option": 1,
+  "explanation": "f′(x)=x/√(x²+9)=4/5"
+ },
+ {
+  "id": "KT-math-18-04",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "معادله‌ی خط مماس بر y=x²−3x+1 در نقطه‌ی x=2 کدام است؟",
+  "options": [
+   "y=x−1",
+   "y=x+1",
+   "y=−x+1",
+   "y=x−3"
+  ],
+  "correct_option": 4,
+  "explanation": "شیب ۱ و نقطه‌ی (2,−1)"
+ },
+ {
+  "id": "KT-math-18-05",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 3,
+  "question": "اگر f(x)=x/(x+1) باشد، f′(1) کدام است؟",
+  "options": [
+   "۰٫۵",
+   "۰٫۷۵",
+   "۰٫۲۵",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "f′(x)=1/(x+1)²"
+ },
+ {
+  "id": "KT-math-18-06",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 3,
+  "question": "برای f(x)=x²، حد [f(3+h)−f(3−h)]/h وقتی h→0 کدام است؟",
+  "options": [
+   "۶",
+   "۱۲",
+   "۰",
+   "۹"
+  ],
+  "correct_option": 2,
+  "explanation": "این حد برابر 2f′(3) است."
+ },
+ {
+  "id": "KT-math-18-07",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 3,
+  "question": "تابع f(x)=|x−2| در نقطه‌ی x=2 از نظر مشتق چگونه است؟",
+  "options": [
+   "مشتق‌پذیر نیست",
+   "مشتق آن ۱ است",
+   "مشتق آن ۱− است",
+   "مشتق آن صفر است"
+  ],
+  "correct_option": 1,
+  "explanation": "مشتق چپ ۱− و مشتق راست ۱ است."
+ },
+ {
+  "id": "KT-math-18-08",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 3,
+  "question": "خط مماس بر f(x)=x²+ax در x=1 با خط y=5x موازی است. a کدام است؟",
+  "options": [
+   "۵",
+   "۲",
+   "۷",
+   "۳"
+  ],
+  "correct_option": 4,
+  "explanation": "f′(1)=2+a=5"
+ },
+ {
+  "id": "KT-math-18-09",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 2,
+  "question": "آهنگ متوسط تغییر s(t)=t²+4t در بازه‌ی [1,3] کدام است؟",
+  "options": [
+   "۱۶",
+   "۶",
+   "۸",
+   "۱۰"
+  ],
+  "correct_option": 3,
+  "explanation": "(21−5)/2=8"
+ },
+ {
+  "id": "KT-math-18-10",
+  "subject": "k_math",
+  "chapter_no": 18,
+  "difficulty": 3,
+  "question": "اگر g(x)=f(3x−1) و f′(5)=2 باشد، g′(2) کدام است؟",
+  "options": [
+   "۲",
+   "۶",
+   "۵",
+   "۱۵"
+  ],
+  "correct_option": 2,
+  "explanation": "g′(2)=3f′(5)"
+ },
+ {
+  "id": "KT-phys-08-01",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "معادله‌ی مکان متحرکی در SI به صورت x=t²−4t+3 است. سرعت آن در چه لحظه‌ای صفر می‌شود؟ (ثانیه)",
+  "options": [
+   "۲",
+   "۱",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 1,
+  "explanation": "v=2t−4=0"
+ },
+ {
+  "id": "KT-phys-08-02",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "متحرکی از حال سکون با شتاب ۲ متر بر مجذور ثانیه حرکت می‌کند. جابه‌جایی آن در ۵ ثانیه چند متر است؟",
+  "options": [
+   "۱۰",
+   "۵۰",
+   "۲۰",
+   "۲۵"
+  ],
+  "correct_option": 4,
+  "explanation": "½×2×25=25"
+ },
+ {
+  "id": "KT-phys-08-03",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "خودرویی با تندی ۲۰ متر بر ثانیه با شتاب کندشونده‌ی ۵ متر بر مجذور ثانیه ترمز می‌کند. مسافت توقف چند متر است؟",
+  "options": [
+   "۴",
+   "۸۰",
+   "۴۰",
+   "۱۰۰"
+  ],
+  "correct_option": 3,
+  "explanation": "d=v²/(2a)=400/10"
+ },
+ {
+  "id": "KT-phys-08-04",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "متحرکی از سکون با شتاب ثابت ۴ متر بر مجذور ثانیه راه می‌افتد. جابه‌جایی آن در ثانیه‌ی سوم چند متر است؟",
+  "options": [
+   "۱۸",
+   "۱۰",
+   "۱۲",
+   "۸"
+  ],
+  "correct_option": 2,
+  "explanation": "x(3)−x(2)=18−8"
+ },
+ {
+  "id": "KT-phys-08-05",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "متحرکی ۶۰ کیلومتر را با تندی ۳۰ و ۶۰ کیلومتر بعدی را با تندی ۶۰ کیلومتر بر ساعت می‌پیماید. تندی متوسط کل کدام است؟",
+  "options": [
+   "۴۰",
+   "۴۵",
+   "۵۰",
+   "۳۶"
+  ],
+  "correct_option": 1,
+  "explanation": "120 کیلومتر در 3 ساعت"
+ },
+ {
+  "id": "KT-phys-08-06",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "جسمی از ارتفاع ۴۵ متر رها می‌شود. در ثانیه‌ی آخر چند متر می‌پیماید؟ (g=10)",
+  "options": [
+   "۱۵",
+   "۲۰",
+   "۳۵",
+   "۲۵"
+  ],
+  "correct_option": 4,
+  "explanation": "زمان سقوط 3 ثانیه؛ 45−20=25"
+ },
+ {
+  "id": "KT-phys-08-07",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "معادله‌ی مکان متحرکی x=−t²+6t است. مسافت پیموده‌شده از t=0 تا t=4 چند متر است؟",
+  "options": [
+   "۸",
+   "۹",
+   "۱۰",
+   "۱۲"
+  ],
+  "correct_option": 3,
+  "explanation": "9 متر رفت و 1 متر برگشت."
+ },
+ {
+  "id": "KT-phys-08-08",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "تندی متحرکی با شتاب ثابت در ۴ ثانیه از ۱۰ به ۳۰ متر بر ثانیه می‌رسد. جابه‌جایی آن چند متر است؟",
+  "options": [
+   "۴۰",
+   "۸۰",
+   "۱۲۰",
+   "۲۰"
+  ],
+  "correct_option": 2,
+  "explanation": "(10+30)/2×4"
+ },
+ {
+  "id": "KT-phys-08-09",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "متحرکی با سرعت اولیه‌ی ۱۰ و شتاب ۳ (در SI) حرکت می‌کند. سرعت آن پس از ۵۰ متر چقدر است؟",
+  "options": [
+   "۲۰",
+   "۱۷",
+   "۴۰",
+   "۲۵"
+  ],
+  "correct_option": 1,
+  "explanation": "v²=100+2×3×50=400"
+ },
+ {
+  "id": "KT-phys-08-10",
+  "subject": "k_phys",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "دو متحرک در فاصله‌ی ۲۰۰ متری با تندی‌های ثابت ۱۵ و ۲۵ متر بر ثانیه به سوی هم می‌روند. پس از چند ثانیه به هم می‌رسند؟",
+  "options": [
+   "۲۰",
+   "۸",
+   "۱۰",
+   "۵"
+  ],
+  "correct_option": 4,
+  "explanation": "200/(15+25)=5"
+ },
+ {
+  "id": "KT-chem-07-01",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "pH محلول ۰٫۰۱ مولار HCl در دمای اتاق کدام است؟",
+  "options": [
+   "۱",
+   "۱۲",
+   "۳",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "[H⁺]=10⁻²"
+ },
+ {
+  "id": "KT-chem-07-02",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "pH محلول ۰٫۰۰۱ مولار NaOH در دمای ۲۵ درجه کدام است؟",
+  "options": [
+   "۱۰",
+   "۱۳",
+   "۱۱",
+   "۱۲"
+  ],
+  "correct_option": 3,
+  "explanation": "pOH=3 و pH=11"
+ },
+ {
+  "id": "KT-chem-07-03",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "غلظت یون هیدرونیوم در محلولی با pH=5 چند مول بر لیتر است؟",
+  "options": [
+   "۱۰⁻⁹",
+   "۱۰⁻⁵",
+   "۱۰⁻⁴",
+   "۱۰⁻⁶"
+  ],
+  "correct_option": 2,
+  "explanation": "[H⁺]=10^(−pH)"
+ },
+ {
+  "id": "KT-chem-07-04",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "درصد یونش اسید تک‌پروتون‌دار HA در محلول ۰٫۱ مولار برابر ۱ است. pH محلول کدام است؟",
+  "options": [
+   "۳",
+   "۱",
+   "۲",
+   "۴"
+  ],
+  "correct_option": 1,
+  "explanation": "[H⁺]=0.1×0.01=10⁻³"
+ },
+ {
+  "id": "KT-chem-07-05",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "محلول HCl با pH=2 صد برابر رقیق می‌شود. pH جدید کدام است؟",
+  "options": [
+   "۳",
+   "۵",
+   "۶",
+   "۴"
+  ],
+  "correct_option": 4,
+  "explanation": "غلظت 10⁻⁴ می‌شود."
+ },
+ {
+  "id": "KT-chem-07-06",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "کدام جمله درباره‌ی اسید قوی در آب درست است؟",
+  "options": [
+   "به مقدار کمی یونیده می‌شود",
+   "در آب تقریباً حل نمی‌شود",
+   "تقریباً کامل یونیده می‌شود",
+   "یون هیدروکسید آزاد می‌کند"
+  ],
+  "correct_option": 3,
+  "explanation": "یونش اسید قوی تقریباً کامل است."
+ },
+ {
+  "id": "KT-chem-07-07",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "در محلول تعادلی اسید HA، غلظت HA برابر ۰٫۲ و غلظت H⁺ برابر ۰٫۰۰۲ مولار است. Ka کدام است؟",
+  "options": [
+   "۱×۱۰⁻²",
+   "۲×۱۰⁻⁵",
+   "۴×۱۰⁻⁶",
+   "۲×۱۰⁻³"
+  ],
+  "correct_option": 2,
+  "explanation": "Ka=(0.002)²/0.2"
+ },
+ {
+  "id": "KT-chem-07-08",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "از حل شدن کدام اکسید در آب، محلول بازی به دست می‌آید؟",
+  "options": [
+   "CaO",
+   "CO₂",
+   "SO₃",
+   "N₂O₅"
+  ],
+  "correct_option": 1,
+  "explanation": "اکسید فلزی کلسیم، Ca(OH)₂ می‌دهد."
+ },
+ {
+  "id": "KT-chem-07-09",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "۵۰ میلی‌لیتر HCl ۰٫۲ مولار با ۵۰ میلی‌لیتر NaOH ۰٫۱ مولار مخلوط می‌شود. pH کدام است؟ (log5=0.7)",
+  "options": [
+   "۱٫۰",
+   "۱٫۷",
+   "۲٫۰",
+   "۱٫۳"
+  ],
+  "correct_option": 4,
+  "explanation": "[H⁺]=0.005/0.1=0.05"
+ },
+ {
+  "id": "KT-chem-07-10",
+  "subject": "k_chem",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "برای خنثی کردن ۲۰ میلی‌لیتر H₂SO₄ ۰٫۱۵ مولار چند میلی‌لیتر NaOH ۰٫۱ مولار لازم است؟",
+  "options": [
+   "۳۰",
+   "۱۵",
+   "۶۰",
+   "۲۰"
+  ],
+  "correct_option": 3,
+  "explanation": "H⁺=2×0.15×20=6 میلی‌مول"
+ },
+ {
+  "id": "KT-bio-19-01",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "فرزندان پدر و مادری با گروه خونی AB و O چه گروه خونی می‌توانند داشته باشند؟",
+  "options": [
+   "AB یا O",
+   "فقط AB",
+   "فقط O",
+   "A یا B"
+  ],
+  "correct_option": 4,
+  "explanation": "ژنوتیپ فرزندان AO یا BO است."
+ },
+ {
+  "id": "KT-bio-19-02",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "از ازدواج دو فرد ناقل یک بیماری نهفته‌ی غیرجنسی، احتمال تولد فرزند بیمار چند درصد است؟",
+  "options": [
+   "۵۰",
+   "۷۵",
+   "۲۵",
+   "۱۰۰"
+  ],
+  "correct_option": 3,
+  "explanation": "فقط ژنوتیپ aa بیمار است."
+ },
+ {
+  "id": "KT-bio-19-03",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "والدین Aa برای یک بیماری نهفته، فرزندی سالم دارند. احتمال ناقل بودن او کدام است؟",
+  "options": [
+   "یک دوم",
+   "دو سوم",
+   "یک چهارم",
+   "یک سوم"
+  ],
+  "correct_option": 2,
+  "explanation": "در فرزندان سالم نسبت Aa به AA دو به یک است."
+ },
+ {
+  "id": "KT-bio-19-04",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "مادر ناقل هموفیلی و پدر سالم است. احتمال اینکه فرزند بعدی پسر بیمار باشد چند درصد است؟",
+  "options": [
+   "۲۵",
+   "۵۰",
+   "۷۵",
+   "۱۰۰"
+  ],
+  "correct_option": 1,
+  "explanation": "احتمال پسر ½ و دریافت X بیمار ½ است."
+ },
+ {
+  "id": "KT-bio-19-05",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "پدر هموفیل و مادر سالم خالص است. دختران آن‌ها چگونه‌اند؟",
+  "options": [
+   "همه بیمارند",
+   "نیمی بیمارند",
+   "همه خالص‌اند",
+   "همه ناقل‌اند"
+  ],
+  "correct_option": 4,
+  "explanation": "هر دختر X بیمار پدر را می‌گیرد."
+ },
+ {
+  "id": "KT-bio-19-06",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "والدینی با ژنوتیپ AO و BO، با چه احتمالی فرزندی با گروه خونی O دارند؟",
+  "options": [
+   "یک دوم",
+   "سه چهارم",
+   "یک چهارم",
+   "یک هشتم"
+  ],
+  "correct_option": 3,
+  "explanation": "فقط ترکیب OO گروه O است."
+ },
+ {
+  "id": "KT-bio-19-07",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "از آمیزش دو گل میمونی صورتی، چه کسری از زاده‌ها صورتی‌اند؟",
+  "options": [
+   "یک چهارم",
+   "یک دوم",
+   "سه چهارم",
+   "یک سوم"
+  ],
+  "correct_option": 2,
+  "explanation": "نسبت‌ها ۱ قرمز، ۲ صورتی، ۱ سفید است."
+ },
+ {
+  "id": "KT-bio-19-08",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "در بیماری فنیل‌کتونوری کدام ماده در بدن تجمع می‌یابد؟",
+  "options": [
+   "فنیل‌آلانین",
+   "تیروزین",
+   "تریپتوفان",
+   "گلوتامیک اسید"
+  ],
+  "correct_option": 1,
+  "explanation": "آنزیم تجزیه‌کننده‌ی فنیل‌آلانین وجود ندارد."
+ },
+ {
+  "id": "KT-bio-19-09",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "صفت رنگ در نوعی ذرت که در کتاب درسی بررسی شده، چند جایگاه ژنی دارد؟",
+  "options": [
+   "دو",
+   "چهار",
+   "یک",
+   "سه"
+  ],
+  "correct_option": 4,
+  "explanation": "این صفت چندجایگاهی و پیوسته است."
+ },
+ {
+  "id": "KT-bio-19-10",
+  "subject": "k_bio",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "پدر و مادر هر دو Rh مثبت ناخالص‌اند. احتمال تولد دختری Rh منفی کدام است؟",
+  "options": [
+   "یک چهارم",
+   "یک دوم",
+   "یک هشتم",
+   "سه هشتم"
+  ],
+  "correct_option": 3,
+  "explanation": "¼ (Rh منفی) × ½ (دختر)"
+ },
+ {
+  "id": "KT-bio-08-01",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "پتانسیل آرامش در یاخته‌ی عصبی حدود چند میلی‌ولت است؟",
+  "options": [
+   "منفی ۷۰",
+   "مثبت ۷۰",
+   "منفی ۳۰",
+   "مثبت ۳۰"
+  ],
+  "correct_option": 1,
+  "explanation": "درون یاخته نسبت به بیرون منفی است."
+ },
+ {
+  "id": "KT-bio-08-02",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "پمپ سدیم–پتاسیم در هر بار فعالیت چه می‌کند؟",
+  "options": [
+   "دو سدیم خارج و سه پتاسیم وارد",
+   "سه سدیم وارد و دو پتاسیم خارج",
+   "دو سدیم وارد و سه پتاسیم خارج",
+   "سه سدیم خارج و دو پتاسیم وارد"
+  ],
+  "correct_option": 4,
+  "explanation": "این کار با مصرف ATP انجام می‌شود."
+ },
+ {
+  "id": "KT-bio-08-03",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "بخش بالارو پتانسیل عمل حاصل کدام رویداد است؟",
+  "options": [
+   "خروج سدیم از کانال دریچه‌دار",
+   "ورود پتاسیم از کانال دریچه‌دار",
+   "ورود سدیم از کانال دریچه‌دار",
+   "خروج پتاسیم از کانال دریچه‌دار"
+  ],
+  "correct_option": 3,
+  "explanation": "کانال‌های دریچه‌دار سدیمی باز می‌شوند."
+ },
+ {
+  "id": "KT-bio-08-04",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "در رشته‌ی عصبی میلین‌دار، پتانسیل عمل در کدام بخش ایجاد می‌شود؟",
+  "options": [
+   "غلاف‌های میلین",
+   "گره‌های رانویه",
+   "جسم‌های یاخته‌ای",
+   "پایانه‌های آسه"
+  ],
+  "correct_option": 2,
+  "explanation": "هدایت به صورت جهشی است."
+ },
+ {
+  "id": "KT-bio-08-05",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "غلاف میلین را کدام یاخته‌ها می‌سازند؟",
+  "options": [
+   "یاخته‌های پشتیبان",
+   "یاخته‌های عصبی",
+   "یاخته‌های پوششی",
+   "یاخته‌های ماهیچه‌ای"
+  ],
+  "correct_option": 1,
+  "explanation": "یاخته‌ی پشتیبان به دور رشته می‌پیچد."
+ },
+ {
+  "id": "KT-bio-08-06",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "کدام بخش نورون پیام را دریافت و به جسم یاخته‌ای وارد می‌کند؟",
+  "options": [
+   "آسه",
+   "پایانه‌ی آسه",
+   "غلاف میلین",
+   "دارینه"
+  ],
+  "correct_option": 4,
+  "explanation": "آسه پیام را از جسم یاخته‌ای دور می‌کند."
+ },
+ {
+  "id": "KT-bio-08-07",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "آسیب به کدام بخش مغز بیش از همه تعادل بدن را مختل می‌کند؟",
+  "options": [
+   "تالاموس",
+   "هیپوتالاموس",
+   "مخچه",
+   "بصل‌النخاع"
+  ],
+  "correct_option": 3,
+  "explanation": "مخچه مرکز تنظیم وضعیت و تعادل است."
+ },
+ {
+  "id": "KT-bio-08-08",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "مرکز اصلی تنظیم تنفس در کدام بخش قرار دارد؟",
+  "options": [
+   "مخچه",
+   "بصل‌النخاع",
+   "تالاموس",
+   "هیپوکامپ"
+  ],
+  "correct_option": 2,
+  "explanation": "بصل‌النخاع تنفس و ضربان قلب را تنظیم می‌کند."
+ },
+ {
+  "id": "KT-bio-08-09",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "ناقل عصبی با کدام فرایند از یاخته‌ی پیش‌همایه‌ای آزاد می‌شود؟",
+  "options": [
+   "برون‌رانی",
+   "درون‌بری",
+   "انتشار ساده",
+   "انتقال فعال"
+  ],
+  "correct_option": 1,
+  "explanation": "ریزکیسه با غشا ادغام می‌شود."
+ },
+ {
+  "id": "KT-bio-08-10",
+  "subject": "k_bio",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "فعال شدن بخش هم‌حس (سمپاتیک) کدام اثر را دارد؟",
+  "options": [
+   "کاهش ضربان قلب",
+   "کاهش فشار خون",
+   "افزایش فعالیت گوارشی",
+   "افزایش ضربان قلب"
+  ],
+  "correct_option": 4,
+  "explanation": "هم‌حس بدن را در حالت آماده‌باش قرار می‌دهد."
+ },
+ {
+  "id": "KT-geo-02-01",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "مهم‌ترین کانه‌ی مس در کانسارهای پورفیری کدام است؟",
+  "options": [
+   "هماتیت",
+   "گالن",
+   "کالکوپیریت",
+   "پنتلاندیت"
+  ],
+  "correct_option": 3,
+  "explanation": "کالکوپیریت سولفید مس و آهن است."
+ },
+ {
+  "id": "KT-geo-02-02",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "کدام کانی، کانه‌ی مهم آهن است؟",
+  "options": [
+   "گالن",
+   "هماتیت",
+   "کالکوپیریت",
+   "اسفالریت"
+  ],
+  "correct_option": 2,
+  "explanation": "هماتیت اکسید آهن است."
+ },
+ {
+  "id": "KT-geo-02-03",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "فلز سرب بیشتر از کدام کانی به دست می‌آید؟",
+  "options": [
+   "گالن",
+   "مگنتیت",
+   "کالکوپیریت",
+   "هماتیت"
+  ],
+  "correct_option": 1,
+  "explanation": "گالن سولفید سرب است."
+ },
+ {
+  "id": "KT-geo-02-04",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "کانسنگ اصلی آلومینیم کدام است؟",
+  "options": [
+   "مگنتیت",
+   "گالن",
+   "آپاتیت",
+   "بوکسیت"
+  ],
+  "correct_option": 4,
+  "explanation": "بوکسیت از هوازدگی شدید پدید می‌آید."
+ },
+ {
+  "id": "KT-geo-02-05",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "میانگین غلظت هر عنصر در پوسته‌ی زمین چه نام دارد؟",
+  "options": [
+   "عیار حد",
+   "ذخیره‌ی اقتصادی",
+   "غلظت کلارک",
+   "شیب زمین‌گرمایی"
+  ],
+  "correct_option": 3,
+  "explanation": "غلظت کلارک مبنای مقایسه‌ی تمرکز عناصر است."
+ },
+ {
+  "id": "KT-geo-02-06",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "تمرکز ذرات طلا در رسوبات رودخانه‌ای چه نوع کانساری می‌سازد؟",
+  "options": [
+   "پگماتیت",
+   "پلاسر",
+   "گرمابی",
+   "تبخیری"
+  ],
+  "correct_option": 2,
+  "explanation": "ذرات سنگین و مقاوم ته‌نشین می‌شوند."
+ },
+ {
+  "id": "KT-geo-02-07",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "درشتی بلورها در پگماتیت‌ها بیشتر حاصل کدام شرایط است؟",
+  "options": [
+   "سرد شدن کند و مواد فرار",
+   "سرد شدن سریع در سطح زمین",
+   "تبخیر آب دریاهای کم‌عمق",
+   "دگرگونی در دمای پایین"
+  ],
+  "correct_option": 1,
+  "explanation": "آب و مواد فرار رشد بلور را آسان می‌کنند."
+ },
+ {
+  "id": "KT-geo-02-08",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "کدام زغال‌سنگ درصد کربن بیشتری دارد؟",
+  "options": [
+   "تورب",
+   "لیگنیت",
+   "بیتومینه",
+   "آنتراسیت"
+  ],
+  "correct_option": 4,
+  "explanation": "ترتیب: تورب، لیگنیت، بیتومینه، آنتراسیت"
+ },
+ {
+  "id": "KT-geo-02-09",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "در نفت‌گیر، کدام لایه مانع بالا رفتن نفت می‌شود؟",
+  "options": [
+   "سنگ مادر",
+   "سنگ مخزن",
+   "پوش‌سنگ",
+   "سنگ دگرگونی"
+  ],
+  "correct_option": 3,
+  "explanation": "پوش‌سنگ نفوذناپذیر است."
+ },
+ {
+  "id": "KT-geo-02-10",
+  "subject": "k_geo",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "سنگ مخزن مناسب نفت چه ویژگی‌ای دارد؟",
+  "options": [
+   "تخلخل کم و نفوذپذیری زیاد",
+   "تخلخل و نفوذپذیری زیاد",
+   "تخلخل و نفوذپذیری بسیار کم",
+   "تخلخل زیاد و نفوذپذیری کم"
+  ],
+  "correct_option": 2,
+  "explanation": "هم فضای خالی و هم ارتباط منافذ لازم است."
+ }
+]

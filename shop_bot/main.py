@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import re
+from types import SimpleNamespace
 import secrets
 import sqlite3
 import threading
@@ -17,7 +18,7 @@ from datetime import datetime
 from telebot import TeleBot, types
 
 from . import promo as shop_promo
-from . import admin_plus, ai, autoreply, backup, gift, gift_plus, post
+from . import admin_plus, autoreply, backup, gift, gift_plus, knowledge, lexicon, post
 from .db import ShopDB
 from .service import TZ, VISIBLE, ShopError, ShopService, money
 
@@ -37,7 +38,6 @@ BACKUP_CHAT_ENV = os.getenv("BACKUP_CHAT_ID", "").strip()
 
 db = ShopDB(DB_PATH)
 db.init()
-ai.init(db)
 svc = ShopService(db)
 import update_gate  # noqa: E402
 from redact import redact
@@ -211,13 +211,13 @@ def _main_keyboard(uid):
     url = webapp_url()
     if url:
         kb.add(types.InlineKeyboardButton("🛍 ورود به فروشگاه", web_app=types.WebAppInfo(url=url)))
+    kb.add(B("🤖 دستیار هوشمند — هرچه می‌خواهی بپرس", callback_data="sh:ai"))
     kb.row(B("🗂 دسته‌بندی‌ها", callback_data="sh:cats"), B("🧺 سبد خرید", callback_data="sh:cart"))
     kb.row(B("📦 سفارش‌های من", callback_data="sh:orders"), B("ℹ️ درباره فروشگاه", callback_data="sh:about"))
     kb.row(B("🔎 جستجوی محصول", callback_data="sh:search"), B("💬 پیام به پشتیبانی", callback_data="sh:support"))
     kb.add(B("🎁 کادویاب", callback_data="sh:gift:start"))
     if svc._percent("wheel_max_percent"):
         kb.add(B("🎡 گردونه‌ی شانس", callback_data="sh:wheel"))
-    kb.add(B("🤖 دستیار هوشمند خرید", callback_data="sh:ai"))
     kb.add(B("🚩 گزارش تخلف به مدیر پلتفرم", callback_data="sh:abuse"))
     if is_admin(uid):
         kb.add(B("⚙️ پنل مدیریت", callback_data="sh:admin"))
@@ -472,37 +472,88 @@ def cmd_admin(message):
     bot.send_message(message.chat.id, settings_text(), reply_markup=_admin_keyboard())
 
 
-def _admin_keyboard():
+# دسته‌های پنل مدیریت: کلید -> (عنوان، ردیف‌های دکمه)
+_ADMIN_MENUS = {
+    "orders": ("📦 سفارش‌ها", (
+        (("🧾 فیش‌های جدید", "sh:a:pending"), ("📋 همه سفارش‌ها", "sh:a:orders")),
+        (("🔎 جستجوی سفارش", "ap:search"), ("⏳ پرداخت‌نشده‌ها", "ap:unpaid")),
+        (("🚛 ثبت کد رهگیری", "sh:a:track"),))),
+    "products": ("🛍 محصولات و انبار", (
+        (("➕ افزودن محصول", "sh:a:add"), ("📦 لیست محصولات", "sh:a:products:1")),
+        (("🗂 دسته‌ها", "sh:a:catlist"), ("📑 کپی محصول", "ap:copylist")),
+        (("💲 تغییر گروهی قیمت", "ap:price"), ("📥 موجودی گروهی", "ap:stock")),
+        (("⚠️ موجودی کم", "sh:a:low"),),
+        (("🎁 بدون برچسب هدیه", "sh:a:giftuntagged:1"), ("📚 کلیدواژه‌های کادو", "sh:a:gk")))),
+    "sales": ("🏷 تخفیف و فروش", (
+        (("🏷 ساخت کد تخفیف", "sh:a:coupon"), ("🎟 مدیریت کدها", "sh:a:coupons")),
+        (("🥇 تخفیف خرید اول", "sh:a:extra:first_order_percent"), ("💎 تخفیف وفاداری", "sh:a:extra:loyalty_percent")),
+        (("🎡 گردونه‌ی شانس", "sh:a:extra:wheel_max_percent"),),
+        (("🎁 بسته‌بندی کادویی", "sh:a:extra:gift_wrap_price"), ("🆓 ارسال رایگان", "sh:a:extra:free_shipping_min")))),
+    "customers": ("👥 مشتریان و پیام", (
+        (("✉️ پیام به مشتری", "ap:msg"), ("📣 پیام همگانی", "sh:a:broadcast")),
+        (("🤖 دستیار هوشمند", "sh:a:auto"), ("⭐ نظرها", "sh:a:reviews")),
+        (("📢 پیام تبلیغاتی", "ad:menu"), ("🚫 مسدودسازی", "ap:block")))),
+    "reports": ("📊 گزارش‌ها", (
+        (("📊 آمار فروش", "sh:a:stats"), ("📈 گزارش دوره‌ای", "ap:report")),
+        (("🏆 پرفروش‌ها", "sh:a:best"), ("👑 مشتریان برتر", "sh:a:top")),
+        (("📤 خروجی اکسل", "sh:a:excel"), ("daily", "ap:daily")))),
+    "settings": ("⚙️ تنظیمات فروشگاه", (
+        (("🎨 ظاهر و پرداخت", "sh:a:appearance"), ("🚚 روش‌های ارسال", "sh:a:shipping")),
+        (("👥 ادمین کمکی", "ap:staff"), ("💾 بک‌آپ و بازیابی", "sh:a:backup")))),
+}
+
+
+def _admin_menu_keyboard(section):
     kb = types.InlineKeyboardMarkup(row_width=2)
-    kb.row(B("➕ افزودن محصول", callback_data="sh:a:add"), B("📦 محصولات", callback_data="sh:a:products:1"))
-    kb.row(B("🧾 فیش‌های جدید", callback_data="sh:a:pending"), B("📦 همه سفارش‌ها", callback_data="sh:a:orders"))
-    kb.row(B("📊 آمار فروش", callback_data="sh:a:stats"), B("📈 گزارش دوره‌ای", callback_data="ap:report"))
-    kb.row(B("🔎 جستجوی سفارش", callback_data="ap:search"), B("⏳ پرداخت‌نشده‌ها", callback_data="ap:unpaid"))
-    kb.row(B("💲 تغییر گروهی قیمت", callback_data="ap:price"), B("📑 کپی محصول", callback_data="ap:copylist"))
-    kb.row(B("🚫 مسدودسازی", callback_data="ap:block"), B("👥 ادمین کمکی", callback_data="ap:staff"))
-    daily = "🌙 گزارش شبانه: " + ("خاموش" if db.setting("daily_report") == "0" else "روشن")
-    kb.row(B("✉️ پیام به مشتری", callback_data="ap:msg"), B("📥 موجودی گروهی", callback_data="ap:stock"))
-    kb.add(B(daily, callback_data="ap:daily"))
-    kb.row(B("🥇 تخفیف خرید اول", callback_data="sh:a:extra:first_order_percent"),
-           B("💎 تخفیف وفاداری", callback_data="sh:a:extra:loyalty_percent"))
-    kb.row(B("🎡 گردونه‌ی شانس", callback_data="sh:a:extra:wheel_max_percent"))
-    kb.row(B("🎁 بسته‌بندی کادویی", callback_data="sh:a:extra:gift_wrap_price"),
-           B("🆓 ارسال رایگان", callback_data="sh:a:extra:free_shipping_min"))
-    kb.row(B("🎨 ظاهر فروشگاه", callback_data="sh:a:appearance"), B("🚚 روش‌های ارسال", callback_data="sh:a:shipping"))
-    kb.row(B("🏷 ساخت کد تخفیف", callback_data="sh:a:coupon"), B("📣 پیام همگانی", callback_data="sh:a:broadcast"))
-    kb.row(B("📤 خروجی اکسل", callback_data="sh:a:excel"), B("💾 بک‌آپ و بازیابی", callback_data="sh:a:backup"))
-    kb.row(B("⚠️ موجودی کم", callback_data="sh:a:low"), B("🎟 مدیریت کدها", callback_data="sh:a:coupons"))
-    kb.row(B("⭐ مدیریت نظرها", callback_data="sh:a:reviews"))
-    kb.add(B("🎁 محصولات بدون برچسب هدیه", callback_data="sh:a:giftuntagged:1"))
-    kb.add(B("📚 کلیدواژه‌های کادویاب", callback_data="sh:a:gk"))
-    paused = db.setting("maintenance") == "1"
-    kb.row(B("🏆 پرفروش‌ها", callback_data="sh:a:best"), B("👑 مشتریان برتر", callback_data="sh:a:top"))
-    kb.row(B("▶️ شروع سفارش‌گیری" if paused else "⏸ توقف سفارش‌گیری", callback_data=f"sh:a:pause:{0 if paused else 1}"))
-    kb.row(B("🗂 مدیریت دسته‌ها", callback_data="sh:a:catlist"), B("🚛 ثبت کد رهگیری", callback_data="sh:a:track"))
-    kb.row(B("🤖 پاسخ خودکار", callback_data="sh:a:auto"))
-    kb.add(B("📢 پیام تبلیغاتی", callback_data="ad:menu"))
-    kb.add(B("📖 راهنما", callback_data="sh:a:help"), B("🏠 فروشگاه", callback_data="sh:home"))
+    for row in _ADMIN_MENUS[section][1]:
+        buttons = []
+        for label, data in row:
+            if label == "daily":
+                label = "🌙 گزارش شبانه: " + ("خاموش" if db.setting("daily_report") == "0" else "روشن")
+            buttons.append(B(label, callback_data=data))
+        kb.row(*buttons)
+    kb.row(B("↩️ منوی اصلی", callback_data="sh:a:home"))
     return kb
+
+
+def _back_kb(section):
+    kb = types.InlineKeyboardMarkup()
+    kb.row(B("↩️ برگشت", callback_data=f"sh:a:menu:{section}"))
+    return kb
+
+
+def _admin_keyboard():
+    paused = db.setting("maintenance") == "1"
+    menu = lambda key: B(_ADMIN_MENUS[key][0], callback_data=f"sh:a:menu:{key}")
+    kb = types.InlineKeyboardMarkup(row_width=2)
+    kb.row(B("🧾 فیش‌های جدید", callback_data="sh:a:pending"))
+    kb.row(menu("orders"), menu("products"))
+    kb.row(menu("sales"), menu("customers"))
+    kb.row(menu("reports"), menu("settings"))
+    kb.row(B("▶️ شروع سفارش‌گیری" if paused else "⏸ توقف سفارش‌گیری", callback_data=f"sh:a:pause:{0 if paused else 1}"))
+    kb.row(B("📖 راهنما", callback_data="sh:a:help"), B("🏠 فروشگاه", callback_data="sh:home"))
+    return kb
+
+
+def _show(call, text, kb):
+    """همان پیام پنل را ویرایش می‌کند؛ اگر نشد (یا بعد از ورود متن) پیام تازه می‌فرستد."""
+    chat_id, message_id = call.message.chat.id, call.message.message_id
+    if message_id:
+        try:
+            bot.edit_message_text(text, chat_id, message_id, reply_markup=kb)
+            return
+        except Exception as exc:
+            if "not modified" in str(exc):
+                return
+    bot.send_message(chat_id, text, reply_markup=kb)
+
+
+def _done(chat_id, uid, text, *page):
+    """پیام موفقیت و سپس برگشت به همان صفحه‌ای که تنظیم از آن شروع شد."""
+    bot.send_message(chat_id, text)
+    call = SimpleNamespace(id=None, from_user=SimpleNamespace(id=uid),
+                           message=SimpleNamespace(chat=SimpleNamespace(id=chat_id), message_id=None))
+    _admin_callback(call, [str(x) for x in page])
 
 
 # --------------------------------------------------------------------- promo
@@ -706,8 +757,12 @@ def callback_shop(call):
         if act == "show":  # new message, so the assistant answer stays
             _show_product(chat_id, int(parts[2])); return
         if act == "ai":
-            _start_ai(chat_id, uid)
+            _start_assistant(chat_id, uid)
             return
+        if act == "aiend":
+            if (db.get_state(uid) or {}).get("state") == "assistant":
+                db.clear_state(uid)
+            bot.send_message(chat_id, "گفت‌وگو با دستیار تمام شد 🌿", reply_markup=_main_keyboard(uid)); return
         if act == "support":
             db.set_state(uid, "support", {})
             bot.send_message(chat_id, "💬 پیامت را بنویس (متن یا عکس)؛ مستقیم به مدیر فروشگاه می‌رسد. برای انصراف /cancel")
@@ -748,64 +803,41 @@ def _admin_callback(call, parts):
         bot.answer_callback_query(call.id, "⛔ فقط مدیر فروشگاه", show_alert=True)
         return
     try:
-        bot.answer_callback_query(call.id)
+        if call.id:
+            bot.answer_callback_query(call.id)
     except Exception:
         pass
     act = parts[0]
+    if act == "menu" and len(parts) > 1 and parts[1] in _ADMIN_MENUS:
+        db.clear_state(uid)
+        _show(call, f"<b>{_ADMIN_MENUS[parts[1]][0]}</b>", _admin_menu_keyboard(parts[1]))
+        return
     if act == "auto":
         _show_auto_panel(chat_id)
+        return
+    if act == "autotest":
+        _start_assistant(chat_id, uid)
         return
     if act == "automissed":
         rows = sorted(reversed(autoreply.load_missed(db)), key=lambda x: -x["n"])
         kb = types.InlineKeyboardMarkup(row_width=1)
-        for x in rows[:10]:
-            kb.add(B(f"✍️ جواب بده: {x['q'][:40]}", callback_data=f"sh:a:autoteach:{autoreply.question_key(x['q'])}"))
-        kb.add(B("➕ افزودن سؤال و جواب", callback_data="sh:a:autoadd"),
-               B("🧹 پاک کردن فهرست", callback_data="sh:a:automissedclear"),
+        kb.add(B("🧹 پاک کردن فهرست", callback_data="sh:a:automissedclear"),
                B("↩️ برگشت", callback_data="sh:a:auto"))
         body = "\n".join(f"• {esc(x['q'])} ({fa(x['n'])} بار)" for x in rows) or "فهرست خالی است."
         bot.send_message(chat_id, "❔ <b>سؤال‌هایی که ربات جوابشان را نمی‌دانست</b>\n" + body, reply_markup=kb)
-        return
-    if act == "autoteach":
-        key = parts[1] if len(parts) > 1 else ""
-        question = next((x["q"] for x in autoreply.load_missed(db) if autoreply.question_key(x["q"]) == key), "")
-        if not question:
-            bot.send_message(chat_id, "این سؤال دیگر در فهرست نیست.")
-            return
-        db.set_state(uid, "auto_teach", {"q": question})
-        bot.send_message(chat_id, f"✍️ جواب «{esc(question)}» را بفرست. از این به بعد ربات خودش جواب می‌دهد. برای انصراف /cancel")
         return
     if act == "automissedclear":
         db.set_setting("auto_missed", "[]")
         _show_auto_panel(chat_id)
         return
     if act == "autotoggle":
-        db.set_setting("auto_enabled", "0" if db.setting("auto_enabled") == "1" else "1")
+        db.set_setting("auto_enabled", "1" if db.setting("auto_enabled") == "0" else "0")
         _show_auto_panel(chat_id)
         return
     if act == "autohours":
         db.set_state(uid, "auto_hours", {})
         bot.send_message(chat_id, "🕘 ساعت‌های کار پاسخ خودکار را به وقت ایران بفرست.\n"
                                   "مثال: <code>9-13, 16:30-22</code>\nشب تا صبح: <code>22-8</code>\nشبانه‌روزی: <code>24</code>")
-        return
-    if act == "autoadd":
-        db.set_state(uid, "auto_faq", {})
-        bot.send_message(chat_id, "➕ سؤال و جواب را این‌طور بفرست:\n<code>گارانتی، ضمانت = همه کالاها ۷ روز ضمانت دارند.</code>\n"
-                                  "سمت راست «=» کلمه‌های کلیدی (با ویرگول) و سمت چپ آن پاسخ است.")
-        return
-    if act == "autotopic":
-        key = parts[1] if len(parts) > 1 else ""
-        if key in autoreply.TOPICS:
-            db.set_state(uid, "auto_topic", {"key": key})
-            bot.send_message(chat_id, f"✏️ پاسخ «{autoreply.TOPICS[key][0]}» را بفرست. برای پاک کردن «-» و برای انصراف /cancel")
-        return
-    if act == "autodel":
-        faq = autoreply.load_faq(db)
-        index = int(parts[1]) if len(parts) > 1 else -1
-        if 0 <= index < len(faq):
-            del faq[index]
-            db.set_setting("auto_faq", json.dumps(faq, ensure_ascii=False))
-        _show_auto_panel(chat_id)
         return
     if act == "reply":
         db.set_state(uid, "support_reply", {"user_id": int(parts[1])})
@@ -828,8 +860,8 @@ def _admin_callback(call, parts):
                      callback_data=f"sh:a:product:{r['id']}"))
         if page > 1: kb.add(B("⬅️ قبلی", callback_data=f"sh:a:products:{page-1}"))
         if len(rows) == 15: kb.add(B("بعدی ➡️", callback_data=f"sh:a:products:{page+1}"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "📦 <b>مدیریت محصولات</b>", reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:products"))
+        _show(call, "📦 <b>مدیریت محصولات</b>", kb)
     elif act == "product":
         pid = int(parts[1])
         p = db.one(
@@ -849,7 +881,7 @@ def _admin_callback(call, parts):
         kb.row(B("✅ فعال‌سازی" if not p["active"] else "⛔ غیرفعال‌سازی", callback_data=f"sh:a:toggle:{pid}"))
         kb.row(B("✏️ ویرایش نام", callback_data=f"sh:a:edit:title:{pid}"), B("📝 ویرایش توضیحات", callback_data=f"sh:a:edit:description:{pid}"))
         kb.add(B("↩️ محصولات", callback_data="sh:a:products:1"))
-        bot.send_message(chat_id, f"<b>#{pid} {esc(p['title'])}</b>\nقیمت: {money(p['price'])}\nموجودی قابل فروش: {fa(p['display_stock'])}", reply_markup=kb)
+        _show(call, f"<b>#{pid} {esc(p['title'])}</b>\nقیمت: {money(p['price'])}\nموجودی قابل فروش: {fa(p['display_stock'])}", kb)
     elif act == "gifttags":
         pid = int(parts[1])
         _show_gift_tags(chat_id, pid)
@@ -874,7 +906,7 @@ def _admin_callback(call, parts):
             kb.add(B("⬅️ قبلی", callback_data=f"sh:a:giftuntagged:{page - 1}"))
         if len(found) > page * 15:
             kb.add(B("بعدی ➡️", callback_data=f"sh:a:giftuntagged:{page + 1}"))
-        kb.add(B("📚 کلیدواژه‌ها", callback_data="sh:a:gk"), B("↩️ پنل", callback_data="sh:a:home"))
+        kb.add(B("📚 کلیدواژه‌ها", callback_data="sh:a:gk"), B("↩️ برگشت", callback_data="sh:a:menu:products"))
         bot.send_message(chat_id, f"🎁 <b>محصولاتی که برچسبی ندارند و چیزی هم تشخیص داده نشد</b>: {fa(len(found))}",
                          reply_markup=kb)
     elif act == "gk":
@@ -885,7 +917,7 @@ def _admin_callback(call, parts):
             kb.add(B("↩️ بازگشت", callback_data="sh:a:gk"))
         else:
             kb.add(*[B(label, callback_data=f"sh:a:gk:{key}") for key, label in _GIFT_KINDS.items()])
-            kb.add(B("↩️ پنل", callback_data="sh:a:home"))
+            kb.add(B("↩️ برگشت", callback_data="sh:a:menu:products"))
         bot.send_message(chat_id, "📚 <b>کلیدواژه‌های کادویاب</b>\nاگر یکی از این کلمه‌ها در نام، توضیح یا دسته‌ی محصول باشد، "
                                   "برچسبش خودکار تشخیص داده می‌شود.", reply_markup=kb)
     elif act == "gkv":
@@ -908,14 +940,14 @@ def _admin_callback(call, parts):
         bot.send_message(chat_id, "مقدار جدید را به عدد بفرست.")
     elif act == "toggle":
         pid = int(parts[1]); db.execute("UPDATE products SET active=1-active,updated_at=CURRENT_TIMESTAMP WHERE id=?", (pid,))
-        bot.send_message(chat_id, "✅ وضعیت محصول تغییر کرد.", reply_markup=_admin_keyboard())
+        _admin_callback(call, ["product", str(pid)])
     elif act == "featured":
         pid = int(parts[1]); db.execute("UPDATE products SET featured=1-featured,updated_at=CURRENT_TIMESTAMP WHERE id=?", (pid,))
-        bot.send_message(chat_id, "✅ وضعیت پیشنهاد ویژه تغییر کرد.", reply_markup=_admin_keyboard())
+        _done(chat_id, uid, "✅ وضعیت پیشنهاد ویژه تغییر کرد.", "product", pid)
     elif act == "pending":
         pending = svc.pending_receipt_orders(limit=10)
         if not pending:
-            bot.send_message(chat_id, "✅ فیشی در انتظار بررسی نیست.", reply_markup=_admin_keyboard()); return
+            bot.send_message(chat_id, "✅ فیشی در انتظار بررسی نیست.", reply_markup=_back_kb("orders")); return
         for row in pending:
             receipt = db.one("SELECT * FROM receipts WHERE order_id=? AND status='pending' ORDER BY id DESC LIMIT 1", (row["id"],))
             if receipt:
@@ -946,8 +978,8 @@ def _admin_callback(call, parts):
         for row in rows:
             label = f"#{fa(row['id'])} · {money(row['total'])} تومان · {_order_status_label(row)}"
             kb.add(B(label[:60], callback_data=f"sh:a:order:{row['id']}"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "📦 <b>آخرین سفارش‌ها</b>", reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:orders"))
+        _show(call, "📦 <b>آخرین سفارش‌ها</b>", kb)
     elif act == "order":
         order = svc.admin_order(int(parts[1]))
         lines = [f"📦 <b>سفارش #{fa(order['id'])}</b>",
@@ -1003,7 +1035,7 @@ def _admin_callback(call, parts):
             kb.add(B("⛔ غیرفعال‌سازی تنوع" if v['active'] else "✅ فعال‌سازی تنوع",
                      callback_data=f"sh:a:varianttoggle:{v['id']}"))
         kb.add(B("↩️ محصول", callback_data=f"sh:a:product:{pid}"))
-        bot.send_message(chat_id, f"🎨 <b>تنوع‌های {esc(product['title'])}</b>\nبرای افزودن تنوع از دستور /variant استفاده کن.", reply_markup=kb)
+        _show(call, f"🎨 <b>تنوع‌های {esc(product['title'])}</b>\nبرای افزودن تنوع از دستور /variant استفاده کن.", kb)
     elif act == "variantstock":
         vid = int(parts[1])
         if not db.one("SELECT id FROM variants WHERE id=?", (vid,)):
@@ -1015,18 +1047,17 @@ def _admin_callback(call, parts):
         db.execute("UPDATE variants SET active=1-active WHERE id=?", (vid,))
         variant = db.one("SELECT product_id FROM variants WHERE id=?", (vid,))
         if variant:
-            bot.send_message(chat_id, "✅ وضعیت تنوع تغییر کرد.", reply_markup=types.InlineKeyboardMarkup().add(
-                B("↩️ بازگشت به تنوع‌ها", callback_data=f"sh:a:variants:{variant['product_id']}")))
+            _admin_callback(call, ["variants", str(variant["product_id"])])
     elif act == "stats":
         s = svc.admin_stats()
-        bot.send_message(chat_id, f"📊 <b>آمار فروشگاه</b>\nکاربران: {fa(s['users'])}\nمحصولات فعال: {fa(s['products'])}\nسفارش‌های پرداخت‌شده: {fa(s['orders'])}\nدرآمد تاییدشده: {money(s['revenue'])} تومان\nفیش‌های در انتظار: {fa(s['pending_receipts'])}", reply_markup=_admin_keyboard())
+        bot.send_message(chat_id, f"📊 <b>آمار فروشگاه</b>\nکاربران: {fa(s['users'])}\nمحصولات فعال: {fa(s['products'])}\nسفارش‌های پرداخت‌شده: {fa(s['orders'])}\nدرآمد تاییدشده: {money(s['revenue'])} تومان\nفیش‌های در انتظار: {fa(s['pending_receipts'])}", reply_markup=_back_kb("reports"))
     elif act == "appearance":
         kb = types.InlineKeyboardMarkup(row_width=2)
         for key, label in (("shop_name","نام فروشگاه"),("welcome_text","متن خوش‌آمد"),("about_text","درباره"),("support_text","پشتیبانی"),("brand_color","رنگ اصلی"),("card_number","شماره کارت"),("card_holder","نام صاحب کارت"),("payment_instructions","راهنمای پرداخت")):
             kb.add(B(label, callback_data=f"sh:a:setting:{key}"))
         kb.row(B("🖼 بنر فروشگاه", callback_data="sh:a:asset:banner"), B("لوگوی فروشگاه", callback_data="sh:a:asset:logo"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "🎨 <b>تنظیم ظاهر و پرداخت</b>", reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:settings"))
+        _show(call, "🎨 <b>تنظیم ظاهر و پرداخت</b>", kb)
     elif act == "asset":
         kind = parts[1]
         if kind not in ("banner", "logo"): return
@@ -1054,8 +1085,8 @@ def _admin_callback(call, parts):
         kb = types.InlineKeyboardMarkup(row_width=1)
         for r in rows:
             kb.add(B(f"{r['title']} · {money(r['cost'])} تومان", callback_data=f"sh:a:shipcost:{r['id']}"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "برای تغییر هزینه، روش ارسال را انتخاب کن:", reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:settings"))
+        _show(call, "برای تغییر هزینه، روش ارسال را انتخاب کن:", kb)
     elif act == "shipcost":
         db.set_state(uid, "shipcost", {"shipping_id": int(parts[1])})
         bot.send_message(chat_id, "هزینه‌ی جدید ارسال را به تومان بفرست.")
@@ -1084,7 +1115,7 @@ def _admin_callback(call, parts):
             return
         pid = st["data"]["product_id"]
         db.clear_state(uid)
-        bot.send_message(chat_id, f"✅ محصول #{fa(pid)} آماده‌ی نمایش است.", reply_markup=_admin_keyboard())
+        _done(chat_id, uid, f"✅ محصول #{fa(pid)} آماده‌ی نمایش است.", "product", pid)
     elif act == "couponkind":
         st = db.get_state(uid) or {}
         if st.get("state") != "coupon_type":
@@ -1107,7 +1138,7 @@ def _admin_callback(call, parts):
             else:
                 failed += 1
             time.sleep(0.04)
-        bot.send_message(chat_id, f"✅ پایان ارسال پیام همگانی. موفق: {fa(sent)} · ناموفق: {fa(failed)}")
+        bot.send_message(chat_id, f"✅ پایان ارسال پیام همگانی. موفق: {fa(sent)} · ناموفق: {fa(failed)}", reply_markup=_back_kb("customers"))
     elif act == "low":
         kb = types.InlineKeyboardMarkup(row_width=1)
         rows = admin_plus.stock_forecast(
@@ -1125,7 +1156,7 @@ def _admin_callback(call, parts):
             lines.append(f"{fa(n)}. {name}\n{info}")
         for pid, title in list({x["id"]: x["title"] for x in rows}.items())[:30]:
             kb.add(B(title[:45], callback_data=f"sh:a:product:{pid}"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:products"))
         text = f"⚠️ اقلام رو به اتمام: {fa(len(rows))}\n\n" + ("\n\n".join(lines) or "همه‌چیز موجودی کافی دارد ✅")
         bot.send_message(chat_id, text, reply_markup=kb, parse_mode="")
     elif act in ("coupons", "coupontoggle"):
@@ -1137,8 +1168,8 @@ def _admin_callback(call, parts):
             limit = fa(c["max_uses"]) if c["max_uses"] else "∞"
             kb.add(B(f"{'✅' if c['active'] else '⛔'} {c['code'][:25]} · مصرف {fa(c['used_count'])}/{limit}",
                      callback_data=f"sh:a:coupontoggle:{c['id']}"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "🎟 برای فعال یا غیرفعال کردن، روی کد بزن.", reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:sales"))
+        _show(call, "🎟 برای فعال یا غیرفعال کردن، روی کد بزن.", kb)
     elif act in ("reviews", "reviewdel"):
         if act == "reviewdel":
             with db.transaction() as con:
@@ -1152,8 +1183,8 @@ def _admin_callback(call, parts):
             kb.add(B(f"🗑 حذف نظر {fa(i)}", callback_data=f"sh:a:reviewdel:{r['user_id']}:{r['product_id']}"))
         if not rows:
             lines.append("هنوز نظری ثبت نشده است.")
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "\n\n".join(lines), reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:customers"))
+        _show(call, "\n\n".join(lines), kb)
     elif act in ("best", "top"):
         paid = "o.status IN ('confirmed','processing','shipped','delivered')"
         if act == "best":
@@ -1169,11 +1200,11 @@ def _admin_callback(call, parts):
         lines = [f"{fa(i)}) {esc_limit(r['name'], 60)} · {fa(r['n'])} {unit} · {money(r['total'])} تومان"
                  for i, r in enumerate(rows, 1)]
         bot.send_message(chat_id, head + "\n\n" + ("\n".join(lines) or "هنوز فروشی ثبت نشده است."),
-                         reply_markup=_admin_keyboard())
+                         reply_markup=_back_kb("reports"))
     elif act == "pause":
         db.set_setting("maintenance", parts[1])
         text = "⏸ سفارش‌گیری متوقف شد." if parts[1] == "1" else "▶️ سفارش‌گیری فعال شد."
-        bot.send_message(chat_id, text, reply_markup=_admin_keyboard())
+        _show(call, text + "\n\n" + settings_text(), _admin_keyboard())
     elif act == "edit" and parts[1] in ("title", "description"):
         db.set_state(uid, "edit_text", {"field": parts[1], "product_id": int(parts[2])})
         bot.send_message(chat_id, "متن جدید را بفرست. برای لغو /cancel")
@@ -1185,8 +1216,8 @@ def _admin_callback(call, parts):
         for c in db.all("SELECT id,title,active FROM categories ORDER BY sort_order,id LIMIT 40"):
             kb.row(B(f"{'✅' if c['active'] else '⛔'} {c['title'][:25]}", callback_data=f"sh:a:cattoggle:{c['id']}"),
                    B("✏️ تغییر نام", callback_data=f"sh:a:catname:{c['id']}"))
-        kb.add(B("↩️ پنل", callback_data="sh:a:home"))
-        bot.send_message(chat_id, "🗂 برای نمایش یا پنهان کردن، روی نام دسته بزن.", reply_markup=kb)
+        kb.add(B("↩️ برگشت", callback_data="sh:a:menu:products"))
+        _show(call, "🗂 برای نمایش یا پنهان کردن، روی نام دسته بزن.", kb)
     elif act == "catname":
         db.set_state(uid, "cat_rename", {"category_id": int(parts[1])})
         bot.send_message(chat_id, "نام جدید دسته را بفرست. برای لغو /cancel")
@@ -1197,7 +1228,7 @@ def _admin_callback(call, parts):
         bot.send_message(chat_id, _admin_help(), reply_markup=_admin_keyboard())
     elif act == "home":
         db.clear_state(uid)  # also the broadcast «لغو» button
-        bot.send_message(chat_id, settings_text(), reply_markup=_admin_keyboard())
+        _show(call, settings_text(), _admin_keyboard())
 
 
 def _send_broadcast(target, text):
@@ -1485,7 +1516,6 @@ def _gift_result_keyboard(token, items, has_more, offset):
                B("♡ ذخیره", callback_data=f"sh:gift:{token}:favorite:{offset}:{pid}"))
     if has_more:
         kb.add(B("نمایش موارد بیشتر ➡️", callback_data=f"sh:gift:{token}:more:{offset}"))
-    kb.add(B("✨ کدام را بخرم؟", callback_data=f"sh:gift:{token}:explain:{offset}"))
     kb.row(B("🎀 پک کادو", callback_data="sh:gp:pack"), B("🎲 غافلگیرم کن", callback_data="sh:gp:surprise"))
     kb.row(B("⏰ یادم بنداز", callback_data="sh:gp:remind"), B("📅 یادآورها", callback_data="sh:gp:list"))
     kb.row(B("🔄 شروع دوباره", callback_data=f"sh:gift:{token}:reset:0"),
@@ -1596,66 +1626,6 @@ def _gift_show_results(chat_id, uid, data, offset=0, message_id=None):
     bot.send_message(chat_id, text, reply_markup=kb)
 
 
-def _gift_explain(chat_id, uid, data):
-    if data.get("ai_status") in ("running", "done"):
-        bot.send_message(chat_id, "درخواست توضیح هوشمند قبلاً ثبت شده است.")
-        return
-    data["ai_status"] = "running"
-    db.set_state(uid, "gift_results", data)
-    succeeded = False
-    left = ai.DAILY_LIMIT if is_admin(uid) else ai.remaining(db, uid)
-    if left <= 0:
-        data["ai_status"] = ""
-        db.set_state(uid, "gift_results", data)
-        bot.send_message(chat_id, "سهم توضیح هوشمند امروز تمام شده است؛ پیشنهادهای رایگان بالا همچنان در دسترس‌اند.")
-        return
-    if not ai.SLOTS.acquire(blocking=False):
-        data["ai_status"] = ""
-        db.set_state(uid, "gift_results", data)
-        bot.send_message(chat_id, "⏳ سرویس هوشمند شلوغ است؛ چند لحظه بعد دوباره امتحان کن.")
-        return
-    day = None
-    try:
-        if not is_admin(uid):
-            day = ai.reserve(db, uid)
-            if not day:
-                bot.send_message(chat_id, "سهم توضیح هوشمند امروز تمام شده است؛ پیشنهادهای رایگان همچنان در دسترس‌اند.")
-                return
-        ranked = gift.recommend(db, **_gift_answers(data), limit=5, offset=0)
-        products = []
-        for item in ranked["items"]:
-            try:
-                p = _gift_available_product(item["product_id"], data.get("budget_max"))
-            except ShopError:
-                p = None
-            if p:
-                products.append({"id": p["id"], "name": p["title"], "price": p["display_price"],
-                                 "about": str(p.get("description") or "")[:60]})
-        if not products:
-            raise ai.AIError("gift list expired")
-        answer, ids = ai.ask_gift_choice(uid, {**_gift_answers(data),
-                                             "recipient": gift.RECIPIENTS[data["recipient"]],
-                                             "age": gift.AGES[data["age"]],
-                                             "occasion": gift.OCCASIONS[data["occasion"]],
-                                             "interests": [gift.INTERESTS[x] for x in data.get("interests", [])]}, products)
-        kb = types.InlineKeyboardMarkup(row_width=1)
-        for pid in ids:
-            if pid in {x["id"] for x in products}:
-                kb.add(B(f"🛍 دیدن محصول #{fa(pid)}", callback_data=f"sh:show:{pid}"))
-        kb.add(B("🎁 بازگشت به پیشنهادها", callback_data=f"sh:gift:{data['token']}:reset:0"))
-        bot.send_message(chat_id, "✨ <b>راهنمای انتخاب</b>\n" + esc_limit(answer, 1800), reply_markup=kb)
-        succeeded = True
-    except Exception:
-        log.exception("gift AI explanation failed")
-        if day:
-            ai.refund(db, uid, day)
-        bot.send_message(chat_id, "دستیار نتوانست توضیح بدهد؛ سهمت برگردانده شد و پیشنهادهای رایگان همچنان بالاتر هستند.")
-    finally:
-        data["ai_status"] = "done" if succeeded else ""
-        db.set_state(uid, "gift_results", data)
-        ai.SLOTS.release()
-
-
 def _gift_callback(call, tail):
     uid, chat_id, message_id = call.from_user.id, call.message.chat.id, call.message.message_id
     try:
@@ -1722,8 +1692,6 @@ def _gift_callback(call, tail):
             bot.send_message(chat_id, "✅ این محصول در علاقه‌مندی‌ها ذخیره شده است." if not already_saved
                              else "این محصول از قبل در علاقه‌مندی‌هایت ذخیره شده بود.")
             return
-        if action == "explain" and st.get("state") == "gift_results":
-            _gift_explain(chat_id, uid, data)
             return
         if action == "more" and st.get("state") == "gift_results":
             if step != int(data.get("offset", 0)):
@@ -1905,7 +1873,7 @@ def cmd_order_status(message):
 
 @bot.message_handler(commands=["ai"], chat_types=["private"])
 def cmd_ai(message):
-    _start_ai(message.chat.id, message.from_user.id)
+    _start_assistant(message.chat.id, message.from_user.id)
 
 
 @bot.message_handler(commands=["gift"], chat_types=["private"])
@@ -1953,8 +1921,8 @@ def on_state_text(message):
                 return
             bot.send_message(chat_id, _WAITING_HINTS[state])
             return
-        if state == "ai":
-            _answer_ai(message)
+        if state == "assistant":
+            _assistant_reply(message)
             return
         if state == "coupon":
             cart = svc.cart(uid)
@@ -2025,36 +1993,6 @@ def on_state_text(message):
             db.set_setting("auto_hours", hours)
             db.clear_state(uid)
             _show_auto_panel(chat_id); return
-        if state == "auto_topic" and is_admin(uid):
-            if not text or len(text) > 1000:
-                raise ShopError("پاسخ باید بین ۱ تا ۱۰۰۰ نویسه باشد.")
-            db.set_setting(f"auto_topic_{data['key']}", "" if text == "-" else text)
-            db.clear_state(uid)
-            _show_auto_panel(chat_id); return
-        if state == "auto_teach" and is_admin(uid):
-            if not text or len(text) > 1000:
-                raise ShopError("پاسخ باید بین ۱ تا ۱۰۰۰ نویسه باشد.")
-            faq = autoreply.load_faq(db)
-            if len(faq) >= 30:
-                raise ShopError("حداکثر ۳۰ سؤال و جواب؛ اول یکی را حذف کن.")
-            faq.append({"k": [data["q"]], "a": text})
-            db.set_setting("auto_faq", json.dumps(faq, ensure_ascii=False))
-            autoreply.drop_missed(db, data["q"])
-            db.clear_state(uid)
-            _show_auto_panel(chat_id); return
-        if state == "auto_faq" and is_admin(uid):
-            keys, sep, answer = text.partition("=")
-            keys = [k.strip() for k in re.split("[،,]", keys) if autoreply.normalize(k)]
-            answer = answer.strip()
-            if not sep or not keys or not answer or len(answer) > 1000 or len(text) > 1200:
-                raise ShopError("قالب درست: کلمه۱، کلمه۲ = پاسخ (پاسخ حداکثر ۱۰۰۰ نویسه)")
-            faq = autoreply.load_faq(db)
-            if len(faq) >= 30:
-                raise ShopError("حداکثر ۳۰ سؤال و جواب؛ اول یکی را حذف کن.")
-            faq.append({"k": keys[:10], "a": answer})
-            db.set_setting("auto_faq", json.dumps(faq, ensure_ascii=False))
-            db.clear_state(uid)
-            _show_auto_panel(chat_id); return
         if state == "support_reply" and is_admin(uid):
             if not text:
                 raise ShopError("متن پاسخ خالی است.")
@@ -2120,7 +2058,7 @@ def on_state_text(message):
             key = data.get("key")
             if text == "-" and key not in ("shop_name", "brand_color"):
                 db.set_setting(key, ""); db.clear_state(uid)
-                bot.send_message(chat_id, "✅ متن پاک شد.", reply_markup=_admin_keyboard()); return
+                _done(chat_id, uid, "✅ متن پاک شد.", "appearance"); return
             if key == "brand_color" and not re.fullmatch(r"#[0-9A-Fa-f]{6}", text):
                 raise ShopError("رنگ باید در قالب #RRGGBB باشد؛ مثل #C66B4E")
             if key == "card_number":
@@ -2128,21 +2066,21 @@ def on_state_text(message):
                 if len(digits) != 16: raise ShopError("شماره کارت باید ۱۶ رقم باشد.")
                 text = digits
             db.set_setting(key, text[:4000]); db.clear_state(uid)
-            bot.send_message(chat_id, "✅ تنظیم ذخیره شد.", reply_markup=_admin_keyboard()); return
+            _done(chat_id, uid, "✅ تنظیم ذخیره شد.", "appearance"); return
         if state == "edit_stock" and is_admin(uid):
             if db.one("SELECT 1 FROM variants WHERE product_id=? LIMIT 1", (data["product_id"],)):
                 raise ShopError("این محصول تنوع دارد؛ موجودی را از بخش مدیریت تنوع‌ها تغییر بده.")
             value = to_int(text)
             if value < 0: raise ValueError
             db.execute("UPDATE products SET stock=?,updated_at=CURRENT_TIMESTAMP WHERE id=?", (value, data["product_id"]))
-            db.clear_state(uid); bot.send_message(chat_id, "✅ موجودی تغییر کرد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ موجودی تغییر کرد.", "product", data["product_id"]); return
         if state == "edit_text" and is_admin(uid):
             field = data["field"]
             value = text.strip()
             if field not in ("title", "description") or not value or len(value) > (120 if field == "title" else 2000):
                 raise ShopError("متن خالی یا بیش از حد طولانی است.")
             db.execute(f"UPDATE products SET {field}=?,updated_at=CURRENT_TIMESTAMP WHERE id=?", (value, data["product_id"]))
-            db.clear_state(uid); bot.send_message(chat_id, "✅ ذخیره شد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ ذخیره شد.", "product", data["product_id"]); return
         if state == "cat_rename" and is_admin(uid):
             value = text.strip()
             if not value or len(value) > 60:
@@ -2151,7 +2089,7 @@ def on_state_text(message):
                 db.execute("UPDATE categories SET title=? WHERE id=?", (value, data["category_id"]))
             except sqlite3.IntegrityError:
                 raise ShopError("دسته‌ای با این نام وجود دارد.")
-            db.clear_state(uid); bot.send_message(chat_id, "✅ نام دسته تغییر کرد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ نام دسته تغییر کرد.", "catlist"); return
         if state == "track" and is_admin(uid):
             bits = text.split(maxsplit=1)
             if len(bits) != 2 or not en_digits(bits[0]).isdigit():
@@ -2159,7 +2097,10 @@ def on_state_text(message):
             result = admin_plus.save_tracking(bot, db, types, int(en_digits(bits[0])), bits[1])
             if not result.startswith("❌"):
                 db.clear_state(uid)
-            bot.send_message(chat_id, result, reply_markup=_admin_keyboard()); return
+                _done(chat_id, uid, result, "menu", "orders")
+            else:
+                bot.send_message(chat_id, result)
+            return
         if state == "edit_price" and is_admin(uid):
             value = to_int(text)
             if value < 0: raise ValueError
@@ -2167,12 +2108,13 @@ def on_state_text(message):
             if low is not None and value + low < 0:
                 raise ShopError(f"با این قیمت، قیمت یکی از تنوع‌ها منفی می‌شود. حداقل قیمت مجاز {money(-low)} تومان است.")
             db.execute("UPDATE products SET price=?,updated_at=CURRENT_TIMESTAMP WHERE id=?", (value, data["product_id"]))
-            db.clear_state(uid); bot.send_message(chat_id, "✅ قیمت تغییر کرد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ قیمت تغییر کرد.", "product", data["product_id"]); return
         if state == "edit_variant_stock" and is_admin(uid):
             value = to_int(text)
             if value < 0: raise ValueError
             db.execute("UPDATE variants SET stock=? WHERE id=?", (value, data["variant_id"]))
-            db.clear_state(uid); bot.send_message(chat_id, "✅ موجودی تنوع تغییر کرد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ موجودی تنوع تغییر کرد.", "variants",
+                                db.one("SELECT product_id FROM variants WHERE id=?", (data["variant_id"],))["product_id"]); return
         if state == "extra" and is_admin(uid):
             key = data["key"]
             if key == "gift_wrap_price" and text.strip() == "-":
@@ -2181,12 +2123,12 @@ def on_state_text(message):
                 value = to_int(text)
                 if value < 0 or (key.endswith("_percent") and value > 90): raise ValueError
             db.set_setting(key, value)
-            db.clear_state(uid); bot.send_message(chat_id, "✅ ذخیره شد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ ذخیره شد.", "menu", "sales"); return
         if state == "shipcost" and is_admin(uid):
             value = to_int(text)
             if value < 0: raise ValueError
             db.execute("UPDATE shipping_methods SET cost=? WHERE id=?", (value, data["shipping_id"]))
-            db.clear_state(uid); bot.send_message(chat_id, "✅ هزینه ارسال تغییر کرد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ هزینه ارسال تغییر کرد.", "shipping"); return
         if state == "coupon_code" and is_admin(uid):
             code = text.upper()
             if not re.fullmatch(r"[A-Z0-9_-]{3,40}", code): raise ShopError("کد باید ۳ تا ۴۰ نویسه لاتین/عدد باشد.")
@@ -2214,11 +2156,11 @@ def on_state_text(message):
             except sqlite3.IntegrityError:
                 db.clear_state(uid)
                 raise ShopError("این کد قبلاً ساخته شده است؛ از پنل دوباره شروع کن.")
-            db.clear_state(uid); bot.send_message(chat_id, "✅ کد تخفیف ساخته شد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ کد تخفیف ساخته شد.", "menu", "sales"); return
         if state == "broadcast" and is_admin(uid):
             if not text: raise ShopError("متن پیام خالی است.")
             db.set_state(uid, "broadcast_confirm", {"text": text[:4000]})
-            kb = types.InlineKeyboardMarkup(); kb.row(B("✅ ارسال", callback_data="sh:a:broadcast_send"), B("❌ لغو", callback_data="sh:a:home"))
+            kb = types.InlineKeyboardMarkup(); kb.row(B("✅ ارسال", callback_data="sh:a:broadcast_send"), B("❌ لغو", callback_data="sh:a:menu:customers"))
             bot.send_message(chat_id, f"پیش‌نمایش (متن ساده):\n\n{esc(text[:3500])}", reply_markup=kb); return
         if state == "receipt" and _drop_stale_receipt(chat_id, uid, data):
             return
@@ -2338,85 +2280,36 @@ def _show_quick(chat_id, key):
     bot.send_message(chat_id, label if items else "فعلاً موردی در این بخش نیست.", reply_markup=kb)
 
 
-def _quick_answer(message):
-    """Answer simple questions from the shop's own data, without the AI."""
-    text = autoreply.understand(message.text)
-    count = len(text.split())
-    if count > 7 or autoreply.price_limit(text) is not None or autoreply.find_products(db, text):
-        return False
-    kind, key = autoreply.intent(text), autoreply.topic(text)
-    known = autoreply.faq_answer(db, text) or (key and db.setting(f"auto_topic_{key}"))
-    simple = not key and (kind in ("shipping", "payment", "howto", "coupon", "order", "cancel", "cart")
-                          or (count <= 3 and kind in ("greet", "thanks", "howareyou", "bot")))
-    if kind == "human" or not (known or simple):
-        return False
-    _auto_answer(message)
-    return True
+def _start_assistant(chat_id, uid):
+    db.set_state(uid, "assistant", {})
+    kb = _quick_buttons(types.InlineKeyboardMarkup())
+    kb.row(B("🎁 کادویاب", callback_data="sh:gift:start"), B("📦 پیگیری سفارش", callback_data="sh:orders"))
+    kb.row(B("✖️ پایان گفت‌وگو", callback_data="sh:aiend"))
+    bot.send_message(chat_id, f"🤖 سلام! من دستیار هوشمند {esc(db.setting('shop_name'))} هستم.\n\n"
+                              "همین‌جا بنویس، مثلاً:\n• «کیف زیر ۵۰۰ هزار»\n• «قیمتش چنده؟ قرمز دارید؟»\n"
+                              "• «سفارشم کجاست؟»\n• «یه هدیه می‌خوام»\n\n"
+                              "اگر جوابی را ندانم، سؤالت را به مدیر می‌رسانم.", reply_markup=kb)
 
 
-def _start_ai(chat_id, uid):
-    left = ai.DAILY_LIMIT if is_admin(uid) else ai.remaining(db, uid)
-    if not left:
-        db.clear_state(uid)
-        kb = _quick_buttons(types.InlineKeyboardMarkup())
-        kb.add(B("💬 پیام به پشتیبانی", callback_data="sh:support"))
-        bot.send_message(chat_id, f"⏳ سهم امروزت ({fa(ai.DAILY_LIMIT)} درخواست) تمام شده؛ فردا دوباره در خدمتم.", reply_markup=kb)
-        return
-    db.set_state(uid, "ai", {})
-    quota = "" if is_admin(uid) else f"\nدرخواست باقی‌مانده‌ی امروز: {fa(left)}"
-    bot.send_message(chat_id, "🤖 بنویس دنبال چه چیزی هستی یا چه مشکلی داری.\n"
-                              "مثال: «یک هدیه برای خانم ۳۰ ساله تا ۵۰۰ هزار تومان»\n"
-                              "هرچه دقیق‌تر بنویسی (بودجه، کاربرد)، پیشنهاد بهتر است.\n"
-                              f"{quota}\nمتنت برای سرویس هوش مصنوعی ارسال می‌شود؛ اطلاعات شخصی ننویس.\nبرای انصراف /cancel",
-                     reply_markup=_quick_buttons(types.InlineKeyboardMarkup()))
-
-
-def _answer_ai(message):
-    uid, chat_id = message.from_user.id, message.chat.id
-    question = (message.text or "").strip()
-    if len(question) < 3 or len(question) > ai.MAX_QUESTION:
-        bot.send_message(chat_id, f"سؤالت را بین ۳ تا {fa(ai.MAX_QUESTION)} نویسه بنویس.")
-        return
-    svc.ensure_user(uid, message.from_user.username or "", message.from_user.first_name or "")
-    if _quick_answer(message):  # free: no quota used
-        db.clear_state(uid)
-        return
-    if not ai.SLOTS.acquire(blocking=False):
-        bot.send_message(chat_id, "⏳ دستیار الان شلوغ است؛ چند ثانیه دیگر همین پیام را دوباره بفرست.")
-        return
-    day = None
+def _assistant_reply(message):
     try:
-        db.clear_state(uid)
-        if not is_admin(uid):
-            day = ai.reserve(db, uid)
-            if not day:
-                _start_ai(chat_id, uid)
-                return
-        try:
-            bot.send_chat_action(chat_id, "typing")
-        except Exception:
-            pass
-        try:
-            answer, ids = ai.ask(db, svc, uid, question)
-            kb = types.InlineKeyboardMarkup(row_width=1)
-            for pid in ids:
-                item = svc.product(pid)
-                kb.add(B(f"🛍 {item['title'][:35]} · {price_label(item)}", callback_data=f"sh:show:{pid}"))
-            left = None if is_admin(uid) else ai.remaining(db, uid)
-            if left is None or left:
-                kb.add(B("🤖 سؤال دیگر", callback_data="sh:ai"))
-            kb.add(B("💬 گفت‌وگو با مدیر", callback_data="sh:support"))
-            note = "" if left is None else f"\n\n<i>درخواست باقی‌مانده‌ی امروز: {fa(left)}</i>"
-            bot.send_message(chat_id, f"🤖 {esc_limit(answer, 3500)}{note}", reply_markup=kb)
-        except Exception:
-            log.exception("AI answer failed")
-            if day:
-                ai.refund(db, uid, day)  # a failed request does not count
-            kb = types.InlineKeyboardMarkup(row_width=1)
-            kb.add(B("🔁 تلاش دوباره", callback_data="sh:ai"), B("💬 پیام به پشتیبانی", callback_data="sh:support"))
-            bot.send_message(chat_id, "❌ دستیار الان جواب نداد؛ از سهمت کم نشد.", reply_markup=kb)
-    finally:
-        ai.SLOTS.release()
+        bot.send_chat_action(message.chat.id, "typing")
+    except Exception:
+        pass
+    _auto_answer(message)
+
+
+def _related(ids, limit=3):
+    """پیشنهاد دستیار: کالاهای موجودِ هم‌دسته با آنچه مشتری پرسیده."""
+    out = []
+    for pid in ids[:2]:
+        category = svc.product(pid)["category_id"]
+        if not category:
+            continue
+        for p in svc.list_products(category_id=category, in_stock=True, sort="best", limit=8)["items"]:
+            if p["id"] not in ids and p["id"] not in [x["id"] for x in out]:
+                out.append(p)
+    return out[:limit]
 
 
 def _auto_hours():
@@ -2424,25 +2317,20 @@ def _auto_hours():
 
 
 def _show_auto_panel(chat_id):
-    on = db.setting("auto_enabled") == "1"
-    faq = autoreply.load_faq(db)
-    lines = [f"🤖 <b>پاسخ خودکار</b>: {'✅ روشن' if on else '⛔ خاموش'}",
+    # The assistant is developed in code only (shop_bot/training.txt); nothing here teaches it.
+    on = db.setting("auto_enabled") != "0"
+    lines = ["🤖 <b>دستیار هوشمند</b>",
+             f"جواب خودکار به پیام‌های مشتری: {'✅ روشن' if on else '⛔ خاموش'}",
              f"🕘 ساعت کار (ایران): {fa(_auto_hours().replace(',', '، '))}",
-             f"❓ سؤال و جواب‌ها: {fa(len(faq))}",
              "تأیید فیش همیشه با مدیر است."]
     kb = types.InlineKeyboardMarkup(row_width=1)
     kb.add(B("⛔ خاموش کن" if on else "✅ روشن کن", callback_data="sh:a:autotoggle"))
     kb.add(B("🕘 تنظیم ساعت کار", callback_data="sh:a:autohours"))
-    kb.add(B("➕ افزودن سؤال و جواب", callback_data="sh:a:autoadd"))
-    for key, (label, _) in autoreply.TOPICS.items():
-        mark = "✅" if db.setting(f"auto_topic_{key}") else "✏️"
-        kb.add(B(f"{mark} پاسخ «{label}»", callback_data=f"sh:a:autotopic:{key}"))
-    for i, item in enumerate(faq):
-        kb.add(B(f"🗑 حذف: {'، '.join(item['k'])[:40]}", callback_data=f"sh:a:autodel:{i}"))
+    kb.add(B("🧪 آزمایش دستیار", callback_data="sh:a:autotest"))
     missed = autoreply.load_missed(db)
     if missed:
         kb.add(B(f"❔ سؤال‌های بی‌جواب ({fa(len(missed))})", callback_data="sh:a:automissed"))
-    kb.add(B("↩️ پنل", callback_data="sh:a:home"))
+    kb.add(B("↩️ برگشت", callback_data="sh:a:menu:customers"))
     bot.send_message(chat_id, "\n".join(lines), reply_markup=kb)
 
 
@@ -2469,7 +2357,8 @@ def _product_detail(item, text):
 
 def _auto_answer(message):
     uid, chat_id = message.from_user.id, message.chat.id
-    text = autoreply.understand(message.text)
+    lex = lexicon.load()
+    text = autoreply.understand(message.text, lex["fix"])
     if not text:
         return
     svc.ensure_user(uid, message.from_user.username or "", message.from_user.first_name or "")
@@ -2478,8 +2367,11 @@ def _auto_answer(message):
         kb = types.InlineKeyboardMarkup(row_width=1)
         for button in buttons:
             kb.add(button)
-        kb.add(B("🤖 دستیار هوشمند", callback_data="sh:ai"), B("💬 گفت‌وگو با مدیر", callback_data="sh:support"))
-        bot.send_message(chat_id, body, reply_markup=kb)
+        talking = (db.get_state(uid) or {}).get("state") == "assistant"
+        kb.add(B("💬 گفت‌وگو با مدیر", callback_data="sh:support"))
+        kb.add(B("✖️ پایان گفت‌وگو", callback_data="sh:aiend") if talking
+               else B("🤖 دستیار هوشمند", callback_data="sh:ai"))
+        bot.send_message(chat_id, f"🤖 {body}", reply_markup=kb)
 
     def show(title, items, empty):
         say(title if items else empty,
@@ -2488,19 +2380,26 @@ def _auto_answer(message):
     def card_button(pid):
         return B(f"🛍 {svc.product(pid)['title'][:40]}", callback_data=f"sh:product:{pid}:1:0")
 
-    custom = autoreply.faq_answer(db, text)
+    def suggest(body, ids):
+        more = _related(ids)
+        if not more:
+            return body, []
+        return (body + "\n\n💡 <b>پیشنهاد من:</b> این‌ها را هم ببینید.",
+                [B(f"💡 {p['title'][:35]} · {price_label(p)}", callback_data=f"sh:product:{p['id']}:1:0") for p in more])
+
+    custom = autoreply.faq_answer(lex["faq"], text)
     if custom:
         say(esc(custom)); return
-    kinds = autoreply.intents(text)
+    kinds = autoreply.intents(text, lex["phrases"])
     kind = next(iter(kinds), "")
     if kind == "human":
         _send_to_support(message); return
-    keys = autoreply.topics(text)
+    keys = autoreply.topics(text, lex["phrases"])
     if keys:
-        answers = [db.setting(f"auto_topic_{k}") for k in keys]
+        answers = [lex["replies"].get(k, "") for k in keys]
         known = [esc(a) for a in answers if a]
         if known:
-            named = autoreply.find_products(db, text, 3)
+            named = autoreply.find_products(db, text, 3, synonyms=lex["syn"])
             autoreply.remember(uid, named)
             if "shipping" in kinds:
                 known.append(_shipping_text())
@@ -2509,6 +2408,11 @@ def _auto_answer(message):
             autoreply.log_missed(db, text)
             _send_to_support(message)
         return
+    available = [name for name, on in (("web", webapp_url()), ("wheel", svc._percent("wheel_max_percent"))) if on]
+    # a meaning the admin taught beats the built-in answers
+    built_in = None if autoreply.taught(text, lex["phrases"], kinds) else knowledge.answer(text, available)
+    if built_in:
+        say(built_in[0], B(built_in[1][0], callback_data=built_in[1][1])); return
     if kind == "gift":
         _start_gift(chat_id, uid)
         return
@@ -2549,11 +2453,11 @@ def _auto_answer(message):
     if kind == "coupon":
         say("اگر کد تخفیف دارید، در سبد خرید دکمه‌ی کد تخفیف را بزنید.", B("🧺 سبد خرید", callback_data="sh:cart")); return
     limit = autoreply.price_limit(text)
-    found = autoreply.find_products(db, text)
+    found = autoreply.find_products(db, text, synonyms=lex["syn"])
     if limit is not None:
         items = svc.list_products(max_price=limit, in_stock=True, sort="price_desc", limit=30)["items"]
         if found:
-            matched = set(autoreply.find_products(db, text, 100))
+            matched = set(autoreply.find_products(db, text, 100, synonyms=lex["syn"]))
             items = [p for p in items if p["id"] in matched]
         show(f"محصولات موجود تا {money(limit)} تومان:", items[:5], "در این محدوده‌ی قیمت محصولی پیدا نشد."); return
     if not found:  # «قیمتش چنده؟» refers to what we just showed
@@ -2582,7 +2486,8 @@ def _auto_answer(message):
         extra = "\n\n" + _shipping_text() if "shipping" in kinds else ""
         first = svc.product(found[0])
         if len(found) == 1 and (autoreply.asks_detail(text) or autoreply.mentioned(text, first["variants"])):
-            say(_product_detail(first, text) + extra, card_button(found[0])); return
+            body, more = suggest(_product_detail(first, text) + extra, found)
+            say(body, card_button(found[0]), *more); return
         lines, buttons = ["این‌ها را پیدا کردم:"], []
         for pid in found:
             item = svc.product(pid)
@@ -2590,7 +2495,8 @@ def _auto_answer(message):
             lines.append(f"• {esc(item['title'])}: {price_label(item)} · {stock}")
             buttons.append(B(f"🛍 {item['title'][:40]}", callback_data=f"sh:product:{pid}:1:0"))
         lines.append("رنگ، سایز و جزئیات را در صفحه‌ی محصول ببینید.")
-        say("\n".join(lines) + extra, *buttons); return
+        body, more = suggest("\n".join(lines) + extra, found)
+        say(body, *buttons, *more); return
     if kind == "discount":
         show("🏷 محصولات تخفیف‌دار:", svc.list_products(on_sale=True, limit=5)["items"], "الان محصول تخفیف‌داری نداریم."); return
     if kind in ("best", "newest", "cheap"):
@@ -2604,7 +2510,7 @@ def _auto_answer(message):
     if kind == "howareyou":
         say("ممنون، خوبم 🌿 چه چیزی لازم دارید؟"); return
     if kind == "bot":
-        say("من پاسخ‌گوی خودکار فروشگاه هستم. اگر بخواهید به مدیر وصلتان می‌کنم."); return
+        say("من دستیار هوشمند فروشگاه هستم. اگر بخواهید به مدیر وصلتان می‌کنم."); return
     if kind == "greet":
         say(f"سلام 🌿 به {esc(db.setting('shop_name'))} خوش آمدید. اسم محصول یا سؤالتان را بنویسید.",
             B("🗂 دسته‌بندی‌ها", callback_data="sh:cats")); return
@@ -2616,7 +2522,7 @@ def _auto_answer(message):
 
 
 @bot.message_handler(content_types=["text"], chat_types=["private"],
-                     func=lambda m: (db.setting("auto_enabled") == "1" and not is_admin(m.from_user.id)
+                     func=lambda m: (db.setting("auto_enabled") != "0" and not is_admin(m.from_user.id)
                                      and not (m.text or "").startswith("/") and not db.get_state(m.from_user.id)
                                      and autoreply.in_hours(_auto_hours(), datetime.now(TZ))))
 def on_auto_text(message):
@@ -2702,7 +2608,7 @@ def on_media(message):
             else:
                 bot.send_message(chat_id, "فقط تصویر ارسال کن."); return
             db.set_setting("banner_file_id" if state == "setting_banner" else "logo_file_id", file_id)
-            db.clear_state(uid); bot.send_message(chat_id, "✅ تصویر ذخیره شد.", reply_markup=_admin_keyboard()); return
+            db.clear_state(uid); _done(chat_id, uid, "✅ تصویر ذخیره شد.", "appearance"); return
         if state == "add_photos" and is_admin(uid):
             if message.content_type == "photo":
                 photo = message.photo[-1]
@@ -2888,9 +2794,22 @@ def _stock_alert_worker():
             log.exception("stock alert worker error")
 
 
+# منوی ☰
+USER_MENU = [("start", "🏬 فروشگاه"), ("ai", "🤖 دستیار خرید"), ("gift", "🎁 کادویاب"), ("cancel", "لغو عملیات")]
+ADMIN_MENU = [("panel", "🛠 پنل مدیریت")] + USER_MENU + [
+    ("orderstatus", "📦 تغییر وضعیت سفارش"), ("coupon", "🏷 ساخت کد تخفیف"),
+    ("variant", "🧩 افزودن تنوع محصول"), ("promo", "📢 پیام تبلیغاتی")]
+
+
+def menu_commands_for(uid):
+    return ADMIN_MENU if is_admin(uid) else USER_MENU
+
+
 def run():
     import admin_alert
+    import child_menu
     admin_alert.install(bot, OWNER_IDS)
+    child_menu.install(bot, USER_MENU, menu_commands_for, OWNER_IDS)
     _startup_restore()
     threading.Thread(target=_kyc_worker, daemon=True, name="shop-kyc").start()
     threading.Thread(target=_stock_alert_worker, daemon=True, name="shop-stock-alerts").start()

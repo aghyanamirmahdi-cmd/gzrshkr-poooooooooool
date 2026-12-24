@@ -53,7 +53,7 @@ def default_access_check(uid: int) -> Tuple[bool, str]:
         return False, "دسترسی حساب شما فعلاً مسدود است."
     if not bot_core.is_allowed(uid):
         return False, "دسترسی شما فعال نیست؛ برای فعال‌سازی به پشتیبانی پیام بده."
-    if not bot_core.is_admin(uid) and not _in_channel(uid):
+    if not bot_core.is_staff(uid) and not _in_channel(uid):
         return False, "اول عضو کانال اجباری ربات شو و دوباره مینی‌اپ را باز کن."
     return True, ""
 

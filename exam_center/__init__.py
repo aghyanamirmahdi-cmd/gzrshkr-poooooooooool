@@ -43,6 +43,11 @@ def register_exam_center(flask_app, bot, *, conn=None, lock=None, bot_token: Opt
     hooks = botside.BotHooks(bot)
     service = build_service(conn, lock, on_finished=hooks.on_finished)
     service.on_report = hooks.on_report
+
+    def _education(uid):
+        import bot_core
+        return bot_core.get_education(uid)
+    service.get_education = _education
     flask_app.register_blueprint(create_blueprint(service, bot_token, access_check, RateLimiter()))
     botside.register_handlers(bot)
     from .qbank import register_qbank

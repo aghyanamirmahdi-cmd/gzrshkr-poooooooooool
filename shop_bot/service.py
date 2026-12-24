@@ -436,7 +436,12 @@ class ShopService:
             unpaid = con.execute("SELECT COUNT(*) FROM orders WHERE user_id=? AND status='awaiting_payment'",
                                  (uid,)).fetchone()[0]
             if unpaid >= MAX_UNPAID_ORDERS:
-                raise ShopError("چند سفارش پرداخت‌نشده داری؛ اول یکی را پرداخت یا لغو کن", 409, "too_many_unpaid")
+                # an order with a receipt under review can be neither paid again nor cancelled
+                open_orders = con.execute("SELECT COUNT(*) FROM orders WHERE user_id=? AND status='awaiting_payment' "
+                                          "AND payment_status<>'pending_review'", (uid,)).fetchone()[0]
+                raise ShopError("چند سفارش پرداخت‌نشده داری؛ اول یکی را پرداخت یا لغو کن" if open_orders else
+                                "فیش‌هایت در انتظار بررسی است؛ بعد از بررسی می‌توانی سفارش جدید ثبت کنی",
+                                409, "too_many_unpaid")
             cart = con.execute("SELECT id FROM carts WHERE user_id=?", (uid,)).fetchone()
             if not cart:
                 raise ShopError("سبد خرید خالی است")

@@ -1,0 +1,2252 @@
+[
+ {
+  "id": "KT-math-03-01",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 1,
+  "question": "حاصل ∛27 کدام است؟",
+  "options": [
+   "۲",
+   "۳",
+   "۶",
+   "۹"
+  ],
+  "correct_option": 2,
+  "explanation": "۳³=۲۷"
+ },
+ {
+  "id": "KT-math-03-02",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 1,
+  "question": "حاصل 8^(2/3) کدام است؟",
+  "options": [
+   "۲",
+   "۸",
+   "۶",
+   "۴"
+  ],
+  "correct_option": 4,
+  "explanation": "(∛8)²"
+ },
+ {
+  "id": "KT-math-03-03",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 1,
+  "question": "حاصل √50 − √8 کدام است؟",
+  "options": [
+   "4√2",
+   "2√3",
+   "3√2",
+   "7√2"
+  ],
+  "correct_option": 3,
+  "explanation": "5√2−2√2"
+ },
+ {
+  "id": "KT-math-03-04",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "حاصل (x−3)(x+3) کدام است؟",
+  "options": [
+   "x²−9",
+   "x²+6",
+   "x²+9",
+   "x²−6"
+  ],
+  "correct_option": 1,
+  "explanation": "اتحاد مزدوج"
+ },
+ {
+  "id": "KT-math-03-05",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "حاصل 2⁵×2⁻³ کدام است؟",
+  "options": [
+   "۸",
+   "۶",
+   "۴",
+   "۲"
+  ],
+  "correct_option": 3,
+  "explanation": "2²"
+ },
+ {
+  "id": "KT-math-03-06",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "تجزیه‌ی x³−8 کدام است؟",
+  "options": [
+   "(x−2)(x²+2x+4)",
+   "(x−2)(x²+4x+2)",
+   "(x−2)(x²−2x+4)",
+   "(x+2)(x²−2x+4)"
+  ],
+  "correct_option": 1,
+  "explanation": "اتحاد تفاضل مکعب‌ها"
+ },
+ {
+  "id": "KT-math-03-07",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "گویاشده‌ی 1/(√3−1) کدام است؟",
+  "options": [
+   "(√3−1)/4",
+   "(√3−1)/2",
+   "(√3+1)/4",
+   "(√3+1)/2"
+  ],
+  "correct_option": 4,
+  "explanation": "ضرب در مزدوج"
+ },
+ {
+  "id": "KT-math-03-08",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "اگر x+1/x=4 باشد، x²+1/x² کدام است؟",
+  "options": [
+   "۱۶",
+   "۱۴",
+   "۱۸",
+   "۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "۱۶−۲"
+ },
+ {
+  "id": "KT-math-03-09",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "حاصل √(7+4√3) کدام است؟",
+  "options": [
+   "1+√3",
+   "2+√3",
+   "2−√3",
+   "3+√2"
+  ],
+  "correct_option": 2,
+  "explanation": "(2+√3)²"
+ },
+ {
+  "id": "KT-math-03-10",
+  "subject": "k_math",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "اگر a−b=3 و ab=2 باشد، a³−b³ کدام است؟",
+  "options": [
+   "۴۵",
+   "۳۹",
+   "۲۷",
+   "۳۳"
+  ],
+  "correct_option": 1,
+  "explanation": "(a−b)³+3ab(a−b)"
+ },
+ {
+  "id": "KT-math-06-01",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 1,
+  "question": "حاصل 4! کدام است؟",
+  "options": [
+   "۱۶",
+   "۲۴",
+   "۲۰",
+   "۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "۴×۳×۲"
+ },
+ {
+  "id": "KT-math-06-02",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 1,
+  "question": "با ۳ پیراهن و ۴ شلوار چند ترکیب ساخته می‌شود؟",
+  "options": [
+   "۱۲",
+   "۱۶",
+   "۲۴",
+   "۷"
+  ],
+  "correct_option": 1,
+  "explanation": "اصل ضرب"
+ },
+ {
+  "id": "KT-math-06-03",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 1,
+  "question": "۵ نفر به چند حالت در یک ردیف می‌نشینند؟",
+  "options": [
+   "۱۲۰",
+   "۲۵",
+   "۷۲۰",
+   "۶۰"
+  ],
+  "correct_option": 1,
+  "explanation": "۵!"
+ },
+ {
+  "id": "KT-math-06-04",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "حاصل C(6,2) کدام است؟",
+  "options": [
+   "۳۰",
+   "۱۵",
+   "۳۶",
+   "۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "۳۰÷۲"
+ },
+ {
+  "id": "KT-math-06-05",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "از ۵ نفر به چند حالت رئیس و معاون انتخاب می‌شود؟",
+  "options": [
+   "۱۵",
+   "۲۵",
+   "۲۰",
+   "۱۰"
+  ],
+  "correct_option": 3,
+  "explanation": "P(5,2)"
+ },
+ {
+  "id": "KT-math-06-06",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "با ارقام ۱ تا ۵ چند عدد سه‌رقمی بدون تکرار ساخته می‌شود؟",
+  "options": [
+   "۹۰",
+   "۱۲",
+   "۶۰",
+   "۲۴"
+  ],
+  "correct_option": 3,
+  "explanation": "۵×۴×۳"
+ },
+ {
+  "id": "KT-math-06-07",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "با حروف کلمه‌ی «ایران» چند جایگشت متمایز ساخته می‌شود؟",
+  "options": [
+   "۹۰",
+   "۸۰",
+   "۳۰",
+   "۶۰"
+  ],
+  "correct_option": 4,
+  "explanation": "۵!÷۲"
+ },
+ {
+  "id": "KT-math-06-08",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 3,
+  "question": "با ارقام ۰ تا ۴ چند عدد سه‌رقمی زوج بدون تکرار ساخته می‌شود؟",
+  "options": [
+   "۲۴",
+   "۱۸",
+   "۳۶",
+   "۳۰"
+  ],
+  "correct_option": 4,
+  "explanation": "یکان صفر ۱۲ و غیرصفر ۱۸"
+ },
+ {
+  "id": "KT-math-06-09",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 3,
+  "question": "از ۴ مرد و ۳ زن چند گروه ۳ نفره با حداقل یک زن ساخته می‌شود؟",
+  "options": [
+   "۲۷",
+   "۱۸",
+   "۳۵",
+   "۳۱"
+  ],
+  "correct_option": 4,
+  "explanation": "۳۵−۴"
+ },
+ {
+  "id": "KT-math-06-10",
+  "subject": "k_math",
+  "chapter_no": 6,
+  "difficulty": 3,
+  "question": "۵ نفر در ردیف؛ دو نفر مشخص کنار هم باشند، چند حالت دارد؟",
+  "options": [
+   "۷۲",
+   "۴۸",
+   "۶۰",
+   "۲۴"
+  ],
+  "correct_option": 2,
+  "explanation": "۴!×۲"
+ },
+ {
+  "id": "KT-math-07-01",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 1,
+  "question": "احتمال آمدن رو در پرتاب یک سکه‌ی سالم چقدر است؟",
+  "options": [
+   "۱/۳",
+   "۱/۶",
+   "۱/۴",
+   "۱/۲"
+  ],
+  "correct_option": 4,
+  "explanation": "یکی از دو حالت"
+ },
+ {
+  "id": "KT-math-07-02",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 1,
+  "question": "احتمال آمدن عدد زوج در پرتاب تاس چقدر است؟",
+  "options": [
+   "۱/۶",
+   "۱/۲",
+   "۲/۳",
+   "۱/۳"
+  ],
+  "correct_option": 2,
+  "explanation": "سه حالت از شش"
+ },
+ {
+  "id": "KT-math-07-03",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 1,
+  "question": "کدام متغیر کیفی اسمی است؟",
+  "options": [
+   "گروه خونی",
+   "قد افراد",
+   "تعداد فرزند",
+   "دمای هوا"
+  ],
+  "correct_option": 1,
+  "explanation": "ترتیب ندارد."
+ },
+ {
+  "id": "KT-math-07-04",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "احتمال آنکه مجموع دو تاس ۷ شود چقدر است؟",
+  "options": [
+   "۵/۶",
+   "۱/۹",
+   "۱/۶",
+   "۱/۷"
+  ],
+  "correct_option": 3,
+  "explanation": "۶ از ۳۶"
+ },
+ {
+  "id": "KT-math-07-05",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "در پرتاب ۳ سکه احتمال دقیقاً دو رو چقدر است؟",
+  "options": [
+   "۱/۲",
+   "۵/۸",
+   "۳/۸",
+   "۱/۴"
+  ],
+  "correct_option": 3,
+  "explanation": "۳ از ۸"
+ },
+ {
+  "id": "KT-math-07-06",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "از کیسه‌ای با ۳ مهره‌ی قرمز و ۲ آبی دو مهره برمی‌داریم؛ احتمال هر دو قرمز؟",
+  "options": [
+   "۰٫۲",
+   "۰٫۶",
+   "۰٫۳",
+   "۰٫۴"
+  ],
+  "correct_option": 3,
+  "explanation": "۳÷۱۰"
+ },
+ {
+  "id": "KT-math-07-07",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "احتمال عدم وقوع پیشامدی با احتمال ۰٫۳۵ کدام است؟",
+  "options": [
+   "۰٫۶۵",
+   "۰٫۳۵",
+   "۰٫۵۵",
+   "۰٫۷۵"
+  ],
+  "correct_option": 1,
+  "explanation": "۱−۰٫۳۵"
+ },
+ {
+  "id": "KT-math-07-08",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "در پرتاب دو تاس احتمال حداقل یک ۶ چقدر است؟",
+  "options": [
+   "۱۰/۳۶",
+   "۱۲/۳۶",
+   "۲۵/۳۶",
+   "۱۱/۳۶"
+  ],
+  "correct_option": 4,
+  "explanation": "۱−۲۵÷۳۶"
+ },
+ {
+  "id": "KT-math-07-09",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "احتمال آنکه مجموع دو تاس عدد اول شود چقدر است؟",
+  "options": [
+   "۱/۳۶",
+   "۵/۱۲",
+   "۷/۱۲",
+   "۱/۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "۱۵ از ۳۶"
+ },
+ {
+  "id": "KT-math-07-10",
+  "subject": "k_math",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "از ۵ لامپ که ۲ تا خراب است دو لامپ برمی‌داریم؛ احتمال حداقل یک خراب؟",
+  "options": [
+   "۰٫۳",
+   "۰٫۷",
+   "۰٫۶",
+   "۰٫۴"
+  ],
+  "correct_option": 2,
+  "explanation": "۱−۳÷۱۰"
+ },
+ {
+  "id": "KT-math-08-01",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 1,
+  "question": "شیب خط گذرنده از (1,2) و (3,8) کدام است؟",
+  "options": [
+   "۴",
+   "۶",
+   "۳",
+   "۲"
+  ],
+  "correct_option": 3,
+  "explanation": "۶÷۲"
+ },
+ {
+  "id": "KT-math-08-02",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 1,
+  "question": "فاصله‌ی (0,0) تا (3,4) کدام است؟",
+  "options": [
+   "۴",
+   "۶",
+   "۵",
+   "۷"
+  ],
+  "correct_option": 3,
+  "explanation": "فیثاغورس"
+ },
+ {
+  "id": "KT-math-08-03",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 1,
+  "question": "وسط پاره‌خط (2,4) و (6,8) کدام است؟",
+  "options": [
+   "(8,12)",
+   "(4,6)",
+   "(3,5)",
+   "(2,2)"
+  ],
+  "correct_option": 2,
+  "explanation": "میانگین مختصات"
+ },
+ {
+  "id": "KT-math-08-04",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "شیب خط عمود بر y=2x+1 کدام است؟",
+  "options": [
+   "−۲/۱",
+   "+۱/۲",
+   "+۲/۱",
+   "−۱/۲"
+  ],
+  "correct_option": 4,
+  "explanation": "حاصل‌ضرب شیب‌ها −۱"
+ },
+ {
+  "id": "KT-math-08-05",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "فاصله‌ی (1,1) از خط 3x+4y+3=0 کدام است؟",
+  "options": [
+   "۱",
+   "۵",
+   "۳",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "۱۰÷۵"
+ },
+ {
+  "id": "KT-math-08-06",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "فاصله‌ی دو خط 3x+4y=1 و 3x+4y=11 کدام است؟",
+  "options": [
+   "۴",
+   "۲",
+   "۵",
+   "۳"
+  ],
+  "correct_option": 2,
+  "explanation": "۱۰÷۵"
+ },
+ {
+  "id": "KT-math-08-07",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 2,
+  "question": "محور تقارن سهمی y=2x²−8x+1 کدام است؟",
+  "options": [
+   "x=2",
+   "x=1",
+   "x=8",
+   "x=4"
+  ],
+  "correct_option": 1,
+  "explanation": "−b/2a"
+ },
+ {
+  "id": "KT-math-08-08",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "جواب معادله‌ی √(x+2)=x کدام است؟",
+  "options": [
+   "x=2",
+   "x=4",
+   "x=3",
+   "x=1"
+  ],
+  "correct_option": 1,
+  "explanation": "x=−1 قابل قبول نیست."
+ },
+ {
+  "id": "KT-math-08-09",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "مساحت مثلث با رأس‌های (0,0)، (4,0) و (1,3) کدام است؟",
+  "options": [
+   "۴",
+   "۸",
+   "۶",
+   "۱۲"
+  ],
+  "correct_option": 3,
+  "explanation": "قاعده ۴ و ارتفاع ۳"
+ },
+ {
+  "id": "KT-math-08-10",
+  "subject": "k_math",
+  "chapter_no": 8,
+  "difficulty": 3,
+  "question": "قرینه‌ی نقطه‌ی (1,0) نسبت به خط y=x+1 کدام است؟",
+  "options": [
+   "(1,2)",
+   "(−2,1)",
+   "(0,1)",
+   "(−1,2)"
+  ],
+  "correct_option": 4,
+  "explanation": "وسط (0,1) و عمود بر خط"
+ },
+ {
+  "id": "KT-math-09-01",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 1,
+  "question": "مجموع زوایای داخلی مثلث چند درجه است؟",
+  "options": [
+   "۳۶۰",
+   "۹۰",
+   "۲۷۰",
+   "۱۸۰"
+  ],
+  "correct_option": 4,
+  "explanation": "قضیه‌ی مثلث"
+ },
+ {
+  "id": "KT-math-09-02",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 1,
+  "question": "وتر مثلث قائم‌الزاویه با ضلع‌های ۶ و ۸ کدام است؟",
+  "options": [
+   "۱۲",
+   "۱۰",
+   "۱۴",
+   "۹"
+  ],
+  "correct_option": 2,
+  "explanation": "فیثاغورس"
+ },
+ {
+  "id": "KT-math-09-03",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 1,
+  "question": "نسبت مساحت دو مثلث متشابه با نسبت تشابه ۳ کدام است؟",
+  "options": [
+   "۳",
+   "۶",
+   "۲۷",
+   "۹"
+  ],
+  "correct_option": 4,
+  "explanation": "مربع نسبت تشابه"
+ },
+ {
+  "id": "KT-math-09-04",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "خطی موازی ضلع BC با AD=2، DB=4 و AE=3؛ EC کدام است؟",
+  "options": [
+   "۵",
+   "۴",
+   "۸",
+   "۶"
+  ],
+  "correct_option": 4,
+  "explanation": "تالس"
+ },
+ {
+  "id": "KT-math-09-05",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "نقاط عمودمنصف یک پاره‌خط چه ویژگی دارند؟",
+  "options": [
+   "هم‌فاصله از دو سر",
+   "روی خود پاره‌خط‌اند",
+   "عمود بر دو میانه",
+   "هم‌فاصله از دو ضلع"
+  ],
+  "correct_option": 1,
+  "explanation": "ویژگی عمودمنصف"
+ },
+ {
+  "id": "KT-math-09-06",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "ارتفاع وارد بر وتر در مثلث ۳، ۴، ۵ کدام است؟",
+  "options": [
+   "۳٫۲",
+   "۲٫۵",
+   "۲٫۴",
+   "۱٫۸"
+  ],
+  "correct_option": 3,
+  "explanation": "۱۲÷۵"
+ },
+ {
+  "id": "KT-math-09-07",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "نسبت محیط دو مربع با مساحت‌های ۴ و ۲۵ کدام است؟",
+  "options": [
+   "۲/۵",
+   "۴/۹",
+   "۱/۵",
+   "۳/۵"
+  ],
+  "correct_option": 1,
+  "explanation": "ضلع‌ها ۲ و ۵"
+ },
+ {
+  "id": "KT-math-09-08",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "در مثلث قائم‌الزاویه، دو قطعه‌ی وتر ۴ و ۹ هستند؛ ارتفاع وتر؟",
+  "options": [
+   "۸",
+   "۷",
+   "۶",
+   "۵"
+  ],
+  "correct_option": 3,
+  "explanation": "h²=۳۶"
+ },
+ {
+  "id": "KT-math-09-09",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "نیم‌ساز A در مثلث با AB=4، AC=6، BC=5؛ BD کدام است؟",
+  "options": [
+   "۲",
+   "۳",
+   "۴",
+   "۱"
+  ],
+  "correct_option": 1,
+  "explanation": "BD/DC=2/3"
+ },
+ {
+  "id": "KT-math-09-10",
+  "subject": "k_math",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "در ذوزنقه با قاعده‌های ۴ و ۱۰، پاره‌خط وسط ساق‌ها کدام است؟",
+  "options": [
+   "۵",
+   "۷",
+   "۶",
+   "۸"
+  ],
+  "correct_option": 2,
+  "explanation": "میانگین قاعده‌ها"
+ },
+ {
+  "id": "KT-math-10-01",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 1,
+  "question": "اگر f(x)=x+2 و g(x)=3x باشد، f(g(1)) کدام است؟",
+  "options": [
+   "۵",
+   "۹",
+   "۶",
+   "۳"
+  ],
+  "correct_option": 1,
+  "explanation": "f(3)"
+ },
+ {
+  "id": "KT-math-10-02",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 1,
+  "question": "وارون f(x)=2x کدام است؟",
+  "options": [
+   "x/2",
+   "x−2",
+   "x+2",
+   "2/x"
+  ],
+  "correct_option": 1,
+  "explanation": "x=2y"
+ },
+ {
+  "id": "KT-math-10-03",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 1,
+  "question": "اگر (2,5) روی f باشد، کدام روی وارون آن است؟",
+  "options": [
+   "(−2,5)",
+   "(5,2)",
+   "(−5,2)",
+   "(2,−5)"
+  ],
+  "correct_option": 2,
+  "explanation": "جابه‌جایی مختصات"
+ },
+ {
+  "id": "KT-math-10-04",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "وارون f(x)=3x−6 کدام است؟",
+  "options": [
+   "(x−6)/3",
+   "(x−3)/6",
+   "(x+6)/3",
+   "(x+3)/6"
+  ],
+  "correct_option": 3,
+  "explanation": "y+6=3x"
+ },
+ {
+  "id": "KT-math-10-05",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "جزء صحیح −2.3 کدام است؟",
+  "options": [
+   "+۲",
+   "−۲",
+   "−۳",
+   "+۳"
+  ],
+  "correct_option": 3,
+  "explanation": "بزرگ‌ترین صحیح نابیشتر"
+ },
+ {
+  "id": "KT-math-10-06",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "اگر f(x)=√x و g(x)=x−4 باشد، دامنه‌ی f∘g کدام است؟",
+  "options": [
+   "x≥0",
+   "x≤4",
+   "x>2",
+   "x≥4"
+  ],
+  "correct_option": 4,
+  "explanation": "x−4≥0"
+ },
+ {
+  "id": "KT-math-10-07",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "اگر f={(1,3),(2,5)} و g={(1,4),(2,1)} باشد، (f+g)(2) کدام است؟",
+  "options": [
+   "۴",
+   "۶",
+   "۸",
+   "۷"
+  ],
+  "correct_option": 2,
+  "explanation": "۵+۱"
+ },
+ {
+  "id": "KT-math-10-08",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "اگر f(x)=2x+1 و f(g(x))=4x−3 باشد، g(x) کدام است؟",
+  "options": [
+   "2x+2",
+   "2x−4",
+   "4x−2",
+   "2x−2"
+  ],
+  "correct_option": 4,
+  "explanation": "2g+1=4x−3"
+ },
+ {
+  "id": "KT-math-10-09",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "اگر f(x)=x³+1 باشد، f⁻¹(9) کدام است؟",
+  "options": [
+   "۲",
+   "۱",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 1,
+  "explanation": "x³=8"
+ },
+ {
+  "id": "KT-math-10-10",
+  "subject": "k_math",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "دامنه‌ی y=1/√(4−x²) کدام است؟",
+  "options": [
+   "(−4,4)",
+   "[−2,2]",
+   "[−4,4]",
+   "(−2,2)"
+  ],
+  "correct_option": 4,
+  "explanation": "4−x²>0"
+ },
+ {
+  "id": "KT-math-11-01",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 1,
+  "question": "۱۸۰ درجه برابر چند رادیان است؟",
+  "options": [
+   "π/2",
+   "π/4",
+   "2π",
+   "π"
+  ],
+  "correct_option": 4,
+  "explanation": "نیم‌دایره"
+ },
+ {
+  "id": "KT-math-11-02",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 1,
+  "question": "مقدار sin(π/2) کدام است؟",
+  "options": [
+   "۱",
+   "۲",
+   "۳",
+   "۰"
+  ],
+  "correct_option": 1,
+  "explanation": "نقطه‌ی (0,1)"
+ },
+ {
+  "id": "KT-math-11-03",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 1,
+  "question": "مقدار cos π کدام است؟",
+  "options": [
+   "+۲",
+   "−۲",
+   "+۱",
+   "−۱"
+  ],
+  "correct_option": 4,
+  "explanation": "نقطه‌ی (−1,0)"
+ },
+ {
+  "id": "KT-math-11-04",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "حاصل sin150° کدام است؟",
+  "options": [
+   "۱/۲",
+   "۱/۳",
+   "۱/۴",
+   "۱/۵"
+  ],
+  "correct_option": 1,
+  "explanation": "sin30"
+ },
+ {
+  "id": "KT-math-11-05",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "۱۳۵ درجه چند رادیان است؟",
+  "options": [
+   "2π/3",
+   "5π/6",
+   "3π/4",
+   "4π/5"
+  ],
+  "correct_option": 3,
+  "explanation": "ضرب در π/180"
+ },
+ {
+  "id": "KT-math-11-06",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "دوره‌ی تناوب y=sin2x کدام است؟",
+  "options": [
+   "4π",
+   "3π",
+   "π",
+   "2π"
+  ],
+  "correct_option": 3,
+  "explanation": "2π/2"
+ },
+ {
+  "id": "KT-math-11-07",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "بیشینه‌ی y=3cos x−1 کدام است؟",
+  "options": [
+   "۳",
+   "۲",
+   "۴",
+   "۱"
+  ],
+  "correct_option": 2,
+  "explanation": "۳−۱"
+ },
+ {
+  "id": "KT-math-11-08",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "اگر sinθ=3/5 و θ در ربع دوم باشد، cosθ کدام است؟",
+  "options": [
+   "+۳/۴",
+   "−۴/۵",
+   "+۴/۵",
+   "−۳/۴"
+  ],
+  "correct_option": 2,
+  "explanation": "کسینوس منفی"
+ },
+ {
+  "id": "KT-math-11-09",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "حاصل sin(π+x)+cos(π/2−x) کدام است؟",
+  "options": [
+   "۰",
+   "−۱",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 1,
+  "explanation": "−sinx+sinx"
+ },
+ {
+  "id": "KT-math-11-10",
+  "subject": "k_math",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "طول کمان زاویه‌ی π/3 در دایره‌ای به شعاع ۶ کدام است؟",
+  "options": [
+   "4π",
+   "2π",
+   "3π",
+   "6π"
+  ],
+  "correct_option": 2,
+  "explanation": "l=rθ"
+ },
+ {
+  "id": "KT-math-13-01",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 1,
+  "question": "حد 2x+1 وقتی x→3 کدام است؟",
+  "options": [
+   "۶",
+   "۵",
+   "۸",
+   "۷"
+  ],
+  "correct_option": 4,
+  "explanation": "جای‌گذاری"
+ },
+ {
+  "id": "KT-math-13-02",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 1,
+  "question": "حد ۵ وقتی x→2 کدام است؟",
+  "options": [
+   "۷",
+   "۰",
+   "۲",
+   "۵"
+  ],
+  "correct_option": 4,
+  "explanation": "تابع ثابت"
+ },
+ {
+  "id": "KT-math-13-03",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 1,
+  "question": "حد x² وقتی x→−2 کدام است؟",
+  "options": [
+   "۲",
+   "۴",
+   "۶",
+   "۸"
+  ],
+  "correct_option": 2,
+  "explanation": "(−2)²"
+ },
+ {
+  "id": "KT-math-13-04",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "حد (x²−4)/(x−2) وقتی x→2 کدام است؟",
+  "options": [
+   "۸",
+   "۴",
+   "۰",
+   "۲"
+  ],
+  "correct_option": 2,
+  "explanation": "x+2"
+ },
+ {
+  "id": "KT-math-13-05",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "حد (x²−9)/(x−3) وقتی x→3 کدام است؟",
+  "options": [
+   "۶",
+   "۰",
+   "۳",
+   "۹"
+  ],
+  "correct_option": 1,
+  "explanation": "x+3"
+ },
+ {
+  "id": "KT-math-13-06",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "حد sin x/x وقتی x→0 کدام است؟",
+  "options": [
+   "۳",
+   "۲",
+   "۱",
+   "۰"
+  ],
+  "correct_option": 3,
+  "explanation": "حد معروف"
+ },
+ {
+  "id": "KT-math-13-07",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 2,
+  "question": "حد راست |x|/x در صفر کدام است؟",
+  "options": [
+   "۱",
+   "۴",
+   "۲",
+   "۰"
+  ],
+  "correct_option": 1,
+  "explanation": "x مثبت است."
+ },
+ {
+  "id": "KT-math-13-08",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "حد (√x−2)/(x−4) وقتی x→4 کدام است؟",
+  "options": [
+   "۱/۸",
+   "۱/۴",
+   "۱/۲",
+   "۱/۶"
+  ],
+  "correct_option": 2,
+  "explanation": "1/(√x+2)"
+ },
+ {
+  "id": "KT-math-13-09",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "اگر f برای x<1 برابر x+a و برای x≥1 برابر 3x باشد و پیوسته باشد، a؟",
+  "options": [
+   "۳",
+   "۴",
+   "۲",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "1+a=3"
+ },
+ {
+  "id": "KT-math-13-10",
+  "subject": "k_math",
+  "chapter_no": 13,
+  "difficulty": 3,
+  "question": "حد (1−cos x)/x² وقتی x→0 کدام است؟",
+  "options": [
+   "۱/۴",
+   "۲/۱",
+   "۱/۲",
+   "۱/۱"
+  ],
+  "correct_option": 3,
+  "explanation": "هم‌ارزی x²/2"
+ },
+ {
+  "id": "KT-math-14-01",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 1,
+  "question": "میانگین داده‌های ۲، ۴ و ۶ کدام است؟",
+  "options": [
+   "۵",
+   "۶",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 4,
+  "explanation": "۱۲÷۳"
+ },
+ {
+  "id": "KT-math-14-02",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 1,
+  "question": "میانه‌ی ۱، ۳، ۷، ۹، ۱۰ کدام است؟",
+  "options": [
+   "۳",
+   "۷",
+   "۶",
+   "۹"
+  ],
+  "correct_option": 2,
+  "explanation": "داده‌ی وسط"
+ },
+ {
+  "id": "KT-math-14-03",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 1,
+  "question": "مد داده‌های ۲، ۳، ۳، ۵ کدام است؟",
+  "options": [
+   "۲",
+   "۳",
+   "۴",
+   "۵"
+  ],
+  "correct_option": 2,
+  "explanation": "پرتکرارترین"
+ },
+ {
+  "id": "KT-math-14-04",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 2,
+  "question": "واریانس داده‌های ۵، ۵، ۵ کدام است؟",
+  "options": [
+   "۵",
+   "۳",
+   "۰",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "پراکندگی ندارد."
+ },
+ {
+  "id": "KT-math-14-05",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 2,
+  "question": "واریانس داده‌های ۱، ۳، ۵ کدام است؟",
+  "options": [
+   "۲/۳",
+   "۵/۳",
+   "۸/۳",
+   "۴/۳"
+  ],
+  "correct_option": 3,
+  "explanation": "(4+0+4)/3"
+ },
+ {
+  "id": "KT-math-14-06",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 2,
+  "question": "اگر P(A)=0.5، P(B)=0.4 و A و B مستقل باشند، P(A∩B) کدام است؟",
+  "options": [
+   "۰٫۹",
+   "۰٫۱",
+   "۰٫۷",
+   "۰٫۲"
+  ],
+  "correct_option": 4,
+  "explanation": "ضرب احتمال‌ها"
+ },
+ {
+  "id": "KT-math-14-07",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 2,
+  "question": "P(A∩B)=0.2 و P(B)=0.5 است. P(A|B) کدام است؟",
+  "options": [
+   "۰٫۴",
+   "۰٫۳",
+   "۰٫۱",
+   "۰٫۷"
+  ],
+  "correct_option": 1,
+  "explanation": "۰٫۲÷۰٫۵"
+ },
+ {
+  "id": "KT-math-14-08",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 3,
+  "question": "اگر به همه‌ی داده‌ها ۳ واحد اضافه شود، انحراف معیار چه می‌شود؟",
+  "options": [
+   "ثابت",
+   "نصف",
+   "صفر",
+   "دوتا"
+  ],
+  "correct_option": 1,
+  "explanation": "پراکندگی تغییر نمی‌کند."
+ },
+ {
+  "id": "KT-math-14-09",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 3,
+  "question": "اگر داده‌ها دو برابر شوند، واریانس چند برابر می‌شود؟",
+  "options": [
+   "۲",
+   "۸",
+   "۱",
+   "۴"
+  ],
+  "correct_option": 4,
+  "explanation": "ضریب به توان دو"
+ },
+ {
+  "id": "KT-math-14-10",
+  "subject": "k_math",
+  "chapter_no": 14,
+  "difficulty": 3,
+  "question": "میانگین ۵ داده ۱۰ است؛ با افزودن ۱۶ میانگین چند می‌شود؟",
+  "options": [
+   "۱۳",
+   "۱۲",
+   "۱۱",
+   "۱۴"
+  ],
+  "correct_option": 3,
+  "explanation": "۶۶÷۶"
+ },
+ {
+  "id": "KT-math-15-01",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 1,
+  "question": "تابع f(x)=x³ روی ℝ چگونه است؟",
+  "options": [
+   "ثابت",
+   "زوج",
+   "صعودی",
+   "نزولی"
+  ],
+  "correct_option": 3,
+  "explanation": "اکیداً صعودی"
+ },
+ {
+  "id": "KT-math-15-02",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 1,
+  "question": "باقی‌مانده‌ی x²+1 بر x−2 کدام است؟",
+  "options": [
+   "۴",
+   "۵",
+   "۶",
+   "۳"
+  ],
+  "correct_option": 2,
+  "explanation": "f(2)"
+ },
+ {
+  "id": "KT-math-15-03",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 1,
+  "question": "نمودار y=−f(x) قرینه‌ی f نسبت به کدام است؟",
+  "options": [
+   "خط y=x",
+   "محور y",
+   "مبدأ",
+   "محور x"
+  ],
+  "correct_option": 4,
+  "explanation": "علامت خروجی عوض می‌شود."
+ },
+ {
+  "id": "KT-math-15-04",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 2,
+  "question": "باقی‌مانده‌ی x³−2x+4 بر x+1 کدام است؟",
+  "options": [
+   "۷",
+   "۳",
+   "۵",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "f(−1)"
+ },
+ {
+  "id": "KT-math-15-05",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 2,
+  "question": "اگر x−1 عامل x²+kx−3 باشد، k کدام است؟",
+  "options": [
+   "۳",
+   "۴",
+   "۲",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "1+k−3=0"
+ },
+ {
+  "id": "KT-math-15-06",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 2,
+  "question": "نمودار y=f(2x) نسبت به y=f(x) در راستای افقی چه تغییری دارد؟",
+  "options": [
+   "دو تا می‌شود",
+   "نصف می‌شود",
+   "ثابت می‌ماند",
+   "وارون می‌شود"
+  ],
+  "correct_option": 2,
+  "explanation": "فشردگی افقی"
+ },
+ {
+  "id": "KT-math-15-07",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 2,
+  "question": "بازه‌ی نزولی بودن y=(x−1)² کدام است؟",
+  "options": [
+   "x≤1",
+   "x≤0",
+   "x≥0",
+   "x≥1"
+  ],
+  "correct_option": 1,
+  "explanation": "پیش از رأس"
+ },
+ {
+  "id": "KT-math-15-08",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 3,
+  "question": "اگر دامنه‌ی f برابر [0,4] باشد، دامنه‌ی f(2x) کدام است؟",
+  "options": [
+   "[0,8]",
+   "[2,4]",
+   "[0,4]",
+   "[0,2]"
+  ],
+  "correct_option": 4,
+  "explanation": "0≤2x≤4"
+ },
+ {
+  "id": "KT-math-15-09",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 3,
+  "question": "اگر دامنه‌ی f برابر [1,3] باشد، دامنه‌ی f(x+2) کدام است؟",
+  "options": [
+   "[1,3]",
+   "[−1,1]",
+   "[3,5]",
+   "[−3,1]"
+  ],
+  "correct_option": 2,
+  "explanation": "1≤x+2≤3"
+ },
+ {
+  "id": "KT-math-15-10",
+  "subject": "k_math",
+  "chapter_no": 15,
+  "difficulty": 3,
+  "question": "x³+ax+2 بر x−1 بخش‌پذیر است. a کدام است؟",
+  "options": [
+   "−۳",
+   "+۳",
+   "+۲",
+   "−۲"
+  ],
+  "correct_option": 1,
+  "explanation": "1+a+2=0"
+ },
+ {
+  "id": "KT-math-16-01",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 1,
+  "question": "دوره‌ی تناوب y=cos x کدام است؟",
+  "options": [
+   "π",
+   "2π",
+   "4π",
+   "3π"
+  ],
+  "correct_option": 2,
+  "explanation": "دوره‌ی پایه"
+ },
+ {
+  "id": "KT-math-16-02",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 1,
+  "question": "دوره‌ی تناوب y=tan x کدام است؟",
+  "options": [
+   "2π",
+   "3π",
+   "4π",
+   "π"
+  ],
+  "correct_option": 4,
+  "explanation": "دوره‌ی تانژانت"
+ },
+ {
+  "id": "KT-math-16-03",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 1,
+  "question": "بیشینه‌ی y=2sin x کدام است؟",
+  "options": [
+   "۳",
+   "۴",
+   "۲",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "دامنه‌ی ۲"
+ },
+ {
+  "id": "KT-math-16-04",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 2,
+  "question": "دوره‌ی تناوب y=3sin(πx) کدام است؟",
+  "options": [
+   "۶",
+   "۳",
+   "۲",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "2π/π"
+ },
+ {
+  "id": "KT-math-16-05",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 2,
+  "question": "حاصل 2sin15°cos15° کدام است؟",
+  "options": [
+   "۱/۲",
+   "۱/۴",
+   "۱/۳",
+   "۱/۵"
+  ],
+  "correct_option": 1,
+  "explanation": "sin30"
+ },
+ {
+  "id": "KT-math-16-06",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 2,
+  "question": "حاصل cos²15°−sin²15° کدام است؟",
+  "options": [
+   "√5/2",
+   "√3/2",
+   "√2/2",
+   "√3/3"
+  ],
+  "correct_option": 2,
+  "explanation": "cos30"
+ },
+ {
+  "id": "KT-math-16-07",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 2,
+  "question": "کمینه‌ی y=1−4cos2x کدام است؟",
+  "options": [
+   "−۳",
+   "−۵",
+   "−۴",
+   "−۲"
+  ],
+  "correct_option": 1,
+  "explanation": "۱−۴"
+ },
+ {
+  "id": "KT-math-16-08",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 3,
+  "question": "جواب کلی sin x=0 کدام است؟",
+  "options": [
+   "x=3kπ",
+   "x=kπ/2",
+   "x=kπ",
+   "x=2kπ"
+  ],
+  "correct_option": 3,
+  "explanation": "ریشه‌های سینوس"
+ },
+ {
+  "id": "KT-math-16-09",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 3,
+  "question": "تعداد جواب‌های cos x=1/2 در [0,2π] چند است؟",
+  "options": [
+   "۲",
+   "۳",
+   "۴",
+   "۱"
+  ],
+  "correct_option": 1,
+  "explanation": "π/3 و 5π/3"
+ },
+ {
+  "id": "KT-math-16-10",
+  "subject": "k_math",
+  "chapter_no": 16,
+  "difficulty": 3,
+  "question": "اگر sin x+cos x=1/2 باشد، sin2x کدام است؟",
+  "options": [
+   "−۱/۴",
+   "+۱/۴",
+   "+۳/۴",
+   "−۳/۴"
+  ],
+  "correct_option": 4,
+  "explanation": "1+sin2x=1/4"
+ },
+ {
+  "id": "KT-math-17-01",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 1,
+  "question": "حد 1/x وقتی x→+∞ کدام است؟",
+  "options": [
+   "۰",
+   "−∞",
+   "۱",
+   "+∞"
+  ],
+  "correct_option": 1,
+  "explanation": "مخرج بزرگ می‌شود."
+ },
+ {
+  "id": "KT-math-17-02",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 1,
+  "question": "حد 1/x وقتی x→0⁺ کدام است؟",
+  "options": [
+   "−∞",
+   "+∞",
+   "۰",
+   "۱"
+  ],
+  "correct_option": 2,
+  "explanation": "مخرج مثبت کوچک"
+ },
+ {
+  "id": "KT-math-17-03",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 1,
+  "question": "حد x² وقتی x→−∞ کدام است؟",
+  "options": [
+   "۰",
+   "۱",
+   "+∞",
+   "−∞"
+  ],
+  "correct_option": 3,
+  "explanation": "توان زوج"
+ },
+ {
+  "id": "KT-math-17-04",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 2,
+  "question": "حد (2x+1)/(x−3) در بی‌نهایت کدام است؟",
+  "options": [
+   "۱",
+   "۰",
+   "۳",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "نسبت ضرایب"
+ },
+ {
+  "id": "KT-math-17-05",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 2,
+  "question": "مجانب قائم y=1/(x−2) کدام است؟",
+  "options": [
+   "x=3",
+   "x=2",
+   "x=0",
+   "x=1"
+  ],
+  "correct_option": 2,
+  "explanation": "ریشه‌ی مخرج"
+ },
+ {
+  "id": "KT-math-17-06",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 2,
+  "question": "حد (3x²+x)/(x²−5) در +∞ کدام است؟",
+  "options": [
+   "۳",
+   "۰",
+   "۵",
+   "۱"
+  ],
+  "correct_option": 1,
+  "explanation": "بزرگ‌ترین توان‌ها"
+ },
+ {
+  "id": "KT-math-17-07",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 2,
+  "question": "مجانب افقی y=(4x−1)/(2x+5) کدام است؟",
+  "options": [
+   "y=1",
+   "y=5",
+   "y=4",
+   "y=2"
+  ],
+  "correct_option": 4,
+  "explanation": "۴÷۲"
+ },
+ {
+  "id": "KT-math-17-08",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 3,
+  "question": "حد (x+1)/(x−1)² وقتی x→1 کدام است؟",
+  "options": [
+   "۲",
+   "−∞",
+   "+∞",
+   "۰"
+  ],
+  "correct_option": 3,
+  "explanation": "مخرج مثبت"
+ },
+ {
+  "id": "KT-math-17-09",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 3,
+  "question": "حد (√(4x²+1))/x وقتی x→−∞ کدام است؟",
+  "options": [
+   "−۲",
+   "+۴",
+   "−۴",
+   "+۲"
+  ],
+  "correct_option": 1,
+  "explanation": "√x²=|x|"
+ },
+ {
+  "id": "KT-math-17-10",
+  "subject": "k_math",
+  "chapter_no": 17,
+  "difficulty": 3,
+  "question": "حد √(x²+4x)−x وقتی x→+∞ کدام است؟",
+  "options": [
+   "۱",
+   "۴",
+   "۲",
+   "۰"
+  ],
+  "correct_option": 3,
+  "explanation": "4x/2x"
+ },
+ {
+  "id": "KT-math-19-01",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 1,
+  "question": "مشتق تابع در نقطه‌ی اکسترمم مشتق‌پذیر درونی کدام است؟",
+  "options": [
+   "۳",
+   "۰",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 2,
+  "explanation": "قضیه‌ی فرما"
+ },
+ {
+  "id": "KT-math-19-02",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 1,
+  "question": "اگر f′>0 در بازه باشد، f چگونه است؟",
+  "options": [
+   "صعودی",
+   "ثابت",
+   "نزولی",
+   "زوج"
+  ],
+  "correct_option": 1,
+  "explanation": "آزمون مشتق"
+ },
+ {
+  "id": "KT-math-19-03",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 1,
+  "question": "طول رأس y=x²−4x کدام است؟",
+  "options": [
+   "۱",
+   "۰",
+   "۲",
+   "۴"
+  ],
+  "correct_option": 3,
+  "explanation": "2x−4=0"
+ },
+ {
+  "id": "KT-math-19-04",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "کمینه‌ی y=x²−6x+10 کدام است؟",
+  "options": [
+   "۲",
+   "۳",
+   "۵",
+   "۱"
+  ],
+  "correct_option": 4,
+  "explanation": "در x=3"
+ },
+ {
+  "id": "KT-math-19-05",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "طول ماکزیمم نسبی y=x³−3x کدام است؟",
+  "options": [
+   "−۱",
+   "+۳",
+   "−۳",
+   "+۱"
+  ],
+  "correct_option": 1,
+  "explanation": "مشتق از مثبت به منفی"
+ },
+ {
+  "id": "KT-math-19-06",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "مقدار مینیمم نسبی y=x³−3x کدام است؟",
+  "options": [
+   "−۴",
+   "−۲",
+   "+۴",
+   "+۲"
+  ],
+  "correct_option": 2,
+  "explanation": "f(1)"
+ },
+ {
+  "id": "KT-math-19-07",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 2,
+  "question": "بیشینه‌ی مطلق y=x² روی [−1,3] کدام است؟",
+  "options": [
+   "۶",
+   "۴",
+   "۹",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "f(3)"
+ },
+ {
+  "id": "KT-math-19-08",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "بیشترین مساحت مستطیل با محیط ۲۰ کدام است؟",
+  "options": [
+   "۲۵",
+   "۳۰",
+   "۱۶",
+   "۲۰"
+  ],
+  "correct_option": 1,
+  "explanation": "مربع ضلع ۵"
+ },
+ {
+  "id": "KT-math-19-09",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "طول نقطه‌ی عطف y=x³−6x² کدام است؟",
+  "options": [
+   "۶",
+   "۴",
+   "۰",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "6x−12=0"
+ },
+ {
+  "id": "KT-math-19-10",
+  "subject": "k_math",
+  "chapter_no": 19,
+  "difficulty": 3,
+  "question": "دو عدد مثبت با حاصل‌ضرب ۱۶؛ کمینه‌ی مجموعشان کدام است؟",
+  "options": [
+   "۹",
+   "۸",
+   "۴",
+   "۶"
+  ],
+  "correct_option": 2,
+  "explanation": "هر دو ۴"
+ },
+ {
+  "id": "KT-math-20-01",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 1,
+  "question": "مرکز دایره‌ی (x−1)²+(y−2)²=9 کدام است؟",
+  "options": [
+   "(1,−2)",
+   "(1,2)",
+   "(2,1)",
+   "(−1,2)"
+  ],
+  "correct_option": 2,
+  "explanation": "فرم استاندارد"
+ },
+ {
+  "id": "KT-math-20-02",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 1,
+  "question": "شعاع دایره‌ی x²+y²=25 کدام است؟",
+  "options": [
+   "۶",
+   "۴",
+   "۸",
+   "۵"
+  ],
+  "correct_option": 4,
+  "explanation": "√25"
+ },
+ {
+  "id": "KT-math-20-03",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 1,
+  "question": "برش کره با یک صفحه چه شکلی است؟",
+  "options": [
+   "بیضی",
+   "مربع",
+   "سهمی",
+   "دایره"
+  ],
+  "correct_option": 4,
+  "explanation": "هر مقطع کره"
+ },
+ {
+  "id": "KT-math-20-04",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 2,
+  "question": "قطر بزرگ بیضی با a=5 کدام است؟",
+  "options": [
+   "۵",
+   "۱۰",
+   "۲۵",
+   "۱۵"
+  ],
+  "correct_option": 2,
+  "explanation": "2a"
+ },
+ {
+  "id": "KT-math-20-05",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 2,
+  "question": "در بیضی با a=5 و b=3، مقدار c کدام است؟",
+  "options": [
+   "۲",
+   "۸",
+   "۴",
+   "۶"
+  ],
+  "correct_option": 3,
+  "explanation": "c²=25−9"
+ },
+ {
+  "id": "KT-math-20-06",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 2,
+  "question": "خروج از مرکز بیضی با a=10 و c=6 کدام است؟",
+  "options": [
+   "۰٫۴",
+   "۰٫۵",
+   "۰٫۶",
+   "۰٫۸"
+  ],
+  "correct_option": 3,
+  "explanation": "c/a"
+ },
+ {
+  "id": "KT-math-20-07",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 2,
+  "question": "شعاع دایره‌ی x²+y²−4x+6y−3=0 کدام است؟",
+  "options": [
+   "۳",
+   "۴",
+   "۵",
+   "۲"
+  ],
+  "correct_option": 2,
+  "explanation": "r²=4+9+3"
+ },
+ {
+  "id": "KT-math-20-08",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 3,
+  "question": "وضع خط y=5 و دایره‌ی x²+y²=25 چیست؟",
+  "options": [
+   "مماس",
+   "جدا",
+   "قاطع",
+   "قطری"
+  ],
+  "correct_option": 1,
+  "explanation": "فاصله برابر شعاع"
+ },
+ {
+  "id": "KT-math-20-09",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 3,
+  "question": "طول وتر خط x=3 در دایره‌ی x²+y²=25 کدام است؟",
+  "options": [
+   "۸",
+   "۵",
+   "۶",
+   "۴"
+  ],
+  "correct_option": 1,
+  "explanation": "2×4"
+ },
+ {
+  "id": "KT-math-20-10",
+  "subject": "k_math",
+  "chapter_no": 20,
+  "difficulty": 3,
+  "question": "دو دایره با شعاع ۲ و ۳ و فاصله‌ی مرکز ۵ چه وضعی دارند؟",
+  "options": [
+   "مماس بیرون",
+   "متقاطع‌اند",
+   "مماس درونی",
+   "متداخل‌اند"
+  ],
+  "correct_option": 1,
+  "explanation": "d=r₁+r₂"
+ },
+ {
+  "id": "KT-math-21-01",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 1,
+  "question": "احتمال پیشامد حتمی کدام است؟",
+  "options": [
+   "۱",
+   "۳",
+   "۰",
+   "۲"
+  ],
+  "correct_option": 1,
+  "explanation": "تعریف"
+ },
+ {
+  "id": "KT-math-21-02",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 1,
+  "question": "احتمال پیشامد ناممکن کدام است؟",
+  "options": [
+   "۳",
+   "۲",
+   "۱",
+   "۰"
+  ],
+  "correct_option": 4,
+  "explanation": "تعریف"
+ },
+ {
+  "id": "KT-math-21-03",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 1,
+  "question": "احتمال آمدن ۳ در تاس سالم کدام است؟",
+  "options": [
+   "۱/۳",
+   "۱/۴",
+   "۱/۶",
+   "۱/۲"
+  ],
+  "correct_option": 3,
+  "explanation": "یک حالت"
+ },
+ {
+  "id": "KT-math-21-04",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "P(A)=0.6 و P(B|A)=0.5؛ P(A∩B) کدام است؟",
+  "options": [
+   "۰٫۱",
+   "۰٫۲",
+   "۰٫۵",
+   "۰٫۳"
+  ],
+  "correct_option": 4,
+  "explanation": "ضرب شرطی"
+ },
+ {
+  "id": "KT-math-21-05",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "تاس زوج آمده است؛ احتمال ۲ بودن کدام است؟",
+  "options": [
+   "۱/۶",
+   "۱/۲",
+   "۱/۴",
+   "۱/۳"
+  ],
+  "correct_option": 4,
+  "explanation": "از سه حالت"
+ },
+ {
+  "id": "KT-math-21-06",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "در خانواده‌ی دو فرزندی احتمال دو دختر کدام است؟",
+  "options": [
+   "۱/۳",
+   "۱/۴",
+   "۱/۲",
+   "۱/۸"
+  ],
+  "correct_option": 2,
+  "explanation": "یک از چهار"
+ },
+ {
+  "id": "KT-math-21-07",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 2,
+  "question": "P(A)=0.4، P(B)=0.5، A و B مستقل؛ P(A∪B) کدام است؟",
+  "options": [
+   "۰٫۷",
+   "۰٫۹",
+   "۰٫۶",
+   "۰٫۲"
+  ],
+  "correct_option": 1,
+  "explanation": "0.9−0.2"
+ },
+ {
+  "id": "KT-math-21-08",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 3,
+  "question": "دو فرزند، حداقل یکی دختر؛ احتمال هر دو دختر کدام است؟",
+  "options": [
+   "۱/۳",
+   "۱/۲",
+   "۱/۴",
+   "۱/۵"
+  ],
+  "correct_option": 1,
+  "explanation": "سه حالت"
+ },
+ {
+  "id": "KT-math-21-09",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 3,
+  "question": "دو کیسه‌ی هم‌شانس: سفید با احتمال ۰٫۲ و ۰٫۶. احتمال سفید؟",
+  "options": [
+   "۰٫۸",
+   "۰٫۴",
+   "۰٫۵",
+   "۰٫۳"
+  ],
+  "correct_option": 2,
+  "explanation": "میانگین"
+ },
+ {
+  "id": "KT-math-21-10",
+  "subject": "k_math",
+  "chapter_no": 21,
+  "difficulty": 3,
+  "question": "از دو کیسه‌ی هم‌شانس (احتمال سفید ۰٫۲ و ۰٫۶) مهره‌ای سفید درآمد؛ احتمال کیسه‌ی دوم؟",
+  "options": [
+   "۰٫۵۰",
+   "۰٫۶۰",
+   "۰٫۷۵",
+   "۰٫۲۵"
+  ],
+  "correct_option": 3,
+  "explanation": "0.3/0.4"
+ }
+]

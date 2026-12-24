@@ -9,7 +9,7 @@ from typing import Any, Callable, Dict, List, Optional
 import coins as coins_ledger
 
 from . import config as cfg
-from .catalog import CHAPTER_TITLES, chapter_label, public_catalog
+from .catalog import CHAPTER_TITLES, chapter_label, public_catalog, KONKUR_COEF, track_for
 from .db import Db
 
 _UNSET = object()
@@ -66,6 +66,21 @@ class ExamService:
         self.on_finished = on_finished
         self.on_report: Optional[Callable[[dict], None]] = None    # خبردادن گزارش سوال به ادمین
 
+    # مقطع و رشته‌ی کاربر از پروفایل ربات (در register_exam_center وصل می‌شود)
+    get_education: Optional[Callable[[int], dict]] = None
+
+    def _education(self, uid: int) -> Optional[dict]:
+        if not self.get_education:
+            return None
+        try:
+            return self.get_education(uid)
+        except Exception as e:
+            print(f"[exam_center] get_education failed: {e!r}")
+            return None
+
+    def _track(self, uid: int) -> str:
+        return track_for(self._education(uid))
+
     def report_question(self, uid: int, question_id: int, reason: str) -> dict:
         if not isinstance(reason, str) or reason not in REPORT_REASONS:
             raise ServiceError(400, "bad_reason", "دلیل گزارش نامعتبر است")
@@ -92,9 +107,11 @@ class ExamService:
     # =====================================================================
     def meta(self, uid: int) -> dict:
         self._expire_stale(uid)
+        track = self._track(uid)
+        in_track = "chapter_no>=1000" if track == "konkur" else "chapter_no<1000"
         chapters = [dict(r) for r in self.db.all(
             "SELECT chapter_no, MAX(chapter_title) AS chapter_title, COUNT(*) AS question_count "
-            "FROM questions WHERE is_active=1 GROUP BY chapter_no ORDER BY chapter_no")]
+            f"FROM questions WHERE is_active=1 AND {in_track} GROUP BY chapter_no ORDER BY chapter_no")]
         stats = self.db.one("SELECT * FROM exam_user_stats WHERE user_id=?", (uid,))
         active = self.db.one(
             "SELECT id, title, deadline_at, is_practice, "
@@ -104,7 +121,8 @@ class ExamService:
         for c in chapters:                               # عنوان رسمی، حتی برای سوال‌های قدیمی
             c["chapter_title"] = CHAPTER_TITLES.get(c["chapter_no"], c["chapter_title"])
         return {
-            "catalog": public_catalog(),
+            "catalog": public_catalog(track),
+            "education": self._education(uid),
             "chapters": chapters,
             "count_options": cfg.COUNT_OPTIONS,
             "seconds_per_question": cfg.SECONDS_PER_QUESTION,
@@ -117,7 +135,7 @@ class ExamService:
             "mistakes_count": self.db.one("SELECT COUNT(*) AS c " + MISTAKES_SQL, (uid,))["c"],
             "marked_count": self.db.one("SELECT COUNT(*) AS c " + MARKED_SQL, (uid,))["c"],
             "unseen_count": self.db.one(
-                "SELECT COUNT(*) AS c FROM questions q WHERE q.is_active=1" + UNSEEN_COND, (uid,))["c"],
+                f"SELECT COUNT(*) AS c FROM questions q WHERE q.is_active=1 AND q.{in_track}" + UNSEEN_COND, (uid,))["c"],
             "chapter_stats": [dict(r) for r in self.db.all(
                 "SELECT q.chapter_no, COUNT(*) AS answered, SUM(aa.is_correct) AS correct "
                 "FROM attempt_answers aa JOIN attempts a ON a.id=aa.attempt_id "
@@ -141,7 +159,7 @@ class ExamService:
                      (SELECT COUNT(*) FROM exam_questions x WHERE x.exam_id=e.id
                        AND x.question_id NOT IN (SELECT question_id FROM deleted_questions)) ELSE
                    (SELECT COUNT(*) FROM questions q
-                     WHERE q.is_active=1
+                     WHERE q.is_active=1 AND (e.chapter_no IS NOT NULL OR q.chapter_no<1000)
                        AND (e.chapter_no IS NULL OR q.chapter_no=e.chapter_no)
                        AND (e.difficulty IS NULL OR q.difficulty=e.difficulty)) END AS pool,
                    (SELECT MAX(a.score_percent) FROM attempts a
@@ -163,7 +181,10 @@ class ExamService:
                                   AND (e.difficulty IS NULL OR q.difficulty=e.difficulty)))
              ORDER BY e.sort_order, e.id
             """, (uid, uid, chapter_no, chapter_no, count, count))
-        return [dict(r) for r in rows]
+        # آزمون‌های بدون فصل (جامع) دانشگاهی‌اند؛ کنکور آزمون جامع ضریبی خودش را دارد
+        konkur = self._track(uid) == "konkur"
+        return [dict(r) for r in rows if (r["chapter_no"] is not None and r["chapter_no"] >= 1000) == konkur
+                and not (konkur and r["chapter_no"] is None)]
 
     def history(self, uid: int, limit: int = 20) -> List[dict]:
         limit = max(1, min(int(limit), 50))
@@ -181,7 +202,8 @@ class ExamService:
                       chapter_no: Optional[int] = None, count: Optional[int] = None,
                       difficulty: Optional[int] = None, mistakes: bool = False,
                       marked: bool = False, practice: bool = False, negative: bool = False,
-                      unseen: bool = False, chapter_nos: Optional[List[int]] = None) -> dict:
+                      unseen: bool = False, chapter_nos: Optional[List[int]] = None,
+                      mock: bool = False) -> dict:
         self._expire_stale(uid)
         if self.db.one("SELECT 1 FROM exam_settings WHERE key=?", (f"block:{uid}",)):
             raise ServiceError(403, "exam_blocked", "دسترسی شما به آزمون‌ها مسدود شده است.")
@@ -251,6 +273,9 @@ class ExamService:
         if difficulty is not None:
             pool_sql += " AND q.difficulty=?"
             params.append(difficulty)
+        konkur = self._track(uid) == "konkur"
+        if chapter_no is None and not chapters:           # فقط سوال‌های مسیر خود کاربر
+            pool_sql += " AND q.chapter_no>=1000" if konkur else " AND q.chapter_no<1000"
         if review:
             pool_sql, params = review[1], [uid]
         unseen = unseen and not review
@@ -281,6 +306,16 @@ class ExamService:
             " LIMIT ?", params + [uid, actual])
         ids = [r["id"] for r in picked]
         random.shuffle(ids)                              # ترتیب نمایش تصادفی
+        if mock and konkur and not review and exam_id is None:
+            # جامع کنکور: ۱ سوال به ازای هر واحد ضریب، درس‌به‌درس
+            ids = []
+            for sid, coef in KONKUR_COEF.items():
+                ids += [r["id"] for r in self.db.all(
+                    "SELECT id FROM questions WHERE is_active=1 AND chapter_no>=1000 AND subject=? "
+                    "ORDER BY RANDOM() LIMIT ?", (sid, coef))]
+            if len(ids) != sum(KONKUR_COEF.values()):
+                raise ServiceError(404, "no_questions", "سوال‌های همه‌ی درس‌ها برای آزمون جامع کافی نیست")
+            actual, duration, title = len(ids), len(ids) * cfg.SECONDS_PER_QUESTION, "آزمون جامع کنکور (به نسبت ضرایب)"
         if fixed:
             ids = fixed                                  # ترتیب سوال‌ها همان ترتیب طراح
 

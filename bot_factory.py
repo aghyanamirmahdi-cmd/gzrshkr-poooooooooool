@@ -44,6 +44,7 @@ import bot_core
 import bot_guides
 import token_crypto as tc
 from redact import redact
+import staff
 from bot_core import (
     bot, db_exec, db_lock, get_setting, set_setting, set_state, get_state, clear_state,
     is_admin, ADMIN_IDS, dt_str, normalize_text, user_link, audit,
@@ -67,9 +68,9 @@ PRODUCTS = {
         "cmd": [sys.executable, ENTRY_SCRIPT],
         "db_name": "study_reports.db",
         "features": (
-            "گزارش مطالعه، رتبه‌بندی، استریک، کوییز، گروه‌های مطالعاتی، پنل ادمین کامل و ..."
+            "گزارش مطالعه، رتبه‌بندی، استریک، گروه‌های مطالعاتی، پنل ادمین کامل و ..."
         ),
-        "after_create": "برای آموزش کامل، در پنل مدیریت دکمه‌ی «راهنمای ادمین» را بزن.\nکاربران، گروه‌ها و کوییزهایت را از همان‌جا مدیریت کن.",
+        "after_create": "برای آموزش کامل، در پنل مدیریت دکمه‌ی «راهنمای ادمین» را بزن.\nکاربران و گروه‌هایت را از همان‌جا مدیریت کن.",
     },
     "shop": {
         "emoji": "🛍",
@@ -144,16 +145,6 @@ def _child_base_env() -> dict:
         if k in _CHILD_ENV_ALLOW or k in extra or k.startswith(_CHILD_ENV_PREFIXES):
             out[k] = v
     return out
-
-
-# کلیدهای دستیار هوشمند مادر؛ فقط به ربات‌های فروشگاهی داده می‌شود (هزینه و سقف مصرف مشترک است)
-_AI_KEYS = ("OPENROUTER_API_KEY", "OPENROUTER_MODEL", "CF_ACCOUNT_ID", "CF_API_TOKEN")
-
-
-def _ai_env(product: str) -> dict:
-    if product != "shop":
-        return {}
-    return {k: os.environ[k] for k in _AI_KEYS if os.environ.get(k, "").strip()}
 
 
 def _env_int(name: str, default: int) -> int:
@@ -604,7 +595,6 @@ def _spawn_impl(child, force_restore: Optional[str] = None, replace: bool = Fals
                                   or os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")),
         "PYTHONUNBUFFERED": "1",
     })
-    env.update(_ai_env(_row_product(child)))
     try:
         bc = _clean_chat(child["backup_chat_id"])
     except Exception:
@@ -1484,7 +1474,7 @@ def _wallet_pay(chat_id: int, uid: int, u):
         clear_state(uid)
         audit(uid, "bot_order_wallet", uid, f"order={oid} amount={amount} renew={renew_id or ''}")
         bot.send_message(chat_id, done + f"\n\n💰 پرداخت از کیف پول: {_money(amount)} تومان\n💵 موجودی باقی‌مانده: <b>{_money(new_bal)}</b> تومان",
-                         reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or is_admin(uid) else None)
+                         reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or bot_core.is_staff(uid) else None)
         for a in ADMIN_IDS:
             _tell_owner(a, f"💰 سفارش #{_fa(oid)} با <b>کیف پول</b> پرداخت شد ({'تمدید' if renew_id else 'ساخت'})\n"
                            f"👤 {user_link(uid, u.first_name or str(uid))} · <code>{uid}</code>\n"
@@ -1564,7 +1554,7 @@ def _voucher_pay(chat_id: int, uid: int, u):
             "وارد ربات شو و <b>/start</b> بزن؛ تو ادمین کامل آن هستی و پنل مدیریت را می‌بینی.\n"
             f"📖 {_prod(pid)['after_create']}"
             + (f"\n\n🎟 ربات رایگانِ باقی‌مانده: <b>{_fa(left)}</b>" if left else ""),
-            reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or is_admin(uid) else None)
+            reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or bot_core.is_staff(uid) else None)
         for a in ADMIN_IDS:
             _tell_owner(a, f"🎟 سفارش #{_fa(oid)} با <b>کوپن ربات رایگان (هدیه)</b> ساخته شد\n"
                            f"👤 {user_link(uid, u.first_name or str(uid))} · <code>{uid}</code>\n"
@@ -1627,7 +1617,7 @@ def _handle_receipt(message, st):
         f"✅ فیش دریافت شد. سفارش شماره <b>{_fa(oid)}</b> ثبت شد.\n\n"
         + ("⏳ بعد از بررسی و تایید ادمین، اشتراکت یک سال تمدید می‌شود و همین‌جا خبرت می‌کنم."
            if renew_id else "⏳ بعد از بررسی و تایید ادمین، رباتت ساخته می‌شود و همین‌جا خبرت می‌کنم."),
-        reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or is_admin(uid) else None,
+        reply_markup=bot_core.main_menu_kb(uid) if bot_core.is_allowed(uid) or bot_core.is_staff(uid) else None,
     )
     caption = (
         f"🧾 <b>{'سفارش تمدید اشتراک' if renew_id else 'سفارش ساخت ربات'} #{_fa(oid)}</b>\n\n"
@@ -1639,7 +1629,7 @@ def _handle_receipt(message, st):
         "فیش را بررسی و تصمیم بگیر 👇"
     )
     delivered = 0
-    for admin_id in ADMIN_IDS:
+    for admin_id in staff.recipients("factory"):
         try:
             bot.send_photo(admin_id, file_id, caption=caption, reply_markup=_order_admin_kb(oid))
             delivered += 1
@@ -1733,7 +1723,7 @@ def register_factory_handlers(bot_instance):
             if state.startswith("mybot") and _cmd in ("/cancel", "↩️ انصراف"):
                 clear_state(uid)
                 bot_instance.send_message(chat_id, "✅ لغو شد.",
-                                          reply_markup=bot_core.main_menu_kb(uid) if (bot_core.is_allowed(uid) or is_admin(uid)) else types.ReplyKeyboardRemove())
+                                          reply_markup=bot_core.main_menu_kb(uid) if (bot_core.is_allowed(uid) or bot_core.is_staff(uid)) else types.ReplyKeyboardRemove())
                 return
             if state == "mybot_token":
                 _handle_token(message, st); return

@@ -15,40 +15,40 @@ from .service import VISIBLE
 _DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 _CHARS = str.maketrans({"ي": "ی", "ك": "ک", "\u200c": " ", "أ": "ا", "إ": "ا"})
 
-# Policy questions: the bot never invents an answer. The admin writes it once;
-# until then the question goes to the admin.
+# Policy questions: the bot never invents an answer. The developer writes it in
+# training.txt; until then the question goes to the admin.
 TOPICS = {
-    "delivery": ("زمان تحویل", ("چند روزه", "چند روز طول", "کی ارسال", "کی میفرستید", "زمان ارسال", "زمان تحویل", "چقدر طول", "کی به دستم")),
-    "return": ("مرجوعی و تعویض", ("مرجوع", "مرجوعی", "تعویض", "عوض کنم", "پس بدم", "پس بدهم", "پس گرفتن")),
-    "warranty": ("ضمانت و اصالت", ("ضمانت", "گارانتی", "اصل", "اورجینال", "اصالت", "تقلبی")),
+    "delivery": ("زمان تحویل", ("کی میاد دستم", "کی میرسه دستم", "چند روزه", "چند روز طول", "کی ارسال", "کی میفرستید", "زمان ارسال", "زمان تحویل", "چقدر طول", "کی به دستم")),
+    "return": ("مرجوعی و تعویض", ("مرجوع", "مرجوعی", "تعویض", "برگردونم", "برگردونمش", "برگردانم", "عوض کنم", "پس بدم", "پس بدهم", "پس گرفتن")),
+    "warranty": ("ضمانت و اصالت", ("ضمانت", "گارانتی", "اصل", "اورجینال", "اصله", "اصلی هست", "اصالت", "تقلبی")),
     "cod": ("پرداخت در محل", ("پرداخت در محل", "درب منزل", "حضوری پرداخت")),
     "installment": ("خرید اقساطی", ("اقساط", "اقساطی", "قسطی", "قسط", "چکی")),
-    "visit": ("مراجعه حضوری", ("حضوری", "شعبه", "مغازه", "آدرس فروشگاه", "آدرستون", "کجا هستید", "کجایین")),
+    "visit": ("مراجعه حضوری", ("آدرس بدید", "کدوم شهر", "کدوم شهرید", "کجا هستین", "حضوری", "شعبه", "مغازه", "آدرس فروشگاه", "آدرستون", "کجا هستید", "کجایین")),
     "size": ("راهنمای سایز", ("راهنمای سایز", "جدول سایز", "سایزبندی", "سایز بندی", "چه سایزی")),
     "giftwrap": ("بسته بندی هدیه", ("کادو پیچ", "کادوپیچ", "بسته بندی هدیه", "بسته بندی کادو")),
     "wholesale": ("خرید عمده", ("عمده", "همکاری", "نمایندگی", "تعداد بالا")),
 }
 
 INTENTS = (
-    ("human", ("پشتیبان", "پشتیبانی", "اپراتور", "مدیر", "ادمین", "شکایت", "خراب", "اشتباه فرستادید", "نرسیده", "کلاهبرداری")),
-    ("cancel", ("لغو سفارش", "کنسل", "کنسلی", "منصرف", "لغوش")),
-    ("order", ("سفارشم", "سفارش من", "سفارشام", "پیگیری", "رهگیری", "مرسوله", "بسته ام", "بستم", "کی میرسه", "فیشم", "وضعیت سفارش")),
-    ("howto", ("چطور سفارش", "چجوری سفارش", "چطوری سفارش", "چگونه سفارش", "چطور بخرم", "چجوری بخرم", "چطوری بخرم", "نحوه خرید", "نحوه سفارش", "میخوام سفارش بدم")),
+    ("human", ("شکسته بود", "اشتباهی", "ناراضی", "ناراضیم", "کلاه بردار", "کلاه برداری", "کلاه بردارید", "بزرگ بود", "کوچیک بود", "کوچک بود", "فرق داره", "فرق دارد", "خرابه", "پولم رو پس", "پول من رو پس", "با یه آدم", "با آدم حرف", "یکی جواب بده", "جواب بدید", "پشتیبان", "پشتیبانی", "اپراتور", "مدیر", "ادمین", "شکایت", "خراب", "اشتباه فرستادید", "نرسیده", "کلاهبرداری")),
+    ("cancel", ("کنسلش", "نمیخوام سفارشم", "نمیخوام دیگه", "لغو سفارش", "کنسل", "کنسلی", "منصرف", "لغوش")),
+    ("order", ("پستچی", "رسید رو فرستادم", "فیش فرستادم", "فیش رو فرستادم", "بسته من", "هنوز نیومده", "هنوز نرسیده", "به دستم نرسیده", "sefaresh", "سفارشم", "سفارش من", "سفارشام", "پیگیری", "رهگیری", "مرسوله", "بسته ام", "بستم", "کی میرسه", "فیشم", "وضعیت سفارش")),
+    ("howto", ("میخوام خرید کنم", "ثبت سفارش کنم", "چطور ثبت سفارش", "چطوری ثبت سفارش", "چطور خرید کنم", "چطوری خرید کنم", "چطور سفارش", "چجوری سفارش", "چطوری سفارش", "چگونه سفارش", "چطور بخرم", "چجوری بخرم", "چطوری بخرم", "نحوه خرید", "نحوه سفارش", "میخوام سفارش بدم")),
     ("cart", ("سبد خرید", "سبدم")),
-    ("payment", ("شماره کارت", "کارت به کارت", "واریز", "پرداخت", "فیش", "حساب")),
-    ("shipping", ("ارسال", "پست", "پیک", "کرایه", "هزینه حمل", "شهرستان")),
+    ("payment", ("درگاه", "مبلغ رو زدم", "پول رو ریختم", "پول ریختم", "پول رو کجا", "پول رو به کجا", "شماره کارت", "کارت به کارت", "واریز", "پرداخت", "فیش", "حساب")),
+    ("shipping", ("تیپاکس", "باربری", "ارسال", "پست", "پیک", "کرایه", "هزینه حمل", "شهرستان")),
     ("coupon", ("کد تخفیف", "کوپن")),
-    ("discount", ("تخفیف", "حراج", "آف")),
-    ("gift", ("هدیه", "کادو", "سوغاتی")),
+    ("discount", ("آفر", "گرونه", "تخفیف", "حراج", "آف")),
+    ("gift", ("برای مامانم چی", "برای بابام چی", "واسه مامانم چی", "واسه بابام چی", "روز مادر", "روز پدر", "برای تولد", "واسه تولد", "سالگرد", "هدیه", "کادو", "سوغاتی")),
     ("best", ("پرفروش", "پرفروشترین", "محبوب", "پیشنهاد", "چی بخرم")),
     ("newest", ("جدید", "جدیدترین", "تازه")),
     ("cheap", ("ارزان", "ارزون", "ارزانترین", "ارزونترین", "اقتصادی")),
     ("catalog", ("محصولات", "محصولاتتون", "لیست", "کاتالوگ", "دسته بندی", "چی دارید", "چی دارین", "چیا دارید", "چیا دارین", "چی میفروشید", "منو")),
-    ("about", ("درباره", "تماس", "ساعت کاری")),
+    ("about", ("تلفن دارید", "ساعت کاریتون", "کی باز", "ساعت چند باز", "شماره تلفن", "درباره", "تماس", "ساعت کاری")),
     ("howareyou", ("خوبی", "خوبین", "خوبید", "چطوری", "حالت چطوره")),
-    ("bot", ("ربات هستی", "آدمی", "تو کی هستی", "شما کی هستید")),
-    ("greet", ("سلام", "درود", "وقت بخیر", "صبح بخیر", "شب بخیر", "های", "hi", "hello")),
-    ("thanks", ("ممنون", "مرسی", "تشکر", "دمت گرم", "سپاس", "خداحافظ", "خدانگهدار")),
+    ("bot", ("ربات نیستی", "ربات هستی", "آدمی", "تو کی هستی", "شما کی هستید")),
+    ("greet", ("خسته نباشید", "صبحتون بخیر", "روز بخیر", "عصر بخیر", "سلام", "درود", "وقت بخیر", "صبح بخیر", "شب بخیر", "های", "hi", "hello")),
+    ("thanks", ("دستتون درد نکنه", "دستت درد نکنه", "بای", "فعلا خدافظ", "خدافظ", "ممنون", "مرسی", "تشکر", "دمت گرم", "سپاس", "خداحافظ", "خدانگهدار")),
 )
 _STOP = {"سلام", "قیمت", "چند", "چنده", "دارید", "دارین", "هست", "موجود", "موجوده", "میخوام",
          "میخواستم", "لطفا", "از", "به", "با", "تا", "من", "ما", "که", "چه", "چی", "دارم", "کنم", "است", "برای", "این", "اون", "شما", "یک", "رو", "آیا", "چقدر", "چقدره", "ممنون"}
@@ -68,21 +68,37 @@ def normalize(text):
 # Spoken and Latin-letter spellings. Only the customer's message goes through this,
 # never a product title.
 _SPOKEN = {"میخام": "میخوام", "میخاستم": "میخواستم", "چقد": "چقدر", "چقده": "چقدره", "قیمتاش": "قیمتش",
-           "قیمتا": "قیمت", "چنده اش": "چنده", "تخفیفی": "تخفیف", "دارن": "دارید", "داری": "دارید",
+           "قیمتا": "قیمت", "قیمتشو": "قیمتش", "رنگاش": "رنگش", "رنگاشو": "رنگش",
+           "سایزاش": "سایزش", "سایزشو": "سایزش", "رنگشو": "رنگش", "مدلاش": "مدلش", "موجودیش": "موجودی", "چنده اش": "چنده", "تخفیفی": "تخفیف", "دارن": "دارید", "داری": "دارید",
            "بفرستین": "بفرستید", "میفرستین": "میفرستید", "هزینش": "هزینه", "ارسالش": "ارسال",
-           "موجوده": "موجود", "مرجوعش": "مرجوع", "ادمینتون": "ادمین"}
+           "موجوده": "موجود", "مرجوعش": "مرجوع", "ادمینتون": "ادمین",
+           "سلم": "سلام", "سلاام": "سلام", "قمیت": "قیمت", "قیمیت": "قیمت", "ارسل": "ارسال",
+           "تخفبف": "تخفیف", "تخیف": "تخفیف", "موجده": "موجود", "رسیدو": "رسید رو",
+           "چن": "چند", "پستش": "پست", "چجوری": "چطوری", "واسم": "برام", "نمیخام": "نمیخوام",
+           "سفارشمو": "سفارشم رو", "سفارشمون": "سفارشم", "پولمو": "پولم رو", "پولو": "پول رو",
+           "کارتتونو": "کارت رو", "کارتتون": "کارت", "کارتو": "کارت رو", 
+           "تخفیفم": "تخفیف", "میدین": "میدید", "بدین": "بدید"}
 _FINGLISH = {"salam": "سلام", "slm": "سلام", "gheymat": "قیمت", "ghimat": "قیمت", "gheymatesh": "قیمتش",
              "chande": "چنده", "chand": "چند", "mojood": "موجود", "mojod": "موجود", "darid": "دارید",
              "darin": "دارین", "ersal": "ارسال", "takhfif": "تخفیف", "sefaresh": "سفارش",
              "sefareshe": "سفارش", "sefaresham": "سفارشم", "peygiri": "پیگیری", "shomare": "شماره",
              "kart": "کارت", "mamnon": "ممنون", "mamnoon": "ممنون", "merci": "مرسی", "mersi": "مرسی",
-             "mikham": "میخوام", "hazine": "هزینه", "rang": "رنگ", "size": "سایز", "poshtiban": "پشتیبان"}
+             "mikham": "میخوام", "hazine": "هزینه", "rang": "رنگ", "size": "سایز", "poshtiban": "پشتیبان",
+             "gheimat": "قیمت", "geymat": "قیمت", "man": "من", "koja": "کجا", "ast": "است",
+             "nadarid": "ندارید", "daram": "دارم", "laghv": "لغو", "cancel": "کنسل", "adres": "آدرس"}
 
 
-def understand(message):
+def understand(message, fixes=None):
     """normalize() plus the customer's own way of writing."""
     words = [_FINGLISH.get(w, w) for w in normalize(message).split()]
-    return " ".join(_SPOKEN.get(w, w) for w in words)
+    words = [_SPOKEN.get(w, w) for w in words]
+    return " ".join((fixes or {}).get(w, w) for w in words)
+
+
+def taught(text, phrases, keys):
+    """Keys whose taught phrases appear in the message."""
+    return [k for k, items in (phrases or {}).items()
+            if k in keys and any(has(text, understand(w)) or has(text, w) for w in items)]
 
 
 def has(text, phrase):
@@ -90,12 +106,18 @@ def has(text, phrase):
     return f" {normalize(phrase)} " in f" {text} "
 
 
-def intents(text):
+_ACKS = ("باشه", "اوکی", "اوکیه", "ok", "حله", "چشم")
+
+
+def intents(text, phrases=None):
     """Every intent in the message, most important first; small typos are forgiven."""
-    found = [name for name, words in INTENTS if any(has(text, w) for w in words)]
-    if found or topic(text):
+    if text in _ACKS:  # only as the whole message
+        return ["thanks"]
+    own = taught(text, phrases, [name for name, _ in INTENTS])  # the admin's word wins
+    found = own + [name for name, words in INTENTS if name not in own and any(has(text, w) for w in words)]
+    if found or topics(text, phrases):
         return found
-    tokens = [w for w in text.split() if len(w) >= 5 and w not in _STOP and w != "سفارش"]  # «سفارش» alone is not «سفارشم»
+    tokens = [w for w in text.split() if len(w) >= 5 and w not in _STOP and w not in ("سفارش", "ایران", "ایرانی")]  # «سفارش» alone is not «سفارشم»
     return [name for name, words in INTENTS
             if any(get_close_matches(t, [w for w in words if " " not in w and len(w) >= 5], 1, 0.8)
                    for t in tokens)]
@@ -105,8 +127,9 @@ def intent(text):
     return next(iter(intents(text)), "")
 
 
-def topics(text):
-    return [key for key, (_, words) in TOPICS.items() if any(has(text, w) for w in words)]
+def topics(text, phrases=None):
+    own = taught(text, phrases, TOPICS)
+    return own + [key for key, (_, words) in TOPICS.items() if key not in own and any(has(text, w) for w in words)]
 
 
 def topic(text):
@@ -165,9 +188,9 @@ def in_hours(hours, now):
 
 # -------------------------------------------------------------- follow ups
 _ASPECTS = {"قیمت", "قیمتش", "قیمتشون", "چنده", "موجود", "موجوده", "موجودی", "داره", "دارین", "دارید",
-            "رنگ", "رنگش", "رنگی", "رنگبندی", "سایز", "سایزش", "مدل", "مدلش"}
+            "تومنه", "تومن ه", "رنگ", "رنگش", "رنگی", "رنگبندی", "سایز", "سایزش", "مدل", "مدلش"}
 _FILLER = {"چند", "چقدر", "چقدره", "هست", "هستش", "نیست", "اون", "این", "همون", "همین", "یکی", "چه",
-           "چی", "رو", "را", "آیا", "لطفا", "سلام", "و", "هم", "دیگه", "تومن", "تومان", "است"}
+           "چی", "میشه", "رو", "را", "آیا", "لطفا", "سلام", "و", "هم", "دیگه", "تومن", "تومان", "است"}
 CONTEXT_SECONDS = 30 * 60
 _context = {}  # user_id -> (time, product ids); memory only, gone after a restart
 _lock = threading.Lock()
@@ -197,7 +220,7 @@ def mentioned(text, variants):
     for value in sorted(values):
         n = normalize(value)
         # a bare number is a budget or a quantity unless «سایز» is written
-        if n and (has(text, f"سایز {n}") if n.isdigit() else has(text, n) or has(text, n + "ش")):
+        if n and (has(text, f"سایز {n}") if n.isdigit() else any(has(text, n + end) for end in ("", "ش", "شو", "شم"))):
             out.append(value)
     return out
 
@@ -207,7 +230,7 @@ def is_follow_up(text, variants=()):
     known = set()
     for value in mentioned(text, variants):
         for w in normalize(value).split():
-            known |= {w, w + "ش"}
+            known |= {w, w + "ش", w + "شو", w + "شم"}
     words = text.split()
     return (0 < len(words) <= 6 and (asks_detail(text) or bool(known))
             and all(w in _ASPECTS or w in _FILLER or w in known for w in words))
@@ -263,13 +286,6 @@ def log_missed(db, text):
         db.set_setting("auto_missed", json.dumps(rows[-25:], ensure_ascii=False))
 
 
-def load_faq(db):
-    try:
-        return [x for x in json.loads(db.setting("auto_faq") or "[]") if x.get("k") and x.get("a")]
-    except (ValueError, AttributeError, TypeError):
-        return []
-
-
 def _same_word(a, b):
     if a == b:
         return True
@@ -292,8 +308,7 @@ def similarity(text, question):
     return score if score >= 0.75 else 0
 
 
-def faq_answer(db, text):
-    items = load_faq(db)
+def faq_answer(items, text):
     for item in items:
         if any(understand(k) and (has(text, understand(k)) or has(text, k)) for k in item["k"]):
             return item["a"]
@@ -302,10 +317,20 @@ def faq_answer(db, text):
     return best[1] if best[0] else None
 
 
-def find_products(db, text, limit=5):
+def _synonyms(text, groups):
+    """Other names for the things named in the text, as single title words."""
+    out = []
+    for group in groups:
+        if any(has(text, name) for name in group):
+            out += [stem(normalize(name)) for name in group if " " not in normalize(name)]
+    return out
+
+
+def find_products(db, text, limit=5, synonyms=()):
     """Match by product or category title; tolerates plurals and small typos."""
     words = [stem(w) for w in text.split() if w not in _STOP]
     words = [w for w in words if len(w) >= 2]
+    others = [w for w in _synonyms(text, synonyms) if w not in words]
     scored = []
     for row in db.all("SELECT p.id,p.title,c.title category FROM products p "
                       "LEFT JOIN categories c ON c.id=p.category_id "
@@ -313,6 +338,8 @@ def find_products(db, text, limit=5):
         title = [stem(w) for w in normalize(row["title"]).split()]
         category = [stem(w) for w in normalize(row["category"] or "").split()]
         score = 0
+        if not any(w in title for w in words) and any(w in title for w in others):
+            score += 3
         for w in words:
             if w in title:
                 score += 3

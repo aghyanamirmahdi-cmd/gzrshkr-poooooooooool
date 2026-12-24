@@ -173,7 +173,7 @@ def create_blueprint(service: ExamService, bot_token: str,
         return jsonify(service.start_attempt(
             g.uid, exam_id, chapter, count, diff, mistakes, marked, practice=b.get("practice") is True,
             negative=b.get("negative") is True, unseen=b.get("unseen") is True,
-            chapter_nos=chapters))
+            chapter_nos=chapters, mock=b.get("mock") is True))
 
     @bp.route("/api/attempts/<int:attempt_id>")
     @protected("read", cfg.RL_READ_PER_MIN)

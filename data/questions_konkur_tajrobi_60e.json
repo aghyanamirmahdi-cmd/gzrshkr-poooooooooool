@@ -1,0 +1,902 @@
+[
+ {
+  "id": "KT-math-05-01",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اگر f(x)=2x+3 باشد، f(4) کدام است؟",
+  "options": [
+   "۱۱",
+   "۱۰",
+   "۱۴",
+   "۹"
+  ],
+  "correct_option": 1,
+  "explanation": "۲×۴+۳"
+ },
+ {
+  "id": "KT-math-05-02",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اگر f(x)=x²−1 باشد، f(−3) کدام است؟",
+  "options": [
+   "۷",
+   "۵",
+   "۹",
+   "۸"
+  ],
+  "correct_option": 4,
+  "explanation": "۹−۱"
+ },
+ {
+  "id": "KT-math-05-03",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اگر f(x)=3x−5 و f(a)=10 باشد، a کدام است؟",
+  "options": [
+   "۶",
+   "۵",
+   "۳",
+   "۴"
+  ],
+  "correct_option": 2,
+  "explanation": "3a=15"
+ },
+ {
+  "id": "KT-math-05-04",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "دامنه‌ی تابع y=√(x−3) کدام است؟",
+  "options": [
+   "x<3",
+   "x≤3",
+   "x>3",
+   "x≥3"
+  ],
+  "correct_option": 4,
+  "explanation": "زیر رادیکال نامنفی است."
+ },
+ {
+  "id": "KT-math-05-05",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "برد تابع y=x²+2 کدام است؟",
+  "options": [
+   "y≥2",
+   "y>2",
+   "y≤2",
+   "y<2"
+  ],
+  "correct_option": 1,
+  "explanation": "x² نامنفی است."
+ },
+ {
+  "id": "KT-math-05-06",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "تابع همانی مقدار f(7) را چند می‌دهد؟",
+  "options": [
+   "۰",
+   "۶",
+   "۷",
+   "۱"
+  ],
+  "correct_option": 3,
+  "explanation": "f(x)=x"
+ },
+ {
+  "id": "KT-math-05-07",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اگر f تابع ثابت و f(2)=5 باشد، f(9) کدام است؟",
+  "options": [
+   "۷",
+   "۹",
+   "۵",
+   "۲"
+  ],
+  "correct_option": 3,
+  "explanation": "خروجی تغییر نمی‌کند."
+ },
+ {
+  "id": "KT-math-05-08",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "شیب خط تابع f(x)=4−3x کدام است؟",
+  "options": [
+   "+۴",
+   "−۳",
+   "+۳",
+   "−۴"
+  ],
+  "correct_option": 2,
+  "explanation": "ضریب x"
+ },
+ {
+  "id": "KT-math-05-09",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "نمودار y=(x−2)² نسبت به y=x² چگونه منتقل شده است؟",
+  "options": [
+   "۲ راست",
+   "۲ بالا",
+   "۲ چپ",
+   "۲ پایین"
+  ],
+  "correct_option": 1,
+  "explanation": "رأس در x=2"
+ },
+ {
+  "id": "KT-math-05-10",
+  "subject": "k_math",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اگر f={(1,2),(3,a),(1,5−a)} تابع باشد، a کدام است؟",
+  "options": [
+   "۲",
+   "۵",
+   "۴",
+   "۳"
+  ],
+  "correct_option": 4,
+  "explanation": "5−a=2"
+ },
+ {
+  "id": "KT-phys-05-01",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "بار الکتریکی ۱۰ الکترون اضافی چند برابر بار پایه است؟",
+  "options": [
+   "−۲۰",
+   "+۱۰",
+   "+۲۰",
+   "−۱۰"
+  ],
+  "correct_option": 4,
+  "explanation": "q=−ne"
+ },
+ {
+  "id": "KT-phys-05-02",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "با دو برابر شدن فاصله‌ی دو بار، نیروی الکتریکی چند برابر می‌شود؟",
+  "options": [
+   "۲/۱",
+   "۱/۲",
+   "۴/۱",
+   "۱/۴"
+  ],
+  "correct_option": 4,
+  "explanation": "F∝1/r²"
+ },
+ {
+  "id": "KT-phys-05-03",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اگر هر دو بار نقطه‌ای دو برابر شوند، نیروی میان آن‌ها چند برابر می‌شود؟",
+  "options": [
+   "۴",
+   "۱",
+   "۲",
+   "۸"
+  ],
+  "correct_option": 1,
+  "explanation": "F∝q₁q₂"
+ },
+ {
+  "id": "KT-phys-05-04",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "یکای میدان الکتریکی در SI کدام است؟",
+  "options": [
+   "N/C",
+   "C/V",
+   "C/N",
+   "J/C"
+  ],
+  "correct_option": 1,
+  "explanation": "E=F/q"
+ },
+ {
+  "id": "KT-phys-05-05",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "بر بار ۲ کولنی نیروی ۱۰ نیوتون وارد می‌شود. میدان چند N/C است؟",
+  "options": [
+   "۸",
+   "۵",
+   "۱۲",
+   "۲۰"
+  ],
+  "correct_option": 2,
+  "explanation": "E=F/q"
+ },
+ {
+  "id": "KT-phys-05-06",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "جهت خط‌های میدان اطراف بار مثبت تنها چگونه است؟",
+  "options": [
+   "دایره‌ای بسته",
+   "رو به درون",
+   "رو به بیرون",
+   "دایره‌ای باز"
+  ],
+  "correct_option": 3,
+  "explanation": "از بار مثبت دور می‌شوند."
+ },
+ {
+  "id": "KT-phys-05-07",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "میدان الکتریکی درون رسانای در تعادل الکتروستاتیک چقدر است؟",
+  "options": [
+   "زیاد",
+   "منفی",
+   "صفر",
+   "ثابت"
+  ],
+  "correct_option": 3,
+  "explanation": "بارها روی سطح خارجی‌اند."
+ },
+ {
+  "id": "KT-phys-05-08",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "ظرفیت خازنی با بار ۱۲ میکروکولن و ولتاژ ۴ ولت چند میکروفاراد است؟",
+  "options": [
+   "۴",
+   "۳",
+   "۸",
+   "۶"
+  ],
+  "correct_option": 2,
+  "explanation": "C=Q/V"
+ },
+ {
+  "id": "KT-phys-05-09",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "با دو برابر شدن فاصله‌ی صفحه‌های خازن تخت، ظرفیت چند برابر می‌شود؟",
+  "options": [
+   "۴/۱",
+   "۲/۱",
+   "۱/۲",
+   "۱/۴"
+  ],
+  "correct_option": 3,
+  "explanation": "C∝1/d"
+ },
+ {
+  "id": "KT-phys-05-10",
+  "subject": "k_phys",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "وارد کردن دی‌الکتریک بین صفحه‌های خازن چه اثری بر ظرفیت دارد؟",
+  "options": [
+   "صفر می‌کند",
+   "زیاد می‌کند",
+   "نصف می‌کند",
+   "کم می‌کند"
+  ],
+  "correct_option": 2,
+  "explanation": "C=κC₀"
+ },
+ {
+  "id": "KT-chem-02-01",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "فراوان‌ترین گاز هواکره کدام است؟",
+  "options": [
+   "هیدروژن",
+   "نیتروژن",
+   "اکسیژن",
+   "آرگون"
+  ],
+  "correct_option": 2,
+  "explanation": "حدود ۷۸ درصد حجمی"
+ },
+ {
+  "id": "KT-chem-02-02",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "درصد حجمی اکسیژن در هوای خشک تقریباً چقدر است؟",
+  "options": [
+   "۱۲",
+   "۳۵",
+   "۲۱",
+   "۷۸"
+  ],
+  "correct_option": 3,
+  "explanation": "حدود یک‌پنجم"
+ },
+ {
+  "id": "KT-chem-02-03",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "کدام گاز نجیب در هواکره فراوان‌تر است؟",
+  "options": [
+   "زنون",
+   "آرگون",
+   "هلیوم",
+   "نئون"
+  ],
+  "correct_option": 2,
+  "explanation": "حدود ۰٫۹ درصد"
+ },
+ {
+  "id": "KT-chem-02-04",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "حجم مولی گازها در شرایط STP چند لیتر است؟",
+  "options": [
+   "۲۴٫۵",
+   "۱۱٫۲",
+   "۴۴٫۸",
+   "۲۲٫۴"
+  ],
+  "correct_option": 4,
+  "explanation": "دمای صفر و فشار ۱ اتمسفر"
+ },
+ {
+  "id": "KT-chem-02-05",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "دو مول گاز در STP چند لیتر حجم دارد؟",
+  "options": [
+   "۲۲٫۴",
+   "۱۱٫۲",
+   "۶۷٫۲",
+   "۴۴٫۸"
+  ],
+  "correct_option": 4,
+  "explanation": "۲×۲۲٫۴"
+ },
+ {
+  "id": "KT-chem-02-06",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "فرمول شیمیایی آهن(III) اکسید کدام است؟",
+  "options": [
+   "Fe₂O₃",
+   "Fe₃O₂",
+   "Fe₁O₃",
+   "Fe₃O₁"
+  ],
+  "correct_option": 1,
+  "explanation": "Fe³⁺ و O²⁻"
+ },
+ {
+  "id": "KT-chem-02-07",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "کدام اکسید در آب خاصیت اسیدی ایجاد می‌کند؟",
+  "options": [
+   "CaO",
+   "SO₂",
+   "K₂O",
+   "MgO"
+  ],
+  "correct_option": 2,
+  "explanation": "اکسید نافلز"
+ },
+ {
+  "id": "KT-chem-02-08",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "کدام گاز مهم‌ترین نقش را در باران اسیدی دارد؟",
+  "options": [
+   "He",
+   "Ar",
+   "SO₂",
+   "N₂"
+  ],
+  "correct_option": 3,
+  "explanation": "همراه با اکسیدهای نیتروژن"
+ },
+ {
+  "id": "KT-chem-02-09",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "در سوختن ناقص متان کدام گاز سمی تولید می‌شود؟",
+  "options": [
+   "CO",
+   "N₂",
+   "O₂",
+   "H₂"
+  ],
+  "correct_option": 1,
+  "explanation": "کمبود اکسیژن"
+ },
+ {
+  "id": "KT-chem-02-10",
+  "subject": "k_chem",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "مولکول اوزون از چند اتم اکسیژن ساخته شده است؟",
+  "options": [
+   "۳",
+   "۴",
+   "۲",
+   "۱"
+  ],
+  "correct_option": 1,
+  "explanation": "O₃"
+ },
+ {
+  "id": "KT-bio-02-01",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "گوارش شیمیایی نشاسته از کدام بخش آغاز می‌شود؟",
+  "options": [
+   "روده",
+   "مری",
+   "دهان",
+   "معده"
+  ],
+  "correct_option": 3,
+  "explanation": "آمیلاز بزاق"
+ },
+ {
+  "id": "KT-bio-02-02",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "گوارش پروتئین‌ها از کدام اندام آغاز می‌شود؟",
+  "options": [
+   "دهان",
+   "روده",
+   "معده",
+   "مری"
+  ],
+  "correct_option": 3,
+  "explanation": "اثر پپسین"
+ },
+ {
+  "id": "KT-bio-02-03",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "اسید معده را کدام یاخته‌های غده‌ی معده ترشح می‌کنند؟",
+  "options": [
+   "ماهیچه",
+   "کناری",
+   "پوششی",
+   "اصلی"
+  ],
+  "correct_option": 2,
+  "explanation": "HCl"
+ },
+ {
+  "id": "KT-bio-02-04",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "پیش‌ساز آنزیم‌های معده را کدام یاخته‌ها می‌سازند؟",
+  "options": [
+   "چربی",
+   "اصلی",
+   "عصبی",
+   "کناری"
+  ],
+  "correct_option": 2,
+  "explanation": "پپسینوژن"
+ },
+ {
+  "id": "KT-bio-02-05",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "فاکتور داخلی معده برای جذب کدام ویتامین لازم است؟",
+  "options": [
+   "B2",
+   "B1",
+   "B6",
+   "B12"
+  ],
+  "correct_option": 4,
+  "explanation": "از یاخته‌های کناری"
+ },
+ {
+  "id": "KT-bio-02-06",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "صفرا در کدام اندام ساخته می‌شود؟",
+  "options": [
+   "کیسه",
+   "طحال",
+   "کلیه",
+   "کبد"
+  ],
+  "correct_option": 4,
+  "explanation": "در کیسه‌ی صفرا ذخیره می‌شود."
+ },
+ {
+  "id": "KT-bio-02-07",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "نقش اصلی صفرا در گوارش چربی‌ها چیست؟",
+  "options": [
+   "ریز کردن",
+   "جذب کردن",
+   "دفع کردن",
+   "ذخیره کردن"
+  ],
+  "correct_option": 1,
+  "explanation": "امولسیون چربی"
+ },
+ {
+  "id": "KT-bio-02-08",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "بیشترین جذب مواد غذایی در کدام بخش است؟",
+  "options": [
+   "روده‌ی باریک",
+   "کیسه‌ی معده",
+   "دیواره‌ی مری",
+   "روده‌ی بزرگ"
+  ],
+  "correct_option": 1,
+  "explanation": "به کمک پرز و ریزپرز"
+ },
+ {
+  "id": "KT-bio-02-09",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "چربی‌های جذب‌شده ابتدا وارد کدام رگ پرز می‌شوند؟",
+  "options": [
+   "سیاهرگ",
+   "رگ لنفی",
+   "سرخرگ",
+   "مویرگ"
+  ],
+  "correct_option": 2,
+  "explanation": "به صورت کیلومیکرون"
+ },
+ {
+  "id": "KT-bio-02-10",
+  "subject": "k_bio",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "حرکت کرمی لوله‌ی گوارش حاصل انقباض کدام بافت است؟",
+  "options": [
+   "عصبی",
+   "پوشش",
+   "ماهیچه",
+   "پیوند"
+  ],
+  "correct_option": 3,
+  "explanation": "ماهیچه‌ی دیواره"
+ },
+ {
+  "id": "KT-bio-05-01",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "واحد عملکردی کلیه کدام است؟",
+  "options": [
+   "میزنای",
+   "گردیزه",
+   "لگنچه",
+   "مثانه"
+  ],
+  "correct_option": 2,
+  "explanation": "نفرون"
+ },
+ {
+  "id": "KT-bio-05-02",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "نخستین مرحله‌ی تشکیل ادرار کدام است؟",
+  "options": [
+   "بازجذب",
+   "تراوش",
+   "تبخیر",
+   "ترشح"
+  ],
+  "correct_option": 2,
+  "explanation": "در کلافک"
+ },
+ {
+  "id": "KT-bio-05-03",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "تراوش در کدام بخش گردیزه انجام می‌شود؟",
+  "options": [
+   "لوله‌ی نزدیک",
+   "لوله‌ی هنله",
+   "کپسول بومن",
+   "لوله‌ی دور"
+  ],
+  "correct_option": 3,
+  "explanation": "از کلافک به کپسول"
+ },
+ {
+  "id": "KT-bio-05-04",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "بیشترین بازجذب در کدام قسمت انجام می‌شود؟",
+  "options": [
+   "لوله‌ی نزدیک",
+   "لوله‌ی دور",
+   "کپسول بومن",
+   "لوله‌ی هنله"
+  ],
+  "correct_option": 1,
+  "explanation": "یاخته‌های ریزپرزدار"
+ },
+ {
+  "id": "KT-bio-05-05",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "هورمون ضدادراری بازجذب کدام ماده را زیاد می‌کند؟",
+  "options": [
+   "آهن",
+   "مس",
+   "ید",
+   "آب"
+  ],
+  "correct_option": 4,
+  "explanation": "ADH"
+ },
+ {
+  "id": "KT-bio-05-06",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "ماده‌ی دفعی نیتروژن‌دار اصلی ادرار انسان کدام است؟",
+  "options": [
+   "اوریک",
+   "اوره",
+   "پورین",
+   "آمین"
+  ],
+  "correct_option": 2,
+  "explanation": "ساخت در کبد"
+ },
+ {
+  "id": "KT-bio-05-07",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "اوره در کدام اندام ساخته می‌شود؟",
+  "options": [
+   "مثانه",
+   "کلیه",
+   "کبد",
+   "طحال"
+  ],
+  "correct_option": 3,
+  "explanation": "از آمونیاک و CO₂"
+ },
+ {
+  "id": "KT-bio-05-08",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "ادرار از کلیه به مثانه از چه راهی می‌رود؟",
+  "options": [
+   "لگنچه",
+   "میزراه",
+   "هنله",
+   "میزنای"
+  ],
+  "correct_option": 4,
+  "explanation": "حالب"
+ },
+ {
+  "id": "KT-bio-05-09",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "هورمون آلدوسترون بازجذب کدام یون را زیاد می‌کند؟",
+  "options": [
+   "سدیم",
+   "فسفات",
+   "کلسیم",
+   "پتاسیم"
+  ],
+  "correct_option": 1,
+  "explanation": "از قشر فوق کلیه"
+ },
+ {
+  "id": "KT-bio-05-10",
+  "subject": "k_bio",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "دفع نمک اضافی در ماهیان غضروفی با کدام است؟",
+  "options": [
+   "لوله‌ی مالپیگی",
+   "غدد نمکی چشم",
+   "کلیه‌ی پیشین",
+   "غدد راست‌روده"
+  ],
+  "correct_option": 4,
+  "explanation": "کوسه و سفره‌ماهی"
+ },
+ {
+  "id": "KT-bio-12-01",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "نخستین خط دفاعی بدن کدام است؟",
+  "options": [
+   "پوست و مخاط",
+   "لنف و طحال",
+   "پادتن و مکمل",
+   "تب و التهاب"
+  ],
+  "correct_option": 1,
+  "explanation": "سد فیزیکی و شیمیایی"
+ },
+ {
+  "id": "KT-bio-12-02",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "آنزیم لیزوزیم اشک چه اثری دارد؟",
+  "options": [
+   "ایجاد حساسیت",
+   "تخریب باکتری",
+   "تکثیر ویروس",
+   "ساخت پادتن"
+  ],
+  "correct_option": 2,
+  "explanation": "دیواره‌ی باکتری را تجزیه می‌کند."
+ },
+ {
+  "id": "KT-bio-12-03",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "کدام یاخته بیگانه‌خوار است؟",
+  "options": [
+   "گویچه‌ی سرخ",
+   "پادتن‌ساز",
+   "درشت‌خوار",
+   "گرده‌ی خونی"
+  ],
+  "correct_option": 3,
+  "explanation": "ماکروفاژ"
+ },
+ {
+  "id": "KT-bio-12-04",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "پادتن را کدام یاخته ترشح می‌کند؟",
+  "options": [
+   "نوتروفیل",
+   "مونوسیت",
+   "ماستوسیت",
+   "پلاسموسیت"
+  ],
+  "correct_option": 4,
+  "explanation": "حاصل لنفوسیت B"
+ },
+ {
+  "id": "KT-bio-12-05",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "لنفوسیت‌های T در کدام اندام بالغ می‌شوند؟",
+  "options": [
+   "طحال",
+   "کیسه",
+   "تیموس",
+   "لوزه"
+  ],
+  "correct_option": 3,
+  "explanation": "تیموس"
+ },
+ {
+  "id": "KT-bio-12-06",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "هیستامین در التهاب از کدام یاخته آزاد می‌شود؟",
+  "options": [
+   "ماستوسیت",
+   "مونوسیت",
+   "اریتروسیت",
+   "لنفوسیت"
+  ],
+  "correct_option": 1,
+  "explanation": "گشاد شدن رگ‌ها"
+ },
+ {
+  "id": "KT-bio-12-07",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "اینترفرون نوع یک بیشتر علیه کدام عامل ترشح می‌شود؟",
+  "options": [
+   "باکتری‌ها",
+   "ویروس‌ها",
+   "قارچ‌ها",
+   "انگل‌ها"
+  ],
+  "correct_option": 2,
+  "explanation": "از یاخته‌ی آلوده"
+ },
+ {
+  "id": "KT-bio-12-08",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "واکسن چه نوع ایمنی ایجاد می‌کند؟",
+  "options": [
+   "عمومی",
+   "موقت",
+   "فعال",
+   "ذاتی"
+  ],
+  "correct_option": 3,
+  "explanation": "یاخته‌ی خاطره تشکیل می‌شود."
+ },
+ {
+  "id": "KT-bio-12-09",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "تزریق سرم پادتن‌دار چه نوع ایمنی می‌دهد؟",
+  "options": [
+   "خاطره‌ای",
+   "فعال دائم",
+   "ذاتی دائم",
+   "غیرفعال"
+  ],
+  "correct_option": 4,
+  "explanation": "پادتن آماده"
+ },
+ {
+  "id": "KT-bio-12-10",
+  "subject": "k_bio",
+  "chapter_no": 12,
+  "difficulty": 2,
+  "question": "ویروس HIV بیشتر به کدام لنفوسیت حمله می‌کند؟",
+  "options": [
+   "B خاطره‌ساز",
+   "T کمک‌کننده",
+   "B پادتن‌ساز",
+   "T خاطره‌ساز"
+  ],
+  "correct_option": 2,
+  "explanation": "دفاع اختصاصی ضعیف می‌شود."
+ }
+]

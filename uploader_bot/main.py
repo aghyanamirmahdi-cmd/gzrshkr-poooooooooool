@@ -223,10 +223,24 @@ def _expiry_watchdog():
         time.sleep(60)
 
 
+# ------------------------------------------------------------------ منوی ☰
+USER_MENU = [("start", "🏠 منوی اصلی"), ("help", "❓ راهنما"), ("id", "🆔 آیدی عددی من"), ("cancel", "لغو عملیات")]
+PANEL_MENU = [("panel", "🛠 پنل مدیریت")]
+OWNER_MENU = [("backupnow", "💾 بک‌آپ فوری"), ("promo", "📢 پیام تبلیغاتی")]
+
+
+def menu_commands_for(uid):
+    if is_owner(uid):
+        return PANEL_MENU + USER_MENU + OWNER_MENU
+    return (PANEL_MENU if is_staff(uid) else []) + USER_MENU
+
+
 def run():
     import threading
     import admin_alert
+    import child_menu
     admin_alert.install(bot, OWNER_IDS)
+    child_menu.install(bot, USER_MENU, menu_commands_for, OWNER_IDS)
     threading.Thread(target=_expiry_watchdog, daemon=True).start()
     if not OWNER_IDS:
         log.warning("ADMIN_IDS تنظیم نشده؛ هیچ مالکی وجود ندارد!")

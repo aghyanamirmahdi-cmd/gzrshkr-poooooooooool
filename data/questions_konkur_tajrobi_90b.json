@@ -1,0 +1,1352 @@
+[
+ {
+  "id": "KT-phys-01-01",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 2,
+  "question": "کدام کمیت در SI کمیت اصلی است؟",
+  "options": [
+   "جرم",
+   "انرژی",
+   "فشار",
+   "نیرو"
+  ],
+  "correct_option": 1,
+  "explanation": "جرم با یکای کیلوگرم اصلی است."
+ },
+ {
+  "id": "KT-phys-01-02",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 2,
+  "question": "کدام کمیت برداری است؟",
+  "options": [
+   "جرم",
+   "نیرو",
+   "دما",
+   "زمان"
+  ],
+  "correct_option": 2,
+  "explanation": "نیرو اندازه و جهت دارد."
+ },
+ {
+  "id": "KT-phys-01-03",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 2,
+  "question": "۷۲ کیلومتر بر ساعت چند متر بر ثانیه است؟",
+  "options": [
+   "۳۰",
+   "۱۵",
+   "۲۵",
+   "۲۰"
+  ],
+  "correct_option": 4,
+  "explanation": "۷۲÷۳٫۶"
+ },
+ {
+  "id": "KT-phys-01-04",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 2,
+  "question": "چگالی جسمی ۴۰۰ گرمی با حجم ۵۰ cm³ چند g/cm³ است؟",
+  "options": [
+   "۹",
+   "۴",
+   "۸",
+   "۵"
+  ],
+  "correct_option": 3,
+  "explanation": "۴۰۰÷۵۰"
+ },
+ {
+  "id": "KT-phys-01-05",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 2,
+  "question": "۲ متر مربع چند سانتی‌متر مربع است؟",
+  "options": [
+   "۲×۱۰²",
+   "۲×۱۰⁶",
+   "۲×۱۰³",
+   "۲×۱۰⁴"
+  ],
+  "correct_option": 4,
+  "explanation": "هر متر مربع ۱۰⁴ سانتی‌متر مربع است."
+ },
+ {
+  "id": "KT-phys-01-06",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 3,
+  "question": "دقت خط‌کشی مدرج بر حسب میلی‌متر چقدر است؟",
+  "options": [
+   "۳ mm",
+   "۵ mm",
+   "۱ mm",
+   "۲ mm"
+  ],
+  "correct_option": 3,
+  "explanation": "کمینه‌ی درجه‌بندی"
+ },
+ {
+  "id": "KT-phys-01-07",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 3,
+  "question": "نماد علمی عدد ۰٫۰۰۰۴۵ کدام است؟",
+  "options": [
+   "۴٫۵×۱۰⁻³",
+   "۴٫۵×۱۰⁻⁴",
+   "۴٫۵×۱۰⁻⁵",
+   "۴٫۵×۱۰⁻⁶"
+  ],
+  "correct_option": 2,
+  "explanation": "ممیز چهار رقم جابه‌جا می‌شود."
+ },
+ {
+  "id": "KT-phys-01-08",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 3,
+  "question": "چگالی ۲ g/cm³ معادل چند kg/m³ است؟",
+  "options": [
+   "۵۰۰۰",
+   "۲۰",
+   "۲۰۰۰",
+   "۲۰۰"
+  ],
+  "correct_option": 3,
+  "explanation": "ضرب در ۱۰۰۰"
+ },
+ {
+  "id": "KT-phys-01-09",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 3,
+  "question": "دو مایع با حجم برابر و چگالی ۲ و ۴ مخلوط شوند، چگالی مخلوط چند است؟",
+  "options": [
+   "۲",
+   "۴",
+   "۶",
+   "۳"
+  ],
+  "correct_option": 4,
+  "explanation": "میانگین برای حجم‌های برابر"
+ },
+ {
+  "id": "KT-phys-01-10",
+  "subject": "k_phys",
+  "chapter_no": 1,
+  "difficulty": 3,
+  "question": "مکعبی به ضلع ۱۰ cm و جرم ۲ kg چه چگالی‌ای بر حسب g/cm³ دارد؟",
+  "options": [
+   "۲",
+   "۱",
+   "۴",
+   "۵"
+  ],
+  "correct_option": 1,
+  "explanation": "۲۰۰۰÷۱۰۰۰"
+ },
+ {
+  "id": "KT-phys-02-01",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "فشار در عمق ۵ متری آب، بدون فشار هوا، چند کیلوپاسکال است؟ (g=10)",
+  "options": [
+   "۵۰",
+   "۱۵",
+   "۲۵",
+   "۴۵"
+  ],
+  "correct_option": 1,
+  "explanation": "P=ρgh"
+ },
+ {
+  "id": "KT-phys-02-02",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "نیروی ۲۰۰ نیوتون بر سطح ۰٫۵ متر مربع چند پاسکال فشار دارد؟",
+  "options": [
+   "۴۰۰",
+   "۸۰۰",
+   "۲۰۰",
+   "۱۰۰"
+  ],
+  "correct_option": 1,
+  "explanation": "P=F/A"
+ },
+ {
+  "id": "KT-phys-02-03",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "پخش شدن قطره روی شیشه‌ی تمیز نشانه‌ی چیست؟",
+  "options": [
+   "هم‌چسبی بیشتر",
+   "دگرچسبی بیشتر",
+   "گرانروی بیشتر",
+   "کشش سطحی زیاد"
+  ],
+  "correct_option": 2,
+  "explanation": "جاذبه‌ی آب و شیشه قوی‌تر است."
+ },
+ {
+  "id": "KT-phys-02-04",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "بالا رفتن آب در لوله‌ی مویین تمیز با قطر کمتر چگونه است؟",
+  "options": [
+   "صفر",
+   "برابر",
+   "کمتر",
+   "بیشتر"
+  ],
+  "correct_option": 4,
+  "explanation": "ارتفاع با قطر رابطه‌ی وارون دارد."
+ },
+ {
+  "id": "KT-phys-02-05",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 2,
+  "question": "نیروی شناوری بر جسم برابر با وزن کدام است؟",
+  "options": [
+   "هوای بالای ظرف",
+   "شاره‌ی درون ظرف",
+   "شاره‌ی جابه‌جاشده",
+   "جسم کاملاً خشک"
+  ],
+  "correct_option": 3,
+  "explanation": "اصل ارشمیدس"
+ },
+ {
+  "id": "KT-phys-02-06",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "در لوله‌ی باریک‌تر افقی، تندی و فشار شاره چه می‌شود؟",
+  "options": [
+   "تندی ↑ و فشار ↓",
+   "تندی ↓ و فشار ↑",
+   "تندی ↑ و فشار ↑",
+   "تندی ↓ و فشار ↓"
+  ],
+  "correct_option": 1,
+  "explanation": "اصل برنولی"
+ },
+ {
+  "id": "KT-phys-02-07",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "اگر قطر لوله نصف شود، تندی شاره‌ی تراکم‌ناپذیر چند برابر می‌شود؟",
+  "options": [
+   "۲",
+   "۴",
+   "۱",
+   "۸"
+  ],
+  "correct_option": 2,
+  "explanation": "A₁v₁=A₂v₂"
+ },
+ {
+  "id": "KT-phys-02-08",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "جسمی با چگالی ۰٫۶ روی آب شناور است. چند درصد حجم آن زیر آب است؟",
+  "options": [
+   "۵۰",
+   "۴۰",
+   "۸۰",
+   "۶۰"
+  ],
+  "correct_option": 4,
+  "explanation": "نسبت چگالی‌ها"
+ },
+ {
+  "id": "KT-phys-02-09",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "در پرس آبی با نسبت سطح ۱۰، نیروی ۵۰ نیوتون چه نیرویی ایجاد می‌کند؟",
+  "options": [
+   "۲۵۰ N",
+   "۱۰۰ N",
+   "۵۰۰ N",
+   "۵۰ N"
+  ],
+  "correct_option": 3,
+  "explanation": "F₂=F₁A₂/A₁"
+ },
+ {
+  "id": "KT-phys-02-10",
+  "subject": "k_phys",
+  "chapter_no": 2,
+  "difficulty": 3,
+  "question": "در لوله‌ی U شکل، ۲۰ cm نفت با چگالی ۰٫۸ با چند cm آب هم‌فشار است؟",
+  "options": [
+   "۲۵",
+   "۱۶",
+   "۲۰",
+   "۱۲"
+  ],
+  "correct_option": 2,
+  "explanation": "۰٫۸×۲۰"
+ },
+ {
+  "id": "KT-phys-04-01",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "دمای ۲۷ درجه‌ی سلسیوس چند کلوین است؟",
+  "options": [
+   "۲۴۶",
+   "۲۷۳",
+   "۳۰۰",
+   "۳۲۷"
+  ],
+  "correct_option": 3,
+  "explanation": "T=θ+273"
+ },
+ {
+  "id": "KT-phys-04-02",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "دمای ۱۰۰ درجه‌ی سلسیوس چند فارنهایت است؟",
+  "options": [
+   "۱۳۲",
+   "۱۸۰",
+   "۳۷۳",
+   "۲۱۲"
+  ],
+  "correct_option": 4,
+  "explanation": "F=1.8θ+32"
+ },
+ {
+  "id": "KT-phys-04-03",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "انتقال گرما از خورشید به زمین عمدتاً چگونه است؟",
+  "options": [
+   "تبخیر",
+   "رسانش",
+   "همرفت",
+   "تابش"
+  ],
+  "correct_option": 4,
+  "explanation": "در خلأ فقط تابش ممکن است."
+ },
+ {
+  "id": "KT-phys-04-04",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "هنگام ذوب یخ خالص در فشار ثابت، دما چه می‌شود؟",
+  "options": [
+   "کمتر",
+   "نوسانی",
+   "بیشتر",
+   "ثابت"
+  ],
+  "correct_option": 4,
+  "explanation": "گرما صرف تغییر حالت می‌شود."
+ },
+ {
+  "id": "KT-phys-04-05",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "گرمای ذوب ۲ کیلوگرم یخ صفر درجه چند kJ است؟ (L=334 kJ/kg)",
+  "options": [
+   "۱۶۷",
+   "۶۶۸",
+   "۸۳۶",
+   "۳۳۴"
+  ],
+  "correct_option": 2,
+  "explanation": "Q=mL"
+ },
+ {
+  "id": "KT-phys-04-06",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "ضریب انبساط حجمی جامد تقریباً چند برابر ضریب خطی است؟",
+  "options": [
+   "۳",
+   "۱",
+   "۲",
+   "۶"
+  ],
+  "correct_option": 1,
+  "explanation": "β≈3α"
+ },
+ {
+  "id": "KT-phys-04-07",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "میله‌ی ۱ متری با α=2×10⁻⁵ و افزایش دمای ۵۰ درجه چند mm دراز می‌شود؟",
+  "options": [
+   "۴",
+   "۱",
+   "۲",
+   "۵"
+  ],
+  "correct_option": 2,
+  "explanation": "ΔL=αLΔθ"
+ },
+ {
+  "id": "KT-phys-04-08",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "آب ۲۰ درجه و آب ۸۰ درجه با جرم برابر مخلوط شوند، دمای تعادل چند درجه است؟",
+  "options": [
+   "۵۰",
+   "۴۰",
+   "۶۰",
+   "۷۰"
+  ],
+  "correct_option": 1,
+  "explanation": "میانگین دماها"
+ },
+ {
+  "id": "KT-phys-04-09",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "چگالی آب در فشار معمول در چه دمایی بیشینه است؟",
+  "options": [
+   "۸°C",
+   "۰°C",
+   "۴°C",
+   "۲°C"
+  ],
+  "correct_option": 3,
+  "explanation": "انبساط غیرعادی آب"
+ },
+ {
+  "id": "KT-phys-04-10",
+  "subject": "k_phys",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "گاز آرمانی در دمای ثابت حجمش نصف شود، فشار چند برابر می‌شود؟",
+  "options": [
+   "۱",
+   "۴",
+   "۲",
+   "۸"
+  ],
+  "correct_option": 3,
+  "explanation": "PV ثابت"
+ },
+ {
+  "id": "KT-phys-07-01",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "یکای میدان مغناطیسی در SI کدام است؟",
+  "options": [
+   "وبر",
+   "هانری",
+   "تسلا",
+   "فاراد"
+  ],
+  "correct_option": 3,
+  "explanation": "T"
+ },
+ {
+  "id": "KT-phys-07-02",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "خط‌های میدان بیرون آهنربا از کدام قطب خارج می‌شوند؟",
+  "options": [
+   "شمال",
+   "میانه",
+   "هر دو",
+   "جنوب"
+  ],
+  "correct_option": 1,
+  "explanation": "از N خارج و به S وارد می‌شوند."
+ },
+ {
+  "id": "KT-phys-07-03",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "نیرو بر بار متحرک موازی با میدان مغناطیسی چقدر است؟",
+  "options": [
+   "بیشتر",
+   "صفر",
+   "کامل",
+   "نصف"
+  ],
+  "correct_option": 2,
+  "explanation": "sin0=0"
+ },
+ {
+  "id": "KT-phys-07-04",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "نیرو بر سیم ۰٫۵ متری با جریان ۴ A عمود بر میدان ۰٫۲ T چند نیوتون است؟",
+  "options": [
+   "۱٫۶",
+   "۰٫۲",
+   "۰٫۴",
+   "۰٫۸"
+  ],
+  "correct_option": 3,
+  "explanation": "F=BIL"
+ },
+ {
+  "id": "KT-phys-07-05",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "یکای شار مغناطیسی کدام است؟",
+  "options": [
+   "تسلا",
+   "هانری",
+   "وبر",
+   "کولن"
+  ],
+  "correct_option": 3,
+  "explanation": "Wb"
+ },
+ {
+  "id": "KT-phys-07-06",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "شار میدان ۲ T از سطح ۰٫۳ m² عمود بر میدان چند Wb است؟",
+  "options": [
+   "۰٫۶",
+   "۱٫۵",
+   "۰٫۳",
+   "۲٫۳"
+  ],
+  "correct_option": 1,
+  "explanation": "Φ=BA"
+ },
+ {
+  "id": "KT-phys-07-07",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "شار حلقه‌ای در ۰٫۱ ثانیه ۰٫۵ Wb تغییر می‌کند. نیرومحرکه چند ولت است؟",
+  "options": [
+   "۵",
+   "۴",
+   "۶",
+   "۲"
+  ],
+  "correct_option": 1,
+  "explanation": "ε=ΔΦ/Δt"
+ },
+ {
+  "id": "KT-phys-07-08",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "قانون لنز جهت جریان القایی را چگونه تعیین می‌کند؟",
+  "options": [
+   "عمود بر هر سیم",
+   "مخالف تغییر شار",
+   "موافق تغییر شار",
+   "مستقل از آهنربا"
+  ],
+  "correct_option": 2,
+  "explanation": "جریان القایی با عامل خود مخالفت می‌کند."
+ },
+ {
+  "id": "KT-phys-07-09",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "مبدل آرمانی با ۱۰۰ دور اولیه و ۵۰۰ دور ثانویه، ۲۰ V را چند ولت می‌کند؟",
+  "options": [
+   "۵۰۰",
+   "۴",
+   "۲۰۰",
+   "۱۰۰"
+  ],
+  "correct_option": 4,
+  "explanation": "V₂/V₁=N₂/N₁"
+ },
+ {
+  "id": "KT-phys-07-10",
+  "subject": "k_phys",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "اگر جریان سیم‌لوله دو برابر شود، میدان درون آن چند برابر می‌شود؟",
+  "options": [
+   "۴",
+   "۸",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "B متناسب با I است."
+ },
+ {
+  "id": "KT-phys-10-01",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "بسامد نوسانی با دوره‌ی ۰٫۲ ثانیه چند هرتز است؟",
+  "options": [
+   "۸",
+   "۵",
+   "۲",
+   "۴"
+  ],
+  "correct_option": 2,
+  "explanation": "f=1/T"
+ },
+ {
+  "id": "KT-phys-10-02",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "اگر جرم آونگ ساده دو برابر شود، دوره‌ی آن چه می‌شود؟",
+  "options": [
+   "صفر",
+   "نصف",
+   "ثابت",
+   "دوتا"
+  ],
+  "correct_option": 3,
+  "explanation": "دوره مستقل از جرم است."
+ },
+ {
+  "id": "KT-phys-10-03",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "اگر طول آونگ ساده چهار برابر شود، دوره چند برابر می‌شود؟",
+  "options": [
+   "۸",
+   "۴",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "T∝√L"
+ },
+ {
+  "id": "KT-phys-10-04",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "اگر جرم وزنه‌ی متصل به فنر چهار برابر شود، دوره چند برابر می‌شود؟",
+  "options": [
+   "۴",
+   "۸",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 4,
+  "explanation": "T∝√(m/k)"
+ },
+ {
+  "id": "KT-phys-10-05",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "موجی با بسامد ۵۰ Hz و طول موج ۴ m چه تندی بر حسب m/s دارد؟",
+  "options": [
+   "۲۰۰",
+   "۴۰۰",
+   "۵۴",
+   "۱۰۰"
+  ],
+  "correct_option": 1,
+  "explanation": "v=λf"
+ },
+ {
+  "id": "KT-phys-10-06",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "صوت در کدام محیط منتشر نمی‌شود؟",
+  "options": [
+   "خلأ",
+   "آب",
+   "مس",
+   "هوا"
+  ],
+  "correct_option": 1,
+  "explanation": "موج مکانیکی است."
+ },
+ {
+  "id": "KT-phys-10-07",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "در موج عرضی، نوسان ذرات نسبت به انتشار چگونه است؟",
+  "options": [
+   "موازی",
+   "وارون",
+   "مایل",
+   "عمود"
+  ],
+  "correct_option": 4,
+  "explanation": "تعریف موج عرضی"
+ },
+ {
+  "id": "KT-phys-10-08",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "با رفتن نور از هوا به آب کدام ثابت می‌ماند؟",
+  "options": [
+   "تندی",
+   "بسامد",
+   "راستا",
+   "دامنه"
+  ],
+  "correct_option": 2,
+  "explanation": "بسامد را چشمه تعیین می‌کند."
+ },
+ {
+  "id": "KT-phys-10-09",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "اگر دامنه‌ی نوسان دو برابر شود، انرژی مکانیکی چند برابر می‌شود؟",
+  "options": [
+   "۸",
+   "۴",
+   "۱",
+   "۲"
+  ],
+  "correct_option": 2,
+  "explanation": "E∝A²"
+ },
+ {
+  "id": "KT-phys-10-10",
+  "subject": "k_phys",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "پدیده‌ی تشدید وقتی رخ می‌دهد که بسامد نیرو چه باشد؟",
+  "options": [
+   "دو برابر آن بسامد",
+   "صفر و بدون نوسان",
+   "برابر بسامد طبیعی",
+   "نصف همان بسامد"
+  ],
+  "correct_option": 3,
+  "explanation": "دامنه بیشینه می‌شود."
+ },
+ {
+  "id": "KT-phys-11-01",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "انرژی فوتون با کدام کمیت رابطه‌ی مستقیم دارد؟",
+  "options": [
+   "دوره",
+   "بسامد",
+   "تندی",
+   "دامنه"
+  ],
+  "correct_option": 2,
+  "explanation": "E=hf"
+ },
+ {
+  "id": "KT-phys-11-02",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "کدام پرتو بار منفی دارد؟",
+  "options": [
+   "نوترون آزاد",
+   "آلفای مثبت",
+   "بتای منفی",
+   "پرتو گاما"
+  ],
+  "correct_option": 3,
+  "explanation": "الکترون است."
+ },
+ {
+  "id": "KT-phys-11-03",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "در واپاشی آلفا، عدد جرمی هسته چند واحد کم می‌شود؟",
+  "options": [
+   "۱",
+   "۴",
+   "۲",
+   "۳"
+  ],
+  "correct_option": 2,
+  "explanation": "هسته‌ی هلیم خارج می‌شود."
+ },
+ {
+  "id": "KT-phys-11-04",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "در واپاشی آلفا، عدد اتمی چند واحد کم می‌شود؟",
+  "options": [
+   "۳",
+   "۱",
+   "۲",
+   "۴"
+  ],
+  "correct_option": 3,
+  "explanation": "دو پروتون خارج می‌شود."
+ },
+ {
+  "id": "KT-phys-11-05",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 2,
+  "question": "ایزوتوپ‌های یک عنصر در کدام مورد تفاوت دارند؟",
+  "options": [
+   "شمار نوترون",
+   "نوع عنصر",
+   "شمار پروتون",
+   "مقدار بار هسته"
+  ],
+  "correct_option": 1,
+  "explanation": "عدد جرمی متفاوت دارند."
+ },
+ {
+  "id": "KT-phys-11-06",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "نیمه‌عمر ماده‌ای ۵ روز است. پس از ۱۵ روز چه کسری باقی می‌ماند؟",
+  "options": [
+   "۱/۸",
+   "۱/۴",
+   "۱/۶",
+   "۱/۳"
+  ],
+  "correct_option": 1,
+  "explanation": "سه نیمه‌عمر"
+ },
+ {
+  "id": "KT-phys-11-07",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "گذار الکترون هیدروژن از n=3 به n=2 جزو کدام رشته است؟",
+  "options": [
+   "پاشن",
+   "بالمر",
+   "براکت",
+   "لیمان"
+  ],
+  "correct_option": 2,
+  "explanation": "مقصد n=2 است."
+ },
+ {
+  "id": "KT-phys-11-08",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "در اثر فوتوالکتریک، افزایش شدت نور با بسامد ثابت چه می‌کند؟",
+  "options": [
+   "تابع کار کمتر",
+   "انرژی بیشتر",
+   "آستانه‌ی کمتر",
+   "الکترون بیشتر"
+  ],
+  "correct_option": 4,
+  "explanation": "تعداد فوتون‌ها زیاد می‌شود."
+ },
+ {
+  "id": "KT-phys-11-09",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "انرژی تراز n=2 هیدروژن چند الکترون‌ولت است؟",
+  "options": [
+   "−۲٫۷",
+   "−۶٫۸",
+   "−۱٫۵",
+   "−۳٫۴"
+  ],
+  "correct_option": 4,
+  "explanation": "−۱۳٫۶÷۴"
+ },
+ {
+  "id": "KT-phys-11-10",
+  "subject": "k_phys",
+  "chapter_no": 11,
+  "difficulty": 3,
+  "question": "در واپاشی بتای منفی، عدد اتمی و جرمی چه می‌شوند؟",
+  "options": [
+   "Z ثابت و A−1",
+   "Z−1 و A ثابت",
+   "Z ثابت و A+1",
+   "Z+1 و A ثابت"
+  ],
+  "correct_option": 4,
+  "explanation": "نوترون به پروتون تبدیل می‌شود."
+ },
+ {
+  "id": "KT-chem-09-01",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "کدام فلز با وجود واکنش‌پذیری اندک در طبیعت آزاد یافت می‌شود؟",
+  "options": [
+   "سزیم",
+   "طلا",
+   "باریم",
+   "لیتیم"
+  ],
+  "correct_option": 2,
+  "explanation": "طلا بسیار کم‌واکنش است."
+ },
+ {
+  "id": "KT-chem-09-02",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "سیلیس (SiO₂) جزو کدام دسته از جامدهاست؟",
+  "options": [
+   "فلزی‌ها",
+   "مولکولی",
+   "یونی‌ها",
+   "کووالانسی"
+  ],
+  "correct_option": 4,
+  "explanation": "شبکه‌ی غول‌آسا"
+ },
+ {
+  "id": "KT-chem-09-03",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "دگرشکل دو‌بعدی کربن با تک‌لایه‌ی اتمی کدام است؟",
+  "options": [
+   "الماس",
+   "فولرن",
+   "کوارتز",
+   "گرافن"
+  ],
+  "correct_option": 4,
+  "explanation": "یک لایه‌ی گرافیت"
+ },
+ {
+  "id": "KT-chem-09-04",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "رسانایی برق فلزها ناشی از چیست؟",
+  "options": [
+   "دریای الکترونی",
+   "یون‌های منفی",
+   "پیوند هیدروژنی",
+   "مولکول‌های قطبی"
+  ],
+  "correct_option": 1,
+  "explanation": "الکترون‌ها آزادانه حرکت می‌کنند."
+ },
+ {
+  "id": "KT-chem-09-05",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 2,
+  "question": "کدام جامد مولکولی است؟",
+  "options": [
+   "یخ",
+   "مس",
+   "MgO",
+   "الماس"
+  ],
+  "correct_option": 1,
+  "explanation": "میان مولکول‌ها نیروی ضعیف‌تری هست."
+ },
+ {
+  "id": "KT-chem-09-06",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "آنتالپی فروپاشی شبکه‌ی کدام ترکیب بیشتر است؟",
+  "options": [
+   "NaF",
+   "MgO",
+   "KBr",
+   "NaCl"
+  ],
+  "correct_option": 2,
+  "explanation": "بار یون‌ها ۲+ و ۲− است."
+ },
+ {
+  "id": "KT-chem-09-07",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "چرا الماس بسیار سخت است؟",
+  "options": [
+   "نیروی ضعیف بین لایه‌ها",
+   "الکترون‌های آزاد فراوان",
+   "پیوند کووالانسی سه‌بعدی",
+   "پیوند هیدروژنی گسترده"
+  ],
+  "correct_option": 3,
+  "explanation": "هر کربن چهار پیوند دارد."
+ },
+ {
+  "id": "KT-chem-09-08",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "کدام فلز با چگالی کم و مقاومت خوردگی، در هواپیما به‌کار می‌رود؟",
+  "options": [
+   "آلیاژ سرب",
+   "فلز سدیم",
+   "تیتانیم",
+   "فلز جیوه"
+  ],
+  "correct_option": 3,
+  "explanation": "سبک و مقاوم"
+ },
+ {
+  "id": "KT-chem-09-09",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "نسبت کاتیون به آنیون در CaF₂ کدام است؟",
+  "options": [
+   "۱ به ۲",
+   "۱ به ۱",
+   "۲ به ۱",
+   "۲ به ۳"
+  ],
+  "correct_option": 1,
+  "explanation": "یک Ca²⁺ و دو F⁻"
+ },
+ {
+  "id": "KT-chem-09-10",
+  "subject": "k_chem",
+  "chapter_no": 9,
+  "difficulty": 3,
+  "question": "رنگ سرخ یک رنگدانه یعنی کدام نور بیشتر بازتاب می‌شود؟",
+  "options": [
+   "آبی",
+   "بنفش",
+   "سبز",
+   "سرخ"
+  ],
+  "correct_option": 4,
+  "explanation": "رنگ جسم، نور بازتابی است."
+ },
+ {
+  "id": "KT-chem-10-01",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "کاتالیزگر در واکنش کدام کمیت را کاهش می‌دهد؟",
+  "options": [
+   "مقدار فراورده",
+   "انرژی فعال‌سازی",
+   "مقدار ثابت K",
+   "مقدار آنتالپی"
+  ],
+  "correct_option": 2,
+  "explanation": "مسیر تازه‌ای فراهم می‌کند."
+ },
+ {
+  "id": "KT-chem-10-02",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "در مبدل کاتالیستی خودرو، CO به چه تبدیل می‌شود؟",
+  "options": [
+   "O₃",
+   "C₂",
+   "CH₄",
+   "CO₂"
+  ],
+  "correct_option": 4,
+  "explanation": "اکسایش می‌یابد."
+ },
+ {
+  "id": "KT-chem-10-03",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "در فرایند هابر چه ماده‌ای تولید می‌شود؟",
+  "options": [
+   "متانول",
+   "آمونیاک",
+   "اتانول",
+   "نیتریک"
+  ],
+  "correct_option": 2,
+  "explanation": "N₂+3H₂⇌2NH₃"
+ },
+ {
+  "id": "KT-chem-10-04",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "کاتالیزگر رایج فرایند هابر کدام است؟",
+  "options": [
+   "نقره",
+   "مس",
+   "روی",
+   "آهن"
+  ],
+  "correct_option": 4,
+  "explanation": "Fe"
+ },
+ {
+  "id": "KT-chem-10-05",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 2,
+  "question": "در تعادل گرماده، افزایش دما تعادل را به کدام سو می‌برد؟",
+  "options": [
+   "به سمت راست",
+   "بدون تغییر",
+   "به سمت چپ",
+   "هر دو سو"
+  ],
+  "correct_option": 3,
+  "explanation": "در جهت گرماگیر جابه‌جا می‌شود."
+ },
+ {
+  "id": "KT-chem-10-06",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "در N₂+3H₂⇌2NH₃ افزایش فشار تعادل را به کدام سو می‌برد؟",
+  "options": [
+   "بدون جابه‌جایی",
+   "تجزیه آمونیاک",
+   "تولید آمونیاک",
+   "تولید هیدروژن"
+  ],
+  "correct_option": 3,
+  "explanation": "سمت مول گاز کمتر"
+ },
+ {
+  "id": "KT-chem-10-07",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "کاتالیزگر بر زمان رسیدن به تعادل و ثابت آن چه اثری دارد؟",
+  "options": [
+   "زمان کم، K ثابت",
+   "زمان زیاد، K کم",
+   "زمان کم، K زیاد",
+   "زمان زیاد، K ثابت"
+  ],
+  "correct_option": 1,
+  "explanation": "رفت و برگشت هر دو سریع می‌شوند."
+ },
+ {
+  "id": "KT-chem-10-08",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "از اکسایش پارازایلن کدام ماده به دست می‌آید؟",
+  "options": [
+   "ترفتالیک اسید",
+   "استیک اسید خالص",
+   "اتیلن گلیکول",
+   "بنزوئیک اسید"
+  ],
+  "correct_option": 1,
+  "explanation": "مونومر PET"
+ },
+ {
+  "id": "KT-chem-10-09",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "در تعادل A⇌2B با [A]=1 و [B]=2 مولار، K چند است؟",
+  "options": [
+   "۱",
+   "۴",
+   "۸",
+   "۲"
+  ],
+  "correct_option": 2,
+  "explanation": "K=[B]²/[A]"
+ },
+ {
+  "id": "KT-chem-10-10",
+  "subject": "k_chem",
+  "chapter_no": 10,
+  "difficulty": 3,
+  "question": "برای PET، همراه ترفتالیک اسید کدام مونومر لازم است؟",
+  "options": [
+   "متیل آمین",
+   "استیک اسید",
+   "اتیلن گلیکول",
+   "اتانول خالص"
+  ],
+  "correct_option": 3,
+  "explanation": "دی‌الکل"
+ },
+ {
+  "id": "KT-math-04-01",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "جواب معادله‌ی 2x−6=0 کدام است؟",
+  "options": [
+   "۶",
+   "۴",
+   "۲",
+   "۳"
+  ],
+  "correct_option": 4,
+  "explanation": "2x=6"
+ },
+ {
+  "id": "KT-math-04-02",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "مجموع ریشه‌های x²−5x+6=0 کدام است؟",
+  "options": [
+   "۵",
+   "۳",
+   "۶",
+   "۱"
+  ],
+  "correct_option": 1,
+  "explanation": "−b/a"
+ },
+ {
+  "id": "KT-math-04-03",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "حاصل‌ضرب ریشه‌های 2x²−3x−8=0 کدام است؟",
+  "options": [
+   "+۳",
+   "−۴",
+   "+۴",
+   "−۸"
+  ],
+  "correct_option": 2,
+  "explanation": "c/a"
+ },
+ {
+  "id": "KT-math-04-04",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "دلتای معادله‌ی x²−4x+1=0 کدام است؟",
+  "options": [
+   "۱۴",
+   "۱۶",
+   "۲۰",
+   "۱۲"
+  ],
+  "correct_option": 4,
+  "explanation": "۱۶−۴"
+ },
+ {
+  "id": "KT-math-04-05",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "معادله‌ی x²−6x+k=0 ریشه‌ی مضاعف دارد. k کدام است؟",
+  "options": [
+   "۸",
+   "۹",
+   "۶",
+   "۳"
+  ],
+  "correct_option": 2,
+  "explanation": "۳۶−4k=0"
+ },
+ {
+  "id": "KT-math-04-06",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "مجموعه‌جواب x²−4<0 کدام است؟",
+  "options": [
+   "−3<x<3",
+   "−1<x<1",
+   "−2<x<2",
+   "−4<x<4"
+  ],
+  "correct_option": 3,
+  "explanation": "بین دو ریشه منفی است."
+ },
+ {
+  "id": "KT-math-04-07",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "رأس سهمی y=x²−4x+7 کدام است؟",
+  "options": [
+   "(4,7)",
+   "(1,4)",
+   "(3,2)",
+   "(2,3)"
+  ],
+  "correct_option": 4,
+  "explanation": "x=2"
+ },
+ {
+  "id": "KT-math-04-08",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "مجموعه‌جواب |x−1|≤3 کدام است؟",
+  "options": [
+   "[−4,2]",
+   "[−1,3]",
+   "[−2,4]",
+   "[−3,3]"
+  ],
+  "correct_option": 3,
+  "explanation": "−3≤x−1≤3"
+ },
+ {
+  "id": "KT-math-04-09",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "اگر α و β ریشه‌های x²−3x+1=0 باشند، α²+β² کدام است؟",
+  "options": [
+   "۱۱",
+   "۵",
+   "۷",
+   "۹"
+  ],
+  "correct_option": 3,
+  "explanation": "S²−2P"
+ },
+ {
+  "id": "KT-math-04-10",
+  "subject": "k_math",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "بیشینه‌ی y=−x²+6x−5 کدام است؟",
+  "options": [
+   "۴",
+   "۳",
+   "۹",
+   "۵"
+  ],
+  "correct_option": 1,
+  "explanation": "در x=3"
+ }
+]

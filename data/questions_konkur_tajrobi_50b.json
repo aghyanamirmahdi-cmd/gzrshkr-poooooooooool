@@ -1,0 +1,752 @@
+[
+ {
+  "id": "KT-geo-03-01",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 1,
+  "question": "مرز بالایی منطقه‌ی اشباع آب زیرزمینی چه نام دارد؟",
+  "options": [
+   "سطح ایستابی",
+   "سطح تراوایی",
+   "خط تقسیم آب",
+   "سنگ بستر آب"
+  ],
+  "correct_option": 1,
+  "explanation": "زیر آن منافذ پر از آب‌اند."
+ },
+ {
+  "id": "KT-geo-03-02",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 1,
+  "question": "سختی آب بیشتر ناشی از کدام یون‌هاست؟",
+  "options": [
+   "کلسیم و منیزیم",
+   "آهن و آلومینیم",
+   "کلرید و نیترات",
+   "سدیم و پتاسیم"
+  ],
+  "correct_option": 1,
+  "explanation": "Ca²⁺ و Mg²⁺"
+ },
+ {
+  "id": "KT-geo-03-03",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 1,
+  "question": "کدام افق خاک گیاخاک بیشتری دارد؟",
+  "options": [
+   "افق B",
+   "افق A",
+   "افق R",
+   "افق C"
+  ],
+  "correct_option": 2,
+  "explanation": "خاک سطحی"
+ },
+ {
+  "id": "KT-geo-03-04",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "رس معمولاً چه تخلخل و نفوذپذیری‌ای دارد؟",
+  "options": [
+   "تخلخل ↑ و نفوذ ↑",
+   "تخلخل ↓ و نفوذ ↑",
+   "تخلخل ↓ و نفوذ ↓",
+   "تخلخل ↑ و نفوذ ↓"
+  ],
+  "correct_option": 4,
+  "explanation": "منافذ ریز و ضعیف‌پیوسته‌اند."
+ },
+ {
+  "id": "KT-geo-03-05",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "رودی با سطح مقطع ۲۰ m² و سرعت ۲ m/s چه دبی‌ای بر حسب m³/s دارد؟",
+  "options": [
+   "۲۲",
+   "۴۰",
+   "۸۰",
+   "۱۰"
+  ],
+  "correct_option": 2,
+  "explanation": "Q=AV"
+ },
+ {
+  "id": "KT-geo-03-06",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "سنگی ۲ m³ حجم و ۰٫۵ m³ فضای خالی دارد؛ تخلخل چند درصد است؟",
+  "options": [
+   "۴۰",
+   "۵۰",
+   "۲۵",
+   "۲۰"
+  ],
+  "correct_option": 3,
+  "explanation": "۰٫۵÷۲"
+ },
+ {
+  "id": "KT-geo-03-07",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 2,
+  "question": "کدام ویژگی برای آبخوان تحت فشار درست است؟",
+  "options": [
+   "بالای منطقه‌ی تهویه‌ای",
+   "بین دو لایه‌ی ناتراوا",
+   "بر روی همه‌ی ناتراواها",
+   "درون یک لایه‌ی رسی سست"
+  ],
+  "correct_option": 2,
+  "explanation": "آب زیر فشار است."
+ },
+ {
+  "id": "KT-geo-03-08",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "برداشت بیش از تغذیه‌ی آبخوان بیشتر به چه می‌انجامد؟",
+  "options": [
+   "شیرین‌تر شدن",
+   "پرآبی چشمه‌ها",
+   "فرونشست زمین",
+   "بالاآمدن آب"
+  ],
+  "correct_option": 3,
+  "explanation": "منافذ متراکم می‌شوند."
+ },
+ {
+  "id": "KT-geo-03-09",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "در کدام حالت آب چاه بدون پمپ به بیرون فوران می‌کند؟",
+  "options": [
+   "تراز فشار پایین‌تر از زمین",
+   "آبخوان خشک و بدون فشار",
+   "تراز ایستابی در عمق زیاد",
+   "تراز فشار بالاتر از زمین"
+  ],
+  "correct_option": 4,
+  "explanation": "چاه آرتزین"
+ },
+ {
+  "id": "KT-geo-03-10",
+  "subject": "k_geo",
+  "chapter_no": 3,
+  "difficulty": 3,
+  "question": "چشمه معمولاً کجا تشکیل می‌شود؟",
+  "options": [
+   "وجود لایه‌ی بدون هیچ منفذ",
+   "دوری ایستابی از سطح زمین",
+   "بالا بودن منطقه‌ی تهویه",
+   "برخورد ایستابی با زمین"
+  ],
+  "correct_option": 4,
+  "explanation": "آب به سطح می‌رسد."
+ },
+ {
+  "id": "KT-geo-04-01",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 1,
+  "question": "تنش به کدام صورت تعریف می‌شود؟",
+  "options": [
+   "جرم بر واحد حجم",
+   "نیرو بر واحد سطح",
+   "کار بر واحد زمان",
+   "نیرو در واحد طول"
+  ],
+  "correct_option": 2,
+  "explanation": "σ=F/A"
+ },
+ {
+  "id": "KT-geo-04-02",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 1,
+  "question": "تنشی که سنگ را از هم دور می‌کند کدام است؟",
+  "options": [
+   "کششی",
+   "فشاری",
+   "پیچشی",
+   "برشی"
+  ],
+  "correct_option": 1,
+  "explanation": "دو سو را از هم می‌کشد."
+ },
+ {
+  "id": "KT-geo-04-03",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 1,
+  "question": "برای نمونه‌برداری استوانه‌ای از عمق زمین چه می‌کنند؟",
+  "options": [
+   "زهکشی‌ها",
+   "خاک‌ریزی",
+   "مغزه‌گیری",
+   "آب‌بندی‌ها"
+  ],
+  "correct_option": 3,
+  "explanation": "گمانه‌ی اکتشافی"
+ },
+ {
+  "id": "KT-geo-04-04",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "فضای زیرزمینی بزرگ برای نیروگاه چه نام دارد؟",
+  "options": [
+   "گمانه",
+   "ترانشه",
+   "مغار",
+   "خاکریز"
+  ],
+  "correct_option": 3,
+  "explanation": "بزرگ‌تر از تونل"
+ },
+ {
+  "id": "KT-geo-04-05",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "توری فلزی پر از قلوه‌سنگ برای پایدارسازی کدام است؟",
+  "options": [
+   "زهکشی",
+   "بالاست",
+   "گابیون",
+   "شمع‌کوبی"
+  ],
+  "correct_option": 3,
+  "explanation": "دیوار توری‌سنگی"
+ },
+ {
+  "id": "KT-geo-04-06",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "سنگی که پس از رفع تنش به شکل اول برگردد چه رفتاری دارد؟",
+  "options": [
+   "کشسان",
+   "شکننده",
+   "پلاستیک",
+   "خمیرسان"
+  ],
+  "correct_option": 1,
+  "explanation": "رفتار الاستیک"
+ },
+ {
+  "id": "KT-geo-04-07",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 2,
+  "question": "نقش اصلی لایه‌ی بالاست در راه‌آهن چیست؟",
+  "options": [
+   "ساخت رویه‌ی آسفالتی",
+   "توزیع بار و زهکشی",
+   "افزایش اصطکاک چرخ",
+   "آب‌بندی کامل بستر"
+  ],
+  "correct_option": 2,
+  "explanation": "خرده‌سنگ زیر تراورس"
+ },
+ {
+  "id": "KT-geo-04-08",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "کدام سنگ برای تکیه‌گاه سد نامناسب‌تر است؟",
+  "options": [
+   "گرانیت",
+   "سنگ گچ",
+   "گابرویی",
+   "بازالت"
+  ],
+  "correct_option": 2,
+  "explanation": "در آب حل می‌شود."
+ },
+ {
+  "id": "KT-geo-04-09",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "پایداری تونل در کدام وضعیت کمتر است؟",
+  "options": [
+   "دور از گسل‌ها",
+   "در سنگ بی‌درزه",
+   "درون گرانیت سالم",
+   "زیر سطح ایستابی"
+  ],
+  "correct_option": 4,
+  "explanation": "نشت و فشار آب"
+ },
+ {
+  "id": "KT-geo-04-10",
+  "subject": "k_geo",
+  "chapter_no": 4,
+  "difficulty": 3,
+  "question": "شیب لایه‌ها در محور سد برای کاهش فرار آب بهتر است به کدام سو باشد؟",
+  "options": [
+   "پایین‌دست",
+   "کناره‌ها",
+   "تاج سد",
+   "بالادست"
+  ],
+  "correct_option": 4,
+  "explanation": "آب به سوی مخزن هدایت می‌شود."
+ },
+ {
+  "id": "KT-geo-05-01",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 1,
+  "question": "کمبود کدام عنصر سبب گواتر می‌شود؟",
+  "options": [
+   "مس",
+   "سرب",
+   "ید",
+   "جیوه"
+  ],
+  "correct_option": 3,
+  "explanation": "غده‌ی تیروئید"
+ },
+ {
+  "id": "KT-geo-05-02",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 1,
+  "question": "زیادی فلوئور در آب آشامیدنی بیشتر چه می‌کند؟",
+  "options": [
+   "بزرگی تیروئید",
+   "لکه‌ی دندان",
+   "کم‌خونی حاد",
+   "ریزش موها"
+  ],
+  "correct_option": 2,
+  "explanation": "فلوئورسیس"
+ },
+ {
+  "id": "KT-geo-05-03",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 1,
+  "question": "کدام کانی رشته‌ای برای ریه خطرناک است؟",
+  "options": [
+   "ژیپس",
+   "هالیت",
+   "کلسیت",
+   "آزبست"
+  ],
+  "correct_option": 4,
+  "explanation": "پنبه‌ی نسوز"
+ },
+ {
+  "id": "KT-geo-05-04",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "بیماری میناماتا ناشی از کدام عنصر است؟",
+  "options": [
+   "روی",
+   "ید",
+   "آهن",
+   "جیوه"
+  ],
+  "correct_option": 4,
+  "explanation": "آلودگی آب و ماهی"
+ },
+ {
+  "id": "KT-geo-05-05",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "بیماری ایتای‌ایتای با کدام عنصر مرتبط است؟",
+  "options": [
+   "کادمیم",
+   "سلنیم",
+   "کلسیم",
+   "فلوئور"
+  ],
+  "correct_option": 1,
+  "explanation": "آسیب استخوان و کلیه"
+ },
+ {
+  "id": "KT-geo-05-06",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "لکه‌های پوستی و شاخی شدن کف دست از مسمومیت با چیست؟",
+  "options": [
+   "منیزیم",
+   "پتاسیم",
+   "کلسیم",
+   "آرسنیک"
+  ],
+  "correct_option": 4,
+  "explanation": "آب یا زغال آلوده"
+ },
+ {
+  "id": "KT-geo-05-07",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 2,
+  "question": "کمبود کدام عنصر با کوتاهی قد ارتباط دارد؟",
+  "options": [
+   "سرب",
+   "روی",
+   "قلع",
+   "طلا"
+  ],
+  "correct_option": 2,
+  "explanation": "عنصر ضروری رشد"
+ },
+ {
+  "id": "KT-geo-05-08",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 3,
+  "question": "استنشاق طولانی غبار کوارتز کدام بیماری را می‌سازد؟",
+  "options": [
+   "آنفلوانزا",
+   "سیلیکوسیس",
+   "هپاتیت",
+   "فلوئوروسیس"
+  ],
+  "correct_option": 2,
+  "explanation": "غبار سیلیس"
+ },
+ {
+  "id": "KT-geo-05-09",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 3,
+  "question": "خشک کردن مواد غذایی با زغال‌سنگ آلوده بیشتر چه خطری دارد؟",
+  "options": [
+   "افزایش ید در غذا",
+   "ورود کلسیم به غذا",
+   "ورود آرسنیک به غذا",
+   "حذف فلوئور از غذا"
+  ],
+  "correct_option": 3,
+  "explanation": "زغال دارای عناصر سمی"
+ },
+ {
+  "id": "KT-geo-05-10",
+  "subject": "k_geo",
+  "chapter_no": 5,
+  "difficulty": 3,
+  "question": "کدام گزینه درباره‌ی عنصرهای ضروری درست است؟",
+  "options": [
+   "کمبود و زیادی هر دو مضرند",
+   "مقدار آن‌ها بی‌اثر است",
+   "تنها کمبود آن‌ها مضر است",
+   "تنها زیادی آن‌ها مضر است"
+  ],
+  "correct_option": 1,
+  "explanation": "بازه‌ی مناسبی دارند."
+ },
+ {
+  "id": "KT-geo-06-01",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 1,
+  "question": "نقطه‌ی آغاز گسیختگی زمین‌لرزه در عمق چه نام دارد؟",
+  "options": [
+   "گسله",
+   "دهانه",
+   "کانون",
+   "لایه"
+  ],
+  "correct_option": 3,
+  "explanation": "مرکز درونی"
+ },
+ {
+  "id": "KT-geo-06-02",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 1,
+  "question": "سریع‌ترین موج لرزه‌ای کدام است؟",
+  "options": [
+   "موج L",
+   "موج P",
+   "موج R",
+   "موج S"
+  ],
+  "correct_option": 2,
+  "explanation": "موج طولی"
+ },
+ {
+  "id": "KT-geo-06-03",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 1,
+  "question": "کدام موج از مایعات عبور نمی‌کند؟",
+  "options": [
+   "موج S",
+   "طولی",
+   "موج P",
+   "صوتی"
+  ],
+  "correct_option": 1,
+  "explanation": "موج برشی"
+ },
+ {
+  "id": "KT-geo-06-04",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "در گسل عادی، فرادیواره نسبت به فرودیواره چه می‌کند؟",
+  "options": [
+   "بالا می‌رود",
+   "پایین می‌رود",
+   "افقی می‌لغزد",
+   "ثابت می‌ماند"
+  ],
+  "correct_option": 2,
+  "explanation": "تنش کششی"
+ },
+ {
+  "id": "KT-geo-06-05",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "گسل معکوس بیشتر حاصل کدام تنش است؟",
+  "options": [
+   "کششی",
+   "گرمایی",
+   "برشی",
+   "فشاری"
+  ],
+  "correct_option": 4,
+  "explanation": "فرادیواره بالا می‌رود."
+ },
+ {
+  "id": "KT-geo-06-06",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "در تاقدیس فرسایش‌یافته، لایه‌های مرکز چگونه‌اند؟",
+  "options": [
+   "دگرگون‌تر",
+   "هم‌سن‌اند",
+   "جوان‌ترند",
+   "قدیمی‌تر"
+  ],
+  "correct_option": 4,
+  "explanation": "هسته‌ی تاقدیس قدیمی است."
+ },
+ {
+  "id": "KT-geo-06-07",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 2,
+  "question": "شدت زمین‌لرزه بر چه پایه‌ای تعیین می‌شود؟",
+  "options": [
+   "انرژی موج",
+   "میزان خرابی",
+   "عمق کانون",
+   "دامنه‌ی موج"
+  ],
+  "correct_option": 2,
+  "explanation": "مقیاس مرکالی"
+ },
+ {
+  "id": "KT-geo-06-08",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 3,
+  "question": "با یک واحد افزایش بزرگی، دامنه‌ی امواج چند برابر می‌شود؟",
+  "options": [
+   "۳۲",
+   "۶۴",
+   "۱۰",
+   "۲۰"
+  ],
+  "correct_option": 3,
+  "explanation": "مقیاس لگاریتمی"
+ },
+ {
+  "id": "KT-geo-06-09",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 3,
+  "question": "با دو واحد افزایش بزرگی، انرژی تقریباً چند برابر می‌شود؟",
+  "options": [
+   "۵۰۰۰",
+   "۲۰۰۰",
+   "۱۰۰۰",
+   "۱۰۰۰۰"
+  ],
+  "correct_option": 3,
+  "explanation": "۳۱٫۶²≈۱۰۰۰"
+ },
+ {
+  "id": "KT-geo-06-10",
+  "subject": "k_geo",
+  "chapter_no": 6,
+  "difficulty": 3,
+  "question": "گسلی که لغزش آن موازی امتداد و افقی است کدام است؟",
+  "options": [
+   "امتدادلغز",
+   "عادی ساده",
+   "شیب‌لغز",
+   "معکوس کم"
+  ],
+  "correct_option": 1,
+  "explanation": "جابه‌جایی افقی"
+ },
+ {
+  "id": "KT-geo-07-01",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 1,
+  "question": "ذخایر اصلی نفت ایران در کدام پهنه است؟",
+  "options": [
+   "سهند",
+   "البرز",
+   "مکران",
+   "زاگرس"
+  ],
+  "correct_option": 4,
+  "explanation": "سنگ‌های رسوبی"
+ },
+ {
+  "id": "KT-geo-07-02",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 1,
+  "question": "میدان گازی خانگیران در کدام پهنه است؟",
+  "options": [
+   "زاگرس",
+   "کپه‌داغ",
+   "البرز",
+   "مکران"
+  ],
+  "correct_option": 2,
+  "explanation": "شمال شرق ایران"
+ },
+ {
+  "id": "KT-geo-07-03",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 1,
+  "question": "معدن مس سرچشمه در کدام کمربند است؟",
+  "options": [
+   "کپه‌داغ",
+   "مکران ساحلی",
+   "ارومیه‌دختر",
+   "زاگرس بلند"
+  ],
+  "correct_option": 3,
+  "explanation": "کمربند ماگمایی"
+ },
+ {
+  "id": "KT-geo-07-04",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "بلندترین آتشفشان ایران کدام است؟",
+  "options": [
+   "دماوند",
+   "سبلان",
+   "سهند",
+   "تفتان"
+  ],
+  "correct_option": 1,
+  "explanation": "در البرز"
+ },
+ {
+  "id": "KT-geo-07-05",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "گل‌فشان‌های ایران بیشتر در کدام ناحیه دیده می‌شوند؟",
+  "options": [
+   "اراک",
+   "مکران",
+   "زاگرس",
+   "سهند"
+  ],
+  "correct_option": 2,
+  "explanation": "جنوب شرق"
+ },
+ {
+  "id": "KT-geo-07-06",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "سنگ‌های دگرگونی گسترده ویژگی کدام پهنه است؟",
+  "options": [
+   "کپه‌داغ رسوبی",
+   "سنندج‌سیرجان",
+   "دشت خوزستان",
+   "زاگرس چین‌خورده"
+  ],
+  "correct_option": 2,
+  "explanation": "دگرگونی و نفوذی‌ها"
+ },
+ {
+  "id": "KT-geo-07-07",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 2,
+  "question": "کدام آتشفشان در جنوب شرقی ایران است؟",
+  "options": [
+   "تفتان",
+   "سهند",
+   "سبلان",
+   "دماوند"
+  ],
+  "correct_option": 1,
+  "explanation": "سیستان و بلوچستان"
+ },
+ {
+  "id": "KT-geo-07-08",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "ذغال‌سنگ‌های مهم شمال ایران در کدام پهنه‌اند؟",
+  "options": [
+   "زاگرس",
+   "خوزستان",
+   "البرز",
+   "مکران"
+  ],
+  "correct_option": 3,
+  "explanation": "رسوبات ژوراسیک"
+ },
+ {
+  "id": "KT-geo-07-09",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "وجود افیولیت‌ها نشانه‌ی کدام است؟",
+  "options": [
+   "کویر نمکی بسیار جوان",
+   "رسوبات رود و دلتای آن",
+   "یخچال‌های دوره‌ی سرد",
+   "پوسته‌ی اقیانوسی کهن"
+  ],
+  "correct_option": 4,
+  "explanation": "بازمانده‌ی بسته شدن اقیانوس"
+ },
+ {
+  "id": "KT-geo-07-10",
+  "subject": "k_geo",
+  "chapter_no": 7,
+  "difficulty": 3,
+  "question": "کوه‌زایی زاگرس حاصل برخورد ورقه‌ی ایران با کدام است؟",
+  "options": [
+   "اوراسیا",
+   "آفریقا",
+   "آرام",
+   "عربستان"
+  ],
+  "correct_option": 4,
+  "explanation": "بسته شدن نئوتتیس"
+ }
+]

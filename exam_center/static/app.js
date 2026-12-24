@@ -10,7 +10,7 @@ const FA = "۰۱۲۳۴۵۶۷۸۹";
 const fa = (n) => String(n).replace(/\d/g, (d) => FA[d]);
 // فصل ۹۹ مخصوص سوال‌هایی است که با فایلِ «آزمون جامع» وارد می‌شوند
 // کلید فصل: فیزیولوژی ۱ تا ۸۵، آناتومی از ۱۰۱، بیوشیمی از ۲۰۱ (مطابق catalog.py)
-const COURSE_KEYS = [[800, "جنین‌شناسی"], [700, "بافت‌شناسی"], [600, "انگل‌شناسی"], [500, "قارچ‌شناسی"], [400, "ویروس‌شناسی"], [300, "باکتری‌شناسی"], [200, "بیوشیمی"], [100, "آناتومی"], [0, "فیزیولوژی"]];
+const COURSE_KEYS = [[1500, "زمین‌شناسی"], [1400, "زیست‌شناسی"], [1300, "فیزیک"], [1200, "شیمی"], [1100, "ریاضی"], [800, "جنین‌شناسی"], [700, "بافت‌شناسی"], [600, "انگل‌شناسی"], [500, "قارچ‌شناسی"], [400, "ویروس‌شناسی"], [300, "باکتری‌شناسی"], [200, "بیوشیمی"], [100, "آناتومی"], [0, "فیزیولوژی"]];
 const chName = (n) => { if (n === 99) return "آزمون جامع"; const [off, name] = COURSE_KEYS.find(([o]) => n > o); return name + " " + fa(n - off); };
 const mmss = (s) => { s = Math.max(0, Math.round(s)); return fa(String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0")); };
 
@@ -99,6 +99,23 @@ function renderHome() {
     el("div", { class: "stat" }, el("b", {}, fa(st.total_questions)), el("span", { class: "muted" }, "سوال")),
     el("div", { class: "stat" }, el("b", {}, st.total_questions ? fa(Math.round(st.total_correct / st.total_questions * 100)) + "٪" : "—"), el("span", { class: "muted" }, "دقت")),
     el("div", { class: "stat" }, el("b", {}, fa(Math.round(st.best_percent)) + "٪"), el("span", { class: "muted" }, "بهترین"))));
+
+  if (m.education) {
+    const ed = m.education;
+    nodes.push(el("div", { class: "card" },
+      el("b", {}, "🎓 " + (ed.title ? "رشته‌ی تو: " + ed.title : "رشته‌ات ثبت نشده")),
+      el("div", { class: "muted" }, !ed.title || !ed.level
+        ? "از ربات: تنظیمات ← پروفایل من ← مقطع و رشته"
+        : m.catalog.track === "konkur" ? "بانک تست کنکور تجربی • ضرایب: " + Object.entries(m.catalog.coefficients).map(([n, c]) => n + " " + fa(c)).join("، ")
+        : ed.major === "medicine" ? "محتوای مرکز آزمون برای رشته‌ی توست."
+        : "آزمون‌های فعلی مخصوص رشته‌ی پزشکی‌اند؛ همه برایت باز هستند.")));
+  }
+
+  if (m.catalog.track === "konkur") {
+    nodes.push(el("div", { class: "card row between" },
+      el("div", { class: "grow" }, el("b", {}, "🎯 آزمون جامع کنکور"), el("div", { class: "muted" }, "۳۶ سوال به نسبت ضرایب")),
+      el("button", { class: "btn", onclick: () => start({ mock: true, count: 36 }) }, "شروع")));
+  }
 
   if (m.active_attempt) {
     nodes.push(el("div", { class: "card banner row between" },

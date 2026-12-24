@@ -7,3 +7,4 @@
 - دکمه‌ی ماندگار «تکمیل خرید»: در سایت (۳۰ روز در همان مرورگر) و در /mybot (۷ روز). فایل‌های دیگر: `bot_factory.py` و قالب‌های `home.php`، `bots.php`، `layout/main.php`، `layout/panel.php`.
 - سه ابزار مطالعه‌ی همگام: تایمر، برنامه‌ریز هدف ماه و کارنامه (`study.php`، `assets/js/study.js`، `site_sync.py`؛ تغییر در `index.php`، `.htaccess`، `bot_core.py`، `main.py`).
 - اتصال ربات به سایت: تحویل خودکار پرداخت (`site_api.py`، `POST /api/bot/sync`) و دستور ادمین `/sitetest`.
+- رفع خطای «امضای initData نامعتبر است» در مینی‌اپ آزمون (`exam_center/auth.py`).

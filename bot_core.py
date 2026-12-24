@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import education
 import random
 import re
 import html
@@ -77,11 +78,11 @@ MENU_BUTTONS = {
 }
 
 ADMIN_BUTTONS = {
+    "scold_tone": "🎭 لحن سرزنش",
     "exam_qbank": "📝 بانک سوال",
     "broadcast": "📣 ارسال پیام همگانی",
     "export_excel": "📤 خروجی اکسل",
     "backup_tests": "📤 بک‌آپ تست‌ها",
-    "upload_quiz": "📤 آپلود سوالات",
     "restore": "🔄 بازیابی اطلاعات",
     "restore_merge": "🔁 بازیابی ادغامی",
     "reset": "🗑 ریست ربات",
@@ -98,7 +99,6 @@ ADMIN_BUTTONS = {
     "edit_user_report": "🔎 ادیت گزارش کاربر",
     "unban_user": "🔓 آزاد کردن کاربر",
     "global_stats": "📊 آمار کل",
-    "manage_admins": "👤 مدیریت دستیاران",
     "toggle_autoban": "🚦 وضعیت محرومیت خودکار",
     "set_backup_interval": "⏱ تنظیم زمان بک‌آپ",
     "membership": "💎 مدیریت عضویت",
@@ -120,6 +120,7 @@ ADMIN_BUTTONS = {
     "gifts_admin": "🎁 هدیه‌ها",
     "sms_admin": "📱 یادآور پیامکی",
     "sellers": "🛡 فروشنده‌ها",
+    "staff": "👮 ادمین‌های ربات",
     "back": "↩️ بازگشت",
 }
 
@@ -135,68 +136,6 @@ SETTINGS_BUTTONS = {
     "back": "↩️ بازگشت",
 }
 
-QUIZ_BUTTONS = {
-    "upload": "📝 آپلود سوال",
-    "delete": "🗑 حذف سوال",
-    "list": "📚 لیست سوالات",
-    "add_subject": "➕ درس جدید",
-    "list_subjects": "📊 لیست درس‌ها",
-    "back": "↩️ بازگشت",
-}
-
-# =========================
-# دکمه‌های ممنوعه در گروه (فقط کوییز مجاز است)
-# =========================
-
-FORBIDDEN_IN_GROUP = {
-    # منوی اصلی
-    "📚 ثبت/ویرایش گزارش",
-    "📚 ثبت گزارش امروز",
-    "✏️ ویرایش گزارش امروز",
-    "📊 آمار من",
-    "🏆 رتبه‌بندی",
-    "🎯 اهداف ماهانه",
-    "🔥 استریک",
-    "📝 ثبت رکورد تست",
-    "📅 گزارش‌های قبلی",
-    "⚙️ تنظیمات",
-    "❓ راهنما",
-    "↩️ بازگشت",
-    "🛠 پنل ادمین",
-    "🤖 ساخت ربات من",
-    "📖 راهنمای ادمین",
-
-    # منوی ادمین
-    "📣 ارسال پیام همگانی",
-    "📤 خروجی اکسل",
-    "📤 بک‌آپ تست‌ها",
-    "📤 آپلود سوالات",
-    "🔄 بازیابی اطلاعات",
-    "🔁 بازیابی ادغامی",
-    "🗑 ریست ربات",
-    "👥 لیست کاربران",
-    "✅ افزودن کاربر مجاز",
-    "❌ حذف کاربر مجاز",
-    "📢 تنظیم کانال اجباری",
-    "🗑 حذف کانال اجباری",
-    "⛔ تنظیم مدت محرومیت",
-    "👀 مشاهده محرومان",
-    "🔓 آزاد کردن همه",
-    "🔎 ادیت گزارش کاربر",
-    "🔓 آزاد کردن کاربر",
-    "📊 آمار کل",
-    "👤 مدیریت دستیاران",
-    "🚦 وضعیت محرومیت خودکار",
-
-    # منوی تنظیمات
-    "⏰ تنظیم ساعت یادآوری",
-    "🔔 روشن/خاموش یادآوری",
-    "👥 تنظیم گروه",
-    "👥 گروه من",
-    "🎯 تنظیم هدف ماهانه",
-    "📝 یادآور تکلیف",
-    "📱 یادآور پیامکی",
-}
 
 # =========================
 # توابع دیتابیس و یوتیلیتی
@@ -356,7 +295,7 @@ def init_db():
     )
     """)
 
-    # ایجاد جداول کوییز
+    # جداول کوییزِ قدیمی (حذف‌شده) برای حفظ داده و بک‌آپ
     init_quiz_tables(db_exec)
 
     import sms_reminder
@@ -376,6 +315,8 @@ def init_db():
     )
     """)
 
+    ensure_column("user_profiles", "edu_level TEXT DEFAULT ''", "edu_level")
+    ensure_column("user_profiles", "major_key TEXT DEFAULT ''", "major_key")
     ensure_column("users", "banned_until TEXT DEFAULT ''", "banned_until")
     ensure_column("users", "auto_ban_hits INTEGER DEFAULT 0", "auto_ban_hits")
     ensure_column("users", "hide_from_leaderboard INTEGER DEFAULT 0", "hide_from_leaderboard")
@@ -389,6 +330,7 @@ def init_db():
     ensure_column("reports", "hide_pages INTEGER DEFAULT 0", "hide_pages")
     ensure_column("users", "grace_until TEXT DEFAULT ''", "grace_until")
     ensure_column("users", "unban_count INTEGER DEFAULT 0", "unban_count")
+    ensure_column("study_groups", "scold_tone TEXT DEFAULT 'polite'", "scold_tone")
     ensure_column("study_group_members", "is_main INTEGER DEFAULT 0", "is_main")   # گروه اصلی کاربر (سرزنش و گزارش‌کار فقط آنجا)
 
     _set_setting_if_missing("required_channel_id", DEFAULT_REQUIRED_CHANNEL)
@@ -590,7 +532,15 @@ def progress_bar(percent: float, length: int = 10) -> str:
     return "█" * filled + "░" * (length - filled)
 
 def is_admin(user_id: int) -> bool:
-    return user_id in ADMIN_IDS
+    """مالک همیشه؛ ادمین کمکی فقط داخل بخشی که به او داده شده (staff.py)."""
+    if user_id in ADMIN_IDS:
+        return True
+    import staff
+    return staff.allowed_now(user_id)
+
+def is_staff(user_id: int) -> bool:
+    import staff
+    return staff.is_staff(user_id)
 
 def audit(actor_user_id: Optional[int], action: str, target_user_id: Optional[int] = None, detail: str = ""):
     db_exec(
@@ -948,7 +898,7 @@ def user_exists(user_id: int) -> bool:
 
 def is_allowed(user_id: int) -> bool:
     """دسترسی فعال: ادمین، لیست قدیمی مجاز، VIP فعال، یا دوره رایگان/هدیه‌ی هنوز معتبر."""
-    if is_admin(user_id):
+    if is_staff(user_id):
         return True
     if is_legacy_allowed(user_id):
         return True
@@ -1067,7 +1017,7 @@ def membership_active(row) -> str:
 
 def access_kind(user_id: int) -> str:
     """admin | legacy | vip | trial | expired | none"""
-    if is_admin(user_id): return "admin"
+    if is_staff(user_id): return "admin"
     if is_legacy_allowed(user_id): return "legacy"
     row = get_membership(user_id)
     if not row: return "none"
@@ -1114,7 +1064,7 @@ def membership_status_line(user_id: int) -> str:
 def ensure_membership(user):
     """اولین تعامل کاربر در چت خصوصی: دوره رایگان ساخته و اطلاعات برای ادمین ارسال می‌شود."""
     uid = user.id
-    if is_admin(uid) or is_legacy_allowed(uid):
+    if is_staff(uid) or is_legacy_allowed(uid):
         return get_membership(uid)
     row = get_membership(uid)
     if row:
@@ -1203,7 +1153,8 @@ def send_access_notice(user):
                 return
             except Exception as e:
                 _notify_admins(f"⚠️ ارسال اعلان کاربر جدید به گروه اعلان ناموفق بود:\n{html.escape(str(e))}\nاعلان‌ها به پیوی ادمین‌ها می‌آید.")
-        for admin_id in ADMIN_IDS:
+        import staff
+        for admin_id in staff.recipients("membership"):
             try:
                 bot.send_message(admin_id, text, reply_markup=kb, disable_web_page_preview=True)
             except Exception:
@@ -1283,7 +1234,7 @@ def check_membership_expiry():
     rows = db_exec("SELECT * FROM memberships WHERE COALESCE(expiry_notified,0)=0", fetchall=True) or []
     for r in rows:
         uid = int(r["user_id"])
-        if is_admin(uid) or is_legacy_allowed(uid) or membership_active(r):
+        if is_staff(uid) or is_legacy_allowed(uid) or membership_active(r):
             continue
         if not ((r["trial_ends"] or "") or (r["vip_until"] or "")):
             continue
@@ -1469,7 +1420,7 @@ def handle_membership_state(message, st) -> bool:
     if state not in ("mb_search", "mb_ids", "mb_custom", "mb_set_trial", "mb_set_vipdays", "acc_custom_vip"):
         return False
     uid = message.from_user.id
-    if not is_admin(uid):
+    if not is_staff(uid):
         clear_state(uid)
         return False
     data = st.get("data") or {}
@@ -1754,7 +1705,7 @@ def join_required_text() -> str:
 
 def access_gate(message, *, require_channel: bool = True) -> bool:
     uid = message.from_user.id
-    if is_admin(uid):
+    if is_staff(uid):
         upsert_user(message)
         touch_user(uid)
         if message.chat.type == "private":
@@ -1815,7 +1766,7 @@ def main_menu_kb(user_id: int):
         kb.row(MENU_BUTTONS["exam_center"], MENU_BUTTONS["medals"])
         kb.row(MENU_BUTTONS["wallet"], MENU_BUTTONS["make_bot"])
     kb.row(MENU_BUTTONS["settings"], MENU_BUTTONS["help"])
-    if is_admin(user_id):
+    if is_staff(user_id):
         kb.row(MENU_BUTTONS["admin_panel"])
     return kb
 
@@ -1843,9 +1794,7 @@ def user_help_text(user_id: int) -> str:
         "هنگام ثبت گزینه‌ی «🙈 دوست ندارم» را بزن.\n\n"
         "⚙️ <b>تنظیمات</b>\n"
         "ساعت یادآوری روزانه (و خاموش/روشن‌کردنش)، انتخاب گروه، هدف ماهانه و پروفایل.\n"
-        "🆔 آیدی (@یوزرنیم) تو به‌صورت پیش‌فرض در رتبه‌بندی‌ها نمایش داده <b>نمی‌شود</b>؛ اگر خواستی از «نمایش/پنهان‌کردن آیدی در رتبه‌بندی» روشنش کن. با «اسم مستعار در رتبه‌بندی» هم می‌توانی به‌جای اسم اکانتت یک اسم دلخواه نمایش بدهی.\n\n"
-        "🧠 <b>کوییز گروهی</b>\n"
-        "ادمین یا دستیار کوییز در گروه /quiz را می‌زند و تو با دکمه‌ی «شرکت در کوییز» وارد می‌شوی. در گروه فقط کوییز فعال است؛ گزارش و آمار فقط در چت خصوصی.\n"
+        "🆔 آیدی (@یوزرنیم) تو به‌صورت پیش‌فرض در رتبه‌بندی‌ها نمایش داده <b>نمی‌شود</b>؛ اگر خواستی از «نمایش/پنهان‌کردن آیدی در رتبه‌بندی» روشنش کن. با «اسم مستعار در رتبه‌بندی» هم می‌توانی به‌جای اسم اکانتت یک اسم دلخواه نمایش بدهی.\n"
     )
     try:
         if autoban_is_enabled():
@@ -1856,7 +1805,7 @@ def user_help_text(user_id: int) -> str:
     if not IS_CHILD_BOT:
         t += (
             "\n🏅 <b>مدال‌ها</b>\n"
-            "با مطالعه، تست، استریک، اهداف، کوییز و رتبه‌بندی خودکار مدال می‌گیری و می‌توانی چند مدال را کنار اسمت "
+            "با مطالعه، تست، استریک، اهداف و رتبه‌بندی خودکار مدال می‌گیری و می‌توانی چند مدال را کنار اسمت "
             "در ویترین بگذاری.\n"
             "__MEDAL_SELL__\n"
             "💰 <b>کیف پول</b>\n"
@@ -1890,7 +1839,7 @@ def user_help_text(user_id: int) -> str:
         t = t.rstrip()
         if sup:
             t += f"\n\n💬 برای سؤال یا مشکل در استفاده به {sup} پیام بده."
-    if is_admin(user_id):
+    if is_staff(user_id):
         t += "\n\n🛠 <b>ادمین:</b> از دکمه‌ی «پنل ادمین» وارد پنل شو و «📖 راهنمای ادمین» را بخوان."
     t += "\n\n📄 اگر ترجیح می‌دهی با آرامش بخوانی، دکمه‌ی زیر راهنمای کامل را به‌صورت فایل برایت می‌فرستد."
     return t
@@ -1972,9 +1921,8 @@ ADMIN_PRIVATE_COMMANDS = [
     ("admin", "پنل ادمین"), ("commands", "فهرست همه‌ی دستورها"), ("misses", "پیام‌های گزارشِ فهمیده‌نشده"),
     ("promo", "ساخت پیام تبلیغاتی"),
     ("backupnow", "بک‌آپ فوری"), ("reportnow", "ارسال گزارش‌کار امروز به گروه‌ها"),
-    ("groups", "گروه‌های مطالعاتی"), ("refreshgroups", "به‌روزرسانی اعضای گروه‌ها"),
-    ("quizlist", "فهرست کوییزها"), ("addquiz", "افزودن کوییز"), ("delquiz", "حذف کوییز"),
-    ("addsubject", "افزودن درس کوییز"), ("delsubject", "حذف درس کوییز"),
+    ("groups", "گروه‌های مطالعاتی"), ("refreshgroups", "به‌روزرسانی اعضای گروه‌ها"), ("tone", "لحن سرزنش"),
+    ("addsubject", "افزودن درس تست"), ("delsubject", "حذف درس تست"),
     ("report", "ثبت گزارش مطالعه"), ("stats", "آمار من"), ("leaderboard", "رتبه‌بندی"),
     ("streak", "استریک"), ("reports", "گزارش‌های قبلی"), ("goals", "اهداف"),
     ("start", "منوی اصلی"), ("help", "راهنما"), ("cancel", "لغو عملیات"),
@@ -1985,9 +1933,7 @@ ADMIN_GROUP_COMMANDS = [
     ("addgroup", "ثبت گروه مطالعاتی"), ("removegroup", "حذف گروه مطالعاتی"),
     ("setbackup", "تعیین گروه بک‌آپ"), ("unsetbackup", "حذف گروه بک‌آپ"),
     ("setaccessgroup", "تعیین گروه دسترسی"), ("unsetaccessgroup", "حذف گروه دسترسی"),
-    ("setquizadmin", "تعیین دستیار کوییز"), ("removequizadmin", "حذف دستیار کوییز"),
-    ("quiz", "شروع کوییز"), ("quizrandom", "کوییز تصادفی"),
-    ("groupstats", "آمار گروه"), ("tagall", "تگ ادمین‌های گروه"),
+    ("groupstats", "آمار گروه"), ("tone", "لحن سرزنش گروه"), ("tagall", "تگ ادمین‌های گروه"),
 ]
 
 def admin_private_commands():
@@ -2003,30 +1949,26 @@ USER_COMMANDS = [
     ("report", "📝 ثبت گزارش مطالعه"), ("stats", "📊 آمار من"), ("leaderboard", "🏆 رتبه‌بندی"),
     ("streak", "🔥 استریک"), ("reports", "🗂 گزارش‌های قبلی"), ("goals", "🎯 اهداف"),
 ]
-QUIZ_ADMIN_COMMANDS = [("addquiz", "افزودن سوال کوییز"), ("quizlist", "سوال‌های من"),
-                       ("delquiz", "حذف سوال"), ("addsubject", "افزودن درس")]
 BASE_COMMANDS = [("start", "منوی اصلی"), ("help", "❓ راهنما"), ("cancel", "لغو عملیات")]
 
-def menu_commands_for(user_id: int, quiz_admin: bool = False) -> list:
+def menu_commands_for(user_id: int) -> list:
     """دستورهای منوی ☰ متناسب با دسترسیِ همین کاربر."""
-    if is_admin(user_id):
+    if is_staff(user_id):
         return admin_private_commands()
+    if is_staff(user_id):
+        return [("admin", "🛠 پنل ادمین")] + BASE_COMMANDS
     mother = [] if IS_CHILD_BOT else MOTHER_ONLY_COMMANDS
-    quiz = QUIZ_ADMIN_COMMANDS if quiz_admin else []
     if is_allowed(user_id) and not is_banned(user_id):
-        return USER_COMMANDS + mother + quiz + BASE_COMMANDS
+        return USER_COMMANDS + mother + BASE_COMMANDS
     # بدون دسترسی/محروم: فقط چیزهایی که بدون عضویت کار می‌کنند
-    return quiz + [c for c in mother if c[0] in ("wallet", "mybot")] + BASE_COMMANDS
-
-def _is_quiz_admin(user_id: int) -> bool:
-    return bool(db_exec("SELECT 1 FROM quiz_admins WHERE user_id=? LIMIT 1", (user_id,), fetchone=True))
+    return [c for c in mother if c[0] in ("wallet", "mybot")] + BASE_COMMANDS
 
 _menu_cache: Dict[int, tuple] = {}
 
 def refresh_menu(bot_instance, user_id: int, force: bool = False):
     """فقط وقتی دسترسی کاربر عوض شده باشد (یا بعد از ری‌استارت) به تلگرام درخواست می‌زند."""
     try:
-        cmds = tuple(menu_commands_for(user_id, _is_quiz_admin(user_id)))
+        cmds = tuple(menu_commands_for(user_id))
     except Exception as e:
         print(f"[menu] {user_id}: {e!r}")
         return
@@ -2056,6 +1998,19 @@ def setup_default_menu(bot_instance):
     except Exception as e:
         print(f"[menu] default: {e!r}")
 
+def _only_permitted(kb):
+    """برای ادمین کمکی، دکمه‌ی بخش‌های غیرمجاز از کیبورد حذف می‌شود."""
+    import staff
+    perms = staff.current_perms()
+    if perms is None:
+        return kb
+    keys = {label: key for key, label in ADMIN_BUTTONS.items()}
+    def ok(button):
+        section = staff._find(staff._BUTTONS, keys.get(button["text"], ""))
+        return section == staff.ANY or section in perms
+    kb.keyboard = [r for r in ([b for b in row if ok(b)] for row in kb.keyboard) if r]
+    return kb
+
 def admin_kb():
     """پنل اصلی ادمین: چند بخش مرتب؛ جزئیات هر بخش در زیرمنوی خودش است."""
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
@@ -2064,22 +2019,26 @@ def admin_kb():
     kb.row(ADMIN_BUTTONS["menu_settings"], ADMIN_BUTTONS["menu_backup"])
     kb.row(ADMIN_BUTTONS["membership"], ADMIN_BUTTONS["guide"])
     kb.row(ADMIN_BUTTONS["commands"], ADMIN_BUTTONS["promo"])
+    kb.row(ADMIN_BUTTONS["scold_tone"])
     if not IS_CHILD_BOT:
         kb.row(ADMIN_BUTTONS["bot_manage"], ADMIN_BUTTONS["bot_settings"])
         kb.row(ADMIN_BUTTONS["wallet_admin"], ADMIN_BUTTONS["medals_admin"])
         kb.row(ADMIN_BUTTONS["gifts_admin"], ADMIN_BUTTONS["exam_qbank"])
         kb.row(ADMIN_BUTTONS["sellers"])
+    import staff
+    if staff.current_perms() is None:          # فقط مالک
+        kb.row(ADMIN_BUTTONS["staff"])
     kb.row(ADMIN_BUTTONS["back"])
-    return kb
+    return _only_permitted(kb)
 
 def admin_users_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
     kb.row(ADMIN_BUTTONS["search_user"], ADMIN_BUTTONS["users_list"])
     kb.row(ADMIN_BUTTONS["add_allowed"], ADMIN_BUTTONS["remove_allowed"])
     kb.row(ADMIN_BUTTONS["delete_user"], ADMIN_BUTTONS["edit_user_report"])
-    kb.row(ADMIN_BUTTONS["badge_user"], ADMIN_BUTTONS["manage_admins"])
+    kb.row(ADMIN_BUTTONS["badge_user"])
     kb.row(ADMIN_BUTTONS["home"])
-    return kb
+    return _only_permitted(kb)
 
 def admin_bans_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
@@ -2087,7 +2046,7 @@ def admin_bans_kb():
     kb.row(ADMIN_BUTTONS["unban_all"], ADMIN_BUTTONS["toggle_autoban"])
     kb.row(ADMIN_BUTTONS["set_ban_days"], ADMIN_BUTTONS["set_ban_after"])
     kb.row(ADMIN_BUTTONS["home"])
-    return kb
+    return _only_permitted(kb)
 
 def admin_settings_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
@@ -2095,15 +2054,15 @@ def admin_settings_kb():
     kb.row(ADMIN_BUTTONS["set_report_window"], ADMIN_BUTTONS["set_backup_interval"])
     kb.row(ADMIN_BUTTONS["sms_admin"])
     kb.row(ADMIN_BUTTONS["home"])
-    return kb
+    return _only_permitted(kb)
 
 def admin_backup_kb():
     kb = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
     kb.row(ADMIN_BUTTONS["export_excel"], ADMIN_BUTTONS["backup_tests"])
     kb.row(ADMIN_BUTTONS["restore"], ADMIN_BUTTONS["restore_merge"])
-    kb.row(ADMIN_BUTTONS["upload_quiz"], ADMIN_BUTTONS["reset"])
+    kb.row(ADMIN_BUTTONS["reset"])
     kb.row(ADMIN_BUTTONS["home"])
-    return kb
+    return _only_permitted(kb)
 
 def default_lb_scope(user_id: int) -> str:
     """پیش‌فرض: اگر کاربر عضو گروهی است «هر دو» (گروه‌هایش + کل ربات = "b")؛ وگرنه کل ربات ("a")."""
@@ -3122,40 +3081,6 @@ def start_admin_date_flow(message, target_user_id: int):
     bot.send_message(message.chat.id, f"تاریخ گزارش را به شمسی بفرست (مثلاً {to_jalali(today())}). اگر برای امروز است، بنویس today.\n\nبرای لغو: /cancel")
 
 # =========================
-# مدیریت دستیاران
-# =========================
-
-def start_quiz_admin_management(message):
-    chat_id = message.chat.id
-    rows = db_exec("SELECT * FROM quiz_admins WHERE chat_id=?", (chat_id,), fetchall=True) or []
-    if not rows:
-        bot.send_message(message.chat.id, "هیچ دستیاری برای این گروه ثبت نشده است.", reply_markup=admin_kb())
-        return
-
-    lines = ["👤 <b>لیست دستیاران کوییز:</b>\n"]
-    for r in rows:
-        uid = int(r["user_id"])
-        user = get_user(uid)
-        name = user_display_name(user) if user else str(uid)
-        lines.append(f"• {user_link(uid, name)}")
-
-    lines.append("\nبرای حذف یک دستیار، روی دکمه زیر کلیک کن:")
-
-    kb = types.InlineKeyboardMarkup()
-    for r in rows:
-        uid = int(r["user_id"])
-        user = get_user(uid)
-        name = user_display_name(user) if user else str(uid)
-        kb.add(types.InlineKeyboardButton(f"❌ حذف {name}", callback_data=f"remove_qa:{uid}"))
-    kb.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_to_admin"))
-
-    bot.send_message(message.chat.id, "\n".join(lines), parse_mode="HTML", reply_markup=kb)
-
-def remove_quiz_admin(chat_id: int, user_id: int):
-    db_exec("DELETE FROM quiz_admins WHERE chat_id=? AND user_id=?", (chat_id, user_id))
-    audit(None, "remove_quiz_admin", user_id, f"removed from chat {chat_id}")
-
-# =========================
 # بک‌آپ تست‌ها
 # =========================
 
@@ -3262,21 +3187,19 @@ def reset_bot():
 # (کلید، عنوان، وابسته به گروه؟)
 RESET_CATS = [
     ("reports",     "📚 گزارش‌ها و رکوردهای تست", True),
-    ("quiz_hist",   "🧠 تاریخچه و نتایج کوییز", True),
-    ("quiz_admins", "👤 دستیاران کوییز", True),
     ("groups",      "👥 ثبت گروه‌ها (مطالعاتی/مدیریتی و اعضا)", True),
     ("bans",        "⛔ محرومیت‌ها (آزاد شدن همه)", False),
     ("access",      "💎 لیست مجاز و عضویت‌ها (VIP/رایگان)", False),
     ("audit",       "🧾 لاگ ممیزی", False),
-    ("quiz_bank",   "📝 بانک سوالات و درس‌ها", False),
+    ("quiz_bank",   "📝 درس‌های تست", False),
     ("settings",    "⚙️ تنظیمات ربات (به پیش‌فرض)", False),
     ("users",       "🧑‍🎓 کاربران (همه‌چیزِ کاربر: گزارش، دسترسی، وضعیت…)", False),
 ]
 RESET_LABEL = {k: t for k, t, _ in RESET_CATS}
 RESET_SCOPED = {k for k, _, sc in RESET_CATS if sc}
 RESET_PRESETS = {
-    "1": ["reports", "quiz_hist"],
-    "2": ["reports", "quiz_hist", "quiz_admins", "groups", "bans", "access", "audit"],
+    "1": ["reports"],
+    "2": ["reports", "groups", "bans", "access", "audit"],
     "3": [k for k, _, _ in RESET_CATS],
 }
 RESET_PRESET_TITLE = {
@@ -3284,7 +3207,7 @@ RESET_PRESET_TITLE = {
     "2": "سطح ۲ — فعالیت‌ها + ساختار و دسترسی",
     "3": "سطح ۳ — ریست کامل",
 }
-_RESET_KEEP_SETTINGS = ("backup_chat_id", "access_chat_id", "backup_pin_msg_id", "last_backup_ts", "last_backup_time")
+_RESET_KEEP_SETTINGS = ("staff_admins", "backup_chat_id", "access_chat_id", "backup_pin_msg_id", "last_backup_ts", "last_backup_time")
 
 
 def reset_known_chats() -> list:
@@ -3499,22 +3422,12 @@ def build_user_pdf(uid: int, out_path: str) -> str:
         "FROM test_records WHERE user_id=? GROUP BY subject ORDER BY total DESC",
         (uid,), fetchall=True,
     ) or []
-    quiz = None
-    try:
-        q = db_exec(
-            "SELECT COALESCE(SUM(correct_count),0) AS c, COALESCE(SUM(wrong_count),0) AS w, COALESCE(SUM(total),0) AS t "
-            "FROM user_quiz_history WHERE user_id=?", (uid,), fetchone=True,
-        )
-        if q and int(q["t"] or 0) > 0:
-            quiz = {"correct": int(q["c"]), "wrong": int(q["w"]), "total": int(q["t"])}
-    except Exception:
-        quiz = None
     return profile_report.build_pdf_report(
         out_path,
         {"name": _plain_user_name(u), "group": (u["group_name"] or "") if u else ""},
         _user_report_rows(uid),
         [dict(r) for r in test_rows],
-        quiz,
+        None,
         today(),
         to_jalali,
         exam=user_exam_analysis(uid),
@@ -4057,7 +3970,7 @@ def send_daily_leaderboard():
 # =========================
 # هر فیلد: کلید، عنوان، شکل، توضیح ورودی. فیلدها به‌صورت جداگانه قابل نمایش/پنهان‌اند.
 PROFILE_FIELDS = [
-    ("major",      "🎓 رشته",         "رشته‌ی تحصیلی را بفرست. مثال: پزشکی"),
+    ("major",      "🎓 رشته",         ""),   # با دکمه انتخاب می‌شود (education.py)
     ("university", "🏛 دانشگاه",      "نام دانشگاه را بفرست. مثال: شهید بهشتی"),
     ("term",       "📚 ترم",          "ترم فعلی را به‌صورت عدد بفرست (۱ تا ۲۰). مثال: 5"),
     ("gpa",        "📊 معدل ترم",     "معدل ترم را بفرست (عدد ۰ تا ۲۰). مثال: 17.25"),
@@ -4091,6 +4004,50 @@ def _save_profile_db(uid: int, values: Dict[str, Any], public: set):
          values.get("gpa"), values.get("bio") or "", ",".join(k for k in _PROFILE_KEYS if k in public), dt_str()),
     )
 
+def get_education(uid: int) -> Dict[str, str]:
+    """مقطع و رشته‌ی کاربر؛ مرکز آزمون باید از همین تابع بخواند.
+    level: school/university/''  ·  major: کلید education.MAJORS یا other/''  ·  title: نام رشته."""
+    row = db_exec("SELECT edu_level, major_key, major FROM user_profiles WHERE user_id=?", (uid,), fetchone=True)
+    if not row:
+        return {"level": "", "major": "", "title": ""}
+    return {"level": row["edu_level"] or "", "major": row["major_key"] or "", "title": row["major"] or ""}
+
+def set_education(uid: int, level: str, major_key: str, custom: str = "") -> bool:
+    name = education.title(level, major_key, custom.strip())
+    if level not in education.LEVELS or not name or (major_key != education.OTHER and major_key not in education.MAJORS[level]):
+        return False
+    p = get_profile(uid)
+    p["values"]["major"] = name
+    _save_profile(uid, p["values"], p["public"])
+    db_exec("UPDATE user_profiles SET edu_level=?, major_key=? WHERE user_id=?", (level, major_key, uid))
+    return True
+
+def education_level_kb():
+    kb = types.InlineKeyboardMarkup()
+    kb.row(*[types.InlineKeyboardButton(name, callback_data=f"pf:lv:{key}") for key, name in education.LEVELS.items()])
+    kb.row(types.InlineKeyboardButton("🗑 پاک کردن", callback_data="pf:clr:major"))
+    return kb
+
+def education_major_kb(level: str):
+    kb = types.InlineKeyboardMarkup(row_width=2)
+    if level == "university":   # اول دسته، بعد رشته
+        kb.add(*[types.InlineKeyboardButton(name, callback_data=f"pf:gr:{key}")
+                 for key, (name, _) in education.UNIVERSITY_GROUPS.items()])
+    else:
+        kb.add(*[types.InlineKeyboardButton(name, callback_data=f"pf:mj:{level}.{key}")
+                 for key, name in education.MAJORS[level].items()])
+    kb.row(types.InlineKeyboardButton("✍️ سایر (خودم می‌نویسم)", callback_data=f"pf:mj:{level}.{education.OTHER}"))
+    kb.row(types.InlineKeyboardButton("↩️ برگشت", callback_data="pf:e:major"))
+    return kb
+
+def education_group_kb(group: str):
+    kb = types.InlineKeyboardMarkup(row_width=2)
+    kb.add(*[types.InlineKeyboardButton(name, callback_data=f"pf:mj:university.{key}")
+             for key, name in education.UNIVERSITY_GROUPS[group][1].items()])
+    kb.row(types.InlineKeyboardButton("✍️ سایر (خودم می‌نویسم)", callback_data=f"pf:mj:university.{education.OTHER}"))
+    kb.row(types.InlineKeyboardButton("↩️ برگشت", callback_data="pf:lv:university"))
+    return kb
+
 def _profile_value_text(key: str, v: Any) -> str:
     if v is None or v == "":
         return "—"
@@ -4111,6 +4068,8 @@ def profile_text(uid: int) -> str:
         except Exception as _e:
             print(f"profile medals error: {_e!r}")
     lines.append(f"👥 گروه: {user_groups_line(uid)}\n")
+    level = education.LEVELS.get(get_education(uid)["level"], "—")
+    lines.append(f"🧑‍🎓 مقطع: {level}")
     for key, title, _ in PROFILE_FIELDS:
         v = p["values"][key]
         state = ""
@@ -4124,7 +4083,7 @@ def profile_kb(uid: int):
     p = get_profile(uid)
     kb = types.InlineKeyboardMarkup()
     for key, title, _ in PROFILE_FIELDS:
-        name = title.split(" ", 1)[1]
+        name = "مقطع و رشته" if key == "major" else title.split(" ", 1)[1]
         toggle = "🙈 پنهان کن" if key in p["public"] else "👁 عمومی کن"
         kb.row(types.InlineKeyboardButton(f"✏️ {name}", callback_data=f"pf:e:{key}"),
                types.InlineKeyboardButton(toggle, callback_data=f"pf:v:{key}"))
@@ -4146,6 +4105,9 @@ def public_profile_text(uid: int) -> str:
     lines = []
     for key, title, _ in PROFILE_FIELDS:
         if key in p["public"] and p["values"][key] is not None:
+            level = education.LEVELS.get(get_education(uid)["level"]) if key == "major" else None
+            if level:
+                lines.append(f"🧑‍🎓 مقطع: {level}")
             lines.append(f"{title}: {_profile_value_text(key, p['values'][key])}")
     if not IS_CHILD_BOT:
         try:
@@ -4164,6 +4126,10 @@ def start_profile_edit(chat_id: int, uid: int, key: str):
     info = next((f for f in PROFILE_FIELDS if f[0] == key), None)
     if not info:
         return
+    if key == "major":
+        clear_state(uid)
+        bot.send_message(chat_id, "🧑‍🎓 دانش‌آموز هستی یا دانشجو؟", reply_markup=education_level_kb())
+        return
     set_state(uid, "profile_field", {"field": key})
     bot.send_message(chat_id, f"{info[1]}\n\n{info[2]}\nبرای پاک کردن مقدار: یک خط تیره (-) بفرست.\n\nبرای لغو: /cancel")
 
@@ -4174,6 +4140,14 @@ def handle_profile_input(message, st) -> bool:
         clear_state(uid); return False
     raw = (message.text or "").strip()
     value: Any
+    if key == "major":   # فقط گزینه‌ی «سایر»
+        level = (st["data"] or {}).get("level", "")
+        if not (2 <= len(raw) <= 60) or raw.startswith("/") or not set_education(uid, level, education.OTHER, raw):
+            bot.reply_to(message, "❌ نام رشته را بین ۲ تا ۶۰ حرف بفرست. برای لغو: /cancel"); return True
+        clear_state(uid)
+        bot.send_message(message.chat.id, "✅ ذخیره شد.")
+        show_profile(message.chat.id, uid)
+        return True
     if raw in ("-", "—", "–"):
         value = None
     elif key == "term":
@@ -4204,7 +4178,7 @@ def handle_profile_input(message, st) -> bool:
 
 def handle_profile_callback(call):
     uid = call.from_user.id
-    if not is_allowed(uid) and not is_admin(uid):
+    if not is_allowed(uid) and not is_staff(uid):
         bot.answer_callback_query(call.id, "⛔ دسترسی ندارید.", show_alert=True); return
     if is_banned(uid):
         bot.answer_callback_query(call.id, "⛔ فعلاً دسترسی نداری.", show_alert=True); return
@@ -4217,6 +4191,36 @@ def handle_profile_callback(call):
     if action == "e" and arg in _PROFILE_KEYS:
         bot.answer_callback_query(call.id)
         start_profile_edit(chat_id, uid, arg); return
+    if action == "lv" and arg in education.LEVELS:
+        bot.answer_callback_query(call.id)
+        bot.send_message(chat_id, "🎓 رشته‌ات را انتخاب کن:", reply_markup=education_major_kb(arg))
+        return
+    if action == "gr" and arg in education.UNIVERSITY_GROUPS:
+        bot.answer_callback_query(call.id)
+        bot.send_message(chat_id, "🎓 رشته‌ات را انتخاب کن:", reply_markup=education_group_kb(arg))
+        return
+    if action == "mj":
+        level, _, major_key = arg.partition(".")
+        if level in education.LEVELS and major_key == education.OTHER:
+            bot.answer_callback_query(call.id)
+            set_state(uid, "profile_field", {"field": "major", "level": level})
+            bot.send_message(chat_id, "✍️ نام رشته‌ات را بنویس.\n\nبرای لغو: /cancel")
+        elif set_education(uid, level, major_key):
+            clear_state(uid)
+            bot.answer_callback_query(call.id, "✅ ذخیره شد")
+            show_profile(chat_id, uid)
+        else:
+            bot.answer_callback_query(call.id)
+        return
+    if action == "clr" and arg == "major":
+        p["values"]["major"] = None
+        p["public"].discard("major")
+        _save_profile(uid, p["values"], p["public"])
+        db_exec("UPDATE user_profiles SET edu_level='', major_key='' WHERE user_id=?", (uid,))
+        clear_state(uid)
+        bot.answer_callback_query(call.id, "پاک شد")
+        show_profile(chat_id, uid)
+        return
     if action == "pv":
         bot.answer_callback_query(call.id)
         txt = public_profile_text(uid)
@@ -4274,11 +4278,12 @@ def export_excel_bytes() -> bytes:
         ("user_state", ["user_id", "state", "data_json", "updated_at"]),
         ("audit_log", ["id", "actor_user_id", "action", "target_user_id", "detail", "created_at"]),
         ("managed_groups", ["chat_id", "chat_title", "added_by", "added_at"]),
-        ("study_groups", ["chat_id", "chat_title", "added_by", "added_at"]),
+        ("study_groups", ["chat_id", "chat_title", "added_by", "added_at", "scold_tone"]),
         ("study_group_members", ["chat_id", "user_id", "verified_at", "is_main"]),
         ("quizzes", ["id", "subject", "question", "options", "correct_index", "explanation", "added_by", "added_at"]),
         ("subjects", ["name", "created_at"]),
-        ("user_profiles", ["user_id", "major", "university", "term", "gpa", "bio", "public_fields", "updated_at"]),
+        ("user_profiles", ["user_id", "major", "university", "term", "gpa", "bio", "public_fields", "updated_at",
+                           "edu_level", "major_key"]),
     ]:
         ws = wb.create_sheet(sheet_name)
         ws.append(headers)
@@ -4389,7 +4394,9 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
         fresh_db = int(db_exec("SELECT COUNT(*) AS c FROM users", fetchone=True)["c"] or 0) == 0
     if not merge:
         for tbl in ["audit_log", "user_state", "allowed_users", "memberships", "test_records", "reports", "users", "settings"]:
-            db_exec(f"DELETE FROM {tbl}")
+            # لیست ادمین‌ها با بازیابی کامل پاک نمی‌شود
+            keep = " WHERE key <> 'staff_admins'" if tbl == "settings" else ""
+            db_exec(f"DELETE FROM {tbl}{keep}")
         # بدون این پاک‌سازی، درج id/نام تکراری باعث IntegrityError و نیمه‌کاره ماندن بازیابی می‌شد
         if "quizzes" in wb.sheetnames:
             db_exec("DELETE FROM quizzes")
@@ -4405,6 +4412,8 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
 
     for rec in rows_from_sheet(wb["settings"]):
         if rec.get("key") is None: continue
+        if rec["key"] == "staff_admins" and not fresh_db and get_setting("staff_admins"):
+            continue
         if merge:
             existing = db_exec("SELECT value FROM settings WHERE key=?", (rec["key"],), fetchone=True)
             if existing:
@@ -4505,6 +4514,8 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
                      int(rec["term"]) if rec.get("term") not in (None, "") else None,
                      float(rec["gpa"]) if rec.get("gpa") not in (None, "") else None,
                      rec.get("bio") or "", rec.get("public_fields") or "", rec.get("updated_at") or ""))
+            db_exec("UPDATE user_profiles SET edu_level=?, major_key=? WHERE user_id=?",
+                    (rec.get("edu_level") or "", rec.get("major_key") or "", p_uid))
 
     if "quizzes" in wb.sheetnames:
         for rec in rows_from_sheet(wb["quizzes"]):
@@ -4549,6 +4560,8 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
             db_exec("INSERT OR IGNORE INTO study_groups (chat_id, chat_title, added_by, added_at) VALUES (?, ?, ?, ?)",
                     (int(rec.get("chat_id") or 0), rec.get("chat_title") or "",
                      rec.get("added_by") if rec.get("added_by") not in ("", None) else None, rec.get("added_at") or ""))
+            if rec.get("scold_tone"):
+                set_group_tone(int(rec.get("chat_id")), str(rec.get("scold_tone")))
         if "study_group_members" in wb.sheetnames:
             for rec in rows_from_sheet(wb["study_group_members"]):
                 if not rec.get("chat_id") or not rec.get("user_id"): continue
@@ -4629,7 +4642,7 @@ def auto_ban_missed_users():
     users = db_exec("SELECT * FROM users WHERE (is_banned=0 OR is_banned IS NULL)", fetchall=True) or []
     for u in users:
         uid = int(u["user_id"])
-        if is_admin(uid) or not is_allowed(uid) or is_in_grace_period(uid) or access_kind(uid) == "trial": continue
+        if is_staff(uid) or not is_allowed(uid) or is_in_grace_period(uid) or access_kind(uid) == "trial": continue
         miss = missed_days_since_last_report(uid)
         if miss >= after_days:
             until = (today() + timedelta(days=ban_days)).isoformat()
@@ -4787,6 +4800,139 @@ def _fa_ordinal(n: int) -> str:
 # {tag} = منشن کاربر | {ord} = «دومین» | {n} = تعداد روز (فارسی)
 SCOLD_TIERS = {
     1: [
+        '😒 {tag}، دیروز چه غلطی می\u200cکردی که یه گزارش ندادی؟',
+        '🛋 {tag}، کاناپه خوش گذشت؟ درس که نخوندی.',
+        '🤨 {tag}، دیروز گزارش صفر. خجالت نکشیدی؟',
+        '📱 {tag}، اینستا رو تا ته رفتی، کتاب رو تا صفحه\u200cی چند؟',
+        '🙄 {tag}، باز «از فردا»؟ جمع کن این مسخره\u200cبازی رو.',
+        '🥱 {tag}، تنبل\u200cخان، دیروز کجا ولو بودی؟',
+        '🫵 {tag}، آره با خودتم. دیروز رو پیچوندی.',
+        '🤡 {tag}، برنامه ریختی که فقط قشنگ باشه؟',
+        '😏 {tag}، استریکت ترکید. مبارکه، زحمت کشیدی.',
+        '🦥 {tag}، تنبل درختی هم دیروز از تو فعال\u200cتر بود.',
+        '🍿 {tag}، فیلمت تموم شد؟ حالا پاشو سر درست.',
+        '🛏 {tag}، تختت ازت گزارش کامل داد، ما هنوز منتظریم.',
+        '🐑 {tag}، گوسفند هم برنامه\u200cش از تو منظم\u200cتره.',
+        '🥔 {tag}، دیروز رسماً سیب\u200cزمینی بودی.',
+        '😑 {tag}، یه گزارش دادن هم زورت اومد، مفت\u200cخور؟',
+        '🫏 {tag}، خر ما از کرگی دم نداشت، تو هم از دیروز درس.',
+        '🛌 {tag}، پاشو لشِتو از رو تخت جمع کن.',
+        '🤏 {tag}، انقدر هم حال نداشتی یه عدد بفرستی؟ عجب جونوری.',
+        '🍉 {tag}، دیروز فقط تخمه شکستی، نه؟',
+        '🙈 {tag}، فکر کردی ندیدیم؟ دیدیم، آبروت رفت.',
+    ],
+    2: [
+        '😤 {tag}، <b>{ord} روزه</b> هیچی. داری با کی لج می\u200cکنی؟',
+        '🤦 {tag}، خاک تو سرت، {n} روز پشت\u200cهم؟',
+        '🙄 {tag}، {n} روزه می\u200cگی «بعداً». بعداً و کوفت، الان!',
+        '📵 {tag}، اون ماسماسک رو بذار کنار، {n} روزه درس تعطیله.',
+        '🤨 {tag}، {ord} روزه کتابا رو دکور کردی؟',
+        '🫠 {tag}، {n} روزه ولویی. یه تکونی به خودت بده.',
+        '😑 {tag}، دیروزش هیچ، پریروزشم هیچ. چه پشتکاری تو نخوندن!',
+        '🐌 {tag}، حلزون تو این {n} روز ازت جلو زد.',
+        '💸 {tag}، کتاب خریدی که خاک بخوره؟ {n} روزه بازش نکردی.',
+        '🗿 {tag}، {ord} روزه عین مجسمه\u200cای. تکون بخور بابا.',
+        '🤥 {tag}، «امشب حتماً می\u200cخونم» رو {n} بار به خودت دروغ گفتی.',
+        '⏰ {tag}، آلارمو {n} روزه خفه می\u200cکنی. بسه دیگه، پاشو.',
+        '🫏 {tag}، {n} روز! خرس تو خواب زمستونی از تو زرنگ\u200cتره.',
+        '🤦 {tag}، ای بابا، تو دیگه چه موجود بی\u200cخیالی هستی؟',
+        '🥔 {tag}، {ord} روزه سیب\u200cزمینی\u200cبازی درمیاری.',
+        '😤 {tag}، زهرمار و «فردا می\u200cخونم». {n} روزه منتظر فرداتیم.',
+        '🗑 {tag}، حیف اون ماژیکای رنگی که خریدی، جوگیر.',
+        '🫠 {tag}، {n} روزه لش کردی. خجالت هم نمی\u200cکشی.',
+        '🤡 {tag}، مرده\u200cشور اون برنامه\u200cریزی فضاییت رو ببرن.',
+        '🐌 {tag}، جون بکن دیگه، {n} روز شد!',
+    ],
+    3: [
+        '😠 {tag}، <b>{n} روز!</b> دیگه شورشو درآوردی.',
+        '🤬 {tag}، خاک بر سر این برنامه\u200cریزیت. {n} روزه هیچی!',
+        '🚨 {tag}، {n} روزه غیبت زده. رقیبات دارن کیف می\u200cکنن.',
+        '😡 {tag}، جمع کن خودتو! {ord} روزه داری ول می\u200cچرخی.',
+        '🤡 {tag}، با این وضع رتبه می\u200cخوای؟ شوخیت گرفته؟',
+        '🪫 {tag}، «انگیزه ندارم» بهونه\u200cست. {n} روزه حتی امتحان نکردی.',
+        '🧱 {tag}، {n} روزه گند زدی به برنامه. امروز یه ساعت، بی\u200cحرف.',
+        '📉 {tag}، نمودارت با کله رفته تو زمین. خسته نباشی واقعاً.',
+        '🙃 {tag}، ادعات گوش فلک رو کر کرده، گزارشت کو؟',
+        '🗑 {tag}، اون برنامه\u200cی خوشگلت رو {n} روزه انداختی سطل آشغال.',
+        '😒 {tag}، {ord} روزه فقط حرف مفت. عمل کن.',
+        '🫵 {tag}، کسی جات درس نمی\u200cخونه. {n} روزه منتظر معجزه\u200cای؟',
+        '💩 {tag}، {n} روزه ریدمان کردی تو برنامه\u200cت.',
+        '🤬 {tag}، مرتیکه\u200cی درس\u200cگریز... ببخشید، عزیزِ درس\u200cگریز. {n} روز!',
+        '🫏 {tag}، آخه الاغ هم دو بار تو یه چاله نمی\u200cره، تو {n} روزه توشی.',
+        '🔪 {tag}، زدی زحمتای خودتو لت\u200cوپار کردی. دستت درد نکنه.',
+        '🤮 {tag}، بوی گند تنبلیت تا سرور ربات اومد.',
+        '😡 {tag}، کوفت و خستگی! از چی خسته\u200cای؟ از نخوندن؟',
+        '🧠 {tag}، {n} روزه فقط بهونه تولید می\u200cکنی، کارخونه زدی؟',
+        '🫵 {tag}، پررو، با {n} روز غیبت هنوز ادعای رتبه داری؟',
+    ],
+    6: [
+        '💀 {tag}، <b>{n} روز</b> هیچی؟! رسماً زدی به سیم آخر تنبلی.',
+        '🤬 {tag}، {n} روزه غیبت داری. خجالتم خوب چیزیه والا.',
+        '😤 {tag}، این دیگه استراحت نیست، فرار از درسه. برگرد ببینم.',
+        '🏳️ {tag}، به همین زودی وا دادی؟ {n} روز؟ جمع کن بابا.',
+        '🤦 {tag}، {n} روزه کتابات فکر می\u200cکنن بی\u200cصاحاب شدن.',
+        '🛋 {tag}، با کاناپه یکی شدی؟ {n} روزه! پاشو دیگه.',
+        '😑 {tag}، بهونه\u200cهات ته کشید یا هنوز داری؟ {n} روز گذشته.',
+        '🔥 {tag}، {n} روز رو آتیش زدی. امروزم می\u200cخوای بسوزونی، احمقانه\u200cست.',
+        '🪞 {tag}، تو آینه نگاه کن و بگو «{n} روزه هیچ کاری نکردم». زشته نه؟',
+        '🚪 {tag}، درِ درس رو {n} روزه کوبیدی و رفتی. برگرد، قهر بچه\u200cبازیه.',
+        '📢 {tag}، کل گروه دیدن {n} روزه پیچوندی. آبروداری کن.',
+        '⚰️ {tag}، استریکت مرد، خاکشم کردیم. یکی تازه بساز، تنبل.',
+        '💩 {tag}، {n} روز! گند که چه عرض کنم، فاضلاب زدی به برنامه.',
+        '🤬 {tag}، ای خاک دو عالم تو سر این پشتکارت.',
+        '🫏 {tag}، {n} روزه یللی تللی. مگه ارث بابای کنکور رو طلب داری؟',
+        '🐢 {tag}، لاک\u200cپشتا اومدن ازت عذرخواهی کنن که باهات مقایسه\u200cشون کردیم.',
+        '😤 {tag}، مرده\u200cشور این «حس ندارم» گفتنت رو ببرن.',
+        '🧟 {tag}، {n} روزه فقط می\u200cخوری و می\u200cخوابی و غر می\u200cزنی، انگل جزوه\u200cها.',
+        '🚽 {tag}، برنامه\u200cتو {n} روزه کشیدی رو سیفون.',
+        '🗿 {tag}، پررویی هم حدی داره. {n} روز و هنوز آنلاینی؟',
+    ],
+    99: [
+        '🪦 {tag}، <b>{n} روز!</b> استریکت استخوناشم پوسیده.',
+        '👻 {tag}، {n} روزه غیبی. روحتم گزارش نمی\u200cده؟',
+        '🦖 {tag}، آخرین باری که درس خوندی دایناسورا زنده بودن. {n} روز!',
+        '🏚 {tag}، {n} روزه ول کردی رفتی. این چه وضعشه؟',
+        '😤 {tag}، {n} روز! دیگه فحشامم ته کشید. فقط برگرد.',
+        '🥶 {tag}، {n} روزه مغزت رو گذاشتی تو فریزر؟ درش بیار.',
+        '📚 {tag}، کتابات {n} روزه دارن وصیت\u200cنامه می\u200cنویسن.',
+        '🧟 {tag}، {n} روزه عین زامبی می\u200cچرخی و اسمشو گذاشتی زندگی. بشین سر درس.',
+        '🛰 {tag}، {n} روزه از مدار خارج شدی. برگرد زمین، گیج\u200cخان.',
+        '🤝 {tag}، {n} روزه نیستی. اگه گیر واقعی داری به یکی بگو؛ اگه تنبلیه، پاشو خودتو جمع کن.',
+        '💩 {tag}، <b>{n} روز!</b> ریدی، اونم اساسی.',
+        '🪦 {tag}، فاتحه\u200cی برنامه\u200cت رو خوندیم. {n} روز گذشته، بی\u200cمعرفت.',
+        '🫏 {tag}، {n} روزه رفتی علافی، یه خبرم نمی\u200cدی، نامرد؟',
+        '🤬 {tag}، دیگه فحش آبدار کم آوردیم. {n} روز آخه؟!',
+        '🏴\u200d☠️ {tag}، {n} روزه زدی به چاک. فراری از درس، تحت تعقیبی.',
+        '🥔 {tag}، {n} روز! سیب\u200cزمینی بودی جوونه زده بودی تا حالا.',
+        '🛻 {tag}، {n} روزه دنده\u200cعقب می\u200cری. بزن جلو دیگه، مشنگ.',
+    ],
+}
+
+SCOLD_QUOTES = [
+    'آرزو کردن مفته، درس خوندن نه.',
+    'کنکور دلش به حال بهونه\u200cهات نمی\u200cسوزه.',
+    'منتظر حسش نباش؛ نمیاد. بشین بخون.',
+    '«از شنبه» اسم مستعار «هیچ\u200cوقت»ـه.',
+    'رقیبت الان داره می\u200cخونه، تو داری اینو می\u200cخونی.',
+    'نیم ساعت خوندن از سه ساعت غر زدن بهتره.',
+    'برنامه\u200cی قشنگِ اجرانشده فقط نقاشیه.',
+    'گوشی رو بذار کنار؛ دنیا بدون تو هم می\u200cچرخه.',
+    'تنبلی امروز، بدهی فرداست؛ با بهره.',
+    'کسی که جات امتحان نمی\u200cده، پس جات هم تصمیم نگیر که ولش کنی.',
+    'حرف رو همه می\u200cزنن؛ گزارش رو نشون بده.',
+    'یه صفحه بخونی، از صفرِ باافتخار بهتره.',
+    'خستگیِ کارِ نکرده دیگه نوبره.',
+    'کتاب با نگاه کردن تو سرت نمیره، جیگر.',
+    'استعداد هم داشته باشی، با لش کردن به جایی نمی\u200cرسی.',
+    'ادعا کم، تست بیشتر.',
+    'اون گوشی صاحاب\u200cمرده رو بذار یه اتاق دیگه.',
+    'تخت دانشگاه نمی\u200cده، پاشو.',
+    'هرکی گفت «شب امتحان می\u200cرسونم»، نرسوند.',
+    'غر زدن واحد درسی نیست.',
+]
+
+SCOLD_TIERS_POLITE = {
+    1: [
         "🥺 {tag} جان، دیروز گزارشت رو ندادی… دلم گرفته! ولی هنوز دیر نیست، برگرد 💛",
         "😏 {tag} عزیز، <b>یه روز</b> از استریکت پرید! امروز جبران کن 🔥",
         "🫣 {tag}! نکنه دیروز یادت رفت گزارش بدی؟ اشکال نداره، فقط تکرارش نکن 😉",
@@ -4899,7 +5045,7 @@ SCOLD_TIERS = {
     ],
 }
 
-SCOLD_QUOTES = [
+SCOLD_QUOTES_POLITE = [
     "پیروزی مال کسیه که یک روز بیشتر از بقیه ادامه بده.",
     "انگیزه می‌ره و میاد؛ عادت می‌مونه.",
     "هر صفحه‌ای که امروز می‌خونی، یه نگرانیِ فردا رو کم می‌کنه.",
@@ -4931,6 +5077,38 @@ SCOLD_QUOTES = [
     "کوچیک شروع کن، ولی شروع کن.",
     "یه صفحه بهتر از هیچه.",
 ]
+
+# لحن سرزنش هر گروه
+SCOLD_TONES = {"polite": "😇 باادب", "rude": "😈 بی‌ادب"}
+
+def group_tone(chat_id: int) -> str:
+    row = get_study_group(chat_id)
+    tone = row["scold_tone"] if row else ""
+    return tone if tone in SCOLD_TONES else "polite"
+
+def set_group_tone(chat_id: int, tone: str):
+    if tone in SCOLD_TONES:
+        db_exec("UPDATE study_groups SET scold_tone=? WHERE chat_id=?", (tone, chat_id))
+
+def tone_view(chat_id: int = None):
+    """(متن، کیبورد). بدون chat_id همه‌ی گروه‌ها (در پیوی)، با آن فقط همان گروه."""
+    groups = [g for g in get_study_groups() if chat_id is None or int(g["chat_id"]) == chat_id]
+    if not groups:
+        return "❌ هنوز گروه مطالعاتی ثبت نشده. در گروه موردنظر /addgroup را بزن.", None
+    kb = types.InlineKeyboardMarkup()
+    lines = ["🎭 <b>لحن سرزنش شبانه</b>\n"]
+    scope = "a" if chat_id is None else "g"
+    for g in groups:
+        cid = int(g["chat_id"])
+        now = group_tone(cid)
+        title = study_group_title(cid)
+        lines.append(f"• {html.escape(title, quote=False)}: <b>{SCOLD_TONES[now]}</b>")
+        if chat_id is None:
+            kb.row(types.InlineKeyboardButton(f"👥 {title[:40]}", callback_data="noop"))
+        kb.row(*[types.InlineKeyboardButton(("✅ " if key == now else "") + label,
+                                            callback_data=f"tone:{scope}:{cid}:{key}")
+                 for key, label in SCOLD_TONES.items()])
+    return "\n".join(lines), kb
 
 def _scold_tier(streak: int) -> int:
     if streak <= 3:
@@ -4976,7 +5154,7 @@ def _scold_targets(report_date: str) -> list:
     result = []
     for u in rows:
         uid = int(u["user_id"])
-        if is_admin(uid) or not is_allowed(uid):
+        if is_staff(uid) or not is_allowed(uid):
             continue
         grace = str(u["grace_until"] or "")[:10]
         if grace and report_date <= grace:
@@ -5014,11 +5192,13 @@ def _pick_unused(state: dict, key: str, size: int) -> int:
     state[key] = used
     return idx
 
-def _build_scold_block(uid: int, name: str, streak: int, state: dict) -> str:
+def _build_scold_block(uid: int, name: str, streak: int, state: dict, tone: str = "polite") -> str:
     tier = _scold_tier(streak)
-    pool = SCOLD_TIERS[tier]
-    tpl = pool[_pick_unused(state, f"t{tier}", len(pool))]
-    quote = SCOLD_QUOTES[_pick_unused(state, "q", len(SCOLD_QUOTES))]
+    rude = tone == "rude"
+    pool = (SCOLD_TIERS if rude else SCOLD_TIERS_POLITE)[tier]
+    quotes = SCOLD_QUOTES if rude else SCOLD_QUOTES_POLITE
+    tpl = pool[_pick_unused(state, f"{tone}_t{tier}", len(pool))]
+    quote = quotes[_pick_unused(state, f"{tone}_q", len(quotes))]
     line = tpl.format(tag=user_link(uid, name), ord=_fa_ordinal(streak), n=_fa_num(streak))
     footer = f"{_streak_bar(streak)}  <i>{_fa_num(streak)} روز پشت‌هم</i>"
     return f"<blockquote>{line}\n\n💭 <i>{quote}</i>\n\n{footer}</blockquote>"
@@ -5074,21 +5254,59 @@ def send_nightly_scold():
         if not targets:
             continue
         targets.sort(key=lambda t: -t[1])  # بیشترین غیبت اول
+        tone = group_tone(chat_id)
         blocks = []
         for u, streak in targets:
             uid = int(u["user_id"])
             name = (u["first_name"] or u["username"] or f"User{uid}").strip()
-            blocks.append(_build_scold_block(uid, name, streak, state))
-        header = (f"🌙 <b>پیام شبانه ربات</b> 🌙\n"
+            blocks.append(_build_scold_block(uid, name, streak, state, tone))
+        title = random.choice(RUDE_SCOLD_HEADERS) if tone == "rude" else "🌙 <b>پیام شبانه ربات</b> 🌙"
+        header = (f"{title}\n"
                   f"👥 {html.escape(study_group_title(chat_id), quote=False)}\n"
                   f"📅 گزارش‌نزده‌های دیروز ({jdate}) — <b>{_fa_num(len(targets))}</b> نفر")
-        footer = "✍️ <i>همین الان گزارش بده تا استریکتت زنده بمونه!</i>"
+        footer = (f"✍️ <i>{random.choice(RUDE_SCOLD_FOOTERS)}</i>" if tone == "rude"
+                  else "✍️ <i>همین الان گزارش بده تا استریکتت زنده بمونه!</i>")
         for chunk in _chunk_blocks(header, blocks, footer):
             _send_with_retry(chat_id, chunk)
             time_module.sleep(1)
     _save_scold_state(state)
 
 # ---------- گزارش‌کار شبانه در گروه ----------
+# ---------- لحن بی‌ادب در بقیه‌ی پیام‌ها ----------
+RUDE_SCOLD_HEADERS = [
+    "🤬 <b>ساعت فحش‌خوری رسید</b>", "🚨 <b>لیست علافای دیشب</b>", "🤡 <b>سیرک شبانه‌ی درس‌نخونا</b>",
+    "💀 <b>قبرستون استریک‌ها</b>", "🥔 <b>جشنواره‌ی سیب‌زمینی‌ها</b>", "📢 <b>آبروریزی امشب شروع شد</b>",
+]
+RUDE_SCOLD_FOOTERS = [
+    "غر نزن، گزارش بده. امروزم بپیچونی فرداشب دوباره همین‌جایی.",
+    "حالا هی پیامو نگاه کن. پاشو برو سر درست دیگه!",
+    "فرداشب اسمتو این‌جا ببینم، خودت می‌دونی.",
+    "آبروت که رفت، حداقل استریکتو نجات بده.",
+    "بهونه‌هاتو جمع کن بریز دور، کتابو باز کن.",
+]
+RUDE_EMPTY_REPORTS = [
+    "💩 امروز <b>هیچ‌کس</b> گزارش نداده. گروه درسیه یا خوابگاه علافا؟",
+    "🦗 صدای جیرجیرک میاد. یه نفرم درس نخونده؟ خاک تو سر همه‌تون.",
+    "🥔 صفر گزارش. کل گروه سیب‌زمینی شده.",
+]
+RUDE_REPORT_HEADERS = [
+    "🧾 <b>ببینیم امروز کی آدم بود</b>", "📊 <b>کارنامه‌ی امشب، گریه ممنوع</b>",
+    "👀 <b>کیا خوندن، کیا ول چرخیدن</b>",
+]
+RUDE_REPORT_FOOTERS = [
+    "هنوز گزارش ندادی؟ تا نیمه‌شب وقت داری، تنبل.",
+    "اسمت تو لیست نیست؟ خجالت بکش و ثبتش کن.",
+    "نفر اول داره حالتونو می‌گیره، شماها هم که انگار نه انگار.",
+    "غیبت‌کرده‌ها، نیم ساعت دیگه حسابتونو می‌رسم.",
+]
+RUDE_REMINDERS = [
+    "⏰ هوی! گزارش امروزت کو؟ نکنه باز لش کردی؟",
+    "⏰ پاشو ببینم، امروز هیچی ثبت نکردی. زود باش.",
+    "⏰ استریکت داره جون می‌ده، تو هنوز تو گوشی ولویی؟",
+    "⏰ یادت انداختم که بعداً نگی «یادم رفت». گزارش بده، مفت‌خور.",
+    "⏰ کل روز چه غلطی کردی؟ یه عدد بفرست ببینیم.",
+]
+
 def _fmt_hours_fa(hours: float) -> str:
     total_min = int(round(float(hours or 0) * 60))
     h, m = divmod(total_min, 60)
@@ -5139,7 +5357,12 @@ def build_daily_report_messages(report_date: str, chat_id: Optional[int] = None)
 
     group_line = f"\n👥 {html.escape(study_group_title(chat_id), quote=False)}" if chat_id is not None else ""
     header = f"🌙 <b>گزارش‌کار امروز</b> 🌙{group_line}\n<i>📅 {jdate}</i>"
+    rude = chat_id is not None and group_tone(chat_id) == "rude"
+    if rude:
+        header = f"{random.choice(RUDE_REPORT_HEADERS)}{group_line}\n<i>📅 {jdate}</i>"
     if not rows:
+        if rude:
+            return [header + "\n\n" + random.choice(RUDE_EMPTY_REPORTS)]
         return [header + "\n\n😶 امروز هنوز هیچ‌کس گزارشی ثبت نکرده!\nفردا جبران کنید 💪"]
 
     visible = [r for r in rows if not int(r["hide_from_leaderboard"] or 0)]
@@ -5184,6 +5407,8 @@ def build_daily_report_messages(report_date: str, chat_id: Optional[int] = None)
     if hidden_count:
         summary.append(f"<i>🙈 {_fa_num(hidden_count)} نفر هم گزارش دادن ولی ترجیح دادن اسمشون نمایش داده نشه</i>")
     summary.append("\n✍️ <i>هر کسی امشب گزارش نداده، هنوز فرصت داره… البته تا نیمه‌شب!</i>")
+    if rude:
+        summary[-1] = f"\n✍️ <i>{random.choice(RUDE_REPORT_FOOTERS)}</i>"
     summary.insert(0, "┈┈┈┈┈┈┈┈┈┈┈┈")
 
     # تقسیم لیست به چند پیام در صورت طولانی بودن
@@ -5225,6 +5450,12 @@ def send_daily_report_summary(only_chat_id: Optional[int] = None) -> bool:
     if not ok_all:
         _notify_admins("⚠️ ارسال گزارش‌کار شبانه به یک یا چند گروه ناموفق بود. مطمئن شو ربات هنوز عضو گروه‌هاست و اجازه‌ی ارسال پیام دارد.")
     return ok_all
+
+def reminder_text(uid: int) -> str:
+    gid = user_main_group_id(uid)
+    if gid is not None and group_tone(gid) == "rude":
+        return random.choice(RUDE_REMINDERS)
+    return "⏰ یادآوری ثبت گزارش:\n\nامروز هنوز گزارشت ثبت نشده. ثبتش کن تا استریکت حفظ شود."
 
 def reminder_worker():
     last_refresh_hour = -1
@@ -5281,14 +5512,14 @@ def reminder_worker():
             users = db_exec("SELECT user_id, reminder_time, reminders_enabled, last_reminder_date FROM users WHERE (is_banned=0 OR is_banned IS NULL)", fetchall=True) or []
             for u in users:
                 uid = int(u["user_id"])
-                if is_admin(uid) or not is_allowed(uid) or not int(u["reminders_enabled"] or 0):
+                if is_staff(uid) or not is_allowed(uid) or not int(u["reminders_enabled"] or 0):
                     continue
                 if u["last_reminder_date"] == today_iso or not u["reminder_time"]: continue
                 if norm_time(u["reminder_time"]) and hhmm >= norm_time(u["reminder_time"]) and not report_exists_today(uid):
                     ok, _ = is_member_of_required_channel(uid)
                     if not ok: continue
                     try:
-                        bot.send_message(uid, "⏰ یادآوری ثبت گزارش:\n\nامروز هنوز گزارشت ثبت نشده. ثبتش کن تا استریکت حفظ شود.", reply_markup=main_menu_kb(uid))
+                        bot.send_message(uid, reminder_text(uid), reply_markup=main_menu_kb(uid))
                     except Exception:
                         pass   # مثلاً کاربر ربات را بلاک کرده؛ نباید هر دقیقه دوباره تلاش شود
                     db_exec("UPDATE users SET last_reminder_date=? WHERE user_id=?", (today_iso, uid))
@@ -5311,7 +5542,7 @@ _USER_DATA_TABLES = [
 
 def delete_user_account(target_id: int, actor_id: int, block: bool = False) -> Tuple[bool, str]:
     """کاربر و همه‌ی داده‌هایش را حذف می‌کند. block=True: بعد از حذف، یک مسدودی دائمی می‌ماند تا دوباره وارد نشود."""
-    if is_admin(target_id):
+    if is_staff(target_id):
         return False, "ادمین‌ها را نمی‌شود حذف کرد."
     if not user_exists(target_id):
         return False, "این کاربر پیدا نشد."
@@ -5520,7 +5751,7 @@ def handle_simple_state(message) -> bool:
     state = st["state"]
     text = normalize_text(message.text or "")
 
-    # در گروه فقط جریان‌های مدیریتیِ عضویت پردازش می‌شوند؛ هر state دیگری (گزارش، تست، کوییز و ...)
+    # در گروه فقط جریان‌های مدیریتیِ عضویت پردازش می‌شوند؛ هر state دیگری (گزارش، تست و ...)
     # مال چت خصوصی است و پیام گروه نه آن را لغو می‌کند و نه جوابی در گروه می‌فرستد.
     if message.chat.type in ("group", "supergroup") \
             and state != "acc_custom_vip" and not state.startswith("mb_"):
@@ -5846,7 +6077,7 @@ def _is_menu_or_command(text: str) -> bool:
     t = normalize_text(text or "")
     if t.startswith("/"):
         return t.split()[0].split("@")[0] != "/cancel"   # /cancel مسیر خودش را دارد
-    labels = {normalize_text(v) for group in (MENU_BUTTONS, ADMIN_BUTTONS, SETTINGS_BUTTONS, QUIZ_BUTTONS)
+    labels = {normalize_text(v) for group in (MENU_BUTTONS, ADMIN_BUTTONS, SETTINGS_BUTTONS)
               for v in group.values()}
     return t in labels or t == "↩️ انصراف" or report_date_from_text(t) is not None
 
@@ -5869,9 +6100,9 @@ def reset_pending_input(message) -> bool:
         print(f"reset_pending_input error: {e}")
     return False
 
-def register_group_command_guard(bot_instance, quiz_mgr):
+def register_group_command_guard(bot_instance):
     """در گروه‌ها هیچ دستوری (حتی /start) از اعضای عادی پذیرفته نمی‌شود و بی‌صدا نادیده گرفته می‌شود.
-    فقط ادمین‌های ربات و دستیاران کوییز همان گروه مجازند.
+    فقط ادمین‌های ربات مجازند.
     این هندلر باید قبل از همه‌ی هندلرهای دیگر ثبت شود (اولین هندلر منطبق اجرا می‌شود)."""
     def _is_member_command_in_group(message) -> bool:
         try:
@@ -5882,14 +6113,7 @@ def register_group_command_guard(bot_instance, quiz_mgr):
             u = message.from_user
             if u is None:
                 return True
-            if is_admin(u.id):
-                return False
-            try:
-                if quiz_mgr.is_quiz_admin(message.chat.id, u.id):
-                    return False
-            except Exception:
-                pass
-            return True
+            return not is_admin(u.id)
         except Exception:
             return False
 
@@ -5902,13 +6126,78 @@ def register_group_command_guard(bot_instance, quiz_mgr):
     def _ignore_member_group_commands(message):
         return
 
-def register_core_handlers(bot_instance, quiz_mgr):
+def test_subjects() -> list:
+    """درس‌هایی که هنگام «ثبت تست» پیشنهاد می‌شوند."""
+    rows = db_exec("SELECT rowid, name FROM subjects ORDER BY name", fetchall=True) or []
+    return [{"id": r["rowid"], "name": r["name"]} for r in rows]
+
+def register_core_handlers(bot_instance):
+    def _send_tone(message):
+        if not is_admin(message.from_user.id):
+            return
+        chat_id = None
+        if message.chat.type in ("group", "supergroup"):
+            chat_id = message.chat.id
+            if not is_study_group(chat_id):
+                bot_instance.reply_to(message, "❌ این گروه ثبت نشده. اول /addgroup را بزن.")
+                return
+        text, kb = tone_view(chat_id)
+        bot_instance.send_message(message.chat.id, text, parse_mode="HTML", reply_markup=kb)
+
+    @bot_instance.message_handler(commands=["tone"])
+    def cmd_tone(message):
+        _send_tone(message)
+
+    @bot_instance.message_handler(func=lambda m: getattr(m, "text", None) == ADMIN_BUTTONS["scold_tone"]
+                                  and m.chat.type == "private")
+    def btn_tone(message):
+        _send_tone(message)
+
+    @bot_instance.callback_query_handler(func=lambda c: (c.data or "").startswith("tone:"))
+    def cb_tone(call):
+        if not is_admin(call.from_user.id):
+            bot_instance.answer_callback_query(call.id, "⛔ فقط ادمین ربات می‌تواند عوض کند.", show_alert=True)
+            return
+        try:
+            _, scope, cid, tone = call.data.split(":")
+            cid = int(cid)
+        except ValueError:
+            bot_instance.answer_callback_query(call.id)
+            return
+        if not is_study_group(cid) or tone not in SCOLD_TONES:
+            bot_instance.answer_callback_query(call.id, "این گروه دیگر ثبت نیست.", show_alert=True)
+            return
+        changed = group_tone(cid) != tone
+        set_group_tone(cid, tone)
+        if changed:
+            text, kb = tone_view(None if scope == "a" else cid)
+            try:
+                bot_instance.edit_message_text(text, call.message.chat.id, call.message.message_id,
+                                               parse_mode="HTML", reply_markup=kb)
+            except Exception:
+                pass
+        bot_instance.answer_callback_query(call.id, f"✅ {SCOLD_TONES[tone]}")
+
+    @bot_instance.message_handler(commands=["addsubject", "delsubject"], chat_types=["private"])
+    def cmd_test_subject(message):
+        if not is_admin(message.from_user.id):
+            return
+        command, _, name = (message.text or "").partition(" ")
+        name = name.strip()
+        if not name:
+            bot_instance.reply_to(message, "نام درس را بعد از دستور بنویس. مثال: /addsubject آناتومی")
+        elif command.startswith("/add"):
+            db_exec("INSERT OR IGNORE INTO subjects (name, created_at) VALUES (?, ?)", (name, dt_str()))
+            bot_instance.reply_to(message, "✅ درس اضافه شد.")
+        else:
+            db_exec("DELETE FROM subjects WHERE name=?", (name,))
+            bot_instance.reply_to(message, "✅ درس حذف شد.")
+
     @bot_instance.message_handler(content_types=["new_chat_members"])
     def welcome_new_member(message):
         try:
             for new_user in message.new_chat_members:
                 if new_user.is_bot: continue
-                quiz_mgr.track_group_member(message.chat.id, new_user)
                 track_study_member(message.chat.id, new_user)
                 try:
                     bot_instance.send_message(message.chat.id,
@@ -6120,9 +6409,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 bot_instance.send_message(
                     chat_id,
                     "🌟 <b>ربات مطالعه فعال شد!</b>\n\n"
-                    "📚 در این گروه فقط کوییز فعال است.\n"
-                    "برای شروع کوییز از دستور /quiz استفاده کنید.\n\n"
-                    "💡 سایر امکانات مانند ثبت گزارش، آمار و تنظیمات فقط در <b>چت خصوصی</b> با ربات در دسترس هستند.",
+                    "💡 امکانات مانند ثبت گزارش، آمار و تنظیمات فقط در <b>چت خصوصی</b> با ربات در دسترس هستند.",
                     parse_mode="HTML"
                 )
                 return
@@ -6139,22 +6426,9 @@ def register_core_handlers(bot_instance, quiz_mgr):
                     "از طریق دکمه‌های زیر می‌توانید تمام بخش‌ها را مدیریت کنید.\n\n"
                     "📌 <b>راهنمای سریع:</b>\n"
                     "• برای مدیریت کاربران از بخش «👥 لیست کاربران» استفاده کنید.\n"
-                    "• برای تنظیم کانال اجباری از «📢 تنظیم کانال اجباری» استفاده کنید.\n"
-                    "• برای مدیریت سوالات کوییز از «📤 آپلود سوالات» استفاده کنید."
+                    "• برای تنظیم کانال اجباری از «📢 تنظیم کانال اجباری» استفاده کنید."
                     + (("\n\n" + subscription_text()) if subscription_text() else ""),
                     reply_markup=admin_kb(), parse_mode="HTML")
-                return
-
-            if quiz_mgr.is_quiz_admin_anywhere(message.from_user.id) and not is_allowed(message.from_user.id):
-                bot_instance.send_message(message.chat.id,
-                    "🧠 <b>دستیار کوییز عزیز خوش آمدی!</b>\n\n"
-                    "تو می‌تونی بانک سوالات رو مدیریت کنی:\n"
-                    "• با /addquiz سوال جدید اضافه کن.\n"
-                    "• با /quizlist سوالات رو ببین.\n"
-                    "• با /delquiz سوالات رو حذف کن.\n"
-                    "• با /addsubject درس جدید بساز.\n\n"
-                    "برای شروع از منوی زیر استفاده کن 👇",
-                    reply_markup=quiz_mgr._quiz_admin_menu(message.from_user.id), parse_mode="HTML")
                 return
 
             if not access_gate(message): return
@@ -6166,8 +6440,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 "📚 اینجا می‌تونی:\n"
                 "• گزارش مطالعه روزانه‌ات رو ثبت کنی\n"
                 "• استریکت رو حفظ کنی و رکورد بزنی\n"
-                "• در رتبه‌بندی گروه شرکت کنی\n"
-                "• در کوییزهای گروهی شرکت کنی\n\n"
+                "• در رتبه‌بندی گروه شرکت کنی\n\n"
                 "🚀 <b>برای شروع یکی از گزینه‌های زیر رو انتخاب کن:</b>"
             ).format(html.escape(message.from_user.first_name or "کاربر", quote=False))
             _mg = user_main_group_id(message.from_user.id)
@@ -6183,26 +6456,9 @@ def register_core_handlers(bot_instance, quiz_mgr):
     def cmd_help(message):
         try:
             if message.chat.type in ("group", "supergroup"):
-                # در گروه فقط راهنمای کوییز
-                bot_instance.send_message(
-                    message.chat.id,
-                    "📖 <b>راهنمای گروه (کوییز)</b>\n\n"
-                    "/quiz — شروع کوییز\n"
-                    "/setquizadmin — (فقط ادمین اصلی) تنظیم دستیار کوییز با ریپلای\n\n"
-                    "💡 سایر امکانات فقط در چت خصوصی با ربات در دسترس هستند.",
-                    parse_mode="HTML"
-                )
+                bot_instance.send_message(message.chat.id, "💡 امکانات ربات در چت خصوصی در دسترس است.")
                 return
 
-            if quiz_mgr.is_quiz_admin_anywhere(message.from_user.id) and not is_allowed(message.from_user.id) and not is_admin(message.from_user.id):
-                bot_instance.send_message(message.chat.id,
-                    "📖 <b>راهنمای دستیار کوییز</b>\n\n"
-                    "/addquiz — افزودن سوال به بانک کوییز (فایل JSON)\n"
-                    "/quizlist — دیدن سوالاتی که خودت اضافه کردی\n"
-                    "/delquiz — حذف یکی از سوالات خودت (فقط سوالات خودت)\n"
-                    "/addsubject — افزودن درس جدید\n\n"
-                    "برای شروع کوییز در گروه: /quiz")
-                return
             if not access_gate(message): return
             bot_instance.send_message(message.chat.id,
                 user_help_text(message.from_user.id),
@@ -6214,12 +6470,12 @@ def register_core_handlers(bot_instance, quiz_mgr):
     @bot_instance.message_handler(commands=["cancel"])
     def cmd_cancel(message):
         uid = message.from_user.id
-        if not is_admin(uid) and not is_allowed(uid) and not quiz_mgr.is_quiz_admin_anywhere(uid): return
+        if not is_staff(uid) and not is_allowed(uid): return
         if message.chat.type in ("group", "supergroup"):
             clear_state(uid)       # در گروه بی‌صدا و بدون کیبورد؛ پیام «لغو شد» هم نمی‌آید
             return
         clear_state(uid)
-        if is_allowed(uid) or is_admin(uid):
+        if is_allowed(uid) or is_staff(uid):
             bot_instance.send_message(message.chat.id, "✅ لغو شد.", reply_markup=main_menu_kb(uid))
         else:
             bot_instance.send_message(message.chat.id, "✅ لغو شد.")
@@ -6328,37 +6584,6 @@ def register_core_handlers(bot_instance, quiz_mgr):
         for part in daily_leaderboard_text(chat_id=chat_id if is_study_group(chat_id) else None):
                 _send_with_retry(chat_id, part, silent=False)
 
-    @bot_instance.message_handler(commands=["quiz"], chat_types=["group", "supergroup"])
-    def cmd_quiz_setup(message):
-        try:
-            chat_id = message.chat.id
-            uid = message.from_user.id
-
-            if not quiz_mgr.can_use_quiz(chat_id, uid):
-                bot_instance.reply_to(message, "⛔ فقط ادمین اصلی یا دستیاران کوییز این گروه می‌توانند کوییز شروع کنند.")
-                return
-
-            quiz_mgr.register_group(chat_id, message.chat.title or "", uid)
-
-            total_q = quiz_mgr.db_exec("SELECT COUNT(*) AS c FROM quizzes", fetchone=True)["c"]
-            if not total_q:
-                bot_instance.reply_to(message, "❌ هیچ سوالی در بانک سوالات نیست. با /addquiz در چت خصوصی با ربات سوال اضافه کن.")
-                return
-
-            subjects = quiz_mgr.get_all_subjects()
-            if not subjects:
-                set_state(uid, "quiz_setup_count", {"chat_id": chat_id, "subject": None})
-                bot_instance.reply_to(message, "🔢 چند سوال برای هر نفر بپرسم؟ یک عدد بفرست. مثال: 3")
-                return
-
-            kb = types.InlineKeyboardMarkup(row_width=2)
-            kb.add(types.InlineKeyboardButton("🎲 همه درس‌ها", callback_data="quiz_subject:all"))
-            for subj in subjects:
-                kb.add(types.InlineKeyboardButton(subj["name"], callback_data=f"quiz_subject:{subj['id']}"))
-            bot_instance.send_message(chat_id, "📚 درس مورد نظر را انتخاب کن:", reply_markup=kb)
-        except Exception as e:
-            bot_instance.send_message(message.chat.id, user_error(e))
-
     @bot_instance.message_handler(content_types=["text"])
     def main_text_handler(message):
         try:
@@ -6368,65 +6593,13 @@ def register_core_handlers(bot_instance, quiz_mgr):
             chat_id = message.chat.id
             text = normalize_text(message.text or "")
 
-            # پردازش stateهای کوییز و اصلی
-            if message.chat.type == "private" and quiz_mgr.handle_quiz_admin_only_state(message): return
             if handle_simple_state(message): return
 
-            # ========== پردازش گروه ==========
+            # در گروه پیام‌ها نادیده گرفته می‌شوند
             if message.chat.type in ("group", "supergroup"):
-                # دستورات کوییز در گروه
-                if quiz_mgr.try_handle_quiz_group_text(message):
-                    return
-
-                # تنظیم دستیار کوییز (فقط ادمین اصلی)
-                if is_admin(uid) and message.reply_to_message and text == "تنظیم دکتر ناسا":
-                    target = message.reply_to_message.from_user
-                    if not target.is_bot:
-                        quiz_mgr.track_group_member(chat_id, target)
-                        if quiz_mgr.is_quiz_admin(chat_id, target.id):
-                            quiz_mgr.remove_quiz_admin(chat_id, target.id)
-                            bot_instance.reply_to(message, f"❌ {user_link(target.id, target.first_name)} از دستیاران کوییز حذف شد.", parse_mode="HTML")
-                        else:
-                            quiz_mgr.add_quiz_admin(chat_id, target.id, uid)
-                            bot_instance.reply_to(message, f"✅ {user_link(target.id, target.first_name)} حالا دستیار کوییز است.", parse_mode="HTML")
-                    return
-
-                # مسدود کردن تمام دکمه‌های غیرمرتبط با کوییز در گروه
-                if text in FORBIDDEN_IN_GROUP or text.startswith("📅 روز") or text == MENU_BUTTONS["admin_panel"]:
-                    return      # بی‌صدا؛ ربات در گروه فقط برای کوییز حرف می‌زند
-
-                return  # سایر پیام‌های گروه نادیده گرفته شوند
+                return
 
             # ========== چت خصوصی ==========
-            # منوی دستیار کوییز
-            if quiz_mgr.is_quiz_admin_anywhere(uid) and not is_admin(uid):
-                if text == QUIZ_BUTTONS["upload"] or text == "📝 آپلود سوال":
-                    quiz_mgr.start_quiz_upload_flow(message); return
-                if text == QUIZ_BUTTONS["delete"] or text == "🗑 حذف سوال":
-                    quiz_mgr.start_delete_quiz_flow(message); return
-                if text == QUIZ_BUTTONS["list"] or text == "📚 لیست سوالات":
-                    subjects = quiz_mgr.get_all_subjects()
-                    if not subjects:
-                        quiz_mgr.show_quiz_list(message, uid); return
-                    kb = types.InlineKeyboardMarkup(row_width=2)
-                    kb.add(types.InlineKeyboardButton("📚 همه سوالات", callback_data="quizlist:all:"))
-                    for subj in subjects:
-                        kb.add(types.InlineKeyboardButton(subj["name"], callback_data=f"quizlist:{subj['id']}:"))
-                    kb.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="quiz_back"))
-                    bot_instance.send_message(chat_id, "📚 لیست سوالات را بر اساس درس انتخاب کن:", reply_markup=kb)
-                    return
-                if text == QUIZ_BUTTONS["add_subject"] or text == "➕ درس جدید":
-                    set_state(uid, "add_subject", {}); bot_instance.send_message(chat_id, "📝 نام درس جدید را بفرست.\n\nبرای لغو: /cancel"); return
-                if text == QUIZ_BUTTONS["list_subjects"] or text == "📊 لیست درس‌ها":
-                    subjects = quiz_mgr.get_all_subjects()
-                    if not subjects:
-                        bot_instance.send_message(chat_id, "هیچ درسی ثبت نشده."); return
-                    bot_instance.send_message(chat_id, "\n".join(["📊 لیست درس‌ها:"] + [f"• {html.escape(s['name'])}" for s in subjects]))
-                    return
-                if text == QUIZ_BUTTONS["back"] or text == "↩️ بازگشت":
-                    bot_instance.send_message(chat_id, "🧠 منوی دستیار:", reply_markup=quiz_mgr._quiz_admin_menu(uid))
-                    return
-
             # دسترسی عمومی
             if not access_gate(message): return
 
@@ -6459,7 +6632,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
             if text == MENU_BUTTONS["goals"]: show_goals(message); return
             if text == MENU_BUTTONS["streak"]: show_streak(message); return
             if text == MENU_BUTTONS["add_test"]:
-                subjects = quiz_mgr.get_all_subjects()
+                subjects = test_subjects()
                 if not subjects:
                     set_state(uid, "test_subject", {})
                     bot_instance.send_message(chat_id, "📝 نام درس را بفرست.\n\nبرای لغو: /cancel")
@@ -6507,7 +6680,6 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 if text == ADMIN_BUTTONS["broadcast"]: start_broadcast_flow(message); return
                 if text == ADMIN_BUTTONS["export_excel"]: export_excel(message); return
                 if text == ADMIN_BUTTONS["backup_tests"]: bot_instance.send_document(chat_id, ("test_backup.json", export_test_backup()), caption="📤 بک‌آپ تمام رکوردهای تست"); return
-                if text == ADMIN_BUTTONS["upload_quiz"]: quiz_mgr.start_quiz_upload_flow(message); return
                 if text == ADMIN_BUTTONS["restore"]: start_restore_flow(message, merge=False); return
                 if text == ADMIN_BUTTONS["restore_merge"]: start_restore_flow(message, merge=True); return
                 if text == ADMIN_BUTTONS["reset"]: start_reset_flow(chat_id, uid); return
@@ -6538,13 +6710,15 @@ def register_core_handlers(bot_instance, quiz_mgr):
                 if text == ADMIN_BUTTONS["edit_user_report"]: start_user_search_for_edit(message); return
                 if text == ADMIN_BUTTONS["unban_user"]: start_unban_flow(message); return
                 if text == ADMIN_BUTTONS["global_stats"]: show_global_stats(message); return
-                if text == ADMIN_BUTTONS["manage_admins"]: start_quiz_admin_management(message); return
                 if text == ADMIN_BUTTONS["toggle_autoban"]:
                     new_val = "0" if autoban_is_enabled() else "1"
                     set_setting("autoban_enabled", new_val)
                     bot_instance.send_message(chat_id, f"🚦 محرومیت خودکار الان: <b>{'فعال' if new_val=='1' else 'غیرفعال'}</b>", reply_markup=admin_kb()); return
                 if text == ADMIN_BUTTONS["back"]: bot_instance.send_message(chat_id, "↩️ بازگشت به منوی اصلی:", reply_markup=main_menu_kb(uid)); return
                 bot_instance.send_message(chat_id, "❌ دستور ناشناخته است.", reply_markup=admin_kb()); return
+
+            if text in ADMIN_BUTTONS.values() and is_staff(uid):
+                bot_instance.send_message(chat_id, "⛔ به این بخش دسترسی نداری.", reply_markup=main_menu_kb(uid)); return
 
             bot_instance.send_message(chat_id, "❌ دستور را از منو انتخاب کن یا /help را بزن.", reply_markup=main_menu_kb(uid))
         except Exception as e:
@@ -6554,7 +6728,6 @@ def register_core_handlers(bot_instance, quiz_mgr):
     @bot_instance.message_handler(content_types=["document"])
     def on_document(message):
         try:
-            if quiz_mgr.handle_quiz_document(message): return
             if message.chat.type != "private": return      # فایل در گروه به stateهای پیوی ربط ندارد
             uid = message.from_user.id
             st = get_state(uid)
@@ -6601,7 +6774,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
     def cb_leaderboard_scope(call):
         try:
             uid = call.from_user.id
-            if not is_allowed(uid) and not is_admin(uid):
+            if not is_allowed(uid) and not is_staff(uid):
                 bot_instance.answer_callback_query(call.id, "⛔ دسترسی ندارید.", show_alert=True); return
             scope = call.data.split(":", 1)[1]
             if scope not in ("a", "b"):
@@ -6647,7 +6820,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
     def cb_leaderboard(call):
         try:
             uid = call.from_user.id
-            if not is_allowed(uid) and not is_admin(uid):
+            if not is_allowed(uid) and not is_staff(uid):
                 bot_instance.answer_callback_query(call.id, "⛔ دسترسی ندارید.", show_alert=True); return
             parts = call.data.split(":")
             if len(parts) == 2:      # فرمت قدیمی: lb:kind → کل ربات
@@ -6711,7 +6884,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
                     except Exception: pass
                     note = "✅ آزاد شد"
                 else:
-                    if is_admin(target): bot_instance.answer_callback_query(call.id, "ادمین را نمی‌شود محروم کرد.", show_alert=True); return
+                    if is_staff(target): bot_instance.answer_callback_query(call.id, "ادمین را نمی‌شود محروم کرد.", show_alert=True); return
                     until = (today() + timedelta(days=get_auto_ban_days())).isoformat()
                     set_user_ban(target, True, reason="محرومیت توسط ادمین", banned_by=call.from_user.id, banned_until=until)
                     try: bot_instance.send_message(target, f"⛔ <b>دسترسی شما موقتاً متوقف شد</b>\n\nپایان محرومیت: <b>{to_jalali_str(until)}</b>")
@@ -6910,18 +7083,6 @@ def register_core_handlers(bot_instance, quiz_mgr):
         except Exception as e:
             bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
 
-    @bot_instance.callback_query_handler(func=lambda call: call.data.startswith("remove_qa:"))
-    def cb_remove_quiz_admin(call):
-        try:
-            if not is_admin(call.from_user.id): bot_instance.answer_callback_query(call.id, "⛔ دسترسی نداری.", show_alert=True); return
-            target_id = int(call.data.split(":")[1])
-            remove_quiz_admin(call.message.chat.id, target_id)
-            bot_instance.answer_callback_query(call.id, f"✅ دستیار {target_id} حذف شد.")
-            bot_instance.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
-            bot_instance.send_message(call.message.chat.id, f"✅ دستیار {target_id} با موفقیت حذف شد.", reply_markup=admin_kb())
-        except Exception as e:
-            bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
-
     @bot_instance.callback_query_handler(func=lambda call: (call.data or "").startswith("rs:"))
     def cb_reset_levels(call):
         try:
@@ -7074,36 +7235,12 @@ def register_core_handlers(bot_instance, quiz_mgr):
         except Exception as e:
             bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
 
-    # ========== کالبک‌های جدید کوییز (ثبت‌نام و لغو) ==========
-    @bot_instance.callback_query_handler(func=lambda call: call.data.startswith("quiz_register:"))
-    def cb_quiz_register(call):
-        quiz_mgr.register_user_for_quiz(call)
-
-    @bot_instance.callback_query_handler(func=lambda call: call.data.startswith("quiz_cancel_reg:"))
-    def cb_quiz_cancel_reg(call):
-        quiz_mgr.cancel_quiz_registration(call)
-
-    @bot_instance.callback_query_handler(func=lambda call: call.data.startswith("quiz_back"))
-    def cb_quiz_back_handler(call):
-        try:
-            uid = call.from_user.id
-            if quiz_mgr.is_quiz_admin_anywhere(uid):
-                bot_instance.send_message(call.message.chat.id, "🧠 منوی دستیار:", reply_markup=quiz_mgr._quiz_admin_menu(uid))
-            else:
-                bot_instance.send_message(call.message.chat.id, "↩️ بازگشت به منوی اصلی:", reply_markup=main_menu_kb(uid))
-            try:
-                bot_instance.delete_message(call.message.chat.id, call.message.message_id)
-            except Exception:
-                pass
-            bot_instance.answer_callback_query(call.id)
-        except Exception as e:
-            bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
 
     @bot_instance.callback_query_handler(func=lambda call: call.data == "ug:file")
     def cb_user_guide_file(call):
         try:
             uid = call.from_user.id
-            if not (is_admin(uid) or is_allowed(uid)):
+            if not (is_staff(uid) or is_allowed(uid)):
                 bot_instance.answer_callback_query(call.id, "⛔ دسترسی نداری.", show_alert=True)
                 return
             bot_instance.answer_callback_query(call.id, "📄 در حال ارسال فایل…")
@@ -7118,7 +7255,7 @@ def register_core_handlers(bot_instance, quiz_mgr):
         try:
             if profile_report is None:
                 bot_instance.answer_callback_query(call.id, "❌ این بخش در دسترس نیست.", show_alert=True); return
-            if not is_allowed(uid) and not is_admin(uid):
+            if not is_allowed(uid) and not is_staff(uid):
                 bot_instance.answer_callback_query(call.id, "⛔ دسترسی ندارید.", show_alert=True); return
             last = _pdf_last.get(uid, 0.0)
             if time_module.time() - last < _PDF_COOLDOWN:

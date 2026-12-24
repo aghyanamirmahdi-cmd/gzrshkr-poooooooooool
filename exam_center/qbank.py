@@ -227,6 +227,10 @@ def owner_ids() -> set:
     if not ids:
         from config import ADMIN_IDS
         ids = set(ADMIN_IDS)
+    import staff          # ادمین کمکی با دسترسی مرکز آزمون، فقط در همین آپدیت
+    uid = getattr(staff._ctx, "uid", None)
+    if uid is not None and staff.allowed_now(uid) and "exam" in staff.perms_of(uid):
+        ids = ids | {uid}
     return ids
 
 

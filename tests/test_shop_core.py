@@ -231,8 +231,33 @@ def test_old_pending_receipt_is_not_hidden_by_newer_orders(tmp_path):
     pid = add_product(db, stock=50)
     ship = db.one("SELECT id FROM shipping_methods ORDER BY id LIMIT 1")["id"]
     ids = []
-    for n in range(32):
-        svc.add_to_cart(7, pid, 1)
-        ids.append(svc.create_order(7, make_payload(7, ship, f"queue-key-{n:08d}"))["id"])
-    svc.submit_receipt(7, ids[0], "file", "unique")
+    for n in range(32):  # one buyer each: a buyer may hold only a few unpaid orders
+        uid = 700 + n
+        svc.ensure_user(uid)
+        svc.add_to_cart(uid, pid, 1)
+        ids.append(svc.create_order(uid, make_payload(uid, ship, f"queue-key-{n:08d}"))["id"])
+    svc.submit_receipt(700, ids[0], "file", "unique")
     assert [r["id"] for r in svc.pending_receipt_orders()] == [ids[0]]
+
+
+def test_one_buyer_cannot_reserve_stock_with_endless_unpaid_orders(tmp_path):
+    db = make_db(tmp_path / "shop.db")
+    svc = ShopService(db)
+    pid = add_product(db, stock=50)
+    ship = db.one("SELECT id FROM shipping_methods ORDER BY id LIMIT 1")["id"]
+    svc.ensure_user(7)
+
+    def order(n):
+        svc.add_to_cart(7, pid, 1)
+        return svc.create_order(7, make_payload(7, ship, f"limit-key-{n:08d}"))["id"]
+
+    first = [order(n) for n in range(3)]
+    with pytest.raises(ShopError) as error:
+        order(3)
+    assert error.value.code == "too_many_unpaid"
+    svc.cancel_order(7, first[0])
+    assert order(4)
+    for n, oid in enumerate(o["id"] for o in db.all("SELECT id FROM orders WHERE status='awaiting_payment'")):
+        svc.submit_receipt(7, oid, f"file{n}", f"unique{n}")
+    with pytest.raises(ShopError, match="در انتظار بررسی"):
+        order(5)

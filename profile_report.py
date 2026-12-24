@@ -1173,7 +1173,7 @@ def _render(path: str, user: Dict[str, Any], a, charts: Dict[str, Optional[bytes
 
 
 def _render_extras(d: _Doc, test_rows, quiz):
-    # ---------- رکورد تست / کوییز ----------
+    # ---------- رکورد تست ----------
     if test_rows:
         d.ensure(100)
         d.section("رکوردهای تست به تفکیک درس", C_AMBER)
@@ -1182,15 +1182,6 @@ def _render_extras(d: _Doc, test_rows, quiz):
         for i, tr in enumerate(test_rows[:25]):
             _simple_table_row(d, cols, [tr["subject"] or "عمومی", fa(tr["total"]), fa(tr["records"])], i)
         d.y -= 12
-    if quiz and quiz.get("total", 0) > 0:
-        d.ensure(70)
-        d.section("عملکرد در کوییزها", C_TEAL)
-        acc = pct(quiz["correct"], quiz["total"])
-        txt = (f"در مجموع {fa(quiz['total'])} سؤال کوییز پاسخ داده‌اید؛ {fa(quiz['correct'])} پاسخ درست و "
-               f"{fa(quiz['wrong'])} پاسخ نادرست (دقت {fa(acc)}٪).")
-        d.rect(d.left, d.y - 30, d.cw, 40, fill=C_LIGHT, r=9)
-        d.text(d.right - 14, d.y - 14, txt, "Vz", 10, C_TEXT)
-        d.y -= 56
 
 
 def _fit(d: _Doc, cols):
