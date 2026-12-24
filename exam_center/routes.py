@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """API و صفحه‌ی مینی‌اپ (Flask Blueprint) — همه‌ی مسیرها زیر /exam/"""
 import functools
+import time
+import urllib.request
 from pathlib import Path
 from typing import Callable, Optional, Tuple
 
@@ -12,6 +14,23 @@ from .ratelimit import RateLimiter
 from .service import ExamService, ServiceError, _UNSET
 
 STATIC_DIR = Path(__file__).with_name("static")
+
+# telegram.org برای بعضی کاربران داخل WebView باز نمی‌شود؛ سرور اسکریپت را می‌گیرد و از دامنه‌ی خودمان می‌دهد
+_TG_JS_URL = "https://telegram.org/js/telegram-web-app.js"
+_tg_js = {"body": b"", "at": 0.0}
+
+
+def _telegram_js() -> bytes:
+    now = time.time()
+    if not _tg_js["body"] or now - _tg_js["at"] > 86400:
+        try:
+            with urllib.request.urlopen(_TG_JS_URL, timeout=10) as res:
+                body = res.read(1_000_000)
+            if b"WebApp" in body:
+                _tg_js.update(body=body, at=now)
+        except Exception as e:                      # نسخه‌ی قبلی (اگر هست) استفاده می‌شود
+            print(f"[exam_center] telegram js fetch failed: {type(e).__name__}")
+    return _tg_js["body"]
 
 CSP = (
     "default-src 'self'; "
@@ -130,6 +149,11 @@ def create_blueprint(service: ExamService, bot_token: str,
     @bp.route("/")
     def index():
         return send_from_directory(STATIC_DIR, "index.html")
+
+    @bp.route("/tg.js")
+    def telegram_js():
+        body = _telegram_js()
+        return body, (200 if body else 502), {"Content-Type": "application/javascript; charset=utf-8"}
 
     @bp.route("/static/<path:filename>")
     def static_files(filename):

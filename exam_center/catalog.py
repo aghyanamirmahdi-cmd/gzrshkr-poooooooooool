@@ -203,16 +203,24 @@ COURSES = [{"name": name, "subject": sid, "book": book, "offset": off, "units": 
      "chapters": [{"no": off + first + k, "num": first + k, "title": c} for k, c in enumerate(chs)]}
     for i, (t, first, chs) in enumerate(units)]} for name, sid, book, off, units in _COURSES]
 
+# کنکور: شماره‌ی فصل در هر پایه از ۱ شروع می‌شود (فقط نمایش؛ کلید ذخیره‌شده تغییر نمی‌کند)
+for _x in COURSES:
+    if _x["offset"] >= KONKUR_BASE:
+        for _u in _x["units"]:
+            for _k, _c in enumerate(_u["chapters"]):
+                _c["num"], _c["grade"] = _k + 1, _u["title"].split()[-1]
+
 CHAPTER_TITLES = {c["no"]: c["title"] for x in COURSES for u in x["units"] for c in u["chapters"]}
-_LABELS = {c["no"]: (x["name"], c["num"]) for x in COURSES for u in x["units"] for c in u["chapters"]}
+_LABELS = {c["no"]: (x["name"], c["num"], c.get("grade", "")) for x in COURSES for u in x["units"] for c in u["chapters"]}
 _FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
 def chapter_label(no) -> str:
     if no == 99:
         return "آزمون جامع"
-    name, num = _LABELS.get(no, ("فصل", no))
-    return f"{name} {str(num).translate(_FA)}"
+    name, num, grade = _LABELS.get(no, ("فصل", no, ""))
+    num = str(num).translate(_FA)
+    return f"{name} فصل {num} {grade}" if grade else f"{name} {num}"
 
 
 def resolve_chapter(subject: str, no):

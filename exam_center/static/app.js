@@ -11,7 +11,10 @@ const fa = (n) => String(n).replace(/\d/g, (d) => FA[d]);
 // فصل ۹۹ مخصوص سوال‌هایی است که با فایلِ «آزمون جامع» وارد می‌شوند
 // کلید فصل: فیزیولوژی ۱ تا ۸۵، آناتومی از ۱۰۱، بیوشیمی از ۲۰۱ (مطابق catalog.py)
 const COURSE_KEYS = [[1500, "زمین‌شناسی"], [1400, "زیست‌شناسی"], [1300, "فیزیک"], [1200, "شیمی"], [1100, "ریاضی"], [800, "جنین‌شناسی"], [700, "بافت‌شناسی"], [600, "انگل‌شناسی"], [500, "قارچ‌شناسی"], [400, "ویروس‌شناسی"], [300, "باکتری‌شناسی"], [200, "بیوشیمی"], [100, "آناتومی"], [0, "فیزیولوژی"]];
-const chName = (n) => { if (n === 99) return "آزمون جامع"; const [off, name] = COURSE_KEYS.find(([o]) => n > o); return name + " " + fa(n - off); };
+const chName = (n) => { if (n === 99) return "آزمون جامع";
+  for (const s of (S.meta && S.meta.catalog.subjects) || []) for (const u of s.units) for (const c of u.chapters)
+    if (c.no === n && c.grade) return s.name + " فصل " + fa(c.num) + " " + c.grade;
+  const [off, name] = COURSE_KEYS.find(([o]) => n > o); return name + " " + fa(n - off); };
 const mmss = (s) => { s = Math.max(0, Math.round(s)); return fa(String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0")); };
 
 /* ---------- ابزار ساخت DOM ---------- */
@@ -93,7 +96,9 @@ async function loadHome() {
 function renderHome() {
   const m = S.meta, st = m.stats;
   const nodes = [];
-  nodes.push(el("div", { class: "row between" }, el("h1", {}, "🧪 مرکز آزمون"), el("span", { class: "pill" }, "🪙 " + fa(st.coins))));
+  nodes.push(el("div", { class: "hero" },
+    el("div", { class: "row between" }, el("h1", {}, "📖 مرکز آزمون"), el("span", { class: "pill" }, "🪙 " + fa(st.coins))),
+    el("div", { class: "hero-sub" }, "کلبه‌ی مطالعه در دل جنگل 🌿")));
   nodes.push(el("div", { class: "card row" },
     el("div", { class: "stat" }, el("b", {}, fa(st.total_attempts)), el("span", { class: "muted" }, "آزمون")),
     el("div", { class: "stat" }, el("b", {}, fa(st.total_questions)), el("span", { class: "muted" }, "سوال")),
@@ -224,7 +229,12 @@ function chaptersLabel() {
 }
 function pickChapters(button) {
   const cu = S.custom, rows = [];
+  const badges = [];
   const paint = () => {
+    badges.forEach(([nos, tag]) => {
+      const n = nos.filter((x) => cu.chapters.includes(x)).length;
+      tag.textContent = n ? fa(n) + " انتخاب" : fa(nos.length) + " فصل";
+    });
     rows.forEach(([n, b]) => {
       const on = n === null ? !cu.chapters.length : cu.chapters.includes(n);
       b.classList.toggle("sel", on); b.setAttribute("aria-pressed", String(on));
@@ -245,8 +255,12 @@ function pickChapters(button) {
     row(null, "همه‌ی فصل‌ها"),
     S.meta.catalog.subjects.map((s) => s.units.map((u) => {
       const have = S.meta.chapters.filter((c) => u.chapters.some((x) => x.no === c.chapter_no));
-      return have.length > 0 && [el("h3", {}, s.name + " — " + u.title),
-        have.map((c) => row(c.chapter_no, chName(c.chapter_no) + ": " + c.chapter_title + " (" + fa(c.question_count) + ")"))];
+      if (!have.length) return false;
+      const nos = have.map((c) => c.chapter_no), tag = el("span", { class: "tag" });
+      badges.push([nos, tag]);
+      return el("details", { class: "card unit", open: nos.some((x) => cu.chapters.includes(x)) },
+        el("summary", {}, el("b", { class: "grow" }, s.name + " — " + u.title), tag),
+        el("div", { class: "chgrid" }, have.map((c) => row(c.chapter_no, chName(c.chapter_no) + ": " + c.chapter_title + " (" + fa(c.question_count) + ")"))));
     })),
     el("div", { class: "sheet-foot" }, el("button", { class: "btn block", onclick: closeSheet }, "تأیید"))));
   paint();
@@ -271,6 +285,11 @@ async function openLeaderboard() {
 }
 
 /* ---------- درس‌ها و سرفصل‌ها ---------- */
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (d.open && d.classList.contains("unit")) d.parentNode.querySelectorAll("details.unit[open]").forEach((o) => { if (o !== d) o.open = false; });
+}, true);
+
 function openCourses() {
   const cat = S.meta.catalog;
   openSheet(el("div", {}, el("h2", {}, "📚 رشته‌ی " + cat.field),
@@ -290,11 +309,11 @@ function openUnits(name) {
     subject.units.map((u) => {
       const have = u.chapters.map((c) => c.no).filter((n) => count.has(n));
       const total = have.reduce((s, n) => s + count.get(n), 0);
-      return el("details", { class: "card" },
-        el("summary", {}, el("b", {}, "بخش " + fa(u.no) + ": " + u.title), el("div", { class: "muted" }, total ? fa(total) + " سوال" : "هنوز سوالی ندارد")),
+      return el("details", { class: "card unit" },
+        el("summary", {}, el("div", { class: "grow" }, el("b", {}, u.chapters[0].grade ? u.title : "بخش " + fa(u.no) + ": " + u.title), el("div", { class: "muted" }, total ? fa(total) + " سوال" : "هنوز سوالی ندارد"))),
         total >= 3 && el("button", { class: "btn block", onclick: () => run(have) }, "آزمون از کل این بخش"),
-        u.chapters.map((c) => el("button", { class: "opt", disabled: (count.get(c.no) || 0) < 3, onclick: () => run([c.no]) },
-          el("span", { class: "no" }, fa(c.num)), el("span", { class: "grow" }, c.title), el("span", { class: "tag" }, fa(count.get(c.no) || 0)))));
+        el("div", { class: "chgrid" }, u.chapters.map((c) => el("button", { class: "opt", disabled: (count.get(c.no) || 0) < 3, onclick: () => run([c.no]) },
+          el("span", { class: "no" }, fa(c.num)), el("span", { class: "grow" }, c.title), el("span", { class: "tag" }, fa(count.get(c.no) || 0))))));
     }),
     el("button", { class: "btn ghost block", onclick: openCourses }, "بازگشت به درس‌ها")));
 }
@@ -801,8 +820,11 @@ async function copySummary(a) {
 
 /* ---------- شروع برنامه ---------- */
 (async function boot() {
-  if (!tg || !tg.initData) return fatal("این صفحه فقط داخل تلگرام باز می‌شود. از دکمه‌ی «🧪 مرکز آزمون» در ربات وارد شو.");
+  if (!tg || !tg.initData) return fatal("این صفحه فقط داخل تلگرام باز می‌شود. با فیلترشکن روشن، از دکمه‌ی «🧪 مرکز آزمون» در ربات وارد شوید.");
   tg.ready(); tg.expand();
+  const dark = tg.colorScheme === "dark";
+  document.documentElement.classList.toggle("dark", dark);
+  try { const c = dark ? "#121a12" : "#f3eedf"; tg.setHeaderColor(c); tg.setBackgroundColor(c); } catch (e) {}
   const rid = new URLSearchParams(location.search).get("result");
   if (rid && /^\d+$/.test(rid)) return openResult(+rid);
   loadHome();
