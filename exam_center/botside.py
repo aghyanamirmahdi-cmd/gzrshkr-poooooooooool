@@ -149,8 +149,15 @@ class BotHooks:
                     f"⚪️ نزده: {fa(a['blank_count'])}")
         elif a["negative_marking"]:
             text += "\n➖ با نمره‌ی منفی"
-        url = webapp_url(a["id"])
-        kb = _open_kb(types, "📄 مشاهده‌ی کارنامه و پاسخ تشریحی", url) if url else None
+        if a.get("silent"):        # بازیابی نتیجه‌ی قبلی سایت: پیام دوباره فرستاده نمی‌شود
+            return
+        label = "📄 مشاهده‌ی کارنامه و پاسخ تشریحی"
+        if a.get("result_url"):    # آزمون سایت: کارنامه در خود سایت است
+            kb = types.InlineKeyboardMarkup()
+            kb.add(types.InlineKeyboardButton(label, url=a["result_url"]))
+        else:
+            url = webapp_url(a["id"])
+            kb = _open_kb(types, label, url) if url else None
 
         def _send():
             try:

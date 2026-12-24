@@ -54,6 +54,8 @@ def register_exam_center(flask_app, bot, *, conn=None, lock=None, bot_token: Opt
     register_export(bot, conn, lock)
     from .site_access import register_site_access
     register_site_access(bot, access_check)
+    from .site_results import register_site_results
+    register_site_results(service, access_check)
     from .qbank import register_qbank
     register_qbank(bot, conn, lock)
     from .qmanage import register_qmanage

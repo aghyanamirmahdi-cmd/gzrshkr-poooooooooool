@@ -17,6 +17,7 @@ SHEETS = {
     "ex_exam_questions": ("exam_questions", ("exam_id", "question_id")),
     "ex_attempts": ("attempts", "id"),
     "ex_attempt_answers": ("attempt_answers", "id"),
+    "ex_site_results": ("site_attempts", "uuid"),
     "ex_user_stats": ("exam_user_stats", "user_id"),
     "ex_coin_tx": ("coin_tx", "id"),
     "ex_reports": ("question_reports", "id"),

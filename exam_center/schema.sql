@@ -147,6 +147,13 @@ CREATE TABLE IF NOT EXISTS deleted_questions (
     deleted_at  INTEGER NOT NULL
 );
 
+-- نتیجه‌هایی که از سایت آمده‌اند (برای ثبت دقیقاً یک‌بار)
+CREATE TABLE IF NOT EXISTS site_attempts (
+    uuid        TEXT PRIMARY KEY,
+    attempt_id  INTEGER NOT NULL,
+    created_at  INTEGER NOT NULL
+);
+
 -- تنظیمات مدیریتی مرکز آزمون (بسته بودن، فصل‌های پنهان)
 CREATE TABLE IF NOT EXISTS exam_settings (
     key   TEXT PRIMARY KEY,

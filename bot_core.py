@@ -3416,6 +3416,11 @@ def user_exam_analysis(uid: int):
 
 
 def build_user_pdf(uid: int, out_path: str) -> str:
+    try:                      # آزمون‌های تازه‌ی سایت قبل از ساخت گزارش برسند
+        from exam_center import site_results
+        site_results.sync_before_report()
+    except Exception as e:
+        print(f"[exam_center] site sync before pdf failed: {type(e).__name__}: {e}")
     u = get_user(uid)
     test_rows = db_exec(
         "SELECT subject, COALESCE(SUM(count),0) AS total, COUNT(*) AS records "
