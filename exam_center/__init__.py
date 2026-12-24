@@ -50,6 +50,10 @@ def register_exam_center(flask_app, bot, *, conn=None, lock=None, bot_token: Opt
     service.get_education = _education
     flask_app.register_blueprint(create_blueprint(service, bot_token, access_check, RateLimiter()))
     botside.register_handlers(bot)
+    from .site_export import register_export
+    register_export(bot, conn, lock)
+    from .site_access import register_site_access
+    register_site_access(bot, access_check)
     from .qbank import register_qbank
     register_qbank(bot, conn, lock)
     from .qmanage import register_qmanage

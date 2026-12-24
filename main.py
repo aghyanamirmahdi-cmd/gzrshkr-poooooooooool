@@ -72,6 +72,11 @@ if not IS_CHILD_BOT:
     import site_api
     site_api.register(bot)
 
+# گزارش مصرف حافظه (/mem)
+if not IS_CHILD_BOT:
+    import mem_report
+    mem_report.register(bot)
+
 # یادآور پیامکی و تکلیف (ربات مادر و ربات‌های ساخته‌شده)
 import sms_reminder
 sms_reminder.register_handlers(bot)

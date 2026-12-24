@@ -175,6 +175,10 @@ def register_handlers(bot) -> None:
             bot_core.clear_state(uid)
         except Exception:
             pass
+        from . import site_access
+        if site_access.site_mode():
+            site_access.send_link(bot, chat_id, uid, default_access_check)
+            return
         url = webapp_url()
         if not url.startswith("https://"):
             bot.send_message(chat_id, "⚠️ آدرس مینی‌اپ هنوز تنظیم نشده (EXAM_WEBAPP_URL).")
