@@ -232,6 +232,6 @@ def setup_menu_button(bot) -> None:
         return
     try:
         bot.set_chat_menu_button(
-            menu_button=types.MenuButtonWebApp(text="🧪 مرکز آزمون", web_app=types.WebAppInfo(url=url)))
+            menu_button=types.MenuButtonWebApp(text="\u200eمرکز آزمون", web_app=types.WebAppInfo(url=url)))
     except Exception as e:
         print(f"[exam_center] set_chat_menu_button failed: {e!r}")

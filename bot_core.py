@@ -2109,7 +2109,7 @@ def mini_app_url() -> str:
 def chat_menu_button(with_app: bool = True):
     url = mini_app_url() if with_app and get_setting("menu_button_mode", "app") == "app" else ""
     if url:
-        return types.MenuButtonWebApp(type="web_app", text="🧪 مرکز آزمون", web_app=types.WebAppInfo(url=url))
+        return types.MenuButtonWebApp(type="web_app", text="\u200eمرکز آزمون", web_app=types.WebAppInfo(url=url))
     return types.MenuButtonCommands(type="commands")
 
 def toggle_menu_button(bot_instance, admin_id: int) -> str:
