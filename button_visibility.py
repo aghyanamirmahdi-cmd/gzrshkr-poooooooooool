@@ -24,6 +24,7 @@ BUTTONS = {
     "streak": ("MENU_BUTTONS", ("streak",), False),
     "leaderboard": ("MENU_BUTTONS", ("leaderboard",), False),
     "exam_center": ("MENU_BUTTONS", ("exam",), True),
+    "league": ("MENU_BUTTONS", ("league",), True),
     "medals": ("MENU_BUTTONS", ("medals", "mymedals"), True),
     "wallet": ("MENU_BUTTONS", ("wallet",), True),
     "make_bot": ("MENU_BUTTONS", ("mybot",), True),

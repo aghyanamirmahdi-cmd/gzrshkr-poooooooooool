@@ -79,6 +79,7 @@ MENU_BUTTONS = {
     "wallet": "💰 کیف پول",
     "medals": "🏅 مدال‌ها",
     "exam_center": "🧪 مرکز آزمون",
+    "league": "🏟 لیگ مسابقه",
 }
 
 ADMIN_BUTTONS = {
@@ -1771,6 +1772,7 @@ def main_menu_kb(user_id: int):
     kb.row(MENU_BUTTONS["streak"], MENU_BUTTONS["leaderboard"])
     if not IS_CHILD_BOT:
         kb.row(MENU_BUTTONS["exam_center"], MENU_BUTTONS["medals"])
+        kb.row(MENU_BUTTONS["league"])
         kb.row(MENU_BUTTONS["wallet"], MENU_BUTTONS["make_bot"])
     kb.row(MENU_BUTTONS["settings"], MENU_BUTTONS["help"])
     if is_staff(user_id):
@@ -1812,6 +1814,9 @@ def user_help_text(user_id: int) -> str:
         pass
     if not IS_CHILD_BOT:
         t += (
+            "\n🏟 <b>لیگ مسابقه</b> (/league)\n"
+            "اعضای VIP می‌توانند در کانال یا گروه خودشان مسابقه بگذارند. برای شرکت، دکمه‌ی «شرکت می‌کنم» زیر پیام مسابقه "
+            "را بزن؛ پاسخ درستِ سریع‌تر امتیاز بیشتری دارد (❤️ امتیاز گرفتی، 🤍 بی‌امتیاز).\n"
             "\n🏅 <b>مدال‌ها</b>\n"
             "با مطالعه، تست، استریک، اهداف و رتبه‌بندی خودکار مدال می‌گیری و می‌توانی چند مدال را کنار اسمت "
             "در ویترین بگذاری.\n"
@@ -1937,7 +1942,7 @@ ADMIN_PRIVATE_COMMANDS = [
     ("streak", "استریک"), ("reports", "گزارش‌های قبلی"), ("goals", "اهداف"),
     ("start", "منوی اصلی"), ("help", "راهنما"), ("cancel", "لغو عملیات"),
 ]
-MOTHER_ONLY_COMMANDS = [("exam", "مرکز آزمون"), ("wallet", "کیف پول"), ("medals", "مدال‌ها"), ("mybot", "ساخت ربات من"),
+MOTHER_ONLY_COMMANDS = [("exam", "مرکز آزمون"), ("league", "لیگ مسابقه"), ("wallet", "کیف پول"), ("medals", "مدال‌ها"), ("mybot", "ساخت ربات من"),
                         ("coins", "سکه‌ها"), ("verify", "احراز هویت فروشنده")]
 # فقط ربات مادر و تیم مدیریت
 MOTHER_ADMIN_COMMANDS = [

@@ -70,6 +70,9 @@ if not IS_CHILD_BOT:
     # فروشگاه‌ها از همین سرور مادر میزبانی می‌شوند؛ ربات‌های فرزند وب‌سرور عمومی ندارند.
     from shop_bot.web import register_shop_web
     register_shop_web(app)
+    # لیگ مسابقه در کانال/گروه (فقط ربات مادر؛ قبل از هندلرهای عمومی)
+    import league
+    league.register(bot)
 
 # تایمر، هدف ماه و کارنامه‌ی سایت (فقط ربات مادر؛ قبل از هندلرهای عمومی /start)
 if not IS_CHILD_BOT:
@@ -139,6 +142,10 @@ if __name__ == "__main__":
             bot_factory.migrate_tokens()
         except Exception as e:
             print(f"⚠️ مهاجرت رمزگذاری توکن ناموفق: {e}")
+
+    # لیگ مسابقه: جدول‌ها، مسابقه‌های باز و ترد زمان‌بندی (بعد از بارگذاری سؤال‌ها)
+    if not IS_CHILD_BOT:
+        league.start()
 
     # شروع ترد پس‌زمینه (یادآوری، بک‌آپ، محرومیت خودکار و ...)
     threading.Thread(target=reminder_worker, daemon=True).start()
