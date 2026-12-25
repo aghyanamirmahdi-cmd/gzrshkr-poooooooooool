@@ -24,5 +24,17 @@ def test_rude_tone_reaches_report_and_reminder(monkeypatch):
     text = c.build_daily_report_messages("2000-01-01", -101)[0]
     assert any(x in text for x in c.RUDE_EMPTY_REPORTS)
     monkeypatch.setattr(c, "user_main_group_id", lambda uid: -101)
+    monkeypatch.setattr(c, "idle_days", lambda uid, ref: 0)        # دیروز درس خوانده
+    assert c.reminder_text(5) not in c.RUDE_REMINDERS
+    monkeypatch.setattr(c, "idle_days", lambda uid, ref: 9)
     assert c.reminder_text(5) in c.RUDE_REMINDERS
     c.remove_study_group(-101)
+
+
+def test_personal_tone_lock_and_idle_days():
+    c.init_db()
+    assert c.set_personal_tone(77, "rude") and c.effective_tone(77, 0, None) == "polite"
+    assert c.effective_tone(77, c.rude_after_days(), None) == "rude"
+    assert c.set_personal_tone(77, "polite", by_admin=True)
+    assert not c.set_personal_tone(77, "rude") and c.effective_tone(77, 30, None) == "polite"
+    assert c.set_personal_tone(77, "", by_admin=True) and c.base_tone(77) == "rude"

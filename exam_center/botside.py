@@ -41,6 +41,21 @@ def _open_kb(types_mod, text: str, url: str):
     return kb
 
 
+def intro_text(coins: bool = True) -> str:
+    """پیام ورود به مرکز آزمون (مینی‌اپ و سایت)."""
+    lines = ["🎓 <b>مرکز آزمون</b>",
+             "<i>دانسته‌هایت را محک بزن، پیشرفتت را ببین.</i>",
+             "",
+             "<blockquote>📚 <b>علوم پایه و کنکور</b>، درس‌به‌درس و مبحث‌به‌مبحث</blockquote>",
+             "<blockquote>📊 <b>کارنامه</b> با درصد و زمان پاسخ‌گویی</blockquote>",
+             "<blockquote>💡 <b>پاسخ تشریحی</b> برای یادگیری از هر اشتباه</blockquote>"]
+    if coins:
+        lines.append("<blockquote>🪙 <b>سکه</b> به‌عنوان پاداش تلاشت</blockquote>")
+    lines += ["", "⚠️ <b>برای ورود به مرکز آزمون، فیلترشکن را روشن کن.</b>",
+              "", "آماده‌ای؟ اولین آزمونت را شروع کن 👇"]
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------
 # دسترسی کاربر (همان قواعد ربات: ثبت‌نام، عدم محرومیت، VIP/دوره‌ی فعال)
 # ---------------------------------------------------------------------
@@ -192,7 +207,8 @@ def register_handlers(bot) -> None:
             return
         bot.send_message(
             chat_id,
-            "🧪 <b>مرکز آزمون</b>\nآزمون‌های چهارگزینه‌ای فیزیولوژی با کارنامه و پاسخ تشریحی.",
+            intro_text(coins=not bot_core.IS_CHILD_BOT),
+            parse_mode="HTML",
             reply_markup=_open_kb(types, "🚀 ورود به مرکز آزمون", url))
 
     @bot.message_handler(commands=["exam"], chat_types=["private"])

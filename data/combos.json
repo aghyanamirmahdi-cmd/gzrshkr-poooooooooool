@@ -1,0 +1,474 @@
+{
+"groups": {
+"exam": "امتحان میانترم پایانترم کوییز کنکور",
+"lesson": "درس مبحث فصل جزوه آناتومی فیزیولوژی بیوشیمی بافت فیزیک زیست شیمی ریاضی",
+"study": "درس مطالعه خوندن بخونم میخونم بخوانم",
+"test": "تست سوال",
+"hard": "سخت سنگین پیچیده دشوار",
+"much": "زیاد کلی حجیم طولانی زیادی",
+"notget": "نمیفهمم متوجهنمیشم سردرنمیارم گیج",
+"forget": "یادم فراموش میپره",
+"memo": "حفظ حافظه",
+"nostick": "نمیشه نمیمونه نمیره",
+"stress": "استرس اضطراب نگران میترسم دلشوره",
+"tired": "خسته کلافه داغون",
+"sleep": "خواب خوابم",
+"comes": "میاد گرفته",
+"nosleep": "نمیبره",
+"phone": "گوشی اینستا تلگرام موبایل",
+"pull": "حواس حواسم پرت وقت سرگرم معتاد",
+"time": "وقت زمان فرصت",
+"noth": "ندارم کمه کم نمیرسه نمیرسم",
+"others": "بقیه دوستام همکلاسی همه",
+"ahead": "جلوترن جلوتر بهترن بیشتر",
+"wrong": "غلط اشتباه",
+"progress": "پیشرفت نتیجه فایده بازده",
+"none": "ندارم نداره نمیبینم نمیگیرم",
+"score": "نمره معدل",
+"badw": "بد کم خراب افتضاح پایین",
+"goodw": "خوب عالی بالا بیست",
+"got": "شد گرفتم آوردم دادم",
+"mot": "انگیزه",
+"noneed": "ندارم نیست رفته",
+"start": "شروع",
+"cant": "نمیتونم سختمه بلدنیستم",
+"how": "چطور چطوری چجوری چگونه",
+"plan": "برنامه برنامهریزی",
+"focus": "تمرکز حواس",
+"noise": "سروصدا شلوغ صدا",
+"home": "خونه خوابگاه",
+"head": "چشمم چشام گردنم کمرم",
+"ache": "درد میسوزه",
+"tomorrow": "فردا امشب پسفردا",
+"notread": "نخوندم نرسیدم",
+"done": "تموم تمام بستم",
+"happy": "خوشحالم ذوق راضی",
+"family": "مامان بابا خانواده خانوادم",
+"push": "گیر فشار دعوا سرزنش",
+"friend": "دوست دوستم رفیق رفیقم",
+"fight": "دعوا قهر بحث",
+"miss": "تنگ",
+"homeg": "مامان خانواده مامانم بابام",
+"review": "مرور دوره",
+"late": "دیر عقب عقبم",
+"report": "گزارش",
+"notreg": "نشده نرفته ثبتنشده",
+"rank": "رتبه رتبم",
+"down": "افتاده پایین",
+"up": "بالا بهتر",
+"mood": "حوصله انگیزه",
+"gone": "رفته پریده",
+"subject": "مبحث فصل جزوه آناتومی فیزیولوژی بیوشیمی بافت فیزیک زیست شیمی ریاضی"
+},
+"rules": [
+{
+"kind": "stress",
+"need": [
+"exam",
+"stress"
+],
+"example": "برای امتحان فردا یه کم نگرانم"
+},
+{
+"kind": "hardsub",
+"need": [
+"lesson",
+"hard"
+],
+"example": "این مبحث فیزیولوژی واقعا سنگینه برام"
+},
+{
+"kind": "hardsub",
+"need": [
+"lesson",
+"notget"
+],
+"example": "هرچی آناتومی میخونم نمیفهمم"
+},
+{
+"kind": "toomuch",
+"need": [
+"lesson",
+"much"
+],
+"example": "جزوه ی بیوشیمی خیلی حجیم شده"
+},
+{
+"kind": "forgetful",
+"need": [
+"study",
+"forget"
+],
+"example": "هر چی میخونم زود یادم میره"
+},
+{
+"kind": "forgetful",
+"need": [
+"lesson",
+"forget"
+],
+"example": "مطالب بافت سریع فراموشم میشه"
+},
+{
+"kind": "memorize",
+"need": [
+"memo",
+"nostick"
+],
+"example": "اسم عضله ها حفظم نمیشه"
+},
+{
+"kind": "toomuch",
+"need": [
+"exam",
+"much"
+],
+"example": "امتحان پایانترم حجمش زیاده"
+},
+{
+"kind": "sleepy",
+"need": [
+"sleep",
+"comes"
+],
+"example": "تا کتابو باز میکنم خوابم میاد"
+},
+{
+"kind": "sleepless",
+"need": [
+"exam",
+"nosleep"
+],
+"example": "از فکر امتحان خوابم نمیبره"
+},
+{
+"kind": "phone",
+"need": [
+"phone",
+"pull"
+],
+"example": "گوشی همش حواسمو میبره"
+},
+{
+"kind": "phone",
+"need": [
+"phone",
+"much"
+],
+"example": "زیادی تو اینستا میچرخم"
+},
+{
+"kind": "notime",
+"need": [
+"time",
+"noth"
+],
+"example": "اصلا وقت کافی واسم نمیمونه ندارم"
+},
+{
+"kind": "notime",
+"need": [
+"lesson",
+"noth",
+"time"
+],
+"example": "برای این همه فصل زمان کم دارم"
+},
+{
+"kind": "compare",
+"need": [
+"others",
+"ahead"
+],
+"example": "حس میکنم بقیه ازم جلوترن"
+},
+{
+"kind": "testwrong",
+"need": [
+"test",
+"wrong"
+],
+"example": "تستامو بیشترش غلط میزنم"
+},
+{
+"kind": "testwrong",
+"need": [
+"test",
+"hard"
+],
+"example": "سوالای امروز خیلی سخت بود"
+},
+{
+"kind": "noprogress",
+"need": [
+"progress",
+"none"
+],
+"example": "هرچی زحمت میکشم نتیجه نمیبینم"
+},
+{
+"kind": "noprogress",
+"need": [
+"study",
+"progress",
+"none"
+],
+"example": "درس خوندنم هیچ فایده ای نداره"
+},
+{
+"kind": "bad_exam",
+"need": [
+"score",
+"badw"
+],
+"example": "نمره ی میانترمم خیلی کم شد"
+},
+{
+"kind": "bad_exam",
+"need": [
+"exam",
+"badw",
+"got"
+],
+"example": "امتحان امروزو خیلی بد دادم"
+},
+{
+"kind": "happy",
+"need": [
+"score",
+"goodw",
+"got"
+],
+"example": "نمره ی فیزیو رو خوب گرفتم"
+},
+{
+"kind": "happy",
+"need": [
+"exam",
+"goodw",
+"got"
+],
+"example": "میانترمو عالی دادم"
+},
+{
+"kind": "nomotive",
+"need": [
+"mot",
+"noneed"
+],
+"example": "دیگه هیچ انگیزه ای برام نیست"
+},
+{
+"kind": "nomotive",
+"need": [
+"study",
+"mood",
+"gone"
+],
+"example": "حوصله ی خوندن کلا رفته"
+},
+{
+"kind": "nostart",
+"need": [
+"start",
+"cant"
+],
+"example": "نمیتونم شروع کنم اصلا"
+},
+{
+"kind": "plan",
+"need": [
+"plan",
+"how"
+],
+"example": "چجوری یه برنامه ی درست بچینم"
+},
+{
+"kind": "plan",
+"need": [
+"study",
+"how"
+],
+"example": "به نظرت فیزیک رو چطور بخونم خوندن"
+},
+{
+"kind": "plan",
+"need": [
+"plan",
+"exam"
+],
+"example": "واسه امتحانا یه برنامه لازم دارم"
+},
+{
+"kind": "phone",
+"need": [
+"focus",
+"none"
+],
+"example": "موقع درس اصلا تمرکز ندارم"
+},
+{
+"kind": "noisy",
+"need": [
+"home",
+"noise"
+],
+"example": "خوابگاه خیلی شلوغه"
+},
+{
+"kind": "noisy",
+"need": [
+"noise",
+"study"
+],
+"example": "با این سروصدا نمیشه درس خوند"
+},
+{
+"kind": "ache",
+"need": [
+"head",
+"ache"
+],
+"example": "چشام از بس خوندم درد گرفته"
+},
+{
+"kind": "cram",
+"need": [
+"tomorrow",
+"exam",
+"notread"
+],
+"example": "فردا امتحانه و هنوز نرسیدم"
+},
+{
+"kind": "cram",
+"need": [
+"lesson",
+"notread",
+"exam"
+],
+"example": "امتحان دارم ولی دو تا فصل رو نخوندم"
+},
+{
+"kind": "done",
+"need": [
+"lesson",
+"done"
+],
+"example": "فصل قلب بالاخره تموم شد"
+},
+{
+"kind": "pressure",
+"need": [
+"family",
+"push"
+],
+"example": "مامانم همش سر درس بهم گیر میده"
+},
+{
+"kind": "pressure",
+"need": [
+"family",
+"exam"
+],
+"example": "خانوادم سر کنکور خیلی توقع دارن فشار"
+},
+{
+"kind": "sad",
+"need": [
+"friend",
+"fight"
+],
+"example": "با رفیق صمیمیم بحثم شده"
+},
+{
+"kind": "homesick",
+"need": [
+"miss",
+"homeg"
+],
+"example": "دلم برای مامانم خیلی تنگ شده"
+},
+{
+"kind": "review",
+"need": [
+"review",
+"how"
+],
+"example": "مرور رو چجوری انجام بدم"
+},
+{
+"kind": "review",
+"need": [
+"review",
+"lesson",
+"much"
+],
+"example": "مرور این همه مبحث طولانی میشه"
+},
+{
+"kind": "behind",
+"need": [
+"lesson",
+"late"
+],
+"example": "تو آناتومی خیلی عقبم"
+},
+{
+"kind": "late",
+"need": [
+"report",
+"notreg"
+],
+"example": "گزارش دیروزم ثبت نشده"
+},
+{
+"kind": "rank",
+"need": [
+"rank",
+"down"
+],
+"example": "رتبه ام بدجور اومده پایین"
+},
+{
+"kind": "rank",
+"need": [
+"rank",
+"up"
+],
+"example": "چیکار کنم رتبم بره بالا"
+},
+{
+"kind": "tired",
+"need": [
+"study",
+"tired"
+],
+"example": "از این همه خوندن خسته ام"
+},
+{
+"kind": "stress",
+"need": [
+"score",
+"stress"
+],
+"example": "نگران معدلم هستم"
+},
+{
+"kind": "hardsub",
+"need": [
+"subject",
+"cant"
+],
+"example": "ریاضی رو اصلا نمیتونم حل کنم"
+},
+{
+"kind": "nostart",
+"need": [
+"study",
+"cant"
+],
+"example": "اصلا نمیتونم بشینم سر درس"
+}
+]
+}

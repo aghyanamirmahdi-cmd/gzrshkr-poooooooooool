@@ -61,7 +61,7 @@ def test_full_game():
     assert final[2] == [] and "✅" in final[1]
     assert "تمام" in e.answer(1, 2, "Sara", 0, 1)
     run(8)
-    assert "Q1" in t.sent[-1][1]
+    assert "Q1" in t.edits[-1][1] and t.edits[-1][0] == q_msg and len(t.sent) == 2
     run(25)                                              # کسی جواب نداد
     result = t.sent[-1][1]
     assert "نتیجه" in result and result.index("Ali") < result.index("Nick")
@@ -79,7 +79,7 @@ def test_pause_resume_skip_cancel():
     run(30)
     assert lg.d["phase"] == "paused" and len(t.sent) == 2
     e.resume(1, 100), run(4)
-    assert "Q1" in t.sent[-1][1]
+    assert "Q1" in t.edits[-1][1] and len(t.sent) == 2
     mid = lg.d["q_msg"]
     e.cancel(1, 100), run(2)
     assert any(x[0] == mid and "لغو" in x[1] and x[2] == [] for x in t.edits)
@@ -107,8 +107,13 @@ def test_retry_after_and_failures():
     run(6)
     assert len(t.sent) == 2
     e.skip(1, 100)
-    t.fail = [ValueError("no rights")] * 5
+    real = t.edit
+
+    def no_rights(mid, *a):
+        raise ValueError("no rights")
+    t.edit = lambda chat, mid, text, rows: no_rights(mid)
     run(40)
+    t.edit = real
     assert lg.d["phase"] == "paused" and "دسترسی" in t.notes[-1][1]
 
 
@@ -179,7 +184,7 @@ def test_teams():
 def test_prizes(players, expected):
     held, paid = [], []
     e, t, lg, run = custom({"prizes": [30, 20, 10]}, n=1,
-                           escrow=lambda lid, host, total: held.append(total) or "",
+                           escrow=lambda lid, host, total, fee: held.append(total) or "",
                            settle=lambda lid, pays: paid.append(pays))
     for u in range(1, players + 1):
         e.join(1, u, f"P{u}")
@@ -229,3 +234,41 @@ def test_practice_bots_accuracy_is_middle():
     for u, p in lg.d["players"].items():
         right += sum(1 for v in p["a"].values() if v[0]); total += len(p["a"])
     assert 0.45 < right / total < 0.65
+
+
+def test_top_fifteen_quotes_and_footer():
+    e, t, lg, run = custom({}, n=1, bot_username="Game_bot")
+    for u in range(1, 21):
+        e.join(1, u, f"P{u}<x>")
+    e.start(1, 100), run(4)
+    text = t.sent[-1][1]
+    assert text.count("<blockquote>") == text.count("</blockquote>") == 15
+    assert "و ۵ نفر دیگر" in text and "@Game_bot" in text and "P1&lt;x&gt;" in text
+    assert "@Game_bot" in t.sent[0][1] and "@Game_bot" in e.result_view(lg)[0]
+
+
+def test_deleted_question_message_is_resent():
+    e, t, lg, run = custom({}, n=3)
+    e.join(1, 1, "A"), e.join(1, 2, "B"), e.start(1, 100), run(4)
+    e.skip(1, 100), run(1)
+    real = t.edit
+
+    def gone(*a):
+        raise ValueError("Bad Request: message to edit not found")
+    t.edit = gone
+    run(8)
+    t.edit = real
+    assert len(t.sent) == 3 and lg.d["q_msg"] == lg.d["board_msg"] == 3
+
+
+@pytest.mark.parametrize("finished,refund", [(False, 70), (True, 60)])
+def test_launch_fee(finished, refund):
+    taken, paid = [], []
+    e, t, lg, run = custom({"prizes": [30, 20, 10], "fee": 10}, n=3,
+                           escrow=lambda lid, host, total, fee: taken.append((total, fee)) or "",
+                           settle=lambda lid, pays: paid.append(pays))
+    e.join(1, 1, "A"), e.join(1, 2, "B"), e.start(1, 100), run(4)
+    if finished:
+        e.skip(1, 100), run(1)
+    e.cancel(1, 100)
+    assert taken == [(60, 10)] and paid == [[(100, refund)]]

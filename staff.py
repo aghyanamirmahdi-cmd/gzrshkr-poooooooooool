@@ -44,9 +44,10 @@ _BUTTONS = {
     "stats": ("global_stats",),
     "broadcast": ("broadcast", "promo"),
     "settings": ("menu_settings", "set_channel", "remove_channel", "set_report_window",
-                 "set_backup_interval", "button_visibility"),
+                 "set_backup_interval", "button_visibility", "menu_button",
+                 "smart_chat"),
     "backup": ("menu_backup", "export_excel", "backup_tests"),
-    "membership": ("membership",),
+    "membership": ("membership", "new_members"),
     "factory": ("bot_manage", "bot_settings"),
     "wallet": ("wallet_admin",),
     "medals": ("medals_admin",),
@@ -68,9 +69,9 @@ _COMMANDS = {
 
 _CALLBACKS = {
     "groups": ("tone",),
-    "settings": ("bv",),
-    ANY: ("back_to_admin", "noop"),
-    "users": ("uc", "udel", "bg", "nk"),
+    "settings": ("bv", "smart"),
+    ANY: ("back_to_admin", "noop", "nl"),
+    "users": ("uc", "udel", "bg", "nk", "utone"),
     "bans": ("ub", "bu", "unbanallask", "unbanall", "unban", "bdur", "bpage", "ubstage", "ubsend"),
     "broadcast": ("cast", "promo"),
     "membership": ("acc", "mb"),
@@ -326,7 +327,9 @@ def register(bot):
             core.clear_state(target)
             core.audit(uid, "staff_add", target)
             core.setup_admin_menu(bot, target)
-            _notify(bot, target, "🛡 ادمین ربات شدی. بعد از تعیین دسترسی‌ها، /admin را بزن.")
+            _notify(bot, target, "🛡 ادمین ربات شدی.\nمنوی خودت مثل قبل است؛ برای مدیریت، دکمه‌ی "
+                                 "«پنل ادمین» را بزن و برای برگشت «بازگشت» را.",
+                    reply_markup=core.main_menu_kb(target))
         core.clear_state(uid)
         bot.send_message(chat, "✅ حالا دسترسی‌هایش را تعیین کن.", reply_markup=core.admin_kb())
         text, kb = edit_view(target)

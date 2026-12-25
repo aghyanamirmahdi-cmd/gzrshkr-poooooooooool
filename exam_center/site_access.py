@@ -105,8 +105,11 @@ def send_link(bot, chat: int, uid: int, access_check) -> None:
         return
     kb = types.InlineKeyboardMarkup()
     kb.add(types.InlineKeyboardButton("🌐 ورود به مرکز آزمون", url=login_url(uid)))
-    bot.send_message(chat, "🧪 <b>مرکز آزمون</b>\nلینک ورود مخصوص خودت است؛ ۱۰ دقیقه اعتبار دارد و "
-                           "فقط یک بار کار می‌کند. آن را برای کسی نفرست.", reply_markup=kb, parse_mode="HTML")
+    import bot_core
+    from .botside import intro_text
+    bot.send_message(chat, intro_text(coins=not bot_core.IS_CHILD_BOT)
+                     + "\n\n🔐 <i>این لینک مخصوص خودت است؛ ۱۰ دقیقه اعتبار دارد و فقط یک بار کار می‌کند. "
+                       "آن را برای کسی نفرست.</i>", reply_markup=kb, parse_mode="HTML")
 
 
 def register_site_access(bot, access_check) -> None:

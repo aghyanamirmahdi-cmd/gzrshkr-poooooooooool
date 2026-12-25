@@ -11,6 +11,7 @@ rows = [[(متن دکمه, callback_data), ...], ...]
 import html
 import json
 import random
+import re
 import threading
 import time
 from collections import deque
@@ -25,6 +26,14 @@ STREAK_FROM = 3           # از چندمین پاسخ درستِ پشت‌سر�
 STREAK_BONUS = 20
 MIN_PRIZE_PLAYERS = 3     # حداقل شرکت‌کننده‌ی فعال (غیر از میزبان) برای پرداخت جایزه
 SQUARES = ("🟦", "🟩")
+TOP_SHOWN = 15            # تعداد نفرات جدول در پیام کانال/گروه
+HEARTS_SHOWN = 5          # قلب‌های آخرین سؤال‌ها (تا هر نفر یک خط بماند)
+SEPARATOR = "· · ┈┈ ✦ ┈┈ · ·"
+COLORS = ("🟣", "🔵", "🟢", "🟡", "🟠", "🔴")   # رنگ سرتیتر با هر سؤال عوض می‌شود
+AVATARS = ("🦊", "🐼", "🦁", "🐯", "🐨", "🐸", "🐙", "🦉", "🐬", "🦄", "🐝", "🦋", "🐢", "🐳", "🦜",
+           "🐺", "🦒", "🐧", "🦔", "🐞", "🦩", "🐲", "🦚", "🐹", "🐰", "🦅", "🐊", "🦈", "🐘", "🦘")
+# ویرایشی که با این خطاها رد شود دیگر شدنی نیست؛ پیام تازه فرستاده می‌شود
+GONE_ERRORS = ("message to edit not found", "message can't be edited", "message_id_invalid")
 BOT_ACCURACY = (0.45, 0.65)   # حریف تمرینی: سطح متوسط
 BOT_SPEED = (0.25, 0.9)       # لحظه‌ی پاسخ، نسبت به زمان سؤال
 BOT_NAMES = ("دکتر پیپت", "استاد گایتون", "میتوکندری پرتلاش", "نورون بیدار", "آنزیم تندرو",
@@ -63,7 +72,8 @@ def humans(players: dict) -> list:
 
 
 def _units(s: str) -> int:
-    return len(s.encode("utf-16-le")) // 2
+    """طول متنی که تلگرام می‌شمارد (بدون تگ‌های HTML)."""
+    return len(html.unescape(re.sub(r"<[^>]*>", "", s)).encode("utf-16-le")) // 2
 
 
 class RetryLater(Exception):
@@ -88,11 +98,12 @@ class League:
 
 class Engine:
     def __init__(self, transport, save, name_of=None, clock=time.monotonic,
-                 escrow=None, settle=None, review_url=None):
+                 escrow=None, settle=None, review_url=None, bot_username=""):
         """save(lid, host_id, chat_id, phase, data_json)؛ name_of(uid, fallback) نام نمایشی.
-        escrow(lid, host, total) -> متن خطا یا ''؛ settle(lid, [(uid, سکه)]) واریز جایزه/برگشت؛
+        escrow(lid, host, جایزه, هزینه‌ی راه‌اندازی) -> متن خطا یا ''؛ settle(lid, [(uid, سکه)]) واریز جایزه/برگشت؛
         review_url(lid) -> لینک مرور خصوصی."""
-        self.escrow = escrow or (lambda lid, host, total: "")
+        self.escrow = escrow or (lambda lid, host, total, fee: "")
+        self.bot_username = bot_username
         self.settle = settle or (lambda lid, pays: None)
         self.review_url = review_url or (lambda lid: "")
         self.t = transport
@@ -116,6 +127,8 @@ class Engine:
         d = lg.d
         with self.lock:
             self.leagues[lid] = lg
+            if d.get("q_msg"):
+                d.setdefault("board_msg", d["q_msg"])     # مسابقه‌ی باز از نسخه‌ی قبل
             if d["phase"] in ("asking", "gap"):
                 if d["phase"] == "asking":
                     for p in d["players"].values():
@@ -209,11 +222,13 @@ class Engine:
             if lg.d["cfg"].get("teams") and {p["team"] for p in lg.d["players"].values()} != {0, 1}:
                 return "هر دو تیم باید حداقل یک عضو داشته باشند."
             total = sum(lg.d["cfg"].get("prizes") or [])
-            if total:
-                error = self.escrow(lg.id, uid, total)
+            fee = lg.d["cfg"].get("fee") or 0
+            if total or fee:
+                error = self.escrow(lg.id, uid, total, fee)
                 if error:
                     return error
                 lg.d["escrow"] = total
+                lg.d["fee_paid"] = fee
             join_msg = lg.d["join_msg"]
             lg.d["phase"] = "gap"
             lg.gap_until = self.clock() + 3
@@ -276,9 +291,12 @@ class Engine:
             if not lg:
                 return "مسابقه‌ی فعالی نیست."
             d = lg.d
-            if d.get("escrow"):
-                self.settle(lg.id, [(d["host"], d["escrow"])])
-                d["escrow"] = 0
+            # هزینه‌ی راه‌اندازی فقط وقتی برمی‌گردد که هنوز هیچ سؤالی تمام نشده باشد
+            fee = 0 if d["closed"] else d.get("fee_paid") or 0
+            back = (d.get("escrow") or 0) + fee
+            if back:
+                self.settle(lg.id, [(d["host"], back)])
+                d["escrow"] = d["fee_paid"] = 0
             d["phase"] = "cancelled"
             lg.ops.clear()
             lg.dirty = False
@@ -387,37 +405,53 @@ class Engine:
         return "\n".join(lines) + "\n\n"
 
     def _board(self, lg: League, budget: int, medals: bool = False) -> str:
+        """فقط TOP_SHOWN نفر اول؛ هر نفر در یک نقل‌قول جدا، با ایموجی ثابت خودش."""
         rows = self.ranking(lg)
         if not rows:
             return "هنوز کسی ثبت‌نام نکرده."
-        for keep in (None, 10, 5, 0):
-            lines = []
+        avatars = {uid: AVATARS[n % len(AVATARS)]
+                   for n, uid in enumerate(u for u in lg.d["players"] if int(u) > 0)}
+        for keep in (HEARTS_SHOWN, 0):
+            items = []
             divided = False
-            for n, (uid, name, score, right, hearts) in enumerate(rows, 1):
-                mark = "🥇🥈🥉"[n - 1] if medals and uid > 0 and n <= 3 and score else f"{fa(n)}."
-                gap = ""
-                if uid < 0:                # بدون شماره‌ی رتبه
-                    mark, gap, divided = "▫️", "" if divided else "\n<i>حریف‌های تمرینی (خارج از رتبه‌بندی)</i>\n", True
-                if keep is None:
-                    shown = "".join(hearts)
-                else:
-                    shown = ("…" + "".join(hearts[-keep:])) if keep and hearts else ""
-                tail = f" — <b>{fa(score)}</b>" if lg.d["phase"] != "reg" else ""
-                if medals:
-                    tail += f" ({fa(right)} درست)"
+            for n, (uid, name, score, right, hearts) in enumerate(rows[:TOP_SHOWN], 1):
+                title = ""
+                if uid > 0:
+                    mark = "🥇🥈🥉"[n - 1] if n <= 3 and score else f"{fa(n)}."
+                    mark += " " + avatars[str(uid)]
+                else:                          # بدون شماره‌ی رتبه
+                    mark = "▫️"
+                    if not divided:
+                        title, divided = "<i>AI‌های رقیب (خارج از رتبه‌بندی)</i>\n", True
                 if lg.d["cfg"].get("teams"):
                     mark += " " + SQUARES[lg.d["players"][str(uid)]["team"]]
-                lines.append(f"{gap}{mark} {esc(name[:30])} {shown}{tail}")
-            text = "\n".join(lines)
-            if _units(text) <= budget:
-                return text
-        out, used = [], 40
-        for line in lines:
-            used += _units(line) + 1
-            if used > budget:
-                break
-            out.append(line)
-        return "\n".join(out + [f"… و {fa(len(lines) - len(out))} نفر دیگر"])
+                line = f"{mark} <b>{esc(name[:30])}"
+                if lg.d["phase"] != "reg":
+                    line += f" — {fa(score)}"
+                line += "</b>"
+                if medals:
+                    line += f" ({fa(right)} درست)"
+                fire = "🔥" if "🔥" in hearts else ""
+                marks = [h for h in hearts if h != "🔥"]
+                if keep and marks:
+                    line += " " + ("…" if len(marks) > keep else "") + "".join(marks[-keep:])
+                # \u200f: نام انگلیسی هم راست‌چین بماند
+                items.append(f"{title}<blockquote>\u200f{line}{fire}</blockquote>")
+            text = f"\n{SEPARATOR}\n".join(items)
+            more = len(rows) - len(items)
+            tail = f"\n➕ و {fa(more)} نفر دیگر" if more else ""
+            if _units(text + tail) <= budget:
+                return text + tail
+        while items and _units(f"\n{SEPARATOR}\n".join(items)) > budget - 40:
+            items.pop()
+        return f"\n{SEPARATOR}\n".join(items) + f"\n➕ و {fa(len(rows) - len(items))} نفر دیگر"
+
+    def _footer(self) -> str:
+        if not self.bot_username:
+            return ""
+        return ("\n\n◈━━━━━ ✦ ━━━━━◈\n"
+                "🚀 <b>تو هم بیا مسابقه بده!</b>\n"
+                f"🤖 @{esc(self.bot_username)} ✨")
 
     def _header(self, lg: League) -> str:
         c = lg.d["cfg"]
@@ -440,7 +474,7 @@ class Engine:
         if over:
             head += "\n\n🏁 <b>مسابقه تمام شد.</b>"
         elif started:
-            head += "\n\n▶️ <b>مسابقه شروع شد!</b> سؤال‌ها پایین‌تر می‌آیند."
+            head += "\n\n▶️ <b>مسابقه شروع شد!</b> سؤال‌ها در یک پیام، پایین‌تر به‌روز می‌شوند."
         else:
             head += (f"\n\n{RED} پاسخ درست = {fa(MIN_POINTS)} تا {fa(MAX_POINTS)} امتیاز (سریع‌تر، بیشتر)"
                      f"\n{WHITE} بی‌امتیاز"
@@ -456,15 +490,24 @@ class Engine:
             rows = [[(f"{SQUARES[k]} {teams[k]}", f"lg:t:{lg.id}:{k}") for k in (0, 1)]]
         else:
             rows = [[("✋ شرکت می‌کنم", f"lg:j:{lg.id}")]]
-        return head + self._board(lg, TEXT_LIMIT - _units(head)), rows
+        foot = self._footer()
+        return head + self._board(lg, TEXT_LIMIT - _units(head + foot)) + foot, rows
 
     def question_view(self, lg: League, reveal: bool = False):
         d = lg.d
         i = d["i"]
         q = d["qs"][i]
-        head = f"❓ <b>سؤال {fa(i + 1)} از {fa(len(d['qs']))}</b>"
+        total = len(d["qs"])
+        color = COLORS[i % len(COLORS)]
+        done = round(10 * (i + 1) / total)
+        head = f"{color} <b>سؤال {fa(i + 1)} از {fa(total)}</b>"
         if not reveal:
             head += f"  |  ⏱ {fa(d['cfg']['secs'])} ثانیه"
+        head += f"\n{'▰' * done}{'▱' * (10 - done)}"
+        if reveal:
+            head = "✅ <b>حل شد! پاسخ درست مشخص شد</b>\n" + head
+        elif i:
+            head = "🔄 <b>سؤال تازه — همین پیام به‌روز شد</b> 👇\n" + head
         lines = [head, "", esc(q["text"]), ""]
         for k, opt in enumerate(q["options"]):
             tick = " ✅" if reveal and k == q["correct"] else ""
@@ -472,8 +515,9 @@ class Engine:
         text = "\n".join(lines)
         if reveal and q.get("explanation"):
             text += f"\n\n💡 {esc(q['explanation'][:500])}"
-        text += "\n\n📊 <b>جدول</b>\n" + self._teams_text(lg)
-        text += self._board(lg, TEXT_LIMIT - _units(text))
+        text += f"\n\n📊 <b>{fa(TOP_SHOWN)} نفر برتر</b>\n" + self._teams_text(lg)
+        foot = self._footer()
+        text += self._board(lg, TEXT_LIMIT - _units(text + foot)) + foot
         rows = []
         if not reveal:
             btn = [(fa(k + 1), f"lg:a:{lg.id}:{i}:{k}") for k in range(len(q["options"]))]
@@ -486,7 +530,9 @@ class Engine:
         note = lg.d.get("prize_note", "")
         url = self.review_url(lg.id)
         rows = [[("📚 مرور غلط‌هام", url)]] if url else []
-        return head + self._board(lg, TEXT_LIMIT - _units(head + note), medals=True) + note, rows
+        foot = self._footer()
+        board = self._board(lg, TEXT_LIMIT - _units(head + note + foot), medals=True)
+        return head + board + note + foot, rows
 
     # ---------- گردش کار ----------
     def _close(self, lg: League, last: bool = False):
@@ -602,6 +648,23 @@ class Engine:
         except Exception as e:
             print(f"[league] live edit {lg.id}: {e!r}")
 
+    def _show_question(self, lg: League) -> int:
+        """همه‌ی سؤال‌ها در یک پیام: اگر هست ویرایش می‌شود، وگرنه فرستاده می‌شود."""
+        d = lg.d
+        view = self.question_view(lg)
+        mid = d.get("board_msg")
+        if mid:
+            try:
+                self.t.edit(d["chat_id"], mid, *view)
+                return mid
+            except RetryLater:
+                raise
+            except Exception as e:
+                if not any(x in str(e).lower() for x in GONE_ERRORS):
+                    raise
+        d["board_msg"] = self.t.send(d["chat_id"], *view)
+        return d["board_msg"]
+
     def _run(self, lg: League, op):
         d = lg.d
         kind = op[0]
@@ -616,7 +679,7 @@ class Engine:
                 if d["phase"] != "asking":
                     pass
                 else:
-                    mid = self.t.send(d["chat_id"], *self.question_view(lg))
+                    mid = self._show_question(lg)
                     with self.lock:
                         if d["phase"] == "cancelled":
                             # لغو درست هنگام ارسال سؤال: دکمه‌های همین پیام هم برداشته شود
@@ -643,6 +706,7 @@ class Engine:
                     with self.lock:
                         d["phase"] = "paused"
                         d["next"] = d["i"]
+                        d["board_msg"] = None        # ادامه با یک پیام تازه
                         lg.ops.append(("notify", "⚠️ ارسال سؤال ناموفق بود و مسابقه متوقف شد. "
                                                  "دسترسی ربات در کانال را بررسی کن و از /league ادامه بده."))
                         self.persist(lg)

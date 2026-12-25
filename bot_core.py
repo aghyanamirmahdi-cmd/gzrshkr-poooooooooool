@@ -13,6 +13,8 @@ import token_crypto as tc
 import promo
 from redact import redact
 import report_input
+import smart_chat
+import kb as knowledge
 import time as time_module
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
@@ -127,10 +129,14 @@ ADMIN_BUTTONS = {
     "sellers": "🛡 فروشنده‌ها",
     "staff": "👮 ادمین‌های ربات",
     "button_visibility": "👁 نمایش/مخفی دکمه‌ها",
+    "new_members": "👋 اعضای جدید",
+    "smart_chat": "💬 پاسخ‌گوی هوشمند",
+    "menu_button": "📱 دکمه‌ی کنار کادر پیام",
     "back": "↩️ بازگشت",
 }
 
 SETTINGS_BUTTONS = {
+    "my_tone": "🎭 لحن ربات با من",
     "set_reminder": "⏰ تنظیم ساعت یادآوری",
     "toggle_reminder": "🔔 روشن/خاموش یادآوری",
     "set_group": "👥 گروه من",
@@ -259,6 +265,13 @@ def init_db():
     )
     """)
     db_exec("""
+    CREATE TABLE IF NOT EXISTS kb_entries (
+        key TEXT PRIMARY KEY,
+        titles TEXT NOT NULL,
+        answer TEXT NOT NULL
+    )
+    """)
+    db_exec("""
     CREATE TABLE IF NOT EXISTS parse_misses (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         text TEXT NOT NULL
@@ -350,6 +363,9 @@ def init_db():
     _set_setting_if_missing("last_backup_ts", "0")
     _set_setting_if_missing("trial_days", "3")
     _set_setting_if_missing("vip_default_days", "30")
+    _set_setting_if_missing("new_member_mode", "free")
+    _set_setting_if_missing("new_member_vip_days", "30")
+    _set_setting_if_missing("menu_button_mode", "app")
     _set_setting_if_missing("last_scold_date", "")
     _set_setting_if_missing("autoban_enabled", "1")
     _set_setting_if_missing("autoban_after_days", str(DEFAULT_AUTOBAN_AFTER_DAYS))
@@ -999,6 +1015,21 @@ def get_vip_default_days() -> int:
 def fmt_days(d: int) -> str:
     return "نامحدود ♾" if int(d) == 0 else f"{int(d)} روز"
 
+def get_new_member_mode() -> str:
+    """وضعیت خودکار عضو تازه‌وارد: free (دوره رایگان) یا vip."""
+    return "vip" if get_setting("new_member_mode", "free") == "vip" else "free"
+
+def get_new_member_vip_days() -> int:
+    """0 یعنی نامحدود."""
+    try:
+        return max(0, min(3650, int(get_setting("new_member_vip_days", "30"))))
+    except Exception:
+        return 30
+
+def is_auto_vip(row) -> bool:
+    """VIPای که خودِ ربات هنگام ورود داده (decided_by=0) و ادمین هنوز درباره‌اش تصمیم نگرفته."""
+    return bool(row and (row["status"] or "") == "vip" and row["decided_by"] == 0)
+
 def get_access_chat_id() -> Optional[int]:
     raw = (ACCESS_CHAT_ID or get_setting("access_chat_id", "")).strip()
     try:
@@ -1081,10 +1112,18 @@ def ensure_membership(user):
     with _membership_lock:
         if not get_membership(uid):
             n = dt_str()
-            db_exec(
-                "INSERT INTO memberships (user_id, status, started_at, trial_ends) VALUES (?, 'trial', ?, ?)",
-                (uid, n, _plus_days(n, get_trial_days())),
-            )
+            if get_new_member_mode() == "vip":
+                days = get_new_member_vip_days()
+                db_exec(
+                    "INSERT INTO memberships (user_id, status, started_at, trial_ends, vip_until, decided_by, decided_at) "
+                    "VALUES (?, 'vip', ?, '', ?, 0, ?)",
+                    (uid, n, _plus_days(n, days) if days else "", n),
+                )
+            else:
+                db_exec(
+                    "INSERT INTO memberships (user_id, status, started_at, trial_ends) VALUES (?, 'trial', ?, ?)",
+                    (uid, n, _plus_days(n, get_trial_days())),
+                )
             created = True
     if created:
         try:
@@ -1141,7 +1180,8 @@ def _build_notice_details(user, row) -> str:
         lines.append(f"📝 <b>بایو:</b> {html.escape(bio[:200], quote=False)}")
     lines += [
         f"🕒 <b>زمان استارت:</b> {jdt(row['started_at'])}",
-        f"🎁 <b>دوره رایگان تا:</b> {jdt(row['trial_ends'])} ({fmt_days(get_trial_days())})",
+        (f"💎 <b>VIP خودکار تا:</b> {jdt(row['vip_until']) if row['vip_until'] else 'نامحدود ♾'}" if is_auto_vip(row)
+         else f"🎁 <b>دوره رایگان تا:</b> {jdt(row['trial_ends'])} ({fmt_days(get_trial_days())})"),
         f"👥 <b>تعداد کل کاربران ربات:</b> {total}",
         "━━━━━━━━━━━━━━",
     ]
@@ -1152,7 +1192,8 @@ def send_access_notice(user):
         row = get_membership(user.id)
         if not row:
             return
-        text = _build_notice_details(user, row) + f"\n{_NOTICE_MARK} ⏳ در انتظار تصمیم ادمین"
+        state = "💎 خودکار VIP شد (در صورت نیاز تغییر بده)" if is_auto_vip(row) else "⏳ در انتظار تصمیم ادمین"
+        text = _build_notice_details(user, row) + f"\n{_NOTICE_MARK} {state}"
         kb = access_choice_kb(user.id)
         chat_id = get_access_chat_id()
         if chat_id:
@@ -1179,14 +1220,15 @@ def _ensure_row(uid: int):
             db_exec("INSERT INTO memberships (user_id, status, started_at, trial_ends) VALUES (?, 'free', '', '')", (uid,))
     return get_membership(uid)
 
-def apply_vip(uid: int, days: int, by: int) -> str:
+def apply_vip(uid: int, days: int, by: int, replace_auto: bool = False) -> str:
     """days=0 یعنی نامحدود. خروجی: تاریخ پایان ('' = نامحدود)."""
     row = _ensure_row(uid)
     n = dt_str()
     if int(days) == 0:
         until = ""
     else:
-        base = row["vip_until"] if _vip_active(row) and (row["vip_until"] or "") else n
+        keep = _vip_active(row) and (row["vip_until"] or "") and not (replace_auto and is_auto_vip(row))
+        base = row["vip_until"] if keep else n
         until = _plus_days(base, int(days))
     db_exec("UPDATE memberships SET status='vip', vip_until=?, decided_by=?, decided_at=?, expiry_notified=0 WHERE user_id=?",
             (until, by, n, uid))
@@ -1196,6 +1238,10 @@ def apply_vip(uid: int, days: int, by: int) -> str:
 def apply_free(uid: int, by: int):
     row = _ensure_row(uid)
     n = dt_str()
+    # کسی که خودکار VIP شده هنوز دوره‌ی رایگان ندارد: از لحظه‌ی ورودش برایش حساب می‌شود
+    if is_auto_vip(row) and not (row["trial_ends"] or ""):
+        db_exec("UPDATE memberships SET trial_ends=?, expiry_notified=0 WHERE user_id=?",
+                (_plus_days(row["started_at"] or n, get_trial_days()), uid))
     db_exec("UPDATE memberships SET status='free', vip_until=?, decided_by=?, decided_at=? WHERE user_id=?",
             (n if _vip_active(row) else (row["vip_until"] or ""), by, n, uid))
     audit(by, "free_decision", uid, "")
@@ -1272,6 +1318,29 @@ def membership_stats() -> dict:
 def _admin_name_link(user) -> str:
     return user_link(user.id, user.first_name or str(user.id))
 
+def new_member_summary() -> str:
+    if get_new_member_mode() == "vip":
+        return f"💎 VIP — {fmt_days(get_new_member_vip_days())}"
+    d = get_trial_days()
+    return f"🆓 رایگان — {d} روز" if d else "بدون دسترسی (منتظر تأیید ادمین)"
+
+def new_members_text() -> str:
+    return ("👋 <b>اعضای جدید</b>\n\n"
+            f"الان: <b>{new_member_summary()}</b>\n\n"
+            f"🆓 مدت رایگان: <b>{get_trial_days()} روز</b>\n"
+            f"💎 مدت VIP: <b>{fmt_days(get_new_member_vip_days())}</b>\n\n"
+            "انتخاب کن کسی که از این به بعد وارد می‌شود چه باشد. روی کاربران فعلی اثری ندارد.")
+
+def new_members_kb():
+    vip = get_new_member_mode() == "vip"
+    b = types.InlineKeyboardButton
+    kb = types.InlineKeyboardMarkup()
+    kb.row(b(("" if vip else "✅ ") + "🆓 رایگان", callback_data="mb:nmode:free"),
+           b(("✅ " if vip else "") + "💎 VIP", callback_data="mb:nmode:vip"))
+    kb.row(b("⏳ مدت رایگان", callback_data="mb:strial"),
+           b("💎 مدت VIP", callback_data="mb:ndays"))
+    return kb
+
 def membership_panel_text() -> str:
     st = membership_stats()
     chat_id = get_access_chat_id()
@@ -1279,6 +1348,7 @@ def membership_panel_text() -> str:
     return (
         "💎 <b>مدیریت عضویت</b>\n"
         "━━━━━━━━━━━━━━\n"
+        f"👋 عضو جدید: <b>{new_member_summary()}</b>\n"
         f"⏳ مدت رایگان کاربر جدید: <b>{fmt_days(get_trial_days())}</b>\n"
         f"💎 مدت پیش‌فرض VIP: <b>{fmt_days(get_vip_default_days())}</b>\n"
         f"📍 گروه اعلان: {grp}\n"
@@ -1295,6 +1365,7 @@ def membership_panel_kb():
     kb = types.InlineKeyboardMarkup()
     # دکمه‌ی قدیمیِ «🎁 هدیه استفاده رایگان» حذف شد؛ هدیه‌ها حالا فقط از «🎁 هدیه‌ها» (gifts.py) داده می‌شوند.
     kb.row(types.InlineKeyboardButton("💎 ارتقا به VIP", callback_data="mb:vip"))
+    kb.row(types.InlineKeyboardButton("👋 اعضای جدید: رایگان یا VIP", callback_data="mb:new"))
     kb.row(types.InlineKeyboardButton("⏳ تنظیم مدت رایگان", callback_data="mb:strial"),
            types.InlineKeyboardButton("⭐ تنظیم مدت VIP", callback_data="mb:svip"))
     kb.row(types.InlineKeyboardButton("🔄 به‌روزرسانی", callback_data="mb:home"))
@@ -1425,7 +1496,7 @@ def _parse_int(text: str) -> Optional[int]:
 
 def handle_membership_state(message, st) -> bool:
     state = st.get("state", "")
-    if state not in ("mb_search", "mb_ids", "mb_custom", "mb_set_trial", "mb_set_vipdays", "acc_custom_vip"):
+    if state not in ("mb_search", "mb_ids", "mb_custom", "mb_set_trial", "mb_set_vipdays", "mb_set_newdays", "acc_custom_vip"):
         return False
     uid = message.from_user.id
     if not is_staff(uid):
@@ -1480,6 +1551,17 @@ def handle_membership_state(message, st) -> bool:
         show_membership_panel(message.chat.id)
         return True
 
+    if state == "mb_set_newdays":
+        n = _parse_int(text)
+        if n is None or n > 3650:
+            bot.reply_to(message, "❌ عدد بین ۰ تا ۳۶۵۰ بفرست (۰ = نامحدود).")
+            return True
+        set_setting("new_member_vip_days", str(n))
+        clear_state(uid)
+        bot.send_message(message.chat.id, f"✅ مدت VIP اعضای جدید: <b>{fmt_days(n)}</b>", reply_markup=admin_kb())
+        bot.send_message(message.chat.id, new_members_text(), reply_markup=new_members_kb())
+        return True
+
     if state == "mb_set_vipdays":
         n = _parse_int(text)
         if n is None or n > 3650:
@@ -1497,7 +1579,7 @@ def handle_membership_state(message, st) -> bool:
             bot.reply_to(message, "❌ عدد بین ۰ تا ۳۶۵۰ بفرست (۰ = نامحدود).")
             return True
         target = int(data["uid"])
-        until = apply_vip(target, n, uid)
+        until = apply_vip(target, n, uid, replace_auto=True)
         sent = notify_user_vip(target, until)
         clear_state(uid)
         _finish_notice(data.get("chat_id"), data.get("msg_id"), data.get("base", ""), target, "vip", until, message.from_user)
@@ -1542,7 +1624,7 @@ def register_membership_handlers(bot_instance):
             elif act == "vd":
                 d = parts[3]
                 days = get_vip_default_days() if d == "def" else int(d)
-                until = apply_vip(target, days, admin_id)
+                until = apply_vip(target, days, admin_id, replace_auto=True)
                 sent = notify_user_vip(target, until)
                 _finish_notice(msg.chat.id, msg.message_id, base, target, "vip", until, call.from_user)
                 bot_instance.answer_callback_query(call.id, "✅ کاربر VIP شد" + ("" if sent else " (پیام به کاربر نرسید)"))
@@ -1589,6 +1671,18 @@ def register_membership_handlers(bot_instance):
                 d = ctx({"mode": act, "sel": [], "page": 0, "q": ""})
                 set_state(admin_id, "mb_pick", d)
                 mb_render_picker(admin_id, d)
+                bot_instance.answer_callback_query(call.id)
+            elif act == "new":
+                bot_instance.send_message(msg.chat.id, new_members_text(), reply_markup=new_members_kb())
+                bot_instance.answer_callback_query(call.id)
+            elif act == "nmode":
+                set_setting("new_member_mode", "vip" if parts[2] == "vip" else "free")
+                audit(admin_id, "new_member_mode", 0, parts[2])
+                _safe_edit(msg.chat.id, msg.message_id, new_members_text(), new_members_kb())
+                bot_instance.answer_callback_query(call.id, "✅ ذخیره شد")
+            elif act == "ndays":
+                set_state(admin_id, "mb_set_newdays", {})
+                bot_instance.send_message(msg.chat.id, f"💎 مدت VIP اعضای جدید را (به روز) بفرست.\nمقدار فعلی: <b>{fmt_days(get_new_member_vip_days())}</b>\n۰ = نامحدود\n\nبرای لغو: /cancel")
                 bot_instance.answer_callback_query(call.id)
             elif act == "strial":
                 set_state(admin_id, "mb_set_trial", {})
@@ -1806,6 +1900,13 @@ def user_help_text(user_id: int) -> str:
         "ساعت یادآوری روزانه (و خاموش/روشن‌کردنش)، انتخاب گروه، هدف ماهانه و پروفایل.\n"
         "🆔 آیدی (@یوزرنیم) تو به‌صورت پیش‌فرض در رتبه‌بندی‌ها نمایش داده <b>نمی‌شود</b>؛ اگر خواستی از «نمایش/پنهان‌کردن آیدی در رتبه‌بندی» روشنش کن. با «اسم مستعار در رتبه‌بندی» هم می‌توانی به‌جای اسم اکانتت یک اسم دلخواه نمایش بدهی.\n"
     )
+    t += ("\n☰ <b>دستورها و لحن</b>\n"
+          "با تایپ «/» فهرست دستورها می‌آید. لحن پیام‌های ربات با خودت را از «تنظیمات» ← «🎭 لحن ربات با من» "
+          "یا /mytone عوض کن.\n")
+    if mini_app_url():
+        t += ("\n🧪 <b>مرکز آزمون</b> (/exam)\n"
+              "از دکمه‌ی «مرکز آزمون» کنار کادر پیام یا دستور /exam وارد مینی‌اپ شو. "
+              "سکه‌هایت را با /coins ببین.\n")
     try:
         if autoban_is_enabled():
             t += (f"\n⚠️ اگر <b>{_fa_num(get_autoban_after_days())}</b> روز پیاپی گزارش ثبت نکنی، "
@@ -1927,13 +2028,14 @@ def settings_kb(user_id: Optional[int] = None):
     kb.row(SETTINGS_BUTTONS["set_group"], SETTINGS_BUTTONS["set_goal"])
     kb.row(SETTINGS_BUTTONS["profile"], SETTINGS_BUTTONS["toggle_id"])
     kb.row(SETTINGS_BUTTONS["nickname"], SETTINGS_BUTTONS["homework"])
+    kb.row(SETTINGS_BUTTONS["my_tone"])
     kb.row(SETTINGS_BUTTONS["back"])
     import button_visibility
     return button_visibility.filter_kb(kb, user_id)
 
 # دستورهایی که در چت خصوصی کار می‌کنند (در منوی ☰ ادمین)
 ADMIN_PRIVATE_COMMANDS = [
-    ("admin", "پنل ادمین"), ("commands", "فهرست همه‌ی دستورها"), ("misses", "پیام‌های گزارشِ فهمیده‌نشده"),
+    ("admin", "پنل ادمین"), ("commands", "فهرست همه‌ی دستورها"), ("misses", "پیام‌های گزارشِ فهمیده‌نشده"), ("learn", "یاد دادن واژه به ربات"), ("forget", "پاک‌کردن واژه‌ی آموخته"), ("words", "فهرست واژه‌های آموخته"),
     ("promo", "ساخت پیام تبلیغاتی"),
     ("backupnow", "بک‌آپ فوری"), ("reportnow", "ارسال گزارش‌کار امروز به گروه‌ها"),
     ("groups", "گروه‌های مطالعاتی"), ("refreshgroups", "به‌روزرسانی اعضای گروه‌ها"), ("tone", "لحن سرزنش"),
@@ -1941,9 +2043,11 @@ ADMIN_PRIVATE_COMMANDS = [
     ("report", "ثبت گزارش مطالعه"), ("stats", "آمار من"), ("leaderboard", "رتبه‌بندی"),
     ("streak", "استریک"), ("reports", "گزارش‌های قبلی"), ("goals", "اهداف"),
     ("start", "منوی اصلی"), ("help", "راهنما"), ("cancel", "لغو عملیات"),
+    ("mytone", "لحن ربات با من"),
 ]
-MOTHER_ONLY_COMMANDS = [("exam", "مرکز آزمون"), ("league", "لیگ مسابقه"), ("wallet", "کیف پول"), ("medals", "مدال‌ها"), ("mybot", "ساخت ربات من"),
-                        ("coins", "سکه‌ها"), ("verify", "احراز هویت فروشنده")]
+MOTHER_ONLY_COMMANDS = [("exam", "🧪 مرکز آزمون"), ("league", "🏟 لیگ مسابقه"), ("wallet", "💰 کیف پول"),
+                        ("medals", "🏅 مدال‌ها"), ("mybot", "🤖 ساخت ربات من"),
+                        ("coins", "🪙 سکه‌ها"), ("verify", "🛡 احراز هویت فروشنده")]
 # فقط ربات مادر و تیم مدیریت
 MOTHER_ADMIN_COMMANDS = [
     ("examadmin", "مدیریت مرکز آزمون"), ("qedit", "ویرایش سؤال‌ها"), ("examsite", "لینک سایت آزمون"),
@@ -1972,6 +2076,7 @@ def admin_commands_text() -> str:
 USER_COMMANDS = [
     ("report", "📝 ثبت گزارش مطالعه"), ("stats", "📊 آمار من"), ("leaderboard", "🏆 رتبه‌بندی"),
     ("streak", "🔥 استریک"), ("reports", "🗂 گزارش‌های قبلی"), ("goals", "🎯 اهداف"),
+    ("mytone", "🎭 لحن ربات با من"),
 ]
 BASE_COMMANDS = [("start", "منوی اصلی"), ("help", "❓ راهنما"), ("cancel", "لغو عملیات")]
 
@@ -1993,6 +2098,34 @@ def menu_commands_for(user_id: int) -> list:
 
 _menu_cache: Dict[int, tuple] = {}
 
+def mini_app_url() -> str:
+    """آدرس مینی‌اپ مرکز آزمون؛ خالی اگر این ربات مینی‌اپ ندارد (فرزند، حالت سایت، بدون HTTPS)."""
+    if IS_CHILD_BOT:
+        return ""
+    from exam_center import botside, site_access
+    url = botside.webapp_url()
+    return "" if site_access.site_mode() or not url.startswith("https://") else url
+
+def chat_menu_button(with_app: bool = True):
+    url = mini_app_url() if with_app and get_setting("menu_button_mode", "app") == "app" else ""
+    if url:
+        return types.MenuButtonWebApp(type="web_app", text="🧪 مرکز آزمون", web_app=types.WebAppInfo(url=url))
+    return types.MenuButtonCommands(type="commands")
+
+def toggle_menu_button(bot_instance, admin_id: int) -> str:
+    if not mini_app_url():
+        return ("⚠️ مینی‌اپ فعال نیست (EXAM_WEBAPP_URL تنظیم نشده یا مرکز آزمون روی حالت سایت است)؛ "
+                "دکمه همان «☰ دستورها» می‌ماند.")
+    new = "commands" if get_setting("menu_button_mode", "app") == "app" else "app"
+    set_setting("menu_button_mode", new)
+    _menu_cache.clear()
+    setup_default_menu(bot_instance)
+    refresh_menu(bot_instance, admin_id, force=True)
+    now_text = "🧪 مینی‌اپ مرکز آزمون" if new == "app" else "☰ فهرست دستورها"
+    return (f"✅ دکمه‌ی کنار کادر پیام: <b>{now_text}</b>\n"
+            "برای بقیه با اولین پیامشان عوض می‌شود. برای برگشت، همین دکمه را دوباره بزن.")
+
+
 def refresh_menu(bot_instance, user_id: int, force: bool = False):
     """فقط وقتی دسترسی کاربر عوض شده باشد (یا بعد از ری‌استارت) به تلگرام درخواست می‌زند."""
     try:
@@ -2000,6 +2133,8 @@ def refresh_menu(bot_instance, user_id: int, force: bool = False):
     except Exception as e:
         print(f"[menu] {user_id}: {e!r}")
         return
+    # دکمه‌ی مینی‌اپ فقط برای کسی که دسترسی دارد و دکمه‌ی آزمون برایش مخفی نشده
+    with_app = any(c[0] == "exam" for c in cmds)
     if not force and _menu_cache.get(user_id) == cmds:
         return
     _menu_cache[user_id] = cmds
@@ -2008,7 +2143,7 @@ def refresh_menu(bot_instance, user_id: int, force: bool = False):
         try:
             bot_instance.set_my_commands([types.BotCommand(c, d) for c, d in cmds],
                                          scope=types.BotCommandScopeChat(user_id))
-            bot_instance.set_chat_menu_button(chat_id=user_id, menu_button=types.MenuButtonCommands(type="commands"))
+            bot_instance.set_chat_menu_button(chat_id=user_id, menu_button=chat_menu_button(with_app))
         except Exception as e:                   # مثلاً کاربر ربات را بلاک کرده
             _menu_cache.pop(user_id, None)
             print(f"[menu] {user_id}: {e!r}")
@@ -2022,7 +2157,7 @@ def setup_default_menu(bot_instance):
     try:
         bot_instance.set_my_commands([types.BotCommand(c, d) for c, d in BASE_COMMANDS],
                                      scope=types.BotCommandScopeAllPrivateChats())
-        bot_instance.set_chat_menu_button(menu_button=types.MenuButtonCommands(type="commands"))
+        bot_instance.set_chat_menu_button(menu_button=chat_menu_button())
     except Exception as e:
         print(f"[menu] default: {e!r}")
 
@@ -2081,6 +2216,11 @@ def admin_settings_kb():
     kb.row(ADMIN_BUTTONS["set_channel"], ADMIN_BUTTONS["remove_channel"])
     kb.row(ADMIN_BUTTONS["set_report_window"], ADMIN_BUTTONS["set_backup_interval"])
     kb.row(ADMIN_BUTTONS["sms_admin"], ADMIN_BUTTONS["button_visibility"])
+    if IS_CHILD_BOT:
+        kb.row(ADMIN_BUTTONS["new_members"])
+    else:
+        kb.row(ADMIN_BUTTONS["new_members"], ADMIN_BUTTONS["menu_button"])
+    kb.row(ADMIN_BUTTONS["smart_chat"])
     kb.row(ADMIN_BUTTONS["home"])
     return _only_permitted(kb)
 
@@ -2842,7 +2982,7 @@ def open_promo_section(bot_instance, message) -> bool:
     _promo_pending.pop(uid, None)
     clear_state(uid)
     bot_instance.send_message(message.chat.id, "👋 خوش آمدی!",
-                              reply_markup=admin_kb() if is_admin(uid) else main_menu_kb(uid))
+                              reply_markup=admin_kb() if uid in ADMIN_IDS else main_menu_kb(uid))
     if key.startswith("bot_"):         # صفحه‌ی خرید همان ربات
         import bot_factory
         bot_factory.send_product_card(message.chat.id, key[4:])
@@ -2866,6 +3006,17 @@ def log_parse_miss(text: str):
     db_exec("INSERT INTO parse_misses (text) VALUES (?)", (text[:300],))
     db_exec("DELETE FROM parse_misses WHERE id <= (SELECT MAX(id) FROM parse_misses) - 200")
 
+def kb_rows():
+    rows = db_exec("SELECT titles, answer FROM kb_entries", fetchall=True) or []
+    return [(r["titles"].split("|"), r["answer"]) for r in rows]
+
+def kb_save(titles, answer):
+    db_exec("INSERT INTO kb_entries (key, titles, answer) VALUES (?, ?, ?) "
+            "ON CONFLICT(key) DO UPDATE SET titles=excluded.titles, answer=excluded.answer",
+            (knowledge.fold(titles[0]).replace(" ", ""), "|".join(titles), answer))
+
+knowledge.set_source(kb_rows)
+
 def handle_report_flow(message, st: Dict[str, Any]) -> bool:
     # گزارش فقط در چت خصوصی است. پیام گروه هرگز نباید این جریان را لغو کند یا چیزی در گروه بفرستد
     if message.chat.type in ("group", "supergroup"):
@@ -2875,6 +3026,20 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
     data = st["data"] or {}
     text = normalize_text(message.text or "")
     phase = data.get("phase") or "steps"          # حالت‌های قدیمیِ ذخیره‌شده = مرحله‌ای
+
+    # سوتی‌ها («اشتباه شد»، «چی بنویسم؟»، «سلام») به‌جای ثبت شدن به‌عنوان درس یا توضیح، راهنمایی می‌گیرند
+    step = int(data.get("step_index", 0))
+    where = phase if phase != "steps" else (REPORT_STEP_ORDER[step][0] if step < len(REPORT_STEP_ORDER) else "")
+    crisis = smart_chat.crisis_reply(text)
+    if crisis:
+        bot.reply_to(message, crisis)
+        if where != "notes":
+            return True
+    elif smart_pv_for(uid):
+        tip = smart_chat.report_slip(text, where)
+        if tip:
+            bot.reply_to(message, tip)
+            return True
 
     # ---------- فاز شروع: یکجا / قدم‌به‌قدم / مثل آخرین ----------
     if phase == "start":
@@ -2964,7 +3129,7 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
     elif key == "study_hours":
         val = report_input.parse_hours(text)
         if val is None or not (0 <= val <= 24):
-            bot.reply_to(message, "❌ عددی بین ۰ تا ۲۴ بفرست. مثال: 3.5 یا 3:30 یا ۹۰ دقیقه")
+            bot.reply_to(message, smart_chat.number_hint(key, val))
             return True
         data[key] = round(float(val), 2)
     elif key in ("tests_count", "pages_count"):
@@ -2972,7 +3137,7 @@ def handle_report_flow(message, st: Dict[str, Any]) -> bool:
         if val is None:
             val = report_input.parse_count(text)                  # «۵۰ تا»، «پنجاه»، «نزدم»
         if val is None or val < 0 or val > 100000:
-            bot.reply_to(message, "❌ عدد معتبر بفرست. مثال: 120")
+            bot.reply_to(message, smart_chat.number_hint(key, val))
             return True
         data[key] = int(val)
         data["hide_tests" if key == "tests_count" else "hide_pages"] = 0
@@ -4322,6 +4487,7 @@ def export_excel_bytes() -> bytes:
         ("study_group_members", ["chat_id", "user_id", "verified_at", "is_main"]),
         ("quizzes", ["id", "subject", "question", "options", "correct_index", "explanation", "added_by", "added_at"]),
         ("subjects", ["name", "created_at"]),
+        ("kb_entries", ["key", "titles", "answer"]),
         ("user_profiles", ["user_id", "major", "university", "term", "gpa", "bio", "public_fields", "updated_at",
                            "edu_level", "major_key"]),
     ]:
@@ -4454,6 +4620,14 @@ def wipe_restore_from_workbook(path: str, merge: bool = False, startup: bool = F
             if not row or all(v is None for v in row):
                 continue
             yield dict(zip(headers, row))
+
+    if "kb_entries" in wb.sheetnames:          # بک‌آپ‌های قدیمی این برگه را ندارند
+        if not merge:
+            db_exec("DELETE FROM kb_entries")
+        for rec in rows_from_sheet(wb["kb_entries"]):
+            if rec.get("titles") and rec.get("answer"):
+                db_exec("INSERT OR IGNORE INTO kb_entries (key, titles, answer) VALUES (?, ?, ?)",
+                        (str(rec["key"]), str(rec["titles"]), str(rec["answer"])))
 
     for rec in rows_from_sheet(wb["settings"]):
         if rec.get("key") is None: continue
@@ -5193,10 +5367,92 @@ def set_group_tone(chat_id: int, tone: str):
     if tone in SCOLD_TONES:
         db_exec("UPDATE study_groups SET scold_tone=? WHERE chat_id=?", (tone, chat_id))
 
+# ---------- لحن شخصی: قفل ادمین > انتخاب خود کاربر > لحن گروه ----------
+DEFAULT_RUDE_AFTER_DAYS = 2
+RUDE_DAY_CHOICES = (1, 2, 3, 5, 7, 14)
+
+def rude_after_days() -> int:
+    try:
+        return max(1, int(get_setting("rude_after_days", str(DEFAULT_RUDE_AFTER_DAYS))))
+    except ValueError:
+        return DEFAULT_RUDE_AFTER_DAYS
+
+def locked_tone(uid: int) -> str:
+    tone = get_setting(f"tone_lock:{uid}", "")
+    return tone if tone in SCOLD_TONES else ""
+
+def chosen_tone(uid: int) -> str:
+    tone = get_setting(f"tone_user:{uid}", "")
+    return tone if tone in SCOLD_TONES else ""
+
+def set_personal_tone(uid: int, tone: str, by_admin: bool = False) -> bool:
+    """tone='' یعنی برداشتن. کاربر وقتی ادمین قفل کرده نمی‌تواند چیزی را عوض کند."""
+    if tone and tone not in SCOLD_TONES:
+        return False
+    if not by_admin and locked_tone(uid):
+        return False
+    set_setting(f"tone_{'lock' if by_admin else 'user'}:{uid}", tone)
+    return True
+
+def base_tone(uid: int, chat_id: Optional[int] = None) -> str:
+    if chat_id is None:
+        chat_id = user_main_group_id(uid)
+    return locked_tone(uid) or chosen_tone(uid) or (group_tone(chat_id) if chat_id is not None else "polite")
+
+def idle_days(uid: int, ref: date) -> int:
+    """چند روزِ کامل تا پایان ref بدون مطالعه و تست گذشته (فعال در همان روز = ۰)."""
+    upto = today().isoformat()
+    days = []
+    for sql in ("SELECT MAX(report_date) AS d FROM reports WHERE user_id=? AND report_date<=? "
+                "AND (study_hours>0 OR tests_count>0 OR pages_count>0)",
+                "SELECT MAX(substr(created_at,1,10)) AS d FROM test_records WHERE user_id=? "
+                "AND substr(created_at,1,10)<=?"):
+        row = db_exec(sql, (uid, upto), fetchone=True)
+        if row and row["d"]:
+            days.append(str(row["d"])[:10])
+    try:
+        if days:
+            return max(0, (ref - date.fromisoformat(max(days))).days)
+        row = db_exec("SELECT created_at FROM users WHERE user_id=?", (uid,), fetchone=True)
+        if row and row["created_at"]:
+            return max(0, (ref - date.fromisoformat(str(row["created_at"])[:10])).days + 1)
+    except ValueError:
+        pass
+    return 0
+
+def effective_tone(uid: int, idle: int, chat_id: Optional[int] = None) -> str:
+    """بی‌ادبی فقط برای کسی که حداقل rude_after_days روز فعالیتی نداشته."""
+    tone = base_tone(uid, chat_id)
+    return "polite" if tone == "rude" and idle < rude_after_days() else tone
+
+def my_tone_view(uid: int):
+    head = "🎭 <b>لحن ربات با تو</b>\n\n"
+    note = (f"\n\n<i>حتی در حالت بی‌ادب، فحش فقط وقتی می‌شنوی که {_fa_num(rude_after_days())} روز یا بیشتر "
+            "درس و تستی ثبت نکرده باشی.</i>")
+    if locked_tone(uid):
+        return head + f"🔒 ادمین لحن تو را «{SCOLD_TONES[locked_tone(uid)]}» گذاشته و قابل تغییر نیست." + note, None
+    mine = chosen_tone(uid)
+    kb = types.InlineKeyboardMarkup()
+    for key, label in (("polite", "😇 باادب"), ("rude", "😈 بی‌ادب (با فحش)"), ("", "👥 مثل گروهم")):
+        kb.row(types.InlineKeyboardButton(("✅ " if key == mine else "") + label,
+                                          callback_data=f"utone:me:{key or 'free'}"))
+    return head + f"الان: <b>{SCOLD_TONES[base_tone(uid)]}</b>" + note, kb
+
+def user_tone_admin_view(uid: int):
+    lock = locked_tone(uid)
+    now_text = (f"🔒 قفل روی {SCOLD_TONES[lock]}" if lock else
+                f"🔓 آزاد (الان {SCOLD_TONES[base_tone(uid)]})")
+    kb = types.InlineKeyboardMarkup()
+    for key, label in (("polite", "🔒 قفل باادب"), ("rude", "🔒 قفل بی‌ادب"), ("", "🔓 آزاد (انتخاب با کاربر)")):
+        kb.row(types.InlineKeyboardButton(("✅ " if key == lock else "") + label,
+                                          callback_data=f"utone:a:{uid}:{key or 'free'}"))
+    return (f"🎭 <b>لحن کاربر</b> <code>{uid}</code>\n\n{now_text}\n"
+            f"😴 بی‌فعالیت: {_fa_num(idle_days(uid, today() - timedelta(days=1)))} روز"), kb
+
 def tone_view(chat_id: int = None):
     """(متن، کیبورد). بدون chat_id همه‌ی گروه‌ها (در پیوی)، با آن فقط همان گروه."""
     groups = [g for g in get_study_groups() if chat_id is None or int(g["chat_id"]) == chat_id]
-    if not groups:
+    if not groups and chat_id is not None:
         return "❌ هنوز گروه مطالعاتی ثبت نشده. در گروه موردنظر /addgroup را بزن.", None
     kb = types.InlineKeyboardMarkup()
     lines = ["🎭 <b>لحن سرزنش شبانه</b>\n"]
@@ -5211,6 +5467,12 @@ def tone_view(chat_id: int = None):
         kb.row(*[types.InlineKeyboardButton(("✅ " if key == now else "") + label,
                                             callback_data=f"tone:{scope}:{cid}:{key}")
                  for key, label in SCOLD_TONES.items()])
+    if chat_id is None:
+        limit = rude_after_days()
+        lines.append(f"\n⏳ بی‌ادبی فقط بعد از <b>{_fa_num(limit)} روز</b> بی‌فعالیتی (دکمه‌های پایین)."
+                     "\n👤 لحن یک نفر: «🔎 جستجوی کاربر» ← «🎭 لحن».")
+        kb.row(*[types.InlineKeyboardButton(("✅ " if n == limit else "") + _fa_num(n), callback_data=f"tone:d:{n}")
+                 for n in RUDE_DAY_CHOICES])
     return "\n".join(lines), kb
 
 def _scold_tier(streak: int) -> int:
@@ -5257,7 +5519,7 @@ def _scold_targets(report_date: str) -> list:
     result = []
     for u in rows:
         uid = int(u["user_id"])
-        if is_staff(uid) or not is_allowed(uid):
+        if uid in ADMIN_IDS or not is_allowed(uid):   # ادمین کمکی هم درس می‌خواند
             continue
         grace = str(u["grace_until"] or "")[:10]
         if grace and report_date <= grace:
@@ -5357,21 +5619,27 @@ def send_nightly_scold():
         if not targets:
             continue
         targets.sort(key=lambda t: -t[1])  # بیشترین غیبت اول
-        tone = group_tone(chat_id)
-        blocks = []
+        lists = {"polite": [], "rude": []}
         for u, streak in targets:
             uid = int(u["user_id"])
             name = (u["first_name"] or u["username"] or f"User{uid}").strip()
-            blocks.append(_build_scold_block(uid, name, streak, state, tone))
-        title = random.choice(RUDE_SCOLD_HEADERS) if tone == "rude" else "🌙 <b>پیام شبانه ربات</b> 🌙"
-        header = (f"{title}\n"
-                  f"👥 {html.escape(study_group_title(chat_id), quote=False)}\n"
-                  f"📅 گزارش‌نزده‌های دیروز ({jdate}) — <b>{_fa_num(len(targets))}</b> نفر")
-        footer = (f"✍️ <i>{random.choice(RUDE_SCOLD_FOOTERS)}</i>" if tone == "rude"
-                  else "✍️ <i>همین الان گزارش بده تا استریکتت زنده بمونه!</i>")
-        for chunk in _chunk_blocks(header, blocks, footer):
-            _send_with_retry(chat_id, chunk)
-            time_module.sleep(1)
+            idle = idle_days(uid, today() - timedelta(days=1))
+            tone = effective_tone(uid, idle, chat_id)
+            if tone == "rude":
+                streak = min(streak, idle)
+            lists[tone].append(_build_scold_block(uid, name, streak, state, tone))
+        for tone, blocks in lists.items():
+            if not blocks:
+                continue
+            title = random.choice(RUDE_SCOLD_HEADERS) if tone == "rude" else "🌙 <b>پیام شبانه ربات</b> 🌙"
+            header = (f"{title}\n"
+                      f"👥 {html.escape(study_group_title(chat_id), quote=False)}\n"
+                      f"📅 گزارش‌نزده‌های دیروز ({jdate}) — <b>{_fa_num(len(blocks))}</b> نفر")
+            footer = (f"✍️ <i>{random.choice(RUDE_SCOLD_FOOTERS)}</i>" if tone == "rude"
+                      else "✍️ <i>همین الان گزارش بده تا استریکتت زنده بمونه!</i>")
+            for chunk in _chunk_blocks(header, blocks, footer):
+                _send_with_retry(chat_id, chunk)
+                time_module.sleep(1)
     _save_scold_state(state)
 
 # ---------- گزارش‌کار شبانه در گروه ----------
@@ -5402,12 +5670,13 @@ RUDE_REPORT_FOOTERS = [
     "نفر اول داره حالتونو می‌گیره، شماها هم که انگار نه انگار.",
     "غیبت‌کرده‌ها، نیم ساعت دیگه حسابتونو می‌رسم.",
 ]
+# یادآوری همیشه ملایم‌تر از سرزنش شبانه است: تیکه دارد ولی فحش ندارد
 RUDE_REMINDERS = [
-    "⏰ هوی! گزارش امروزت کو؟ نکنه باز لش کردی؟",
-    "⏰ پاشو ببینم، امروز هیچی ثبت نکردی. زود باش.",
-    "⏰ استریکت داره جون می‌ده، تو هنوز تو گوشی ولویی؟",
-    "⏰ یادت انداختم که بعداً نگی «یادم رفت». گزارش بده، مفت‌خور.",
-    "⏰ کل روز چه غلطی کردی؟ یه عدد بفرست ببینیم.",
+    "⏰ هوی! گزارش امروزت کو؟ چند روزه پیدات نیست.",
+    "⏰ پاشو ببینم، امروز هنوز هیچی ثبت نکردی. زود باش.",
+    "⏰ استریکتت داره جون می‌ده، تو هنوز تو گوشی ولویی؟",
+    "⏰ یادت انداختم که بعداً نگی «یادم رفت». گزارش بده، تنبل‌خان.",
+    "⏰ قبل از اینکه امشب اسمت بره تو لیست، یه گزارش بده.",
 ]
 
 def _fmt_hours_fa(hours: float) -> str:
@@ -5555,8 +5824,7 @@ def send_daily_report_summary(only_chat_id: Optional[int] = None) -> bool:
     return ok_all
 
 def reminder_text(uid: int) -> str:
-    gid = user_main_group_id(uid)
-    if gid is not None and group_tone(gid) == "rude":
+    if effective_tone(uid, idle_days(uid, today() - timedelta(days=1))) == "rude":
         return random.choice(RUDE_REMINDERS)
     return "⏰ یادآوری ثبت گزارش:\n\nامروز هنوز گزارشت ثبت نشده. ثبتش کن تا استریکت حفظ شود."
 
@@ -5590,6 +5858,11 @@ def reminder_worker():
                     medals.daily_job()
                 except Exception as _e:
                     print(f"medals daily job error: {_e!r}")
+            try:
+                import nudge
+                nudge.tick()
+            except Exception as _e:
+                print(f"nudge job error: {_e!r}")
             try: check_membership_expiry()
             except Exception as _e: print(f"membership expiry error: {_e}")
 
@@ -5620,7 +5893,7 @@ def reminder_worker():
             users = db_exec("SELECT user_id, reminder_time, reminders_enabled, last_reminder_date FROM users WHERE (is_banned=0 OR is_banned IS NULL)", fetchall=True) or []
             for u in users:
                 uid = int(u["user_id"])
-                if is_staff(uid) or not is_allowed(uid) or not int(u["reminders_enabled"] or 0):
+                if uid in ADMIN_IDS or not is_allowed(uid) or not int(u["reminders_enabled"] or 0):
                     continue
                 if u["last_reminder_date"] == today_iso or not u["reminder_time"]: continue
                 if norm_time(u["reminder_time"]) and hhmm >= norm_time(u["reminder_time"]) and not report_exists_today(uid):
@@ -5704,6 +5977,7 @@ def user_card_kb(r):
     kb.row(types.InlineKeyboardButton("🔓 آزاد کردن" if banned else "⛔ محروم کردن", callback_data=f"ub:{uid}"),
            types.InlineKeyboardButton("🗑 حذف کاربر", callback_data=f"udel:ask:{uid}"))
     kb.row(types.InlineKeyboardButton("🏷 برچسب", callback_data=f"bg:ask:{uid}"))
+    kb.row(types.InlineKeyboardButton("🎭 لحن", callback_data=f"utone:v:{uid}"))
     if get_nickname(uid):
         kb.row(types.InlineKeyboardButton("🧹 حذف اسم مستعار", callback_data=f"nk:del:{uid}"))
     return kb
@@ -5866,6 +6140,14 @@ def handle_simple_state(message) -> bool:
     if message.chat.type in ("group", "supergroup") \
             and state != "acc_custom_vip" and not state.startswith("mb_"):
         return False
+
+    # خطر جانی پیش از هر مرحله‌ای: متن به‌عنوان ورودیِ مرحله ذخیره نمی‌شود.
+    # «ثبت گزارش» خودش همین بررسی را دارد (تا توضیحِ گزارش از دست نرود).
+    if state != "report_flow":
+        crisis = smart_chat.crisis_reply(message.text)
+        if crisis:
+            bot.reply_to(message, crisis)
+            return True
 
     if text == "/cancel" or (text == "لغو" and state == "report_flow"):
         cancel_flow(uid, message.chat.id)
@@ -6232,9 +6514,127 @@ def register_group_command_guard(bot_instance):
     def _never_called(message):
         return
 
+    # «سرور خاموش/روشن»: قبل از هر هندلر دیگرِ گروه
+    import group_power
+    group_power.register(bot_instance)
+
     @bot_instance.message_handler(content_types=["text"], func=_is_member_command_in_group)
     def _ignore_member_group_commands(message):
         return
+
+SMART_TOGGLES = {   # کلید: (برچسب، پیش‌فرض)
+    "pv": ("پیوی", "1"), "group": ("گروه", "1"), "channel": ("کانال", "0"),
+    "nudge": ("احوال‌پرسی از کم‌فعال‌ها", "0"),
+    "admin_cmd": ("دستور کلامی ادمین", "1"),
+    "admin_pv": ("جواب به ادمین در پیوی", "0"), "admin_group": ("جواب به ادمین در گروه", "0"),
+}
+
+def smart_on(where: str) -> bool:
+    """where: pv یا group."""
+    return get_setting(f"smart_{where}", "1") == "1"
+
+def smart_pv_for(uid: int) -> bool:
+    """پاسخ‌گوی پیوی؛ برای ادمین‌ها فقط اگر جدا اجازه داده باشند."""
+    return smart_on("pv") and (not is_staff(uid) or get_setting("smart_admin_pv", "0") == "1")
+
+def smart_group_admin_ok(bot_instance, chat_id: int, uid: int) -> bool:
+    """به ادمین ربات یا ادمین همان گروه فقط با اجازه‌ی تنظیمات جواب می‌دهیم."""
+    if get_setting("smart_admin_group", "0") == "1":
+        return True
+    if is_staff(uid):
+        return False
+    try:
+        return bot_instance.get_chat_member(chat_id, uid).status not in ("administrator", "creator")
+    except Exception:
+        return False        # اگر نشد بفهمیم، ساکت می‌مانیم
+
+def smart_stats_answer(uid: int, text: str) -> Optional[str]:
+    """جواب «امروز چقدر خوندم؟» با آمار واقعی همین کاربر (فقط پیوی)."""
+    kind = smart_chat.data_query(text)
+    if not kind:
+        return None
+    if kind == "streak":
+        n = calc_streak(uid)
+        return (f"🔥 استریکت <b>{n}</b> روزه. آفرین، ادامه بده 💛" if n
+                else "فعلاً استریک فعالی نداری 🌱 با گزارش امروز دوباره شروعش کن.")
+    if kind == "month":
+        row, label = monthly_aggregate(uid), "این ماه"
+    else:
+        start = today() - timedelta(days=6 if kind == "week" else 0)
+        row, label = period_aggregate(uid, start.isoformat(), today_str()), ("۷ روز اخیر" if kind == "week" else "امروز")
+    if not (row["study_hours"] or row["tests_count"] or row["pages_count"]):
+        return f"برای {label} هنوز چیزی ثبت نشده عزیزم 🌱"
+    return (f"📊 <b>{label}</b> تا اینجا:\n📚 {fmt_num(row['study_hours'])} ساعت\n"
+            f"📝 {row['tests_count']} تست\n📖 {row['pages_count']} صفحه\nخسته نباشی 💛")
+
+def smart_channel_answer(bot_instance, message):
+    """پست کانال (نویسنده‌اش ادمین است): فقط با اجازه، و فقط وقتی ربات را صدا زده باشند."""
+    try:
+        if get_setting("smart_channel", "0") != "1" or getattr(message, "forward_date", None):
+            return
+        me = bot_instance.get_me()
+        text = message.text or ""
+        username = (me.username or "").lower()
+        import group_power
+        if not (re.search(r"(?<!\w)(?:ربات|سرور)(?!\w)", text) or (username and f"@{username}" in text.lower())):
+            return
+        if group_power.is_off(message.chat.id):
+            return
+        answer = smart_chat.group_reply(text, chat_id=message.chat.id, user_id=message.chat.id,
+                                        bot_username=me.username or "", support=SUPPORT_USERNAME)
+        if answer:
+            bot_instance.reply_to(message, answer)
+    except Exception as e:
+        print(f"[smart] channel: {e!r}")
+
+def smart_settings_text() -> str:
+    return ("💬 <b>پاسخ‌گوی هوشمند</b>\n\n"
+            "در پیوی: راهنمایی سوتی‌های ثبت گزارش و جواب پیام‌های معمولی.\n"
+            "در گروه مطالعاتی: وقتی ربات را صدا بزنند یا روی پیامش جواب بدهند؛ و گاهی برای سؤال ثبت گزارش یا خستگی از درس.\n\n"
+            "دستور کلامی ادمین: ادمین معمولی می‌گوید چه کار کند (بپرس «چی بلدی»)؛ تغییرها اول تأیید می‌خواهند.\n"
+            "کانال و جواب دادن به ادمین‌ها پیش‌فرض خاموش است. در کانال فقط پستی که ربات را صدا بزند جواب می‌گیرد.\n\n"
+            "ℹ️ برای گروه و کانال، ربات باید ادمین باشد.")
+
+def smart_settings_kb():
+    kb = types.InlineKeyboardMarkup()
+    for key, (label, default) in SMART_TOGGLES.items():
+        on = get_setting(f"smart_{key}", default) == "1"
+        kb.add(types.InlineKeyboardButton(f"{'✅' if on else '❌'} {label}", callback_data=f"smart:{key}"))
+    import nudge
+    kb.add(types.InlineKeyboardButton(f"⏳ احوال‌پرسی بعد از {nudge.days()} روز بی‌خبری", callback_data="smart:days"))
+    return kb
+
+def smart_group_answer(bot_instance, message):
+    try:
+        user = message.from_user
+        if not user or getattr(user, "is_bot", False) is True or getattr(message, "forward_date", None):
+            return
+        # خطر جانی: حتی وقتی پاسخ‌گو خاموش است یا گروه مطالعاتی نیست
+        answer = smart_chat.crisis_reply(message.text)
+        if not answer:
+            if not smart_on("group") or not is_study_group(message.chat.id):
+                return
+            global _bot_identity
+            if _bot_identity is None:
+                me = bot_instance.get_me()
+                _bot_identity = (me.id, me.username or "")
+            reply = getattr(message, "reply_to_message", None)
+            to_bot = bool(reply and reply.from_user and reply.from_user.id == _bot_identity[0])
+            # ریپلای به یک نفر دیگر = گفت‌وگوی خودشان
+            if reply and not to_bot and not getattr(reply, "forum_topic_created", None) \
+                    and not re.search(r"(?<!\w)(?:ربات|سرور)(?!\w)", message.text or ""):
+                return
+            answer = smart_chat.group_reply(message.text, chat_id=message.chat.id, user_id=user.id,
+                                            replied_to_bot=to_bot, bot_username=_bot_identity[1],
+                                            support=SUPPORT_USERNAME,
+                                            rude=base_tone(user.id, message.chat.id) == "rude")
+        if answer and (answer == smart_chat.CRISIS_TEXT
+                       or smart_group_admin_ok(bot_instance, message.chat.id, user.id)):
+            bot_instance.reply_to(message, answer)
+    except Exception as e:
+        print(f"[smart] group: {e!r}")
+
+_bot_identity = None
 
 def test_subjects() -> list:
     """درس‌هایی که هنگام «ثبت تست» پیشنهاد می‌شوند."""
@@ -6242,6 +6642,9 @@ def test_subjects() -> list:
     return [{"id": r["rowid"], "name": r["name"]} for r in rows]
 
 def register_core_handlers(bot_instance):
+    import admin_assistant
+    admin_assistant.register(bot_instance)
+
     def _send_tone(message):
         if not is_admin(message.from_user.id):
             return
@@ -6268,6 +6671,18 @@ def register_core_handlers(bot_instance):
         if not is_admin(call.from_user.id):
             bot_instance.answer_callback_query(call.id, "⛔ فقط ادمین ربات می‌تواند عوض کند.", show_alert=True)
             return
+        parts = call.data.split(":")
+        if len(parts) == 3 and parts[1] == "d":
+            if call.message.chat.type == "private" and parts[2].isdigit() and int(parts[2]) in RUDE_DAY_CHOICES:
+                set_setting("rude_after_days", parts[2])
+                text, kb = tone_view()
+                try:
+                    bot_instance.edit_message_text(text, call.message.chat.id, call.message.message_id,
+                                                   parse_mode="HTML", reply_markup=kb)
+                except Exception:
+                    pass
+            bot_instance.answer_callback_query(call.id, "✅")
+            return
         try:
             _, scope, cid, tone = call.data.split(":")
             cid = int(cid)
@@ -6287,6 +6702,47 @@ def register_core_handlers(bot_instance):
             except Exception:
                 pass
         bot_instance.answer_callback_query(call.id, f"✅ {SCOLD_TONES[tone]}")
+
+    @bot_instance.message_handler(commands=["mytone"], chat_types=["private"])
+    @bot_instance.message_handler(func=lambda m: getattr(m, "text", None) == SETTINGS_BUTTONS["my_tone"]
+                                  and m.chat.type == "private")
+    def cmd_my_tone(message):
+        uid = message.from_user.id
+        if not user_exists(uid):
+            return
+        clear_state(uid)
+        text, kb = my_tone_view(uid)
+        bot_instance.send_message(message.chat.id, text, parse_mode="HTML", reply_markup=kb)
+
+    @bot_instance.callback_query_handler(func=lambda c: (c.data or "").startswith("utone:"))
+    def cb_user_tone(call):
+        parts, uid = call.data.split(":"), call.from_user.id
+        tone = "" if parts[-1] == "free" else parts[-1]
+        if call.message.chat.type != "private":
+            bot_instance.answer_callback_query(call.id)
+            return
+        if parts[1] == "me":
+            ok = set_personal_tone(uid, tone)
+            note = "✅ ذخیره شد" if ok else "🔒 ادمین این تنظیم را قفل کرده."
+            view = my_tone_view(uid)
+        elif parts[1] in ("v", "a") and is_admin(uid) and parts[2].isdigit():
+            target, note = int(parts[2]), None
+            if parts[1] == "a" and set_personal_tone(target, tone, by_admin=True):
+                audit(uid, "tone_lock", target, tone or "free")
+                note = "✅ ذخیره شد"
+            view = user_tone_admin_view(target)
+        else:
+            bot_instance.answer_callback_query(call.id, "⛔ فقط ادمین", show_alert=True)
+            return
+        bot_instance.answer_callback_query(call.id, note)
+        try:
+            if parts[1] == "v":
+                bot_instance.send_message(call.message.chat.id, view[0], parse_mode="HTML", reply_markup=view[1])
+            else:
+                bot_instance.edit_message_text(view[0], call.message.chat.id, call.message.message_id,
+                                               parse_mode="HTML", reply_markup=view[1])
+        except Exception:
+            pass
 
     @bot_instance.message_handler(commands=["addsubject", "delsubject"], chat_types=["private"])
     def cmd_test_subject(message):
@@ -6537,7 +6993,8 @@ def register_core_handlers(bot_instance):
             refresh_menu(bot_instance, message.from_user.id, force=True)
             if open_promo_section(bot_instance, message):
                 return
-            if is_admin(message.from_user.id):
+            # فقط مالک مستقیم وارد پنل می‌شود؛ ادمین کمکی منوی عادی دارد و از دکمه‌ی پنل ادمین وارد می‌شود
+            if message.from_user.id in ADMIN_IDS:
                 upsert_user(message)
                 touch_user(message.from_user.id)
                 bot_instance.send_message(message.chat.id,
@@ -6622,6 +7079,34 @@ def register_core_handlers(bot_instance):
         rows = db_exec("SELECT text FROM parse_misses ORDER BY id DESC LIMIT 30", fetchall=True) or []
         body = "\n".join("• " + html.escape(r["text"].replace("\n", " ")[:100]) for r in rows)
         bot_instance.reply_to(message, "🧩 پیام‌هایی که کامل فهمیده نشدند:\n\n" + body if rows else "✅ چیزی ثبت نشده.")
+
+    @bot_instance.message_handler(commands=["learn"], chat_types=["private"])
+    def cmd_learn(message):
+        if not is_admin(message.from_user.id): return
+        parts = (message.text or "").split(maxsplit=1)
+        lesson = knowledge.parse_lesson(parts[1] if len(parts) > 1 else "")
+        if not lesson:
+            bot_instance.reply_to(message, "این‌طوری بنویس:\n<code>/learn هموستاز | هم‌ایستایی = توضیح واژه</code>")
+            return
+        kb_save(*lesson)
+        bot_instance.reply_to(message, "✅ یاد گرفتم:\n\n" + knowledge.format_entry((lesson[0][0], lesson[1])))
+
+    @bot_instance.message_handler(commands=["forget"], chat_types=["private"])
+    def cmd_forget(message):
+        if not is_admin(message.from_user.id): return
+        parts = (message.text or "").split(maxsplit=1)
+        key = knowledge.fold(parts[1] if len(parts) > 1 else "").replace(" ", "")
+        found = key and db_exec("SELECT key FROM kb_entries WHERE key=?", (key,), fetchone=True)
+        if found:
+            db_exec("DELETE FROM kb_entries WHERE key=?", (key,))
+        bot_instance.reply_to(message, "🗑 پاک شد." if found else "عنوان اصلیِ واژه را درست بنویس؛ فهرست: /words")
+
+    @bot_instance.message_handler(commands=["words"], chat_types=["private"])
+    def cmd_words(message):
+        if not is_admin(message.from_user.id): return
+        names = [r[0][0] for r in kb_rows()]
+        body = "\n".join("• " + html.escape(n) for n in names[-80:])
+        bot_instance.reply_to(message, f"📚 {len(names)} واژه‌ی آموخته:\n{body}" if names else "هنوز چیزی یاد نداده‌ای: /learn")
 
     @bot_instance.message_handler(commands=["promo"], chat_types=["private"])
     def cmd_promo(message):
@@ -6714,11 +7199,18 @@ def register_core_handlers(bot_instance):
 
             if handle_simple_state(message): return
 
-            # در گروه پیام‌ها نادیده گرفته می‌شوند
+            # در گروه: اول دستور کلامی ادمین، بعد پاسخ‌گوی مهربان (اگر پیام مال او باشد)
             if message.chat.type in ("group", "supergroup"):
+                import admin_assistant
+                if admin_assistant.handle(bot_instance, message): return
+                smart_group_answer(bot_instance, message)
                 return
 
             # ========== چت خصوصی ==========
+            crisis = smart_chat.crisis_reply(message.text)
+            if crisis:
+                bot_instance.reply_to(message, crisis)
+                return
             # دسترسی عمومی
             if not access_gate(message): return
 
@@ -6812,6 +7304,8 @@ def register_core_handlers(bot_instance):
                 if text == ADMIN_BUTTONS["set_report_window"]: start_report_window_flow(message); return
                 if text == ADMIN_BUTTONS["set_backup_interval"]: start_backup_interval_flow(message); return
                 if text == ADMIN_BUTTONS["membership"]: show_membership_panel(chat_id); return
+                if text == ADMIN_BUTTONS["new_members"]: bot_instance.send_message(chat_id, new_members_text(), reply_markup=new_members_kb()); return
+                if text == ADMIN_BUTTONS["menu_button"]: bot_instance.send_message(chat_id, toggle_menu_button(bot_instance, uid), reply_markup=admin_settings_kb()); return
                 if text == ADMIN_BUTTONS["menu_users"]: bot_instance.send_message(chat_id, "👥 <b>مدیریت کاربران</b>", reply_markup=admin_users_kb()); return
                 if text == ADMIN_BUTTONS["menu_bans"]: bot_instance.send_message(chat_id, "⛔ <b>محرومیت‌ها</b>\n\n" + autoban_rule_text(), reply_markup=admin_bans_kb()); return
                 if text == ADMIN_BUTTONS["menu_settings"]: bot_instance.send_message(chat_id, "⚙️ <b>تنظیمات ربات</b>", reply_markup=admin_settings_kb()); return
@@ -6834,12 +7328,32 @@ def register_core_handlers(bot_instance):
                     set_setting("autoban_enabled", new_val)
                     bot_instance.send_message(chat_id, f"🚦 محرومیت خودکار الان: <b>{'فعال' if new_val=='1' else 'غیرفعال'}</b>", reply_markup=admin_kb()); return
                 if text == ADMIN_BUTTONS["back"]: bot_instance.send_message(chat_id, "↩️ بازگشت به منوی اصلی:", reply_markup=main_menu_kb(uid)); return
-                bot_instance.send_message(chat_id, "❌ دستور ناشناخته است.", reply_markup=admin_kb()); return
+                if text == ADMIN_BUTTONS["smart_chat"]: bot_instance.send_message(chat_id, smart_settings_text(), reply_markup=smart_settings_kb()); return
+                import admin_assistant
+                if admin_assistant.handle(bot_instance, message): return
+                unknown = smart_chat.private_reply(message.text, SUPPORT_USERNAME, base_tone(uid) == "rude", key=(uid, uid)) if smart_pv_for(uid) else "❌ دستور ناشناخته است."
+                bot_instance.send_message(chat_id, unknown, reply_markup=admin_kb()); return
 
             if text in ADMIN_BUTTONS.values() and is_staff(uid):
                 bot_instance.send_message(chat_id, "⛔ به این بخش دسترسی نداری.", reply_markup=main_menu_kb(uid)); return
 
-            bot_instance.send_message(chat_id, "❌ دستور را از منو انتخاب کن یا /help را بزن.", reply_markup=main_menu_kb(uid))
+            if text == ADMIN_BUTTONS["smart_chat"] and is_staff(uid):
+                bot_instance.send_message(chat_id, smart_settings_text(), reply_markup=smart_settings_kb()); return
+            if is_staff(uid):               # ادمین کمکی: فقط دستورهای بخش‌های خودش
+                import admin_assistant
+                if admin_assistant.handle(bot_instance, message): return
+            stats = smart_stats_answer(uid, message.text) if smart_pv_for(uid) else None
+            if stats:
+                bot_instance.send_message(chat_id, stats, reply_markup=main_menu_kb(uid))
+                return
+            if smart_pv_for(uid) and not smart_chat.can_reply(message.text, (uid, uid)):
+                log_parse_miss(text)        # ادمین با /misses می‌بیند چه چیزهایی را نفهمیدیم
+            if not is_staff(uid):           # «با من بی‌ادب/مودب باش»
+                import admin_assistant
+                if admin_assistant.handle(bot_instance, message): return
+            unknown = (smart_chat.private_reply(message.text, SUPPORT_USERNAME, base_tone(uid) == "rude", key=(uid, uid)) if smart_pv_for(uid)
+                       else "❌ دستور را از منو انتخاب کن یا /help را بزن.")
+            bot_instance.send_message(chat_id, unknown, reply_markup=main_menu_kb(uid))
         except Exception as e:
             print(f"handler error: {e!r}")
             bot_instance.send_message(message.chat.id, "❌ مشکلی پیش آمد. لطفاً دوباره تلاش کن.")
@@ -6886,9 +7400,34 @@ def register_core_handlers(bot_instance):
     def non_text(message):
         if message.chat.type in ("group", "supergroup"): return
         if not access_gate(message, require_channel=False): return
-        bot_instance.reply_to(message, "لطفاً از متن استفاده کن.")
+        bot_instance.reply_to(message, "عزیزم من فعلاً فقط متن رو می‌فهمم 🌱 برام بنویسش.")
 
     # Callback handlers (همگی با try/except)
+    import nudge
+    nudge.register(bot_instance)
+
+    @bot_instance.channel_post_handler(content_types=["text"], func=lambda m: get_setting("smart_channel", "0") == "1")
+    def on_channel_post(message):
+        smart_channel_answer(bot_instance, message)
+
+    @bot_instance.callback_query_handler(func=lambda call: (call.data or "").startswith("smart:"))
+    def cb_smart(call):
+        try:
+            if not is_staff(call.from_user.id):
+                bot_instance.answer_callback_query(call.id, "⛔ فقط ادمین", show_alert=True); return
+            key = call.data.split(":", 1)[1]
+            if key == "days":
+                import nudge
+                nudge.next_days()
+            if key in SMART_TOGGLES:
+                on = get_setting(f"smart_{key}", SMART_TOGGLES[key][1]) == "1"
+                set_setting(f"smart_{key}", "0" if on else "1")
+            bot_instance.edit_message_reply_markup(call.message.chat.id, call.message.message_id,
+                                                   reply_markup=smart_settings_kb())
+            bot_instance.answer_callback_query(call.id, "✅ ذخیره شد")
+        except Exception as e:
+            bot_instance.answer_callback_query(call.id, user_error(e), show_alert=True)
+
     @bot_instance.callback_query_handler(func=lambda call: call.data.startswith("lbs:"))
     def cb_leaderboard_scope(call):
         try:

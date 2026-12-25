@@ -38,6 +38,7 @@ BUTTONS = {
     "toggle_id": ("SETTINGS_BUTTONS", (), False),
     "nickname": ("SETTINGS_BUTTONS", (), False),
     "homework": ("SETTINGS_BUTTONS", (), False),
+    "my_tone": ("SETTINGS_BUTTONS", ("mytone",), False),
 }
 
 

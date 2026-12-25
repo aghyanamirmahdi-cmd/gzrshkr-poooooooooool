@@ -62,21 +62,29 @@ def _new_id(uid, chat_id) -> int:
 
 
 # ---------- جایزه (سکه‌ی خود میزبان) ----------
-def _move_coins(uid: int, delta: int, ref: str):
+def _move_coins(uid: int, delta: int, ref: str, kind: str = "league"):
     """داخل core.db_lock صدا زده شود."""
     core.conn.execute("INSERT OR IGNORE INTO exam_user_stats (user_id) VALUES (?)", (uid,))
     core.conn.execute("UPDATE exam_user_stats SET coins=coins+? WHERE user_id=?", (delta, uid))
-    coins.log(core.conn, uid, delta, "league", ref)
+    coins.log(core.conn, uid, delta, kind, ref)
 
 
-def escrow(lid: int, host: int, total: int) -> str:
-    """سکه‌ی جایزه موقع شروع از حساب میزبان برداشته می‌شود تا پرداختش قطعی باشد."""
+def _short_text(total: int, fee: int) -> str:
+    parts = ([f"راه‌اندازی {fa(fee)}"] if fee else []) + ([f"جایزه {fa(total)}"] if total else [])
+    return f"سکه‌ی کافی نداری؛ {fa(total + fee)} سکه لازم است ({' + '.join(parts)})."
+
+
+def escrow(lid: int, host: int, total: int, fee: int = 0) -> str:
+    """موقع شروع، هزینه‌ی راه‌اندازی و سکه‌ی جایزه یک‌جا از حساب میزبان برداشته می‌شود."""
     with core.db_lock:
         row = core.conn.execute("SELECT coins FROM exam_user_stats WHERE user_id=?", (host,)).fetchone()
-        if not row or row[0] < total:
-            return f"سکه‌ی کافی نداری؛ برای جایزه {fa(total)} سکه لازم است."
+        if not row or row[0] < total + fee:
+            return _short_text(total, fee)
         try:
-            _move_coins(host, -total, f"league:{lid}")
+            if fee:
+                _move_coins(host, -fee, f"league:{lid}", "league_fee")
+            if total:
+                _move_coins(host, -total, f"league:{lid}")
             core.conn.commit()
         except Exception:
             core.conn.rollback()
@@ -142,6 +150,25 @@ def can_host(uid: int) -> bool:
 def _no_access_text() -> str:
     return ("🏟 <b>لیگ مسابقه</b>\n\nبرگزاری مسابقه مخصوص اعضای 💎 <b>VIP</b> است.\n"
             f"برای عضویت ویژه به {esc(core.SUPPORT_USERNAME)} پیام بده.")
+
+
+# ---------- سکه‌ی اعضای VIP ----------
+def vip_ids() -> set:
+    """همه‌ی کسانی که الان VIP هستند: اشتراک فعال، مجازِ دائمی و ادمین‌ها."""
+    rows = core.db_exec("SELECT user_id FROM allowed_users UNION SELECT user_id FROM memberships "
+                        "WHERE status='vip' AND (COALESCE(vip_until,'')='' OR vip_until>?)",
+                        (core.dt_str(),), fetchall=True) or []
+    import staff
+    return {r["user_id"] for r in rows} | set(core.ADMIN_IDS) | set(staff.all_admins())
+
+
+def grant_vip_coins():
+    """VIPهای قبلی و تازه؛ هنگام بالا آمدن و بعد هر دقیقه صدا زده می‌شود."""
+    try:
+        if coins.grant_vip(core.conn, core.db_lock, vip_ids()):
+            threading.Thread(target=core.send_auto_backup, daemon=True).start()
+    except Exception as e:
+        print(f"[league] vip coins: {e!r}")
 
 
 # ---------- سؤال‌ها ----------
@@ -292,14 +319,17 @@ def panel(uid: int):
             f"⏱ زمان هر سؤال: <b>{fa(d['secs'])} ثانیه</b>\n"
             f"👥 حالت: <b>{esc(' ⚔️ '.join(d['teams'])) if d['teams'] else 'فردی'}</b>\n"
             f"🎁 جایزه: <b>{_prize_label(d['prizes'])}</b>\n"
-            f"🤖 حریف تمرینی: <b>{'در حالت تیمی ندارد' if d['teams'] else fa(d['bots'])}</b>\n"
-            f"📍 مقصد: <b>{esc(dest)}</b>")
+            f"🤖 AI‌های رقیب: <b>{'در حالت تیمی ندارد' if d['teams'] else fa(d['bots'])}</b>\n"
+            f"📍 مقصد: <b>{esc(dest)}</b>\n\n"
+            f"🪙 هزینه‌ی راه‌اندازی: <b>{fa(coins.league_fee(core.conn, core.db_lock))} سکه</b> "
+            f"(موجودی تو: {fa(coins.balance(core.conn, core.db_lock, uid))})\n"
+            "<i>موقع «شروع مسابقه» کم می‌شود؛ اگر قبل از تمام شدن سؤال اول لغو کنی برمی‌گردد.</i>")
     rows = [[("🩺/🎯 تغییر مسیر", "lg:track")],
             [("📘 درس", "lg:subs:0"), ("📑 مبحث", "lg:chs:0")],
             [("🎚 سختی", "lg:diffs"), ("⏱ زمان", "lg:secs")],
             [("❓ تعداد سؤال", "lg:counts")],
             [("👥 فردی / تیمی", "lg:mode"), ("🎁 جایزه", "lg:prizes")],
-            [("🤖 حریف تمرینی", "lg:bots")],
+            [("🤖 AI‌های رقیب", "lg:bots")],
             [("📍 مقصد پیام", "lg:dest")],
             [("🚀 انتشار پیام ثبت‌نام", "lg:publish")]]
     return text, rows
@@ -378,8 +408,9 @@ def publish(uid: int, host_name: str) -> str:
     if not d["chat_id"]:
         return "اول «📍 مقصد پیام» را انتخاب کن."
     total = sum(d["prizes"])
-    if total and coins.balance(core.conn, core.db_lock, uid) < total:
-        return f"سکه‌ی کافی نداری؛ برای این جایزه {fa(total)} سکه لازم است."
+    fee = coins.league_fee(core.conn, core.db_lock)
+    if coins.balance(core.conn, core.db_lock, uid) < total + fee:
+        return _short_text(total, fee)
     if _engine.of_chat(d["chat_id"]):
         return "در این کانال/گروه همین الان یک مسابقه باز است."
     check = set_destination(uid, d["chat_id"])      # دسترسی‌ها ممکن است عوض شده باشد
@@ -391,7 +422,7 @@ def publish(uid: int, host_name: str) -> str:
     lid = _new_id(uid, d["chat_id"])
     name = core.get_nickname(uid) or host_name
     try:
-        _engine.create(lid, uid, name, d["chat_id"], _labels(d), questions)
+        _engine.create(lid, uid, name, d["chat_id"], dict(_labels(d), fee=fee), questions)
     except Exception as e:
         print(f"[league] publish: {e!r}")
         core.db_exec("DELETE FROM leagues WHERE id=?", (lid,))
@@ -491,7 +522,7 @@ def _host_callback(call, parts):
         view = ("✏️ اسم دو تیم را در دو خط بفرست. مثلاً:\n\nپزشکی ۱۴۰۲\nپزشکی ۱۴۰۳",
                 [[("↩️ بازگشت", "lg:panel")]])
     elif action == "bots":
-        view = ("🤖 چند حریف تمرینی (سطح متوسط) در مسابقه باشد؟\n\nبا علامت 🤖 در جدول می‌آیند، "
+        view = ("🤖 چند تا از AI‌های رقیب (سطح متوسط) در مسابقه باشد؟\n\nبا علامت 🤖 در جدول می‌آیند، "
                 "جدا شمرده می‌شوند و جایزه و مدال نمی‌گیرند.",
                 _choice_rows([(fa(n), f"lg:bot:{n}") for n in BOTS], width=5))
     elif action == "bot" and int(arg) in BOTS:
@@ -648,8 +679,12 @@ def on_pick_back(message):
 
 
 def _loop():
+    next_grant = 0.0
     while True:
         time.sleep(0.5)
+        if time.monotonic() >= next_grant:
+            next_grant = time.monotonic() + 60
+            grant_vip_coins()
         try:
             _engine.tick()
         except Exception as e:
@@ -667,7 +702,7 @@ def setup(bot):
     init_tables()
     _engine = Engine(Transport(bot), _save,
                      name_of=lambda uid, fallback: core.get_nickname(uid) or fallback,
-                     escrow=escrow, settle=settle, review_url=review_url)
+                     escrow=escrow, settle=settle, review_url=review_url, bot_username=_username)
     for r in core.db_exec("SELECT id, data FROM leagues WHERE phase IN ('reg','asking','gap','paused')",
                           fetchall=True) or []:
         try:

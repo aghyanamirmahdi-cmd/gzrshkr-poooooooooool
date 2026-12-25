@@ -27,6 +27,8 @@ from typing import NamedTuple
 MAX_VALUE = 1_000_000             # سقف ارزش هر سکه (تومان)
 MAX_COINS = 1_000_000
 MAX_AMOUNT = 999_999_999          # همان سقف هر تراکنش کیف پول
+LEAGUE_FEE_DEFAULT = 10           # سکه‌ی لازم برای راه‌اندازی لیگ گروهی
+VIP_COINS = 30                    # موجودی هر عضو VIP یک بار تا این عدد پر می‌شود
 _FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 _EN = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
@@ -39,6 +41,8 @@ FIELDS = {
                          "به‌ازای هر سکه‌ی آزمون چند تومان خودکار به کیف پول برود؟ (۰ = خاموش)"),
     "coin_buy_on": ("خرید سکه", 0, 1, ""),
     "coin_sell_on": ("فروش سکه", 0, 1, ""),
+    "coin_league_fee": ("هزینه‌ی لیگ گروهی", 0, MAX_COINS,
+                        "راه‌اندازی هر لیگ گروهی چند سکه لازم داشته باشد؟ (۰ = رایگان)"),
 }
 
 KIND_LABEL = {
@@ -49,6 +53,8 @@ KIND_LABEL = {
     "weekly": "🏅 جایزه‌ی هفتگی",
     "exam_removed": "🗑 برداشتن سکه‌ی آزمون حذف‌شده",
     "league": "🏟 جایزه‌ی لیگ مسابقه",
+    "league_fee": "🏟 هزینه‌ی راه‌اندازی لیگ",
+    "vip_gift": "💎 هدیه‌ی سکه‌ی VIP",
 }
 
 
@@ -115,6 +121,10 @@ def load(conn, lock) -> Config:
     return Config(buy or sell, fee, int(buy > 0), int(sell > 0), daily, auto)
 
 
+def league_fee(conn, lock) -> int:
+    return _stored(conn, lock).get("coin_league_fee", LEAGUE_FEE_DEFAULT)
+
+
 def save(conn, lock, key: str, number: int) -> Config:
     """یک تنظیم را عوض می‌کند و همه‌ی تنظیمات را یک‌جا ذخیره می‌کند."""
     if key not in FIELDS:
@@ -122,6 +132,11 @@ def save(conn, lock, key: str, number: int) -> Config:
     label, low, high, _ = FIELDS[key]
     if not low <= number <= high:
         raise CoinError(f"{label} باید بین {money(low)} و {money(high)} باشد.")
+    if key == "coin_league_fee":            # مستقل از تنظیمات تبدیل
+        with lock:
+            conn.execute("INSERT OR REPLACE INTO exam_settings (key, value) VALUES (?,?)", (key, str(number)))
+            conn.commit()
+        return load(conn, lock)
     values = dict(zip(("coin_value", "coin_sell_fee", "coin_buy_on", "coin_sell_on",
                        "coin_daily_sell", "coin_auto_reward"), load(conn, lock)))
     values[key] = number
@@ -213,6 +228,34 @@ def adjust(conn, lock, uid: int, delta: int, by=None) -> int:
             conn.rollback()
             raise
     return new
+
+
+def grant_vip(conn, lock, uids) -> list:
+    """موجودی هر کاربر را فقط یک بار تا VIP_COINS پر می‌کند (بیشتر از آن دست نمی‌خورد).
+
+    نشانه‌ی «قبلاً گرفته» کنار خود سکه‌ها در exam_settings می‌ماند تا با بک‌آپ برگردد.
+    خروجی: کسانی که همین حالا سکه گرفتند."""
+    got = []
+    with lock:
+        done = {r[0] for r in conn.execute("SELECT key FROM exam_settings WHERE key LIKE 'vipgift:%'").fetchall()}
+        todo = [u for u in set(uids) if f"vipgift:{u}" not in done]
+        if not todo:
+            return got
+        try:
+            for uid in todo:
+                conn.execute("INSERT OR IGNORE INTO exam_user_stats (user_id) VALUES (?)", (uid,))
+                old = conn.execute("SELECT coins FROM exam_user_stats WHERE user_id=?", (uid,)).fetchone()[0] or 0
+                if old < VIP_COINS:
+                    conn.execute("UPDATE exam_user_stats SET coins=? WHERE user_id=?", (VIP_COINS, uid))
+                    log(conn, uid, VIP_COINS - old, "vip_gift")
+                    got.append(uid)
+                conn.execute("INSERT OR REPLACE INTO exam_settings (key, value) VALUES (?,?)",
+                             (f"vipgift:{uid}", now_str()))
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+    return got
 
 
 def history(conn, lock, uid: int, limit: int = 10) -> list:
@@ -369,6 +412,7 @@ def register_coins(bot, conn, lock) -> None:
                  f"• فروش سکه (کاربر می‌گیرد): {sell}",
                  f"• سقف فروش روزانه‌ی هر کاربر: <b>{money(cfg.daily_sell)}</b> سکه",
                  f"• پاداش خودکار آزمون برای هر سکه: {auto}",
+                 f"• راه‌اندازی لیگ گروهی: <b>{money(league_fee(conn, lock))}</b> سکه",
                  "",
                  f"📊 سکه‌ی در دست کاربران: <b>{money(total)}</b>"]
         if cfg.sell_price:
@@ -382,6 +426,7 @@ def register_coins(bot, conn, lock) -> None:
             [("⛔ خاموش کردن خرید" if cfg.buy_on else "✅ روشن کردن خرید", f"cx:flag:coin_buy_on:{1 - cfg.buy_on}"),
              ("⛔ خاموش کردن فروش" if cfg.sell_on else "✅ روشن کردن فروش", f"cx:flag:coin_sell_on:{1 - cfg.sell_on}")],
             [edit("coin_daily_sell"), edit("coin_auto_reward")],
+            [edit("coin_league_fee")],
             [("💰 مدیریت کیف پول", "wa:home"), ("↩️ پنل آزمون", "xa:m:coins")]])
 
     def apply_setting(chat, uid, key, number):
